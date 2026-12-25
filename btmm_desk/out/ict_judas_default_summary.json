@@ -1,0 +1,1139 @@
+{
+  "generatedAt": "2026-12-22T12:56:49Z",
+  "slPips": 27.0,
+  "tpPips": [
+    50.0,
+    100.0
+  ],
+  "window": [
+    "2026-08-23",
+    "2026-12-20"
+  ],
+  "funnelJ1": {
+    "days": 818,
+    "sweeps": 755,
+    "close_back": 546,
+    "triggers": 240
+  },
+  "models": {
+    "J1_ict_judas_london_TP50": {
+      "n": 240,
+      "wins": 51,
+      "losses": 153,
+      "time": 36,
+      "winRate": 21.2,
+      "avgPips": -5.41,
+      "expectancyR": -0.2,
+      "profitFactor": 0.69,
+      "totalPips": -1298.0,
+      "maxDD": -1348.0,
+      "netMinus2Pips": -7.41
+    },
+    "J1_ict_judas_london_TP100": {
+      "n": 240,
+      "wins": 23,
+      "losses": 171,
+      "time": 46,
+      "winRate": 9.6,
+      "avgPips": -6.53,
+      "expectancyR": -0.242,
+      "profitFactor": 0.67,
+      "totalPips": -1568.2,
+      "maxDD": -1668.2,
+      "netMinus2Pips": -8.53
+    },
+    "J2_london_judas_mss_TP50": {
+      "n": 301,
+      "wins": 83,
+      "losses": 175,
+      "time": 43,
+      "winRate": 27.6,
+      "avgPips": -1.08,
+      "expectancyR": -0.04,
+      "profitFactor": 0.93,
+      "totalPips": -324.6,
+      "maxDD": -809.2,
+      "netMinus2Pips": -3.08
+    },
+    "J2_london_judas_mss_TP100": {
+      "n": 301,
+      "wins": 41,
+      "losses": 202,
+      "time": 58,
+      "winRate": 13.6,
+      "avgPips": -1.12,
+      "expectancyR": -0.041,
+      "profitFactor": 0.94,
+      "totalPips": -337.2,
+      "maxDD": -872.5,
+      "netMinus2Pips": -3.12
+    },
+    "J3_london_judas_reject_TP50": {
+      "n": 585,
+      "wins": 149,
+      "losses": 351,
+      "time": 85,
+      "winRate": 25.5,
+      "avgPips": -2.63,
+      "expectancyR": -0.097,
+      "profitFactor": 0.84,
+      "totalPips": -1540.0,
+      "maxDD": -2154.4,
+      "netMinus2Pips": -4.63
+    },
+    "J3_london_judas_reject_TP100": {
+      "n": 585,
+      "wins": 81,
+      "losses": 390,
+      "time": 114,
+      "winRate": 13.8,
+      "avgPips": -1.25,
+      "expectancyR": -0.046,
+      "profitFactor": 0.93,
+      "totalPips": -732.0,
+      "maxDD": -1879.6,
+      "netMinus2Pips": -3.25
+    },
+    "J4_ny_judas_mss_TP50": {
+      "n": 368,
+      "wins": 74,
+      "losses": 209,
+      "time": 85,
+      "winRate": 20.1,
+      "avgPips": -3.89,
+      "expectancyR": -0.144,
+      "profitFactor": 0.76,
+      "totalPips": -1431.3,
+      "maxDD": -1690.6,
+      "netMinus2Pips": -5.89
+    },
+    "J4_ny_judas_mss_TP100": {
+      "n": 368,
+      "wins": 42,
+      "losses": 226,
+      "time": 100,
+      "winRate": 11.4,
+      "avgPips": -2.19,
+      "expectancyR": -0.081,
+      "profitFactor": 0.87,
+      "totalPips": -804.8,
+      "maxDD": -1146.3,
+      "netMinus2Pips": -4.19
+    }
+  },
+  "bySide": {
+    "J1_ict_judas_london_TP50": {
+      "HIGH": {
+        "n": 107,
+        "wins": 29,
+        "losses": 60,
+        "time": 18,
+        "winRate": 27.1,
+        "avgPips": -0.5,
+        "expectancyR": -0.019,
+        "profitFactor": 0.97,
+        "totalPips": -53.5,
+        "maxDD": -479.6,
+        "netMinus2Pips": -2.5
+      },
+      "LOW": {
+        "n": 133,
+        "wins": 22,
+        "losses": 93,
+        "time": 18,
+        "winRate": 16.5,
+        "avgPips": -9.36,
+        "expectancyR": -0.347,
+        "profitFactor": 0.51,
+        "totalPips": -1244.5,
+        "maxDD": -1294.5,
+        "netMinus2Pips": -11.36
+      }
+    },
+    "J1_ict_judas_london_TP100": {
+      "HIGH": {
+        "n": 107,
+        "wins": 12,
+        "losses": 72,
+        "time": 23,
+        "winRate": 11.2,
+        "avgPips": -3.42,
+        "expectancyR": -0.127,
+        "profitFactor": 0.82,
+        "totalPips": -366.4,
+        "maxDD": -819.6,
+        "netMinus2Pips": -5.42
+      },
+      "LOW": {
+        "n": 133,
+        "wins": 11,
+        "losses": 99,
+        "time": 23,
+        "winRate": 8.3,
+        "avgPips": -9.04,
+        "expectancyR": -0.335,
+        "profitFactor": 0.56,
+        "totalPips": -1201.8,
+        "maxDD": -1301.8,
+        "netMinus2Pips": -11.04
+      }
+    },
+    "J2_london_judas_mss_TP50": {
+      "HIGH": {
+        "n": 154,
+        "wins": 52,
+        "losses": 77,
+        "time": 25,
+        "winRate": 33.8,
+        "avgPips": 4.62,
+        "expectancyR": 0.171,
+        "profitFactor": 1.33,
+        "totalPips": 712.2,
+        "maxDD": -262.6,
+        "netMinus2Pips": 2.62
+      },
+      "LOW": {
+        "n": 147,
+        "wins": 31,
+        "losses": 98,
+        "time": 18,
+        "winRate": 21.1,
+        "avgPips": -7.05,
+        "expectancyR": -0.261,
+        "profitFactor": 0.62,
+        "totalPips": -1036.8,
+        "maxDD": -1139.8,
+        "netMinus2Pips": -9.05
+      }
+    },
+    "J2_london_judas_mss_TP100": {
+      "HIGH": {
+        "n": 154,
+        "wins": 28,
+        "losses": 95,
+        "time": 31,
+        "winRate": 18.2,
+        "avgPips": 4.35,
+        "expectancyR": 0.161,
+        "profitFactor": 1.25,
+        "totalPips": 669.4,
+        "maxDD": -465.4,
+        "netMinus2Pips": 2.35
+      },
+      "LOW": {
+        "n": 147,
+        "wins": 13,
+        "losses": 107,
+        "time": 27,
+        "winRate": 8.8,
+        "avgPips": -6.85,
+        "expectancyR": -0.254,
+        "profitFactor": 0.66,
+        "totalPips": -1006.6,
+        "maxDD": -1216.2,
+        "netMinus2Pips": -8.85
+      }
+    },
+    "J3_london_judas_reject_TP50": {
+      "HIGH": {
+        "n": 307,
+        "wins": 87,
+        "losses": 172,
+        "time": 48,
+        "winRate": 28.3,
+        "avgPips": 0.04,
+        "expectancyR": 0.001,
+        "profitFactor": 1.0,
+        "totalPips": 10.8,
+        "maxDD": -1105.0,
+        "netMinus2Pips": -1.96
+      },
+      "LOW": {
+        "n": 278,
+        "wins": 62,
+        "losses": 179,
+        "time": 37,
+        "winRate": 22.3,
+        "avgPips": -5.58,
+        "expectancyR": -0.207,
+        "profitFactor": 0.69,
+        "totalPips": -1550.8,
+        "maxDD": -1819.1,
+        "netMinus2Pips": -7.58
+      }
+    },
+    "J3_london_judas_reject_TP100": {
+      "HIGH": {
+        "n": 307,
+        "wins": 52,
+        "losses": 192,
+        "time": 63,
+        "winRate": 16.9,
+        "avgPips": 2.9,
+        "expectancyR": 0.107,
+        "profitFactor": 1.17,
+        "totalPips": 888.8,
+        "maxDD": -1042.5,
+        "netMinus2Pips": 0.9
+      },
+      "LOW": {
+        "n": 278,
+        "wins": 29,
+        "losses": 198,
+        "time": 51,
+        "winRate": 10.4,
+        "avgPips": -5.83,
+        "expectancyR": -0.216,
+        "profitFactor": 0.7,
+        "totalPips": -1620.8,
+        "maxDD": -1931.6,
+        "netMinus2Pips": -7.83
+      }
+    },
+    "J4_ny_judas_mss_TP50": {
+      "HIGH": {
+        "n": 186,
+        "wins": 42,
+        "losses": 100,
+        "time": 44,
+        "winRate": 22.6,
+        "avgPips": -1.22,
+        "expectancyR": -0.045,
+        "profitFactor": 0.92,
+        "totalPips": -227.2,
+        "maxDD": -526.7,
+        "netMinus2Pips": -3.22
+      },
+      "LOW": {
+        "n": 182,
+        "wins": 32,
+        "losses": 109,
+        "time": 41,
+        "winRate": 17.6,
+        "avgPips": -6.62,
+        "expectancyR": -0.245,
+        "profitFactor": 0.62,
+        "totalPips": -1204.1,
+        "maxDD": -1311.9,
+        "netMinus2Pips": -8.62
+      }
+    },
+    "J4_ny_judas_mss_TP100": {
+      "HIGH": {
+        "n": 186,
+        "wins": 27,
+        "losses": 110,
+        "time": 49,
+        "winRate": 14.5,
+        "avgPips": 1.24,
+        "expectancyR": 0.046,
+        "profitFactor": 1.08,
+        "totalPips": 230.9,
+        "maxDD": -453.0,
+        "netMinus2Pips": -0.76
+      },
+      "LOW": {
+        "n": 182,
+        "wins": 15,
+        "losses": 116,
+        "time": 51,
+        "winRate": 8.2,
+        "avgPips": -5.69,
+        "expectancyR": -0.211,
+        "profitFactor": 0.69,
+        "totalPips": -1035.7,
+        "maxDD": -1226.6,
+        "netMinus2Pips": -7.69
+      }
+    }
+  },
+  "byAsset": {
+    "J1_ict_judas_london_TP50": {
+      "FX": {
+        "n": 84,
+        "wins": 11,
+        "losses": 42,
+        "time": 31,
+        "winRate": 13.1,
+        "avgPips": -4.48,
+        "expectancyR": -0.166,
+        "profitFactor": 0.7,
+        "totalPips": -376.1,
+        "maxDD": -464.4,
+        "netMinus2Pips": -6.48
+      },
+      "Indices": {
+        "n": 125,
+        "wins": 36,
+        "losses": 84,
+        "time": 5,
+        "winRate": 28.8,
+        "avgPips": -3.14,
+        "expectancyR": -0.116,
+        "profitFactor": 0.83,
+        "totalPips": -392.9,
+        "maxDD": -522.5,
+        "netMinus2Pips": -5.14
+      },
+      "Crypto": {
+        "n": 31,
+        "wins": 4,
+        "losses": 27,
+        "time": 0,
+        "winRate": 12.9,
+        "avgPips": -17.06,
+        "expectancyR": -0.632,
+        "profitFactor": 0.27,
+        "totalPips": -529.0,
+        "maxDD": -529.0,
+        "netMinus2Pips": -19.06
+      }
+    },
+    "J1_ict_judas_london_TP100": {
+      "FX": {
+        "n": 84,
+        "wins": 2,
+        "losses": 44,
+        "time": 38,
+        "winRate": 2.4,
+        "avgPips": -5.29,
+        "expectancyR": -0.196,
+        "profitFactor": 0.66,
+        "totalPips": -444.1,
+        "maxDD": -553.3,
+        "netMinus2Pips": -7.29
+      },
+      "Indices": {
+        "n": 125,
+        "wins": 17,
+        "losses": 100,
+        "time": 8,
+        "winRate": 13.6,
+        "avgPips": -6.36,
+        "expectancyR": -0.236,
+        "profitFactor": 0.71,
+        "totalPips": -795.1,
+        "maxDD": -927.7,
+        "netMinus2Pips": -8.36
+      },
+      "Crypto": {
+        "n": 31,
+        "wins": 4,
+        "losses": 27,
+        "time": 0,
+        "winRate": 12.9,
+        "avgPips": -10.61,
+        "expectancyR": -0.393,
+        "profitFactor": 0.55,
+        "totalPips": -329.0,
+        "maxDD": -329.0,
+        "netMinus2Pips": -12.61
+      }
+    },
+    "J2_london_judas_mss_TP50": {
+      "FX": {
+        "n": 105,
+        "wins": 19,
+        "losses": 50,
+        "time": 36,
+        "winRate": 18.1,
+        "avgPips": -1.18,
+        "expectancyR": -0.044,
+        "profitFactor": 0.91,
+        "totalPips": -123.7,
+        "maxDD": -415.6,
+        "netMinus2Pips": -3.18
+      },
+      "Indices": {
+        "n": 160,
+        "wins": 54,
+        "losses": 99,
+        "time": 7,
+        "winRate": 33.8,
+        "avgPips": 0.01,
+        "expectancyR": 0.0,
+        "profitFactor": 1.0,
+        "totalPips": 1.1,
+        "maxDD": -541.2,
+        "netMinus2Pips": -1.99
+      },
+      "Crypto": {
+        "n": 36,
+        "wins": 10,
+        "losses": 26,
+        "time": 0,
+        "winRate": 27.8,
+        "avgPips": -5.61,
+        "expectancyR": -0.208,
+        "profitFactor": 0.71,
+        "totalPips": -202.0,
+        "maxDD": -332.0,
+        "netMinus2Pips": -7.61
+      }
+    },
+    "J2_london_judas_mss_TP100": {
+      "FX": {
+        "n": 105,
+        "wins": 7,
+        "losses": 51,
+        "time": 47,
+        "winRate": 6.7,
+        "avgPips": 1.74,
+        "expectancyR": 0.065,
+        "profitFactor": 1.12,
+        "totalPips": 183.1,
+        "maxDD": -361.7,
+        "netMinus2Pips": -0.26
+      },
+      "Indices": {
+        "n": 160,
+        "wins": 26,
+        "losses": 123,
+        "time": 11,
+        "winRate": 16.2,
+        "avgPips": -3.53,
+        "expectancyR": -0.131,
+        "profitFactor": 0.83,
+        "totalPips": -564.3,
+        "maxDD": -692.8,
+        "netMinus2Pips": -5.53
+      },
+      "Crypto": {
+        "n": 36,
+        "wins": 8,
+        "losses": 28,
+        "time": 0,
+        "winRate": 22.2,
+        "avgPips": 1.22,
+        "expectancyR": 0.045,
+        "profitFactor": 1.06,
+        "totalPips": 44.0,
+        "maxDD": -359.0,
+        "netMinus2Pips": -0.78
+      }
+    },
+    "J3_london_judas_reject_TP50": {
+      "FX": {
+        "n": 205,
+        "wins": 36,
+        "losses": 98,
+        "time": 71,
+        "winRate": 17.6,
+        "avgPips": -2.0,
+        "expectancyR": -0.074,
+        "profitFactor": 0.86,
+        "totalPips": -410.3,
+        "maxDD": -701.7,
+        "netMinus2Pips": -4.0
+      },
+      "Indices": {
+        "n": 307,
+        "wins": 97,
+        "losses": 196,
+        "time": 14,
+        "winRate": 31.6,
+        "avgPips": -1.27,
+        "expectancyR": -0.047,
+        "profitFactor": 0.93,
+        "totalPips": -390.7,
+        "maxDD": -1032.4,
+        "netMinus2Pips": -3.27
+      },
+      "Crypto": {
+        "n": 73,
+        "wins": 16,
+        "losses": 57,
+        "time": 0,
+        "winRate": 21.9,
+        "avgPips": -10.12,
+        "expectancyR": -0.375,
+        "profitFactor": 0.52,
+        "totalPips": -739.0,
+        "maxDD": -904.0,
+        "netMinus2Pips": -12.12
+      }
+    },
+    "J3_london_judas_reject_TP100": {
+      "FX": {
+        "n": 205,
+        "wins": 10,
+        "losses": 102,
+        "time": 93,
+        "winRate": 4.9,
+        "avgPips": -1.5,
+        "expectancyR": -0.056,
+        "profitFactor": 0.9,
+        "totalPips": -307.2,
+        "maxDD": -691.3,
+        "netMinus2Pips": -3.5
+      },
+      "Indices": {
+        "n": 307,
+        "wins": 56,
+        "losses": 230,
+        "time": 21,
+        "winRate": 18.2,
+        "avgPips": -1.17,
+        "expectancyR": -0.043,
+        "profitFactor": 0.94,
+        "totalPips": -358.8,
+        "maxDD": -1135.9,
+        "netMinus2Pips": -3.17
+      },
+      "Crypto": {
+        "n": 73,
+        "wins": 15,
+        "losses": 58,
+        "time": 0,
+        "winRate": 20.5,
+        "avgPips": -0.9,
+        "expectancyR": -0.033,
+        "profitFactor": 0.96,
+        "totalPips": -66.0,
+        "maxDD": -607.0,
+        "netMinus2Pips": -2.9
+      }
+    },
+    "J4_ny_judas_mss_TP50": {
+      "FX": {
+        "n": 120,
+        "wins": 13,
+        "losses": 34,
+        "time": 73,
+        "winRate": 10.8,
+        "avgPips": 2.77,
+        "expectancyR": 0.103,
+        "profitFactor": 1.3,
+        "totalPips": 332.9,
+        "maxDD": -197.2,
+        "netMinus2Pips": 0.77
+      },
+      "Indices": {
+        "n": 201,
+        "wins": 52,
+        "losses": 137,
+        "time": 12,
+        "winRate": 25.9,
+        "avgPips": -5.91,
+        "expectancyR": -0.219,
+        "profitFactor": 0.69,
+        "totalPips": -1188.2,
+        "maxDD": -1342.6,
+        "netMinus2Pips": -7.91
+      },
+      "Crypto": {
+        "n": 47,
+        "wins": 9,
+        "losses": 38,
+        "time": 0,
+        "winRate": 19.1,
+        "avgPips": -12.26,
+        "expectancyR": -0.454,
+        "profitFactor": 0.44,
+        "totalPips": -576.0,
+        "maxDD": -749.0,
+        "netMinus2Pips": -14.26
+      }
+    },
+    "J4_ny_judas_mss_TP100": {
+      "FX": {
+        "n": 120,
+        "wins": 2,
+        "losses": 35,
+        "time": 83,
+        "winRate": 1.7,
+        "avgPips": 1.95,
+        "expectancyR": 0.072,
+        "profitFactor": 1.21,
+        "totalPips": 233.7,
+        "maxDD": -201.1,
+        "netMinus2Pips": -0.05
+      },
+      "Indices": {
+        "n": 201,
+        "wins": 32,
+        "losses": 152,
+        "time": 17,
+        "winRate": 15.9,
+        "avgPips": -3.91,
+        "expectancyR": -0.145,
+        "profitFactor": 0.81,
+        "totalPips": -785.5,
+        "maxDD": -1200.6,
+        "netMinus2Pips": -5.91
+      },
+      "Crypto": {
+        "n": 47,
+        "wins": 8,
+        "losses": 39,
+        "time": 0,
+        "winRate": 17.0,
+        "avgPips": -5.38,
+        "expectancyR": -0.199,
+        "profitFactor": 0.76,
+        "totalPips": -253.0,
+        "maxDD": -626.0,
+        "netMinus2Pips": -7.38
+      }
+    }
+  },
+  "byPair": {
+    "J2_london_judas_mss_TP50": {
+      "DOW": {
+        "n": 42,
+        "wins": 21,
+        "losses": 21,
+        "time": 0,
+        "winRate": 50.0,
+        "avgPips": 11.5,
+        "expectancyR": 0.426,
+        "profitFactor": 1.85,
+        "totalPips": 483.0,
+        "maxDD": -112.0,
+        "netMinus2Pips": 9.5
+      },
+      "NSDQ": {
+        "n": 29,
+        "wins": 9,
+        "losses": 20,
+        "time": 0,
+        "winRate": 31.0,
+        "avgPips": -3.1,
+        "expectancyR": -0.115,
+        "profitFactor": 0.83,
+        "totalPips": -90.0,
+        "maxDD": -270.0,
+        "netMinus2Pips": -5.1
+      },
+      "SP": {
+        "n": 29,
+        "wins": 7,
+        "losses": 15,
+        "time": 7,
+        "winRate": 24.1,
+        "avgPips": -2.79,
+        "expectancyR": -0.103,
+        "profitFactor": 0.82,
+        "totalPips": -80.9,
+        "maxDD": -233.7,
+        "netMinus2Pips": -4.79
+      },
+      "NIKKEI": {
+        "n": 18,
+        "wins": 3,
+        "losses": 15,
+        "time": 0,
+        "winRate": 16.7,
+        "avgPips": -14.17,
+        "expectancyR": -0.525,
+        "profitFactor": 0.37,
+        "totalPips": -255.0,
+        "maxDD": -301.0,
+        "netMinus2Pips": -16.17
+      },
+      "DAX": {
+        "n": 42,
+        "wins": 14,
+        "losses": 28,
+        "time": 0,
+        "winRate": 33.3,
+        "avgPips": -1.33,
+        "expectancyR": -0.049,
+        "profitFactor": 0.93,
+        "totalPips": -56.0,
+        "maxDD": -171.0,
+        "netMinus2Pips": -3.33
+      },
+      "BTCUSD": {
+        "n": 36,
+        "wins": 10,
+        "losses": 26,
+        "time": 0,
+        "winRate": 27.8,
+        "avgPips": -5.61,
+        "expectancyR": -0.208,
+        "profitFactor": 0.71,
+        "totalPips": -202.0,
+        "maxDD": -332.0,
+        "netMinus2Pips": -7.61
+      },
+      "GBPUSD": {
+        "n": 29,
+        "wins": 6,
+        "losses": 10,
+        "time": 13,
+        "winRate": 20.7,
+        "avgPips": 7.15,
+        "expectancyR": 0.265,
+        "profitFactor": 1.72,
+        "totalPips": 207.3,
+        "maxDD": -87.2,
+        "netMinus2Pips": 5.15
+      },
+      "GBPJPY": {
+        "n": 38,
+        "wins": 12,
+        "losses": 26,
+        "time": 0,
+        "winRate": 31.6,
+        "avgPips": -2.68,
+        "expectancyR": -0.099,
+        "profitFactor": 0.85,
+        "totalPips": -102.0,
+        "maxDD": -205.0,
+        "netMinus2Pips": -4.68
+      },
+      "GBPCHF": {
+        "n": 38,
+        "wins": 1,
+        "losses": 14,
+        "time": 23,
+        "winRate": 2.6,
+        "avgPips": -6.03,
+        "expectancyR": -0.223,
+        "profitFactor": 0.5,
+        "totalPips": -229.0,
+        "maxDD": -274.5,
+        "netMinus2Pips": -8.03
+      }
+    },
+    "J2_london_judas_mss_TP100": {
+      "DOW": {
+        "n": 42,
+        "wins": 9,
+        "losses": 33,
+        "time": 0,
+        "winRate": 21.4,
+        "avgPips": 0.21,
+        "expectancyR": 0.008,
+        "profitFactor": 1.01,
+        "totalPips": 9.0,
+        "maxDD": -240.0,
+        "netMinus2Pips": -1.79
+      },
+      "NSDQ": {
+        "n": 29,
+        "wins": 6,
+        "losses": 23,
+        "time": 0,
+        "winRate": 20.7,
+        "avgPips": -0.72,
+        "expectancyR": -0.027,
+        "profitFactor": 0.97,
+        "totalPips": -21.0,
+        "maxDD": -270.0,
+        "netMinus2Pips": -2.72
+      },
+      "SP": {
+        "n": 29,
+        "wins": 1,
+        "losses": 17,
+        "time": 11,
+        "winRate": 3.4,
+        "avgPips": -6.98,
+        "expectancyR": -0.258,
+        "profitFactor": 0.61,
+        "totalPips": -202.3,
+        "maxDD": -248.3,
+        "netMinus2Pips": -8.98
+      },
+      "NIKKEI": {
+        "n": 18,
+        "wins": 2,
+        "losses": 16,
+        "time": 0,
+        "winRate": 11.1,
+        "avgPips": -12.89,
+        "expectancyR": -0.477,
+        "profitFactor": 0.46,
+        "totalPips": -232.0,
+        "maxDD": -251.0,
+        "netMinus2Pips": -14.89
+      },
+      "DAX": {
+        "n": 42,
+        "wins": 8,
+        "losses": 34,
+        "time": 0,
+        "winRate": 19.0,
+        "avgPips": -2.81,
+        "expectancyR": -0.104,
+        "profitFactor": 0.87,
+        "totalPips": -118.0,
+        "maxDD": -278.0,
+        "netMinus2Pips": -4.81
+      },
+      "BTCUSD": {
+        "n": 36,
+        "wins": 8,
+        "losses": 28,
+        "time": 0,
+        "winRate": 22.2,
+        "avgPips": 1.22,
+        "expectancyR": 0.045,
+        "profitFactor": 1.06,
+        "totalPips": 44.0,
+        "maxDD": -359.0,
+        "netMinus2Pips": -0.78
+      },
+      "GBPUSD": {
+        "n": 29,
+        "wins": 2,
+        "losses": 10,
+        "time": 17,
+        "winRate": 6.9,
+        "avgPips": 10.91,
+        "expectancyR": 0.404,
+        "profitFactor": 2.1,
+        "totalPips": 316.5,
+        "maxDD": -87.2,
+        "netMinus2Pips": 8.91
+      },
+      "GBPJPY": {
+        "n": 38,
+        "wins": 5,
+        "losses": 27,
+        "time": 6,
+        "winRate": 13.2,
+        "avgPips": 2.24,
+        "expectancyR": 0.083,
+        "profitFactor": 1.12,
+        "totalPips": 85.3,
+        "maxDD": -189.0,
+        "netMinus2Pips": 0.24
+      },
+      "GBPCHF": {
+        "n": 38,
+        "wins": 0,
+        "losses": 14,
+        "time": 24,
+        "winRate": 0.0,
+        "avgPips": -5.76,
+        "expectancyR": -0.213,
+        "profitFactor": 0.52,
+        "totalPips": -218.7,
+        "maxDD": -274.5,
+        "netMinus2Pips": -7.76
+      }
+    },
+    "J3_london_judas_reject_TP100": {
+      "DOW": {
+        "n": 71,
+        "wins": 15,
+        "losses": 56,
+        "time": 0,
+        "winRate": 21.1,
+        "avgPips": -0.17,
+        "expectancyR": -0.006,
+        "profitFactor": 0.99,
+        "totalPips": -12.0,
+        "maxDD": -599.0,
+        "netMinus2Pips": -2.17
+      },
+      "NSDQ": {
+        "n": 55,
+        "wins": 13,
+        "losses": 42,
+        "time": 0,
+        "winRate": 23.6,
+        "avgPips": 3.02,
+        "expectancyR": 0.112,
+        "profitFactor": 1.15,
+        "totalPips": 166.0,
+        "maxDD": -467.0,
+        "netMinus2Pips": 1.02
+      },
+      "SP": {
+        "n": 58,
+        "wins": 6,
+        "losses": 31,
+        "time": 21,
+        "winRate": 10.3,
+        "avgPips": 0.24,
+        "expectancyR": 0.009,
+        "profitFactor": 1.02,
+        "totalPips": 14.2,
+        "maxDD": -378.3,
+        "netMinus2Pips": -1.76
+      },
+      "NIKKEI": {
+        "n": 34,
+        "wins": 4,
+        "losses": 30,
+        "time": 0,
+        "winRate": 11.8,
+        "avgPips": -12.06,
+        "expectancyR": -0.447,
+        "profitFactor": 0.49,
+        "totalPips": -410.0,
+        "maxDD": -421.0,
+        "netMinus2Pips": -14.06
+      },
+      "DAX": {
+        "n": 89,
+        "wins": 18,
+        "losses": 71,
+        "time": 0,
+        "winRate": 20.2,
+        "avgPips": -1.31,
+        "expectancyR": -0.049,
+        "profitFactor": 0.94,
+        "totalPips": -117.0,
+        "maxDD": -823.0,
+        "netMinus2Pips": -3.31
+      },
+      "BTCUSD": {
+        "n": 73,
+        "wins": 15,
+        "losses": 58,
+        "time": 0,
+        "winRate": 20.5,
+        "avgPips": -0.9,
+        "expectancyR": -0.033,
+        "profitFactor": 0.96,
+        "totalPips": -66.0,
+        "maxDD": -607.0,
+        "netMinus2Pips": -2.9
+      },
+      "GBPUSD": {
+        "n": 65,
+        "wins": 2,
+        "losses": 32,
+        "time": 31,
+        "winRate": 3.1,
+        "avgPips": -1.98,
+        "expectancyR": -0.073,
+        "profitFactor": 0.86,
+        "totalPips": -128.4,
+        "maxDD": -360.8,
+        "netMinus2Pips": -3.98
+      },
+      "GBPJPY": {
+        "n": 64,
+        "wins": 8,
+        "losses": 45,
+        "time": 11,
+        "winRate": 12.5,
+        "avgPips": -1.48,
+        "expectancyR": -0.055,
+        "profitFactor": 0.92,
+        "totalPips": -95.0,
+        "maxDD": -283.3,
+        "netMinus2Pips": -3.48
+      },
+      "GBPCHF": {
+        "n": 76,
+        "wins": 0,
+        "losses": 25,
+        "time": 51,
+        "winRate": 0.0,
+        "avgPips": -1.1,
+        "expectancyR": -0.041,
+        "profitFactor": 0.9,
+        "totalPips": -83.8,
+        "maxDD": -296.0,
+        "netMinus2Pips": -3.1
+      }
+    }
+  },
+  "monthly": {
+    "J1_ict_judas_london_TP50": {
+      "2026-09": -6.48,
+      "2026-10": -4.83,
+      "2026-11": -1.25,
+      "2026-12": -5.3
+    },
+    "J1_ict_judas_london_TP100": {
+      "2026-09": -3.08,
+      "2026-10": -9.6,
+      "2026-11": -5.18,
+      "2026-12": -4.01
+    },
+    "J2_london_judas_mss_TP50": {
+      "2026-09": 1.09,
+      "2026-10": -3.74,
+      "2026-11": -1.65,
+      "2026-12": 3.52
+    },
+    "J2_london_judas_mss_TP100": {
+      "2026-09": 2.1,
+      "2026-10": -3.85,
+      "2026-11": -2.47,
+      "2026-12": 6.31
+    },
+    "J3_london_judas_reject_TP50": {
+      "2026-09": -2.21,
+      "2026-10": -6.85,
+      "2026-11": -2.26,
+      "2026-12": 0.19
+    },
+    "J3_london_judas_reject_TP100": {
+      "2026-09": 0.06,
+      "2026-10": -6.97,
+      "2026-11": 2.79,
+      "2026-12": -2.2
+    },
+    "J4_ny_judas_mss_TP50": {
+      "2026-09": -1.31,
+      "2026-10": -5.2,
+      "2026-11": -3.84,
+      "2026-12": -1.3
+    },
+    "J4_ny_judas_mss_TP100": {
+      "2026-09": 3.58,
+      "2026-10": -3.14,
+      "2026-11": -1.71,
+      "2026-12": -5.31
+    }
+  },
+  "robust": {
+    "J1_ict_judas_london_TP50": {
+      "avgWithoutBestPair": -6.84,
+      "positivePairs": 3,
+      "pairsWithTrades": 9,
+      "bestPair": "NSDQ"
+    },
+    "J1_ict_judas_london_TP100": {
+      "avgWithoutBestPair": -7.88,
+      "positivePairs": 2,
+      "pairsWithTrades": 9,
+      "bestPair": "GBPCHF"
+    },
+    "J2_london_judas_mss_TP50": {
+      "avgWithoutBestPair": -3.12,
+      "positivePairs": 2,
+      "pairsWithTrades": 9,
+      "bestPair": "DOW"
+    },
+    "J2_london_judas_mss_TP100": {
+      "avgWithoutBestPair": -2.4,
+      "positivePairs": 4,
+      "pairsWithTrades": 9,
+      "bestPair": "GBPUSD"
+    },
+    "J3_london_judas_reject_TP50": {
+      "avgWithoutBestPair": -3.31,
+      "positivePairs": 3,
+      "pairsWithTrades": 9,
+      "bestPair": "DOW"
+    },
+    "J3_london_judas_reject_TP100": {
+      "avgWithoutBestPair": -1.69,
+      "positivePairs": 2,
+      "pairsWithTrades": 9,
+      "bestPair": "NSDQ"
+    },
+    "J4_ny_judas_mss_TP50": {
+      "avgWithoutBestPair": -6.21,
+      "positivePairs": 4,
+      "pairsWithTrades": 9,
+      "bestPair": "DAX"
+    },
+    "J4_ny_judas_mss_TP100": {
+      "avgWithoutBestPair": -4.53,
+      "positivePairs": 4,
+      "pairsWithTrades": 9,
+      "bestPair": "DAX"
+    }
+  }
+}

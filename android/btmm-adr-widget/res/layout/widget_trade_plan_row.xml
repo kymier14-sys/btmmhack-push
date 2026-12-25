@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One step row of the Trade Plan mirror table (TradePlanWidgetProvider adds
+     one per ladder row into w_tp_rows). Columns follow TradePlan.xlsx, sheet
+     "11": month mark (1MONTH / 2MONTH), STEP, BALANCE, PROFIT, lots TP1 / TP2 /
+     TP3. Thin vertical lines (r_s1..r_s6) separate the cells and a thin
+     horizontal line under each row (r_line) separates the rows, like the grid
+     lines of the spreadsheet. The root has weight 1 (height 0dp) so the rows
+     share the rows box evenly at any widget size. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/r_root"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/r_cells"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/r_month"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.9"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:text=""
+            android:textColor="#CFA93C"
+            android:textSize="6.4sp"
+            android:textStyle="bold" />
+
+        <FrameLayout
+            android:id="@+id/r_s1"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#2B3A4E" />
+
+        <TextView
+            android:id="@+id/r_step"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.5"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:text="1"
+            android:textColor="#E6EDF6"
+            android:textSize="7sp" />
+
+        <FrameLayout
+            android:id="@+id/r_s2"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#2B3A4E" />
+
+        <TextView
+            android:id="@+id/r_bal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.95"
+            android:gravity="right"
+            android:includeFontPadding="false"
+            android:paddingLeft="2dp"
+            android:singleLine="true"
+            android:text="$502,500"
+            android:textColor="#E6EDF6"
+            android:textSize="7sp" />
+
+        <FrameLayout
+            android:id="@+id/r_s3"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#2B3A4E" />
+
+        <TextView
+            android:id="@+id/r_prof"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.5"
+            android:gravity="right"
+            android:includeFontPadding="false"
+            android:paddingLeft="2dp"
+            android:singleLine="true"
+            android:text="$2,500"
+            android:textColor="#E6EDF6"
+            android:textSize="7sp" />
+
+        <FrameLayout
+            android:id="@+id/r_s4"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#2B3A4E" />
+
+        <TextView
+            android:id="@+id/r_l1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.2"
+            android:gravity="right"
+            android:includeFontPadding="false"
+            android:paddingLeft="2dp"
+            android:singleLine="true"
+            android:text="5"
+            android:textColor="#E6EDF6"
+            android:textSize="6.6sp" />
+
+        <FrameLayout
+            android:id="@+id/r_s5"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#2B3A4E" />
+
+        <TextView
+            android:id="@+id/r_l2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.25"
+            android:gravity="right"
+            android:includeFontPadding="false"
+            android:paddingLeft="2dp"
+            android:singleLine="true"
+            android:text="0.67"
+            android:textColor="#E6EDF6"
+            android:textSize="6.6sp" />
+
+        <FrameLayout
+            android:id="@+id/r_s6"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#2B3A4E" />
+
+        <TextView
+            android:id="@+id/r_l3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.25"
+            android:gravity="right"
+            android:includeFontPadding="false"
+            android:paddingLeft="2dp"
+            android:singleLine="true"
+            android:text="1"
+            android:textColor="#E6EDF6"
+            android:textSize="6.6sp" />
+    </LinearLayout>
+
+    <!-- Horizontal line under the row, like the spreadsheet row borders.
+         Use FrameLayout: RemoteViews cannot inflate a plain View. -->
+    <FrameLayout
+        android:id="@+id/r_line"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#2B3A4E" />
+</LinearLayout>

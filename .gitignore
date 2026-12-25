@@ -1,0 +1,33 @@
+# Secrets - never commit
+alerts/ui-key.txt
+alerts/*-key.txt
+alerts/*.txt
+**/keystore.pass
+**/*.jks
+**/*.keystore
+.env
+*.pem
+
+# Build output
+android/**/build/
+android/**/dist/
+node_modules/
+__pycache__/
+*.pyc
+*.class
+*.dex
+*.idsig
+
+# Raw data and large outputs
+btmm_desk/data/
+btmm_desk/out/*.csv
+btmm_desk/out/*.log
+btmm_desk/out/*.err
+
+# Local / temp
+.gemini-advice.txt
+*.bak-*
+*.bak
+*.tmp
+*.orig
+.DS_Store

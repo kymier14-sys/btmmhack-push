@@ -1,0 +1,256 @@
+//@version=5
+// ============================================================================
+// NSDQ 5m - 90-minute Box + Round-100 Breakout  (visualization + alerts)
+// Research indicator only. Not financial advice. No orders are executed.
+//
+// Tested rules (NSDQ, 5-minute chart; all times UTC):
+//   1. 90-minute boxes aligned to 00:00 UTC: 00:00-01:30, 01:30-03:00, ...
+//   2. A clean box has 18 five-minute bars. Its High and Low become the
+//      reference levels for the NEXT box.
+//   3. Signals only when the 5m candle opens 13:30-20:00 UTC (New York).
+//   4. BUY  = 5m close above Box High AND Box High within 10 pts of a whole 100.
+//      SELL = 5m close below Box Low  AND Box Low  within 10 pts of a whole 100.
+//   5. First signal per box only. One trade at a time.
+//   6. Stop 80 pts, target 20 pts (0.25R), 2 pts cost, time exit at box close.
+//      Worst-case fill: stop is checked before target on the same bar.
+//
+// Backtest 2026-08-04 .. 2026-12-22 (NSDQ 5m, 77 trades):
+//   win rate 80.5%, average +3.69 pts/trade net, profit factor 1.35.
+//   Train (before 2026-11-01): 76.6% win, +3.07 pts (n=47).
+//   Test  (from 2026-11-01):   86.7% win, +4.67 pts (n=30).
+//   Small sample, thin edge (break-even win rate at 80/20 after 2 pts = 82%).
+//   Forward-test only.
+//
+// Chart timezone does not matter: box grid and session are computed in UTC.
+// ============================================================================
+indicator("NSDQ 90m Box + Round-100 Breakout", shorttitle="NSDQ Box Breakout", overlay=true, max_boxes_count=500, max_lines_count=500, max_labels_count=500)
+
+// ---------------------------------- Inputs ----------------------------------
+boxMin      = input.int(90, "Box size (minutes)", minval=15, maxval=240, group="Strategy")
+stepPts     = input.float(100.0, "Round-number step (points)", minval=10.0, step=10.0, group="Strategy")
+nearPts     = input.float(10.0, "Box edge within X pts of round number", minval=0.0, step=1.0, group="Strategy")
+slPts       = input.float(80.0, "Stop loss (points)", minval=1.0, group="Strategy")
+tpPts       = input.float(20.0, "Take profit (points)", minval=1.0, group="Strategy")
+costPts     = input.float(2.0, "Cost (points per trade)", minval=0.0, group="Strategy")
+useSess     = input.bool(true, "Signals only in session", group="Strategy")
+sessStr     = input.session("1330-2000", "Signal session (UTC)", group="Strategy")
+
+showSessBg  = input.bool(true, "Shade signal session", group="Display")
+showVlines  = input.bool(true, "Vertical lines every 90 min", group="Display")
+showBoxes   = input.bool(true, "Shade 90-minute boxes", group="Display")
+showRef     = input.bool(true, "Box High / Low levels for next box", group="Display")
+showRound   = input.bool(true, "Round-100 levels (NY window)", group="Display")
+showSignal  = input.bool(true, "Entry arrows, stop and target lines", group="Display")
+showOutcome = input.bool(true, "Result labels", group="Display")
+showInfo    = input.bool(true, "Info table", group="Display")
+
+// ---------------------------------- Colors ----------------------------------
+cBoxBg     = color.new(color.blue, 94)
+cBoxLine   = color.new(color.gray, 60)
+cVline     = color.new(color.gray, 55)
+cRound     = color.new(color.orange, 30)
+cRefNear   = color.new(color.teal, 0)
+cRefFar    = color.new(color.gray, 35)
+cLong      = color.new(color.teal, 0)
+cShort     = color.new(color.red, 0)
+cSL        = color.new(color.red, 20)
+cTP        = color.new(color.green, 10)
+cEntry     = color.new(color.blue, 10)
+cSessBg    = color.new(color.blue, 96)
+
+// ---------------------------------- Helpers ---------------------------------
+int tfSec   = timeframe.in_seconds()
+int expBars = int(math.round(boxMin * 60.0 / tfSec))
+
+dist100(float v) =>
+    float lo = math.floor(v / stepPts) * stepPts
+    float hi = math.ceil(v / stepPts) * stepPts
+    math.min(v - lo, hi - v)
+
+bool inSess = not useSess or not na(time(timeframe.period, sessStr, "UTC"))
+
+// ---------------------------------- State -----------------------------------
+var int   curBoxId    = na
+var int   curStartBar = na
+var int   curBars     = 0
+var float curHigh     = na
+var float curLow      = na
+
+var float refHigh     = na
+var float refLow      = na
+var bool  refValid    = false
+
+var bool  traded      = false
+var int   posDir      = 0
+var float posEntry    = na
+var float posSL       = na
+var float posTP       = na
+var int   posBar      = na
+
+// chart replay stats (closed simulated trades since the first loaded bar)
+var int   nTP   = 0
+var int   nSL   = 0
+var int   nBox  = 0
+var float nPts  = 0.0
+
+bool longSignal  = false
+bool shortSignal = false
+float exitPx     = na
+
+bgcolor(showSessBg and inSess ? cSessBg : na, title="Session background")
+
+// ---------------------------------- Main ------------------------------------
+int bId = int(math.floor(time / (boxMin * 60.0 * 1000.0)))
+
+if na(curBoxId) or bId != curBoxId
+    // ---- close an open trade at the close of the previous box (box exit) ----
+    if posDir != 0
+        float px = close[1]
+        float net = posDir * (px - posEntry) - costPts
+        nBox := nBox + 1
+        nPts := nPts + net
+        if showOutcome
+            label.new(bar_index - 1, px, "box exit " + (net >= 0 ? "+" : "") + str.tostring(net, "#.##") + " pts", style=label.style_label_left, color=color.new(color.gray, 15), textcolor=color.white, size=size.tiny)
+        posDir := 0
+
+    // ---- the box that just ended becomes the reference box ------------------
+    bool adjacent = not na(curBoxId) and bId == curBoxId + 1
+    if not na(curBoxId)
+        refHigh  := curHigh
+        refLow   := curLow
+        refValid := adjacent and curBars == expBars
+        if showBoxes
+            box.new(left=curStartBar, top=curHigh, right=bar_index - 1, bottom=curLow, border_color=cBoxLine, border_width=1, bgcolor=cBoxBg)
+    else
+        refValid := false
+
+    // ---- start the new box ---------------------------------------------------
+    curBoxId    := bId
+    curStartBar := bar_index
+    curBars     := 1
+    curHigh     := high
+    curLow      := low
+    traded      := false
+
+    if showVlines
+        line.new(bar_index, low, bar_index, high, xloc=xloc.bar_index, extend=extend.both, color=cVline, style=line.style_dotted, width=1)
+
+    // ---- reference box High / Low lines through this box ---------------------
+    if showRef and refValid and not na(refHigh)
+        color ch = dist100(refHigh) <= nearPts ? cRefNear : cRefFar
+        color cl = dist100(refLow)  <= nearPts ? cRefNear : cRefFar
+        line.new(bar_index, refHigh, bar_index + expBars - 1, refHigh, xloc=xloc.bar_index, color=ch, style=line.style_solid, width=2)
+        line.new(bar_index, refLow,  bar_index + expBars - 1, refLow,  xloc=xloc.bar_index, color=cl, style=line.style_solid, width=2)
+        label.new(bar_index + expBars - 1, refHigh, "Box High " + str.tostring(refHigh, format.mintick), style=label.style_label_left, color=color.new(color.white, 100), textcolor=ch, size=size.tiny)
+        label.new(bar_index + expBars - 1, refLow,  "Box Low "  + str.tostring(refLow, format.mintick),  style=label.style_label_left, color=color.new(color.white, 100), textcolor=cl, size=size.tiny)
+
+    // ---- round-100 levels across the reference box and this box --------------
+    int startMin = (bId * boxMin) % 1440
+    if showRound and startMin >= 13 * 60 + 30 and startMin <= 19 * 60 + 30
+        float base = math.floor(close / stepPts) * stepPts
+        int leftX = math.max(0, bar_index - expBars + 1)
+        for k = -2 to 2
+            float lvl = base + k * stepPts
+            line.new(leftX, lvl, bar_index + 2 * expBars - 1, lvl, xloc=xloc.bar_index, color=cRound, style=line.style_dotted, width=1)
+            label.new(bar_index + 2 * expBars - 1, lvl, str.tostring(lvl, "#"), style=label.style_label_left, color=color.new(color.white, 100), textcolor=cRound, size=size.tiny)
+else
+    curHigh := math.max(curHigh, high)
+    curLow  := math.min(curLow, low)
+    curBars := curBars + 1
+
+// ---- manage the open simulated trade (stop first, worst case) --------------
+if posDir != 0 and bar_index > posBar
+    bool hitSL = false
+    bool hitTP = false
+    if posDir == 1
+        if low <= posSL
+            hitSL := true
+            exitPx := posSL
+        else if high >= posTP
+            hitTP := true
+            exitPx := posTP
+    else
+        if high >= posSL
+            hitSL := true
+            exitPx := posSL
+        else if low <= posTP
+            hitTP := true
+            exitPx := posTP
+    if not na(exitPx)
+        float net2 = posDir * (exitPx - posEntry) - costPts
+        if hitTP
+            nTP := nTP + 1
+        else
+            nSL := nSL + 1
+        nPts := nPts + net2
+        if showOutcome
+            string txt = (hitTP ? "TP " : "SL ") + (net2 >= 0 ? "+" : "") + str.tostring(net2, "#.##") + " pts"
+            label.new(bar_index, exitPx, txt, style=label.style_label_left, color=hitTP ? color.new(color.green, 15) : color.new(color.red, 15), textcolor=color.white, size=size.tiny)
+        posDir := 0
+
+// ---- signal at the close of the 5m bar --------------------------------------
+if refValid and not traded and posDir == 0 and curBars <= expBars - 1 and inSess
+    bool longC  = close > refHigh and dist100(refHigh) <= nearPts
+    bool shortC = close < refLow  and dist100(refLow)  <= nearPts
+    int  endBar = curStartBar + expBars - 1
+    if longC
+        traded   := true
+        posDir   := 1
+        posEntry := close
+        posSL    := close - slPts
+        posTP    := close + tpPts
+        posBar   := bar_index
+        longSignal := true
+        if showSignal
+            label.new(bar_index, low, "BUY", style=label.style_label_up, color=cLong, textcolor=color.white, size=size.small)
+            line.new(bar_index, posEntry, endBar, posEntry, xloc=xloc.bar_index, color=cEntry, style=line.style_solid, width=2)
+            line.new(bar_index, posSL, endBar, posSL, xloc=xloc.bar_index, color=cSL, style=line.style_dashed, width=1)
+            line.new(bar_index, posTP, endBar, posTP, xloc=xloc.bar_index, color=cTP, style=line.style_dashed, width=1)
+            label.new(endBar, posTP, "TP +" + str.tostring(tpPts - costPts, "#.##"), style=label.style_label_left, color=color.new(color.white, 100), textcolor=cTP, size=size.tiny)
+            label.new(endBar, posSL, "SL -" + str.tostring(slPts + costPts, "#.##"), style=label.style_label_left, color=color.new(color.white, 100), textcolor=cSL, size=size.tiny)
+    else if shortC
+        traded   := true
+        posDir   := -1
+        posEntry := close
+        posSL    := close + slPts
+        posTP    := close - tpPts
+        posBar   := bar_index
+        shortSignal := true
+        if showSignal
+            label.new(bar_index, high, "SELL", style=label.style_label_down, color=cShort, textcolor=color.white, size=size.small)
+            line.new(bar_index, posEntry, endBar, posEntry, xloc=xloc.bar_index, color=cEntry, style=line.style_solid, width=2)
+            line.new(bar_index, posSL, endBar, posSL, xloc=xloc.bar_index, color=cSL, style=line.style_dashed, width=1)
+            line.new(bar_index, posTP, endBar, posTP, xloc=xloc.bar_index, color=cTP, style=line.style_dashed, width=1)
+            label.new(endBar, posTP, "TP +" + str.tostring(tpPts - costPts, "#.##"), style=label.style_label_left, color=color.new(color.white, 100), textcolor=cTP, size=size.tiny)
+            label.new(endBar, posSL, "SL -" + str.tostring(slPts + costPts, "#.##"), style=label.style_label_left, color=color.new(color.white, 100), textcolor=cSL, size=size.tiny)
+    // a bar can never close above Box High AND below Box Low at the same time
+
+// ---- info table -------------------------------------------------------------
+var table infoT = table.new(position.top_right, 2, 9, bgcolor=color.new(color.black, 75), border_width=1, border_color=color.new(color.gray, 70), frame_width=1, frame_color=color.new(color.gray, 55))
+if showInfo and barstate.islast
+    string tfNote = tfSec == 300 ? "5m OK" : "Use 5m chart"
+    string nearH  = na(refHigh) ? "n/a" : (dist100(refHigh) <= nearPts ? "YES " : "no ") + "(" + str.tostring(dist100(refHigh), "#.#") + ")"
+    string nearL  = na(refLow)  ? "n/a" : (dist100(refLow)  <= nearPts ? "YES " : "no ") + "(" + str.tostring(dist100(refLow),  "#.#") + ")"
+    string status = posDir == 1 ? "LONG open" : posDir == -1 ? "SHORT open" : traded ? "Done for this box" : refValid ? (inSess ? "Waiting for breakout" : "Out of session") : "No valid ref box"
+    table.cell(infoT, 0, 0, "NSDQ Box Breakout", text_color=color.white, text_size=size.small, text_halign=text.align_left)
+    table.cell(infoT, 1, 0, tfNote, text_color=tfSec == 300 ? color.aqua : color.orange, text_size=size.small, text_halign=text.align_right)
+    table.cell(infoT, 0, 1, "Box High", text_color=color.silver, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(infoT, 1, 1, (na(refHigh) ? "n/a" : str.tostring(refHigh, format.mintick)) + "  near100: " + nearH, text_color=color.white, text_size=size.tiny, text_halign=text.align_right)
+    table.cell(infoT, 0, 2, "Box Low", text_color=color.silver, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(infoT, 1, 2, (na(refLow) ? "n/a" : str.tostring(refLow, format.mintick)) + "  near100: " + nearL, text_color=color.white, text_size=size.tiny, text_halign=text.align_right)
+    table.cell(infoT, 0, 3, "Session (UTC)", text_color=color.silver, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(infoT, 1, 3, inSess ? "IN 13:30-20:00" : "OUT", text_color=inSess ? color.aqua : color.gray, text_size=size.tiny, text_halign=text.align_right)
+    table.cell(infoT, 0, 4, "Status", text_color=color.silver, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(infoT, 1, 4, status, text_color=color.yellow, text_size=size.tiny, text_halign=text.align_right)
+    table.cell(infoT, 0, 5, "Stop / Target", text_color=color.silver, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(infoT, 1, 5, str.tostring(slPts, "#.#") + " / " + str.tostring(tpPts, "#.#") + " pts", text_color=color.white, text_size=size.tiny, text_halign=text.align_right)
+    table.cell(infoT, 0, 6, "Chart trades", text_color=color.silver, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(infoT, 1, 6, str.tostring(nTP + nSL + nBox) + " (TP " + str.tostring(nTP) + " / SL " + str.tostring(nSL) + " / box " + str.tostring(nBox) + ")", text_color=color.white, text_size=size.tiny, text_halign=text.align_right)
+    table.cell(infoT, 0, 7, "Net points (chart)", text_color=color.silver, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(infoT, 1, 7, (nPts >= 0 ? "+" : "") + str.tostring(nPts, "#.##"), text_color=nPts >= 0 ? color.aqua : color.red, text_size=size.tiny, text_halign=text.align_right)
+    table.cell(infoT, 0, 8, "Note", text_color=color.silver, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(infoT, 1, 8, "Research only. Thin edge.", text_color=color.silver, text_size=size.tiny, text_halign=text.align_right)
+
+// ---- alerts -----------------------------------------------------------------
+alertcondition(longSignal, title="NSDQ Box Breakout LONG", message="NSDQ 90m box breakout LONG: 5m close above Box High near round 100. Enter at market. Stop 80 / target 20 / exit at box close.")
+alertcondition(shortSignal, title="NSDQ Box Breakout SHORT", message="NSDQ 90m box breakout SHORT: 5m close below Box Low near round 100. Enter at market. Stop 80 / target 20 / exit at box close.")

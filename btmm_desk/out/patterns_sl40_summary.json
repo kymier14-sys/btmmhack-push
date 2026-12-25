@@ -1,0 +1,1203 @@
+{
+  "generatedAt": "2026-12-22T12:56:48Z",
+  "slPips": 40.0,
+  "tpPips": [
+    100.0,
+    150.0
+  ],
+  "window": [
+    "2026-08-23",
+    "2026-12-20"
+  ],
+  "models": {
+    "P1_pin_stophunt_TP100": {
+      "n": 697,
+      "wins": 116,
+      "losses": 374,
+      "time": 207,
+      "winRate": 16.6,
+      "avgPips": -2.22,
+      "expectancyR": -0.055,
+      "profitFactor": 0.9,
+      "totalPips": -1546.4,
+      "maxDD": -2767.1,
+      "netMinus2Pips": -4.22
+    },
+    "P1_pin_stophunt_TP150": {
+      "n": 697,
+      "wins": 76,
+      "losses": 401,
+      "time": 220,
+      "winRate": 10.9,
+      "avgPips": -2.88,
+      "expectancyR": -0.072,
+      "profitFactor": 0.88,
+      "totalPips": -2005.1,
+      "maxDD": -3232.6,
+      "netMinus2Pips": -4.88
+    },
+    "P2_mw_2nd_leg_TP100": {
+      "n": 8,
+      "wins": 0,
+      "losses": 4,
+      "time": 4,
+      "winRate": 0.0,
+      "avgPips": -16.38,
+      "expectancyR": -0.409,
+      "profitFactor": 0.3,
+      "totalPips": -131.0,
+      "maxDD": -147.1,
+      "netMinus2Pips": -18.38
+    },
+    "P2_mw_2nd_leg_TP150": {
+      "n": 8,
+      "wins": 0,
+      "losses": 4,
+      "time": 4,
+      "winRate": 0.0,
+      "avgPips": -16.38,
+      "expectancyR": -0.409,
+      "profitFactor": 0.3,
+      "totalPips": -131.0,
+      "maxDD": -147.1,
+      "netMinus2Pips": -18.38
+    },
+    "P3_33_trade_TP100": {
+      "n": 39,
+      "wins": 3,
+      "losses": 33,
+      "time": 3,
+      "winRate": 7.7,
+      "avgPips": -27.77,
+      "expectancyR": -0.694,
+      "profitFactor": 0.22,
+      "totalPips": -1083.1,
+      "maxDD": -1083.1,
+      "netMinus2Pips": -29.77
+    },
+    "P3_33_trade_TP150": {
+      "n": 39,
+      "wins": 2,
+      "losses": 34,
+      "time": 3,
+      "winRate": 5.1,
+      "avgPips": -28.8,
+      "expectancyR": -0.72,
+      "profitFactor": 0.21,
+      "totalPips": -1123.1,
+      "maxDD": -1123.1,
+      "netMinus2Pips": -30.8
+    },
+    "P4_straightaway_TP100": {
+      "n": 612,
+      "wins": 111,
+      "losses": 328,
+      "time": 173,
+      "winRate": 18.1,
+      "avgPips": 0.35,
+      "expectancyR": 0.009,
+      "profitFactor": 1.02,
+      "totalPips": 215.6,
+      "maxDD": -1921.1,
+      "netMinus2Pips": -1.65
+    },
+    "P4_straightaway_TP150": {
+      "n": 612,
+      "wins": 73,
+      "losses": 354,
+      "time": 185,
+      "winRate": 11.9,
+      "avgPips": 0.17,
+      "expectancyR": 0.004,
+      "profitFactor": 1.01,
+      "totalPips": 106.5,
+      "maxDD": -2655.1,
+      "netMinus2Pips": -1.83
+    },
+    "P5_ema200_mw_TP100": {
+      "n": 1048,
+      "wins": 227,
+      "losses": 724,
+      "time": 97,
+      "winRate": 21.7,
+      "avgPips": -4.08,
+      "expectancyR": -0.102,
+      "profitFactor": 0.85,
+      "totalPips": -4277.1,
+      "maxDD": -5552.1,
+      "netMinus2Pips": -6.08
+    },
+    "P5_ema200_mw_TP150": {
+      "n": 1024,
+      "wins": 167,
+      "losses": 745,
+      "time": 112,
+      "winRate": 16.3,
+      "avgPips": -1.53,
+      "expectancyR": -0.038,
+      "profitFactor": 0.95,
+      "totalPips": -1571.2,
+      "maxDD": -3106.1,
+      "netMinus2Pips": -3.53
+    },
+    "P6_cross_5_13_TP100": {
+      "n": 1000,
+      "wins": 213,
+      "losses": 660,
+      "time": 127,
+      "winRate": 21.3,
+      "avgPips": -3.17,
+      "expectancyR": -0.079,
+      "profitFactor": 0.88,
+      "totalPips": -3170.2,
+      "maxDD": -5888.2,
+      "netMinus2Pips": -5.17
+    },
+    "P6_cross_5_13_TP150": {
+      "n": 994,
+      "wins": 161,
+      "losses": 692,
+      "time": 141,
+      "winRate": 16.2,
+      "avgPips": -0.74,
+      "expectancyR": -0.018,
+      "profitFactor": 0.97,
+      "totalPips": -734.1,
+      "maxDD": -5133.8,
+      "netMinus2Pips": -2.74
+    },
+    "P7_shark_fin_TP100": {
+      "n": 1085,
+      "wins": 210,
+      "losses": 749,
+      "time": 126,
+      "winRate": 19.4,
+      "avgPips": -6.34,
+      "expectancyR": -0.159,
+      "profitFactor": 0.77,
+      "totalPips": -6881.7,
+      "maxDD": -7765.8,
+      "netMinus2Pips": -8.34
+    },
+    "P7_shark_fin_TP150": {
+      "n": 1063,
+      "wins": 147,
+      "losses": 770,
+      "time": 146,
+      "winRate": 13.8,
+      "avgPips": -4.51,
+      "expectancyR": -0.113,
+      "profitFactor": 0.85,
+      "totalPips": -4795.4,
+      "maxDD": -5923.0,
+      "netMinus2Pips": -6.51
+    },
+    "P8_nyc_reversal_TP100": {
+      "n": 158,
+      "wins": 21,
+      "losses": 87,
+      "time": 50,
+      "winRate": 13.3,
+      "avgPips": -5.19,
+      "expectancyR": -0.13,
+      "profitFactor": 0.77,
+      "totalPips": -819.6,
+      "maxDD": -983.8,
+      "netMinus2Pips": -7.19
+    },
+    "P8_nyc_reversal_TP150": {
+      "n": 158,
+      "wins": 16,
+      "losses": 89,
+      "time": 53,
+      "winRate": 10.1,
+      "avgPips": -2.87,
+      "expectancyR": -0.072,
+      "profitFactor": 0.88,
+      "totalPips": -454.0,
+      "maxDD": -878.8,
+      "netMinus2Pips": -4.87
+    }
+  },
+  "byPair": {
+    "P4_straightaway_TP100": {
+      "DOW": {
+        "n": 58,
+        "wins": 21,
+        "losses": 37,
+        "time": 0,
+        "winRate": 36.2,
+        "avgPips": 10.69,
+        "expectancyR": 0.267,
+        "profitFactor": 1.42,
+        "totalPips": 620.0,
+        "maxDD": -260.0,
+        "netMinus2Pips": 8.69
+      },
+      "NSDQ": {
+        "n": 64,
+        "wins": 17,
+        "losses": 47,
+        "time": 0,
+        "winRate": 26.6,
+        "avgPips": -2.81,
+        "expectancyR": -0.07,
+        "profitFactor": 0.9,
+        "totalPips": -180.0,
+        "maxDD": -460.0,
+        "netMinus2Pips": -4.81
+      },
+      "SP": {
+        "n": 69,
+        "wins": 8,
+        "losses": 25,
+        "time": 36,
+        "winRate": 11.6,
+        "avgPips": 5.78,
+        "expectancyR": 0.145,
+        "profitFactor": 1.36,
+        "totalPips": 398.9,
+        "maxDD": -345.8,
+        "netMinus2Pips": 3.78
+      },
+      "NIKKEI": {
+        "n": 62,
+        "wins": 13,
+        "losses": 49,
+        "time": 0,
+        "winRate": 21.0,
+        "avgPips": -10.65,
+        "expectancyR": -0.266,
+        "profitFactor": 0.66,
+        "totalPips": -660.0,
+        "maxDD": -960.0,
+        "netMinus2Pips": -12.65
+      },
+      "DAX": {
+        "n": 69,
+        "wins": 21,
+        "losses": 48,
+        "time": 0,
+        "winRate": 30.4,
+        "avgPips": 2.61,
+        "expectancyR": 0.065,
+        "profitFactor": 1.09,
+        "totalPips": 180.0,
+        "maxDD": -380.0,
+        "netMinus2Pips": 0.61
+      },
+      "BTCUSD": {
+        "n": 83,
+        "wins": 21,
+        "losses": 62,
+        "time": 0,
+        "winRate": 25.3,
+        "avgPips": -4.58,
+        "expectancyR": -0.114,
+        "profitFactor": 0.85,
+        "totalPips": -380.0,
+        "maxDD": -580.0,
+        "netMinus2Pips": -6.58
+      },
+      "GBPUSD": {
+        "n": 70,
+        "wins": 1,
+        "losses": 18,
+        "time": 51,
+        "winRate": 1.4,
+        "avgPips": -1.23,
+        "expectancyR": -0.031,
+        "profitFactor": 0.91,
+        "totalPips": -86.0,
+        "maxDD": -297.5,
+        "netMinus2Pips": -3.23
+      },
+      "GBPJPY": {
+        "n": 70,
+        "wins": 9,
+        "losses": 32,
+        "time": 29,
+        "winRate": 12.9,
+        "avgPips": 2.7,
+        "expectancyR": 0.068,
+        "profitFactor": 1.14,
+        "totalPips": 189.0,
+        "maxDD": -363.4,
+        "netMinus2Pips": 0.7
+      },
+      "GBPCHF": {
+        "n": 67,
+        "wins": 0,
+        "losses": 10,
+        "time": 57,
+        "winRate": 0.0,
+        "avgPips": 2.0,
+        "expectancyR": 0.05,
+        "profitFactor": 1.23,
+        "totalPips": 133.7,
+        "maxDD": -128.8,
+        "netMinus2Pips": -0.0
+      }
+    },
+    "P4_straightaway_TP150": {
+      "DOW": {
+        "n": 58,
+        "wins": 13,
+        "losses": 45,
+        "time": 0,
+        "winRate": 22.4,
+        "avgPips": 2.59,
+        "expectancyR": 0.065,
+        "profitFactor": 1.08,
+        "totalPips": 150.0,
+        "maxDD": -590.0,
+        "netMinus2Pips": 0.59
+      },
+      "NSDQ": {
+        "n": 64,
+        "wins": 10,
+        "losses": 54,
+        "time": 0,
+        "winRate": 15.6,
+        "avgPips": -10.31,
+        "expectancyR": -0.258,
+        "profitFactor": 0.69,
+        "totalPips": -660.0,
+        "maxDD": -810.0,
+        "netMinus2Pips": -12.31
+      },
+      "SP": {
+        "n": 69,
+        "wins": 2,
+        "losses": 25,
+        "time": 42,
+        "winRate": 2.9,
+        "avgPips": 6.3,
+        "expectancyR": 0.158,
+        "profitFactor": 1.39,
+        "totalPips": 434.8,
+        "maxDD": -380.7,
+        "netMinus2Pips": 4.3
+      },
+      "NIKKEI": {
+        "n": 62,
+        "wins": 9,
+        "losses": 53,
+        "time": 0,
+        "winRate": 14.5,
+        "avgPips": -12.42,
+        "expectancyR": -0.31,
+        "profitFactor": 0.64,
+        "totalPips": -770.0,
+        "maxDD": -1180.0,
+        "netMinus2Pips": -14.42
+      },
+      "DAX": {
+        "n": 69,
+        "wins": 16,
+        "losses": 53,
+        "time": 0,
+        "winRate": 23.2,
+        "avgPips": 4.06,
+        "expectancyR": 0.101,
+        "profitFactor": 1.13,
+        "totalPips": 280.0,
+        "maxDD": -440.0,
+        "netMinus2Pips": 2.06
+      },
+      "BTCUSD": {
+        "n": 83,
+        "wins": 19,
+        "losses": 64,
+        "time": 0,
+        "winRate": 22.9,
+        "avgPips": 3.49,
+        "expectancyR": 0.087,
+        "profitFactor": 1.11,
+        "totalPips": 290.0,
+        "maxDD": -460.0,
+        "netMinus2Pips": 1.49
+      },
+      "GBPUSD": {
+        "n": 70,
+        "wins": 0,
+        "losses": 18,
+        "time": 52,
+        "winRate": 0.0,
+        "avgPips": -1.28,
+        "expectancyR": -0.032,
+        "profitFactor": 0.9,
+        "totalPips": -89.7,
+        "maxDD": -297.5,
+        "netMinus2Pips": -3.28
+      },
+      "GBPJPY": {
+        "n": 70,
+        "wins": 4,
+        "losses": 32,
+        "time": 34,
+        "winRate": 5.7,
+        "avgPips": 4.82,
+        "expectancyR": 0.121,
+        "profitFactor": 1.25,
+        "totalPips": 337.7,
+        "maxDD": -363.4,
+        "netMinus2Pips": 2.82
+      },
+      "GBPCHF": {
+        "n": 67,
+        "wins": 0,
+        "losses": 10,
+        "time": 57,
+        "winRate": 0.0,
+        "avgPips": 2.0,
+        "expectancyR": 0.05,
+        "profitFactor": 1.23,
+        "totalPips": 133.7,
+        "maxDD": -128.8,
+        "netMinus2Pips": -0.0
+      }
+    },
+    "P6_cross_5_13_TP150": {
+      "DOW": {
+        "n": 158,
+        "wins": 30,
+        "losses": 128,
+        "time": 0,
+        "winRate": 19.0,
+        "avgPips": -3.92,
+        "expectancyR": -0.098,
+        "profitFactor": 0.88,
+        "totalPips": -620.0,
+        "maxDD": -1790.0,
+        "netMinus2Pips": -5.92
+      },
+      "NSDQ": {
+        "n": 133,
+        "wins": 21,
+        "losses": 112,
+        "time": 0,
+        "winRate": 15.8,
+        "avgPips": -10.0,
+        "expectancyR": -0.25,
+        "profitFactor": 0.7,
+        "totalPips": -1330.0,
+        "maxDD": -1660.0,
+        "netMinus2Pips": -12.0
+      },
+      "SP": {
+        "n": 62,
+        "wins": 7,
+        "losses": 28,
+        "time": 27,
+        "winRate": 11.3,
+        "avgPips": 8.97,
+        "expectancyR": 0.224,
+        "profitFactor": 1.44,
+        "totalPips": 556.3,
+        "maxDD": -409.3,
+        "netMinus2Pips": 6.97
+      },
+      "NIKKEI": {
+        "n": 141,
+        "wins": 26,
+        "losses": 115,
+        "time": 0,
+        "winRate": 18.4,
+        "avgPips": -4.96,
+        "expectancyR": -0.124,
+        "profitFactor": 0.85,
+        "totalPips": -700.0,
+        "maxDD": -860.0,
+        "netMinus2Pips": -6.96
+      },
+      "DAX": {
+        "n": 132,
+        "wins": 37,
+        "losses": 95,
+        "time": 0,
+        "winRate": 28.0,
+        "avgPips": 13.26,
+        "expectancyR": 0.331,
+        "profitFactor": 1.46,
+        "totalPips": 1750.0,
+        "maxDD": -1000.0,
+        "netMinus2Pips": 11.26
+      },
+      "BTCUSD": {
+        "n": 175,
+        "wins": 35,
+        "losses": 140,
+        "time": 0,
+        "winRate": 20.0,
+        "avgPips": -2.0,
+        "expectancyR": -0.05,
+        "profitFactor": 0.94,
+        "totalPips": -350.0,
+        "maxDD": -1540.0,
+        "netMinus2Pips": -4.0
+      },
+      "GBPUSD": {
+        "n": 61,
+        "wins": 0,
+        "losses": 15,
+        "time": 46,
+        "winRate": 0.0,
+        "avgPips": 3.36,
+        "expectancyR": 0.084,
+        "profitFactor": 1.25,
+        "totalPips": 204.9,
+        "maxDD": -302.6,
+        "netMinus2Pips": 1.36
+      },
+      "GBPJPY": {
+        "n": 74,
+        "wins": 5,
+        "losses": 43,
+        "time": 26,
+        "winRate": 6.8,
+        "avgPips": -1.48,
+        "expectancyR": -0.037,
+        "profitFactor": 0.94,
+        "totalPips": -109.8,
+        "maxDD": -736.1,
+        "netMinus2Pips": -3.48
+      },
+      "GBPCHF": {
+        "n": 58,
+        "wins": 0,
+        "losses": 16,
+        "time": 42,
+        "winRate": 0.0,
+        "avgPips": -2.34,
+        "expectancyR": -0.058,
+        "profitFactor": 0.84,
+        "totalPips": -135.5,
+        "maxDD": -365.1,
+        "netMinus2Pips": -4.34
+      }
+    }
+  },
+  "bySide": {
+    "P1_pin_stophunt_TP100": {
+      "HIGH": {
+        "n": 352,
+        "wins": 69,
+        "losses": 174,
+        "time": 109,
+        "winRate": 19.6,
+        "avgPips": 2.87,
+        "expectancyR": 0.072,
+        "profitFactor": 1.14,
+        "totalPips": 1009.6,
+        "maxDD": -778.6,
+        "netMinus2Pips": 0.87
+      },
+      "LOW": {
+        "n": 345,
+        "wins": 47,
+        "losses": 200,
+        "time": 98,
+        "winRate": 13.6,
+        "avgPips": -7.41,
+        "expectancyR": -0.185,
+        "profitFactor": 0.7,
+        "totalPips": -2556.0,
+        "maxDD": -3015.4,
+        "netMinus2Pips": -9.41
+      }
+    },
+    "P1_pin_stophunt_TP150": {
+      "HIGH": {
+        "n": 352,
+        "wins": 43,
+        "losses": 190,
+        "time": 119,
+        "winRate": 12.2,
+        "avgPips": 1.36,
+        "expectancyR": 0.034,
+        "profitFactor": 1.06,
+        "totalPips": 479.9,
+        "maxDD": -901.5,
+        "netMinus2Pips": -0.64
+      },
+      "LOW": {
+        "n": 345,
+        "wins": 33,
+        "losses": 211,
+        "time": 101,
+        "winRate": 9.6,
+        "avgPips": -7.2,
+        "expectancyR": -0.18,
+        "profitFactor": 0.72,
+        "totalPips": -2485.0,
+        "maxDD": -3194.4,
+        "netMinus2Pips": -9.2
+      }
+    },
+    "P2_mw_2nd_leg_TP100": {
+      "HIGH": {
+        "n": 1,
+        "wins": 0,
+        "losses": 0,
+        "time": 1,
+        "winRate": 0.0,
+        "avgPips": 23.6,
+        "expectancyR": 0.59,
+        "profitFactor": 999.0,
+        "totalPips": 23.6,
+        "maxDD": 0.0,
+        "netMinus2Pips": 21.6
+      },
+      "LOW": {
+        "n": 7,
+        "wins": 0,
+        "losses": 4,
+        "time": 3,
+        "winRate": 0.0,
+        "avgPips": -22.09,
+        "expectancyR": -0.552,
+        "profitFactor": 0.17,
+        "totalPips": -154.6,
+        "maxDD": -169.5,
+        "netMinus2Pips": -24.09
+      }
+    },
+    "P2_mw_2nd_leg_TP150": {
+      "HIGH": {
+        "n": 1,
+        "wins": 0,
+        "losses": 0,
+        "time": 1,
+        "winRate": 0.0,
+        "avgPips": 23.6,
+        "expectancyR": 0.59,
+        "profitFactor": 999.0,
+        "totalPips": 23.6,
+        "maxDD": 0.0,
+        "netMinus2Pips": 21.6
+      },
+      "LOW": {
+        "n": 7,
+        "wins": 0,
+        "losses": 4,
+        "time": 3,
+        "winRate": 0.0,
+        "avgPips": -22.09,
+        "expectancyR": -0.552,
+        "profitFactor": 0.17,
+        "totalPips": -154.6,
+        "maxDD": -169.5,
+        "netMinus2Pips": -24.09
+      }
+    },
+    "P3_33_trade_TP100": {
+      "HIGH": {
+        "n": 18,
+        "wins": 1,
+        "losses": 15,
+        "time": 2,
+        "winRate": 5.6,
+        "avgPips": -29.72,
+        "expectancyR": -0.743,
+        "profitFactor": 0.16,
+        "totalPips": -535.0,
+        "maxDD": -535.0,
+        "netMinus2Pips": -31.72
+      },
+      "LOW": {
+        "n": 21,
+        "wins": 2,
+        "losses": 18,
+        "time": 1,
+        "winRate": 9.5,
+        "avgPips": -26.1,
+        "expectancyR": -0.653,
+        "profitFactor": 0.27,
+        "totalPips": -548.1,
+        "maxDD": -548.1,
+        "netMinus2Pips": -28.1
+      }
+    },
+    "P3_33_trade_TP150": {
+      "HIGH": {
+        "n": 18,
+        "wins": 1,
+        "losses": 15,
+        "time": 2,
+        "winRate": 5.6,
+        "avgPips": -26.94,
+        "expectancyR": -0.674,
+        "profitFactor": 0.24,
+        "totalPips": -485.0,
+        "maxDD": -485.0,
+        "netMinus2Pips": -28.94
+      },
+      "LOW": {
+        "n": 21,
+        "wins": 1,
+        "losses": 19,
+        "time": 1,
+        "winRate": 4.8,
+        "avgPips": -30.39,
+        "expectancyR": -0.76,
+        "profitFactor": 0.19,
+        "totalPips": -638.1,
+        "maxDD": -638.1,
+        "netMinus2Pips": -32.39
+      }
+    },
+    "P4_straightaway_TP100": {
+      "HIGH": {
+        "n": 326,
+        "wins": 65,
+        "losses": 177,
+        "time": 84,
+        "winRate": 19.9,
+        "avgPips": 2.27,
+        "expectancyR": 0.057,
+        "profitFactor": 1.1,
+        "totalPips": 738.6,
+        "maxDD": -1440.2,
+        "netMinus2Pips": 0.27
+      },
+      "LOW": {
+        "n": 286,
+        "wins": 46,
+        "losses": 151,
+        "time": 89,
+        "winRate": 16.1,
+        "avgPips": -1.83,
+        "expectancyR": -0.046,
+        "profitFactor": 0.92,
+        "totalPips": -523.0,
+        "maxDD": -1217.0,
+        "netMinus2Pips": -3.83
+      }
+    },
+    "P4_straightaway_TP150": {
+      "HIGH": {
+        "n": 326,
+        "wins": 40,
+        "losses": 193,
+        "time": 93,
+        "winRate": 12.3,
+        "avgPips": 1.27,
+        "expectancyR": 0.032,
+        "profitFactor": 1.05,
+        "totalPips": 415.4,
+        "maxDD": -1640.2,
+        "netMinus2Pips": -0.73
+      },
+      "LOW": {
+        "n": 286,
+        "wins": 33,
+        "losses": 161,
+        "time": 92,
+        "winRate": 11.5,
+        "avgPips": -1.08,
+        "expectancyR": -0.027,
+        "profitFactor": 0.95,
+        "totalPips": -308.9,
+        "maxDD": -1462.3,
+        "netMinus2Pips": -3.08
+      }
+    },
+    "P5_ema200_mw_TP100": {
+      "HIGH": {
+        "n": 520,
+        "wins": 106,
+        "losses": 364,
+        "time": 50,
+        "winRate": 20.4,
+        "avgPips": -6.06,
+        "expectancyR": -0.151,
+        "profitFactor": 0.79,
+        "totalPips": -3149.8,
+        "maxDD": -3841.2,
+        "netMinus2Pips": -8.06
+      },
+      "LOW": {
+        "n": 528,
+        "wins": 121,
+        "losses": 360,
+        "time": 47,
+        "winRate": 22.9,
+        "avgPips": -2.14,
+        "expectancyR": -0.053,
+        "profitFactor": 0.92,
+        "totalPips": -1127.3,
+        "maxDD": -1870.9,
+        "netMinus2Pips": -4.14
+      }
+    },
+    "P5_ema200_mw_TP150": {
+      "HIGH": {
+        "n": 507,
+        "wins": 77,
+        "losses": 370,
+        "time": 60,
+        "winRate": 15.2,
+        "avgPips": -3.25,
+        "expectancyR": -0.081,
+        "profitFactor": 0.89,
+        "totalPips": -1649.1,
+        "maxDD": -2441.4,
+        "netMinus2Pips": -5.25
+      },
+      "LOW": {
+        "n": 517,
+        "wins": 90,
+        "losses": 375,
+        "time": 52,
+        "winRate": 17.4,
+        "avgPips": 0.15,
+        "expectancyR": 0.004,
+        "profitFactor": 1.01,
+        "totalPips": 77.9,
+        "maxDD": -1624.9,
+        "netMinus2Pips": -1.85
+      }
+    },
+    "P6_cross_5_13_TP100": {
+      "HIGH": {
+        "n": 527,
+        "wins": 123,
+        "losses": 333,
+        "time": 71,
+        "winRate": 23.3,
+        "avgPips": -0.57,
+        "expectancyR": -0.014,
+        "profitFactor": 0.98,
+        "totalPips": -299.1,
+        "maxDD": -2524.7,
+        "netMinus2Pips": -2.57
+      },
+      "LOW": {
+        "n": 473,
+        "wins": 90,
+        "losses": 327,
+        "time": 56,
+        "winRate": 19.0,
+        "avgPips": -6.07,
+        "expectancyR": -0.152,
+        "profitFactor": 0.78,
+        "totalPips": -2871.1,
+        "maxDD": -4272.8,
+        "netMinus2Pips": -8.07
+      }
+    },
+    "P6_cross_5_13_TP150": {
+      "HIGH": {
+        "n": 524,
+        "wins": 90,
+        "losses": 352,
+        "time": 82,
+        "winRate": 17.2,
+        "avgPips": 1.35,
+        "expectancyR": 0.034,
+        "profitFactor": 1.05,
+        "totalPips": 708.7,
+        "maxDD": -2691.8,
+        "netMinus2Pips": -0.65
+      },
+      "LOW": {
+        "n": 470,
+        "wins": 71,
+        "losses": 340,
+        "time": 59,
+        "winRate": 15.1,
+        "avgPips": -3.07,
+        "expectancyR": -0.077,
+        "profitFactor": 0.9,
+        "totalPips": -1442.8,
+        "maxDD": -3304.5,
+        "netMinus2Pips": -5.07
+      }
+    },
+    "P7_shark_fin_TP100": {
+      "HIGH": {
+        "n": 484,
+        "wins": 106,
+        "losses": 310,
+        "time": 68,
+        "winRate": 21.9,
+        "avgPips": -1.59,
+        "expectancyR": -0.04,
+        "profitFactor": 0.94,
+        "totalPips": -771.8,
+        "maxDD": -2395.8,
+        "netMinus2Pips": -3.59
+      },
+      "LOW": {
+        "n": 601,
+        "wins": 104,
+        "losses": 439,
+        "time": 58,
+        "winRate": 17.3,
+        "avgPips": -10.17,
+        "expectancyR": -0.254,
+        "profitFactor": 0.66,
+        "totalPips": -6109.9,
+        "maxDD": -6434.5,
+        "netMinus2Pips": -12.17
+      }
+    },
+    "P7_shark_fin_TP150": {
+      "HIGH": {
+        "n": 479,
+        "wins": 76,
+        "losses": 323,
+        "time": 80,
+        "winRate": 15.9,
+        "avgPips": 1.22,
+        "expectancyR": 0.031,
+        "profitFactor": 1.04,
+        "totalPips": 585.7,
+        "maxDD": -1742.9,
+        "netMinus2Pips": -0.78
+      },
+      "LOW": {
+        "n": 584,
+        "wins": 71,
+        "losses": 447,
+        "time": 66,
+        "winRate": 12.2,
+        "avgPips": -9.21,
+        "expectancyR": -0.23,
+        "profitFactor": 0.7,
+        "totalPips": -5381.1,
+        "maxDD": -6014.5,
+        "netMinus2Pips": -11.21
+      }
+    },
+    "P8_nyc_reversal_TP100": {
+      "HIGH": {
+        "n": 84,
+        "wins": 14,
+        "losses": 41,
+        "time": 29,
+        "winRate": 16.7,
+        "avgPips": 0.53,
+        "expectancyR": 0.013,
+        "profitFactor": 1.03,
+        "totalPips": 44.2,
+        "maxDD": -530.3,
+        "netMinus2Pips": -1.47
+      },
+      "LOW": {
+        "n": 74,
+        "wins": 7,
+        "losses": 46,
+        "time": 21,
+        "winRate": 9.5,
+        "avgPips": -11.67,
+        "expectancyR": -0.292,
+        "profitFactor": 0.54,
+        "totalPips": -863.8,
+        "maxDD": -977.1,
+        "netMinus2Pips": -13.67
+      }
+    },
+    "P8_nyc_reversal_TP150": {
+      "HIGH": {
+        "n": 84,
+        "wins": 11,
+        "losses": 43,
+        "time": 30,
+        "winRate": 13.1,
+        "avgPips": 2.45,
+        "expectancyR": 0.061,
+        "profitFactor": 1.11,
+        "totalPips": 205.5,
+        "maxDD": -508.4,
+        "netMinus2Pips": 0.45
+      },
+      "LOW": {
+        "n": 74,
+        "wins": 5,
+        "losses": 46,
+        "time": 23,
+        "winRate": 6.8,
+        "avgPips": -8.91,
+        "expectancyR": -0.223,
+        "profitFactor": 0.65,
+        "totalPips": -659.5,
+        "maxDD": -827.1,
+        "netMinus2Pips": -10.91
+      }
+    }
+  },
+  "monthly": {
+    "P1_pin_stophunt_TP100": {
+      "2026-09": -3.83,
+      "2026-10": -2.79,
+      "2026-11": -4.53,
+      "2026-12": -4.59
+    },
+    "P1_pin_stophunt_TP150": {
+      "2026-09": -3.95,
+      "2026-10": -4.27,
+      "2026-11": -6.78,
+      "2026-12": -3.13
+    },
+    "P3_33_trade_TP100": {
+      "2026-09": -40.0,
+      "2026-10": -40.0,
+      "2026-11": -8.85,
+      "2026-12": -38.92
+    },
+    "P3_33_trade_TP150": {
+      "2026-09": -40.0,
+      "2026-10": -40.0,
+      "2026-11": -11.52,
+      "2026-12": -38.92
+    },
+    "P4_straightaway_TP100": {
+      "2026-09": 7.68,
+      "2026-10": -5.66,
+      "2026-11": -1.08,
+      "2026-12": 3.17
+    },
+    "P4_straightaway_TP150": {
+      "2026-09": 7.58,
+      "2026-10": -5.56,
+      "2026-11": -4.75,
+      "2026-12": 6.22
+    },
+    "P5_ema200_mw_TP100": {
+      "2026-09": -4.44,
+      "2026-10": -1.77,
+      "2026-11": -7.18,
+      "2026-12": -8.24
+    },
+    "P5_ema200_mw_TP150": {
+      "2026-09": -4.11,
+      "2026-10": 1.34,
+      "2026-11": -2.13,
+      "2026-12": -5.66
+    },
+    "P6_cross_5_13_TP100": {
+      "2026-09": -7.3,
+      "2026-10": -6.81,
+      "2026-11": 0.57,
+      "2026-12": 7.73
+    },
+    "P6_cross_5_13_TP150": {
+      "2026-09": -9.22,
+      "2026-10": -2.66,
+      "2026-11": 5.32,
+      "2026-12": 11.03
+    },
+    "P7_shark_fin_TP100": {
+      "2026-09": -5.51,
+      "2026-10": -8.35,
+      "2026-11": -7.62,
+      "2026-12": -8.21
+    },
+    "P7_shark_fin_TP150": {
+      "2026-09": -3.82,
+      "2026-10": -3.18,
+      "2026-11": -10.53,
+      "2026-12": -4.79
+    },
+    "P8_nyc_reversal_TP100": {
+      "2026-09": -2.47,
+      "2026-10": -3.51,
+      "2026-11": -11.97,
+      "2026-12": -14.03
+    },
+    "P8_nyc_reversal_TP150": {
+      "2026-09": -0.23,
+      "2026-10": -4.52,
+      "2026-11": -7.68,
+      "2026-12": -10.69
+    }
+  },
+  "robust": {
+    "P1_pin_stophunt_TP100": {
+      "avgWithoutBestPair": -3.54,
+      "positivePairs": 3,
+      "pairsWithTrades": 9,
+      "bestPair": "DOW"
+    },
+    "P1_pin_stophunt_TP150": {
+      "avgWithoutBestPair": -3.59,
+      "positivePairs": 2,
+      "pairsWithTrades": 9,
+      "bestPair": "DOW"
+    },
+    "P3_33_trade_TP100": {
+      "avgWithoutBestPair": -34.21,
+      "positivePairs": 1,
+      "pairsWithTrades": 9,
+      "bestPair": "NSDQ"
+    },
+    "P3_33_trade_TP150": {
+      "avgWithoutBestPair": -32.95,
+      "positivePairs": 1,
+      "pairsWithTrades": 9,
+      "bestPair": "DOW"
+    },
+    "P4_straightaway_TP100": {
+      "avgWithoutBestPair": -0.73,
+      "positivePairs": 5,
+      "pairsWithTrades": 9,
+      "bestPair": "DOW"
+    },
+    "P4_straightaway_TP150": {
+      "avgWithoutBestPair": -0.6,
+      "positivePairs": 6,
+      "pairsWithTrades": 9,
+      "bestPair": "SP"
+    },
+    "P5_ema200_mw_TP100": {
+      "avgWithoutBestPair": -4.61,
+      "positivePairs": 4,
+      "pairsWithTrades": 9,
+      "bestPair": "SP"
+    },
+    "P5_ema200_mw_TP150": {
+      "avgWithoutBestPair": -3.38,
+      "positivePairs": 4,
+      "pairsWithTrades": 9,
+      "bestPair": "DOW"
+    },
+    "P6_cross_5_13_TP100": {
+      "avgWithoutBestPair": -4.99,
+      "positivePairs": 4,
+      "pairsWithTrades": 9,
+      "bestPair": "DAX"
+    },
+    "P6_cross_5_13_TP150": {
+      "avgWithoutBestPair": -2.88,
+      "positivePairs": 3,
+      "pairsWithTrades": 9,
+      "bestPair": "DAX"
+    },
+    "P7_shark_fin_TP100": {
+      "avgWithoutBestPair": -7.03,
+      "positivePairs": 3,
+      "pairsWithTrades": 9,
+      "bestPair": "GBPUSD"
+    },
+    "P7_shark_fin_TP150": {
+      "avgWithoutBestPair": -5.16,
+      "positivePairs": 3,
+      "pairsWithTrades": 9,
+      "bestPair": "GBPJPY"
+    },
+    "P8_nyc_reversal_TP100": {
+      "avgWithoutBestPair": -6.39,
+      "positivePairs": 5,
+      "pairsWithTrades": 9,
+      "bestPair": "NIKKEI"
+    },
+    "P8_nyc_reversal_TP150": {
+      "avgWithoutBestPair": -5.27,
+      "positivePairs": 5,
+      "pairsWithTrades": 9,
+      "bestPair": "NIKKEI"
+    }
+  }
+}

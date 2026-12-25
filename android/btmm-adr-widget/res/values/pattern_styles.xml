@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cell styles of the Pattern Agent widget table (v3.24). Colours follow the
+     ADR tracker Market Maker table: gold header cells with dark text, plain
+     cells grey with bold white text. -->
+<resources>
+  <style name="PatternHeadCell">
+    <item name="android:background">@drawable/pattern_cell_head</item>
+    <item name="android:gravity">center</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:singleLine">true</item>
+    <item name="android:textColor">#12161D</item>
+    <item name="android:textSize">8.2sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+  <style name="PatternCell">
+    <item name="android:background">@drawable/pattern_cell_grey</item>
+    <item name="android:gravity">center</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:singleLine">true</item>
+    <item name="android:textColor">#F2F6FB</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+  <style name="PatternBtnCell">
+    <item name="android:background">@drawable/pattern_cell_grey</item>
+    <item name="android:gravity">center</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:singleLine">true</item>
+    <item name="android:textColor">#DCE5F0</item>
+    <item name="android:textSize">11.5sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+</resources>

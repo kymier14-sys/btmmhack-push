@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BTMMHACK company logo: two rising zigzag arrows (orange above, blue below)
+     with four source bars, on a white rounded badge so the dark navy parts stay
+     visible on dark and coloured backgrounds. Used in the widget title bar and
+     on the app screen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="78dp"
+    android:height="68dp"
+    android:viewportWidth="78"
+    android:viewportHeight="68">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11,0h56a11,11 0 0 1 11,11v46a11,11 0 0 1 -11,11h-56a11,11 0 0 1 -11,-11v-46a11,11 0 0 1 11,-11z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M27.5,34.5L49.5,12L56,31L67,11.5"
+        android:strokeColor="#F15A24"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="miter"
+        android:strokeWidth="6.2" />
+    <path
+        android:fillColor="#F15A24"
+        android:pathData="M70.5,5.2L70.7,13.6L63.3,9.4z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M21.5,58.5L46.5,28.5L56,52L69,27.5"
+        android:strokeColor="#2BA9E0"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="miter"
+        android:strokeWidth="5.4" />
+    <path
+        android:fillColor="#2BA9E0"
+        android:pathData="M72.5,21L72.5,29.4L65.5,25.6z" />
+    <path
+        android:fillColor="#0E2C5E"
+        android:pathData="M5.8,35h8l-1.6,15.3h-8z" />
+    <path
+        android:fillColor="#F15A24"
+        android:pathData="M14.4,22.9h4.4l-0.2,7.3h-4.5z" />
+    <path
+        android:fillColor="#2BA9E0"
+        android:pathData="M17.8,31.4h4.6l-1,8.9h-4.6z" />
+    <path
+        android:fillColor="#F15A24"
+        android:pathData="M25.5,24.5h9l-1.5,14.5h-9z" />
+    <path
+        android:fillColor="#0E2C5E"
+        android:pathData="M18,44.5h11l-3.2,19.5h-10.6z" />
+</vector>

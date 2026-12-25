@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grey cell of the Pattern Agent widget table (NO SETUP, NOTE, off buttons). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#3D4B5C" />
+    <corners android:radius="2dp" />
+</shape>

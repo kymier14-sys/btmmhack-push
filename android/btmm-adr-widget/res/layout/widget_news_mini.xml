@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mini card of the News Releases widget: used for small sizes, from 1x1 cell
+     (about 57-73 dp) up to just under the full card size (162 x 174 dp, about
+     3x3). White card on the dark background like the full card: header (NEWS +
+     state chip), the next release (currency chip + UTC time), the time left
+     ("in 10h 02m", red in the last hour), the event title when the widget is
+     tall enough (hDp >= 104), and the two blue toggle cells at the bottom
+     (impact filter and time window). A tap on the card opens /news.
+     NewsWidgetProvider sets all text, colors and text sizes (miniScaleFor),
+     so the same layout fits 1x1 and the sizes just below the full card. -->
+  <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent">
+
+  <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+      android:id="@+id/widget_root"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="@drawable/widget_bg"
+      android:orientation="vertical"
+      android:padding="3dp">
+
+      <!-- White card. -->
+      <LinearLayout
+          android:id="@+id/m_card"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:background="@drawable/chart_card_bg"
+          android:orientation="vertical"
+          android:padding="4dp">
+
+          <!-- Header: NEWS and the state chip. -->
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:gravity="center_vertical"
+              android:orientation="horizontal">
+
+              <TextView
+                  android:id="@+id/m_title"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:ellipsize="end"
+                  android:includeFontPadding="false"
+                  android:singleLine="true"
+                  android:text="NEWS"
+                  android:textColor="#16233A"
+                  android:textSize="8sp"
+                  android:textStyle="bold" />
+
+              <TextView
+                  android:id="@+id/m_state"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:background="#55677C"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:paddingLeft="2dp"
+                  android:paddingTop="1dp"
+                  android:paddingRight="2dp"
+                  android:paddingBottom="1dp"
+                  android:singleLine="true"
+                  android:text="NO DATA"
+                  android:textColor="#F4F8FC"
+                  android:textSize="6sp"
+                  android:textStyle="bold" />
+          </LinearLayout>
+
+          <!-- Next release: currency chip + UTC time ("13:30", or "Thu 06:00" on another day). -->
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="1dp"
+              android:gravity="center_vertical"
+              android:orientation="horizontal">
+
+              <TextView
+                  android:id="@+id/m_ccy"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginRight="2dp"
+                  android:background="#2E7BD6"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:paddingLeft="2dp"
+                  android:paddingTop="1dp"
+                  android:paddingRight="2dp"
+                  android:paddingBottom="1dp"
+                  android:singleLine="true"
+                  android:text="USD"
+                  android:textColor="#F4F8FC"
+                  android:textSize="7.4sp"
+                  android:textStyle="bold" />
+
+              <TextView
+                  android:id="@+id/m_when"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:ellipsize="end"
+                  android:includeFontPadding="false"
+                  android:singleLine="true"
+                  android:text="13:30"
+                  android:textColor="#16233A"
+                  android:textSize="8.6sp"
+                  android:textStyle="bold" />
+          </LinearLayout>
+
+          <!-- Time left: "in 10h 02m"; red in the last hour before the release. -->
+          <TextView
+              android:id="@+id/m_count"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="1dp"
+              android:ellipsize="end"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text="in 10h 02m"
+              android:textColor="#16233A"
+              android:textSize="9.4sp"
+              android:textStyle="bold" />
+
+          <!-- Event title; shown only when the widget is tall enough. -->
+          <TextView
+              android:id="@+id/m_ev"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="1dp"
+              android:ellipsize="end"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text="Event"
+              android:textColor="#16233A"
+              android:textSize="7.6sp"
+              android:textStyle="bold"
+              android:visibility="gone" />
+
+          <!-- Spacer: keeps the toggle cells at the bottom of the card.
+               Use FrameLayout: RemoteViews cannot inflate a plain View. -->
+          <FrameLayout
+              android:layout_width="match_parent"
+              android:layout_height="0dp"
+              android:layout_weight="1" />
+
+          <!-- Two toggle cells: impact filter (HIGH / H+MED) and window (TODAY / 24H / WEEK). -->
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="1dp"
+              android:orientation="horizontal">
+
+              <TextView
+                  android:id="@+id/m_imp"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="1"
+                  android:background="#1F5AA8"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:paddingTop="1dp"
+                  android:paddingBottom="1dp"
+                  android:singleLine="true"
+                  android:text="HIGH"
+                  android:textColor="#FFFFFF"
+                  android:textSize="6.2sp"
+                  android:textStyle="bold" />
+
+              <TextView
+                  android:id="@+id/m_win"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:background="#1F5AA8"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:paddingTop="1dp"
+                  android:paddingBottom="1dp"
+                  android:singleLine="true"
+                  android:text="TODAY"
+                  android:textColor="#FFFFFF"
+                  android:textSize="6.2sp"
+                  android:textStyle="bold" />
+          </LinearLayout>
+      </LinearLayout>
+  </LinearLayout>
+
+  </FrameLayout>

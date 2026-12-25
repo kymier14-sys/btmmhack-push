@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3x ADR dashboard widget: the /tracker all-pairs table in the Market Maker
+     Dashboard look (MQL5 product 58535). Scalable like the bot widget:
+     every row has height 0dp with a weight and every cell fills its row, so the
+     table fills any widget size. AdrWidgetProvider adds one row per pair from
+     widget_adr_row.xml and scales text sizes and padding to the widget size. -->
+  <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent">
+
+  <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+      android:id="@+id/widget_root"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="@drawable/widget_bg"
+      android:orientation="vertical"
+      android:padding="5dp">
+
+      <!-- Row 1: pink sync cell (same spot as MINIMIZE), gold title with the
+           company logo, state cell -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_marginBottom="2dp"
+          android:layout_weight="1.6"
+          android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/w_sync"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="1"
+              android:background="#E2549A"
+              android:ellipsize="end"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:paddingLeft="1dp"
+              android:paddingRight="1dp"
+              android:singleLine="true"
+              android:text="&#8635; SYNC"
+              android:textColor="#141018"
+              android:textSize="8sp"
+              android:textStyle="bold" />
+
+          <LinearLayout
+              android:id="@+id/w_title_box"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="3.45"
+              android:background="#CFA93C"
+              android:gravity="center_vertical"
+              android:orientation="horizontal"
+              android:paddingLeft="2dp"
+              android:paddingRight="2dp">
+
+              <ImageView
+                  android:id="@+id/w_logo"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_weight="0.5"
+                  android:importantForAccessibility="no"
+                  android:paddingTop="2dp"
+                  android:paddingBottom="2dp"
+                  android:scaleType="fitCenter"
+                  android:src="@drawable/ic_company_logo" />
+
+              <TextView
+                  android:id="@+id/w_title"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="2.95"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:paddingLeft="2dp"
+                  android:singleLine="true"
+                  android:text="BTMM &#183; 3x ADR DASHBOARD"
+                  android:textColor="#12161D"
+                  android:textSize="9.5sp"
+                  android:textStyle="bold" />
+          </LinearLayout>
+
+          <TextView
+              android:id="@+id/w_state"
+              android:layout_width="wrap_content"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:background="#55677C"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:minWidth="46dp"
+              android:paddingLeft="4dp"
+              android:paddingRight="4dp"
+              android:singleLine="true"
+              android:text="NO DATA"
+              android:textColor="#F4F8FC"
+              android:textSize="9sp"
+              android:textStyle="bold" />
+      </LinearLayout>
+
+      <!-- Column headers: SYMBOL | PF H/L | STATUS | REAL TIME | ADR PIPS | DR | 3x ADR LADDER -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_marginBottom="2dp"
+          android:layout_weight="1"
+          android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/h_sym"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="1.45"
+              android:background="#CFA93C"
+              android:ellipsize="end"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:maxLines="2"
+              android:text="SYMBOL"
+              android:textColor="#12161D"
+              android:textSize="7sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/h_pf"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="1.4"
+              android:background="#CFA93C"
+              android:ellipsize="end"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:maxLines="2"
+              android:text="PF H/L"
+              android:textColor="#12161D"
+              android:textSize="7sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/h_status"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="1.6"
+              android:background="#CFA93C"
+              android:ellipsize="end"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:maxLines="2"
+              android:text="STATUS"
+              android:textColor="#12161D"
+              android:textSize="7sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/h_rt"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="1.7"
+              android:background="#CFA93C"
+              android:ellipsize="end"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:maxLines="2"
+              android:text="REAL TIME"
+              android:textColor="#12161D"
+              android:textSize="7sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/h_adr"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="0.95"
+              android:background="#CFA93C"
+              android:ellipsize="end"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:maxLines="2"
+              android:text="ADR&#10;PIPS"
+              android:textColor="#12161D"
+              android:textSize="7sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/h_dr"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="1.1"
+              android:background="#CFA93C"
+              android:ellipsize="end"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:maxLines="2"
+              android:text="DR"
+              android:textColor="#12161D"
+              android:textSize="7sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/h_lad"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="1.8"
+              android:background="#CFA93C"
+              android:ellipsize="end"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:maxLines="2"
+              android:text="3x ADR&#10;LADDER"
+              android:textColor="#12161D"
+              android:textSize="7sp"
+              android:textStyle="bold" />
+      </LinearLayout>
+
+      <!-- Pair rows: one widget_adr_row.xml per pair is added here at render time. -->
+      <LinearLayout
+          android:id="@+id/w_rows"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_marginBottom="2dp"
+          android:layout_weight="12"
+          android:orientation="vertical"
+          android:visibility="gone" />
+
+      <!-- Message shown instead of the rows when there is no table data yet. -->
+      <TextView
+          android:id="@+id/w_msg"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_marginBottom="2dp"
+          android:layout_weight="12"
+          android:gravity="center"
+          android:includeFontPadding="false"
+          android:text="Live 3x ADR pairs table&#10;Tap SYNC to refresh"
+          android:textColor="#9FB0C4"
+          android:textSize="9sp" />
+
+      <TextView
+          android:id="@+id/w_footer"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:ellipsize="end"
+          android:gravity="center"
+          android:includeFontPadding="false"
+          android:paddingTop="3dp"
+          android:singleLine="true"
+          android:text="Tap to open the /tracker dashboard"
+          android:textColor="#9DB2CC"
+          android:textSize="8sp" />
+  </LinearLayout>
+
+  </FrameLayout>

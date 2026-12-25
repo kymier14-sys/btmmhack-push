@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LIVE chip, bright phase of the breathing glow (Pair Chart full + mini card).
+     Outer rim = light halo, inner pill = bright green light. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="5dp" />
+            <solid android:color="#B34BE680" />
+        </shape>
+    </item>
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="4dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#B6FFD0"
+                android:centerColor="#4FD27C"
+                android:endColor="#2E9E44" />
+        </shape>
+    </item>
+</layer-list>

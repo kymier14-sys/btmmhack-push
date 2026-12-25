@@ -1,0 +1,24 @@
+[
+  {
+    "name": "G1 c3_adr_skip2",
+    "model": "C3_adr",
+    "filter": "dc_skip2_adrnear",
+    "side": "both",
+    "sl_mode": "fixed",
+    "sl_val": 50.0,
+    "tp_mode": "near",
+    "tp_val": 0.0,
+    "exit": "day"
+  },
+  {
+    "name": "G2 q_fail_align",
+    "model": "Q_FAIL",
+    "filter": "dc_align",
+    "side": "both",
+    "sl_mode": "fixed",
+    "sl_val": 27.0,
+    "tp_mode": "tgt",
+    "tp_val": 0.0,
+    "exit": "3d"
+  }
+]

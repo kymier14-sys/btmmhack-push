@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BTMM Bot Status</string>
+    <string name="widget_desc">Live NSDQ demo bot status and flatten button in a resizable Market Maker dashboard style table</string>
+</resources>

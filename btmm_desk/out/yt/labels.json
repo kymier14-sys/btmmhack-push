@@ -1,0 +1,6177 @@
+[
+ {
+  "index": 0,
+  "image_index": -1,
+  "postId": "UgkxXFd1iwWPp-WkIb4hjUq7zf6Y55DdGyvW",
+  "published": "10 days ago",
+  "url": "https://www.youtube.com/post/UgkxXFd1iwWPp-WkIb4hjUq7zf6Y55DdGyvW",
+  "image": "",
+  "image_kind": "",
+  "image_theme": "",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "promo"
+  ]
+ },
+ {
+  "index": 1,
+  "image_index": 0,
+  "postId": "UgkxRbzvuHCk36TgRgItlqp_QXGWx6ubh6R3",
+  "published": "1 month ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxRbzvuHCk36TgRgItlqp_QXGWx6ubh6R3",
+  "image": "UgkxRbzvuHCk36TgRgItlqp_QXGWx6ubh6R3_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "account",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 25000,
+  "claim_flags": [
+   "gain",
+   "account"
+  ],
+  "up_frac": 1.0
+ },
+ {
+  "index": 2,
+  "image_index": 0,
+  "postId": "Ugkxng1eThNnax0JVque9YDgItSwEDPLP7Bg",
+  "published": "1 month ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxng1eThNnax0JVque9YDgItSwEDPLP7Bg",
+  "image": "Ugkxng1eThNnax0JVque9YDgItSwEDPLP7Bg_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "USOIL"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 3
+ },
+ {
+  "index": 3,
+  "image_index": -1,
+  "postId": "Ugkx74gZSHuGaCwdSdYf_s3wcfCuObo-RWaR",
+  "published": "5 months ago",
+  "url": "https://www.youtube.com/post/Ugkx74gZSHuGaCwdSdYf_s3wcfCuObo-RWaR",
+  "image": "",
+  "image_kind": "",
+  "image_theme": "",
+  "kind": "lesson",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [
+   "trap",
+   "asia"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ]
+ },
+ {
+  "index": 4,
+  "image_index": 0,
+  "postId": "Ugkx4qOQOPm2KAC5bm5CaxTgu33tITCpCGqe",
+  "published": "5 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx4qOQOPm2KAC5bm5CaxTgu33tITCpCGqe",
+  "image": "Ugkx4qOQOPm2KAC5bm5CaxTgu33tITCpCGqe_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "account",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 50,
+  "claim_flags": [
+   "payout",
+   "account"
+  ]
+ },
+ {
+  "index": 5,
+  "image_index": 0,
+  "postId": "Ugkx4jra1ZHnGuFYLwTV9T9cWpuiK1BpBBFE",
+  "published": "5 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx4jra1ZHnGuFYLwTV9T9cWpuiK1BpBBFE",
+  "image": "Ugkx4jra1ZHnGuFYLwTV9T9cWpuiK1BpBBFE_1.jpg",
+  "image_kind": "chart_dark",
+  "image_theme": "dark",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "account"
+  ]
+ },
+ {
+  "index": 6,
+  "image_index": 0,
+  "postId": "UgkxmW89F7U-ibEQQNKRTcDb-7vCBtBeZsap",
+  "published": "6 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxmW89F7U-ibEQQNKRTcDb-7vCBtBeZsap",
+  "image": "UgkxmW89F7U-ibEQQNKRTcDb-7vCBtBeZsap_1.jpg",
+  "image_kind": "chart_dark",
+  "image_theme": "dark",
+  "kind": "promo",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "promo"
+  ]
+ },
+ {
+  "index": 7,
+  "image_index": 0,
+  "postId": "UgkxEmWpGUPpZSXBT7NMJLlsH601FI5wW7s7",
+  "published": "6 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxEmWpGUPpZSXBT7NMJLlsH601FI5wW7s7",
+  "image": "UgkxEmWpGUPpZSXBT7NMJLlsH601FI5wW7s7_1.jpg",
+  "image_kind": "chart_dark",
+  "image_theme": "dark",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 8,
+  "image_index": 0,
+  "postId": "UgkxPyOBsF5V9Vf1Q6mkO-Y4tXZatquM3Lz6",
+  "published": "6 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxPyOBsF5V9Vf1Q6mkO-Y4tXZatquM3Lz6",
+  "image": "UgkxPyOBsF5V9Vf1Q6mkO-Y4tXZatquM3Lz6_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "bot",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [],
+  "setups": [
+   "stop_hunt"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "bot"
+  ],
+  "up_frac": 0.73
+ },
+ {
+  "index": 8,
+  "image_index": 1,
+  "postId": "UgkxPyOBsF5V9Vf1Q6mkO-Y4tXZatquM3Lz6",
+  "published": "6 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxPyOBsF5V9Vf1Q6mkO-Y4tXZatquM3Lz6",
+  "image": "UgkxPyOBsF5V9Vf1Q6mkO-Y4tXZatquM3Lz6_2.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "bot",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [],
+  "setups": [
+   "stop_hunt"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "bot"
+  ],
+  "lines": 4
+ },
+ {
+  "index": 8,
+  "image_index": 2,
+  "postId": "UgkxPyOBsF5V9Vf1Q6mkO-Y4tXZatquM3Lz6",
+  "published": "6 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxPyOBsF5V9Vf1Q6mkO-Y4tXZatquM3Lz6",
+  "image": "UgkxPyOBsF5V9Vf1Q6mkO-Y4tXZatquM3Lz6_3.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "bot",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [],
+  "setups": [
+   "stop_hunt"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "bot"
+  ],
+  "lines": 5
+ },
+ {
+  "index": 9,
+  "image_index": 0,
+  "postId": "Ugkx6SFNxyyrqhcdB-zOFQzjUn5XVPfoMXX_",
+  "published": "6 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx6SFNxyyrqhcdB-zOFQzjUn5XVPfoMXX_",
+  "image": "Ugkx6SFNxyyrqhcdB-zOFQzjUn5XVPfoMXX__1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "promo",
+  "symbols": [],
+  "timeframes": [
+   "D1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 40500,
+  "claim_flags": [
+   "account",
+   "promo",
+   "bot"
+  ],
+  "up_frac": 1.0
+ },
+ {
+  "index": 10,
+  "image_index": 0,
+  "postId": "Ugkx4L91XFgMWP5hNBKSw1oxDkNdgoSjc3ic",
+  "published": "6 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx4L91XFgMWP5hNBKSw1oxDkNdgoSjc3ic",
+  "image": "Ugkx4L91XFgMWP5hNBKSw1oxDkNdgoSjc3ic_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPCHF"
+  ],
+  "timeframes": [],
+  "setups": [
+   "brinks"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "promo"
+  ],
+  "up_frac": 0.0
+ },
+ {
+  "index": 10,
+  "image_index": 1,
+  "postId": "Ugkx4L91XFgMWP5hNBKSw1oxDkNdgoSjc3ic",
+  "published": "6 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx4L91XFgMWP5hNBKSw1oxDkNdgoSjc3ic",
+  "image": "Ugkx4L91XFgMWP5hNBKSw1oxDkNdgoSjc3ic_2.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPCHF"
+  ],
+  "timeframes": [],
+  "setups": [
+   "brinks"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "promo"
+  ],
+  "lines": 4
+ },
+ {
+  "index": 11,
+  "image_index": 0,
+  "postId": "UgkxIC8m_MsNZVEYpqKZ1AaXli4FItA1kae1",
+  "published": "6 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxIC8m_MsNZVEYpqKZ1AaXli4FItA1kae1",
+  "image": "UgkxIC8m_MsNZVEYpqKZ1AaXli4FItA1kae1_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "promo",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "account",
+   "promo"
+  ],
+  "lines": 0
+ },
+ {
+  "index": 12,
+  "image_index": 0,
+  "postId": "Ugkx9pva6fhgPeXFDEJQ-krid2EI_IjEf02l",
+  "published": "6 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx9pva6fhgPeXFDEJQ-krid2EI_IjEf02l",
+  "image": "Ugkx9pva6fhgPeXFDEJQ-krid2EI_IjEf02l_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "promo",
+  "symbols": [
+   "EURUSD"
+  ],
+  "timeframes": [
+   "W1"
+  ],
+  "setups": [
+   "peak_formation",
+   "box_trade",
+   "reversal"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "promo",
+   "bot"
+  ],
+  "up_frac": 0.06
+ },
+ {
+  "index": 13,
+  "image_index": 0,
+  "postId": "Ugkxdy2AO68KnIxGYoAKUtSQ3U8xKetbXKoP",
+  "published": "6 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxdy2AO68KnIxGYoAKUtSQ3U8xKetbXKoP",
+  "image": "Ugkxdy2AO68KnIxGYoAKUtSQ3U8xKetbXKoP_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "brinks",
+   "3dc"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 5
+ },
+ {
+  "index": 14,
+  "image_index": 0,
+  "postId": "UgkxuHF_uKuCv_MKOMj1c1HwJPZrPys1ijd9",
+  "published": "6 months ago",
+  "url": "https://www.youtube.com/post/UgkxuHF_uKuCv_MKOMj1c1HwJPZrPys1ijd9",
+  "image": "UgkxuHF_uKuCv_MKOMj1c1HwJPZrPys1ijd9_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "bot",
+  "symbols": [
+   "EURUSD"
+  ],
+  "timeframes": [],
+  "setups": [
+   "3dc"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "tp_hit",
+   "winner",
+   "bot"
+  ],
+  "box_h": 0.627,
+  "has_mid_line": false,
+  "inner_lines": 1,
+  "lines": 3
+ },
+ {
+  "index": 15,
+  "image_index": 0,
+  "postId": "UgkxMDsB0ARnjeZgODtR8eQHCE5p64DAFqqm",
+  "published": "6 months ago",
+  "url": "https://www.youtube.com/post/UgkxMDsB0ARnjeZgODtR8eQHCE5p64DAFqqm",
+  "image": "UgkxMDsB0ARnjeZgODtR8eQHCE5p64DAFqqm_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "bot",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [
+   "3dc"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "bot"
+  ],
+  "box_h": 0.504,
+  "has_mid_line": false,
+  "inner_lines": 2,
+  "level_pos": 0.0,
+  "level_side": "top",
+  "lines": 4
+ },
+ {
+  "index": 15,
+  "image_index": 1,
+  "postId": "UgkxMDsB0ARnjeZgODtR8eQHCE5p64DAFqqm",
+  "published": "6 months ago",
+  "url": "https://www.youtube.com/post/UgkxMDsB0ARnjeZgODtR8eQHCE5p64DAFqqm",
+  "image": "UgkxMDsB0ARnjeZgODtR8eQHCE5p64DAFqqm_2.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "bot",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [
+   "3dc"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "bot"
+  ],
+  "lines": 0
+ },
+ {
+  "index": 16,
+  "image_index": 0,
+  "postId": "Ugkx_p43ypS0DLz_feoq-4fEZ6G1TG426Y0a",
+  "published": "7 months ago",
+  "url": "https://www.youtube.com/post/Ugkx_p43ypS0DLz_feoq-4fEZ6G1TG426Y0a",
+  "image": "Ugkx_p43ypS0DLz_feoq-4fEZ6G1TG426Y0a_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "bot",
+  "symbols": [],
+  "timeframes": [
+   "D1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "bot"
+  ]
+ },
+ {
+  "index": 17,
+  "image_index": 0,
+  "postId": "UgkxIhlYWrz62QCqrBb4rYW6BGr5lq9alEkr",
+  "published": "7 months ago",
+  "url": "https://www.youtube.com/post/UgkxIhlYWrz62QCqrBb4rYW6BGr5lq9alEkr",
+  "image": "UgkxIhlYWrz62QCqrBb4rYW6BGr5lq9alEkr_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "bot",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "bot"
+  ]
+ },
+ {
+  "index": 18,
+  "image_index": 0,
+  "postId": "UgkxWp9Yaxuoco0DuO1nvG5KvoFafaH2Zp9S",
+  "published": "7 months ago",
+  "url": "https://www.youtube.com/post/UgkxWp9Yaxuoco0DuO1nvG5KvoFafaH2Zp9S",
+  "image": "UgkxWp9Yaxuoco0DuO1nvG5KvoFafaH2Zp9S_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "lesson",
+  "symbols": [
+   "EURUSD"
+  ],
+  "timeframes": [],
+  "setups": [
+   "brinks",
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "lines": 7
+ },
+ {
+  "index": 19,
+  "image_index": 0,
+  "postId": "Ugkx1rF-exy1Tx8USrevexUHxhNFeqekfe8M",
+  "published": "7 months ago",
+  "url": "https://www.youtube.com/post/Ugkx1rF-exy1Tx8USrevexUHxhNFeqekfe8M",
+  "image": "Ugkx1rF-exy1Tx8USrevexUHxhNFeqekfe8M_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "lesson",
+  "symbols": [],
+  "timeframes": [
+   "D1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "booked"
+  ]
+ },
+ {
+  "index": 20,
+  "image_index": 0,
+  "postId": "UgkxG2Z-BdrUWqhgdrXBVFZwEiiyw6MR_WKR",
+  "published": "7 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxG2Z-BdrUWqhgdrXBVFZwEiiyw6MR_WKR",
+  "image": "UgkxG2Z-BdrUWqhgdrXBVFZwEiiyw6MR_WKR_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "USHEATOIL"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "peak_formation",
+   "id50"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 1
+ },
+ {
+  "index": 21,
+  "image_index": 0,
+  "postId": "Ugkx8ScYfmJOzciCqs6CcXvfZTfunny5KhR2",
+  "published": "7 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx8ScYfmJOzciCqs6CcXvfZTfunny5KhR2",
+  "image": "Ugkx8ScYfmJOzciCqs6CcXvfZTfunny5KhR2_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "NATGAS"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ2",
+   "brinks"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 22,
+  "image_index": 0,
+  "postId": "UgkxMeyvIjqynYIBp2kNsTbhhqiiShrU83Kq",
+  "published": "7 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxMeyvIjqynYIBp2kNsTbhhqiiShrU83Kq",
+  "image": "UgkxMeyvIjqynYIBp2kNsTbhhqiiShrU83Kq_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [],
+  "timeframes": [
+   "M15",
+   "W1"
+  ],
+  "setups": [
+   "brinks",
+   "weekly_template"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": 6000,
+  "claim_flags": [
+   "gain"
+  ]
+ },
+ {
+  "index": 23,
+  "image_index": 0,
+  "postId": "UgkxXY6L2JCRSCXOJn_AS9YC9-D8qeucWSJB",
+  "published": "7 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxXY6L2JCRSCXOJn_AS9YC9-D8qeucWSJB",
+  "image": "UgkxXY6L2JCRSCXOJn_AS9YC9-D8qeucWSJB_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "USHEATOIL"
+  ],
+  "timeframes": [
+   "M15",
+   "H4"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 24,
+  "image_index": 0,
+  "postId": "Ugkx0lZi88bfyDaFRxhR-RfFWn3GSCAD_36c",
+  "published": "7 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx0lZi88bfyDaFRxhR-RfFWn3GSCAD_36c",
+  "image": "Ugkx0lZi88bfyDaFRxhR-RfFWn3GSCAD_36c_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "BTCUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ1",
+   "trap",
+   "ny_open"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": 150,
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 25,
+  "image_index": 0,
+  "postId": "UgkxTLpglR-3n0OIsZtws0MOgExs1tqzpbyO",
+  "published": "7 months ago",
+  "url": "https://www.youtube.com/post/UgkxTLpglR-3n0OIsZtws0MOgExs1tqzpbyO",
+  "image": "UgkxTLpglR-3n0OIsZtws0MOgExs1tqzpbyO_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "lesson",
+  "symbols": [],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "lines": 3
+ },
+ {
+  "index": 26,
+  "image_index": 0,
+  "postId": "UgkxZ9RFd_sYb4HWT4ormW47_HffMGI_5t1N",
+  "published": "7 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxZ9RFd_sYb4HWT4ormW47_HffMGI_5t1N",
+  "image": "UgkxZ9RFd_sYb4HWT4ormW47_HffMGI_5t1N_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "USOIL"
+  ],
+  "timeframes": [
+   "H1",
+   "W1"
+  ],
+  "setups": [
+   "weekly_template"
+  ],
+  "cycle": "",
+  "level": "LV3",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 27,
+  "image_index": 0,
+  "postId": "UgkxWfYTkuFrknlgmHFCj_ogVMkbNtEOQo2y",
+  "published": "7 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxWfYTkuFrknlgmHFCj_ogVMkbNtEOQo2y",
+  "image": "UgkxWfYTkuFrknlgmHFCj_ogVMkbNtEOQo2y_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "NAS100"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ2",
+   "style22"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 28,
+  "image_index": 0,
+  "postId": "UgkxZD2C1xFzx7tSsUttTQIQ7ByjX8L8coWw",
+  "published": "7 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxZD2C1xFzx7tSsUttTQIQ7ByjX8L8coWw",
+  "image": "UgkxZD2C1xFzx7tSsUttTQIQ7ByjX8L8coWw_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.841,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 4,
+  "level_pos": 0.01,
+  "level_side": "top",
+  "lines": 7
+ },
+ {
+  "index": 29,
+  "image_index": 0,
+  "postId": "Ugkxk49S3f7ieTjZEXbL02NJGCE-yLXBj-IV",
+  "published": "7 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxk49S3f7ieTjZEXbL02NJGCE-yLXBj-IV",
+  "image": "Ugkxk49S3f7ieTjZEXbL02NJGCE-yLXBj-IV_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "USHEATOIL"
+  ],
+  "timeframes": [],
+  "setups": [
+   "style22"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 1
+ },
+ {
+  "index": 30,
+  "image_index": 0,
+  "postId": "UgkxFJRV19Itru42ZVKEINwWfUQnC1jidOS_",
+  "published": "8 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxFJRV19Itru42ZVKEINwWfUQnC1jidOS_",
+  "image": "UgkxFJRV19Itru42ZVKEINwWfUQnC1jidOS__1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "USHEATOIL"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "peak_formation",
+   "trap",
+   "end_of_day",
+   "ny_open"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 1
+ },
+ {
+  "index": 31,
+  "image_index": 0,
+  "postId": "UgkxASu58Z70xwM6sMRJMELVP0J6YbliFVqi",
+  "published": "8 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxASu58Z70xwM6sMRJMELVP0J6YbliFVqi",
+  "image": "UgkxASu58Z70xwM6sMRJMELVP0J6YbliFVqi_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "NATGAS"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ2"
+  ],
+  "cycle": "",
+  "level": "LV1",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 3
+ },
+ {
+  "index": 32,
+  "image_index": 0,
+  "postId": "Ugkxmo5_ro6q2qthgm29DtDYF7uxOn0LTrOp",
+  "published": "8 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxmo5_ro6q2qthgm29DtDYF7uxOn0LTrOp",
+  "image": "Ugkxmo5_ro6q2qthgm29DtDYF7uxOn0LTrOp_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "XPTUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "peak_formation"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 33,
+  "image_index": 0,
+  "postId": "Ugkxg1pPXzXCaqQO1FXnGXad8qUdpZMj208x",
+  "published": "8 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxg1pPXzXCaqQO1FXnGXad8qUdpZMj208x",
+  "image": "Ugkxg1pPXzXCaqQO1FXnGXad8qUdpZMj208x_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "NAS100"
+  ],
+  "timeframes": [],
+  "setups": [
+   "typ1",
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 4000,
+  "claim_flags": [
+   "gain"
+  ],
+  "lines": 3
+ },
+ {
+  "index": 34,
+  "image_index": 0,
+  "postId": "UgkxpV1DihzUhXmMnchK6DWjtGMFA-KGnN2L",
+  "published": "8 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxpV1DihzUhXmMnchK6DWjtGMFA-KGnN2L",
+  "image": "UgkxpV1DihzUhXmMnchK6DWjtGMFA-KGnN2L_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "USOIL"
+  ],
+  "timeframes": [
+   "M15",
+   "H4"
+  ],
+  "setups": [
+   "typ2",
+   "trap",
+   "end_of_month"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.909,
+  "has_mid_line": false,
+  "inner_lines": 2,
+  "level_pos": 0.0,
+  "level_side": "top",
+  "lines": 4
+ },
+ {
+  "index": 35,
+  "image_index": 0,
+  "postId": "Ugkx8yPh0DC4sghWdBnA1WvNJFFpNS84xuQC",
+  "published": "8 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx8yPh0DC4sghWdBnA1WvNJFFpNS84xuQC",
+  "image": "Ugkx8yPh0DC4sghWdBnA1WvNJFFpNS84xuQC_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "USOIL"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "double_top",
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": 200,
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 36,
+  "image_index": 0,
+  "postId": "Ugkxathhbk2WzgWs4D-UWu76CszeHHclPT2A",
+  "published": "8 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxathhbk2WzgWs4D-UWu76CszeHHclPT2A",
+  "image": "Ugkxathhbk2WzgWs4D-UWu76CszeHHclPT2A_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "lesson",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.999,
+  "has_mid_line": false,
+  "inner_lines": 1,
+  "lines": 7
+ },
+ {
+  "index": 37,
+  "image_index": 0,
+  "postId": "UgkxymAVTg0BwfoF9lXrOqQOuEtBmY5Zrdbs",
+  "published": "9 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxymAVTg0BwfoF9lXrOqQOuEtBmY5Zrdbs",
+  "image": "UgkxymAVTg0BwfoF9lXrOqQOuEtBmY5Zrdbs_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "US500"
+  ],
+  "timeframes": [
+   "D1"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "W",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.501,
+  "mid_pos": 0.48,
+  "has_mid_line": true,
+  "inner_lines": 0,
+  "level_pos": 0.02,
+  "level_side": "top",
+  "lines": 5
+ },
+ {
+  "index": 38,
+  "image_index": 0,
+  "postId": "Ugkxs5C9CtR2Nus0ZCmR6bFP5xJWgDCiEvug",
+  "published": "9 months ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxs5C9CtR2Nus0ZCmR6bFP5xJWgDCiEvug",
+  "image": "Ugkxs5C9CtR2Nus0ZCmR6bFP5xJWgDCiEvug_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "account",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 600000,
+  "claim_flags": [
+   "gain",
+   "account"
+  ],
+  "up_frac": 0.0
+ },
+ {
+  "index": 39,
+  "image_index": 0,
+  "postId": "UgkxJq1-EXwhozVxy5eG_-iU4SPAXDtCvWOC",
+  "published": "9 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxJq1-EXwhozVxy5eG_-iU4SPAXDtCvWOC",
+  "image": "UgkxJq1-EXwhozVxy5eG_-iU4SPAXDtCvWOC_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ2"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": 300,
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 40,
+  "image_index": 0,
+  "postId": "UgkxnNqWFji1SQai5mvGFs1umgUGhFeST9A9",
+  "published": "9 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxnNqWFji1SQai5mvGFs1umgUGhFeST9A9",
+  "image": "UgkxnNqWFji1SQai5mvGFs1umgUGhFeST9A9_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "USOIL"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "LV2",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.588,
+  "mid_pos": 0.63,
+  "has_mid_line": true,
+  "inner_lines": 6,
+  "lines": 9
+ },
+ {
+  "index": 41,
+  "image_index": 0,
+  "postId": "UgkxSFUdOzAhPvetgiYVBQOr52JDL12kc5-R",
+  "published": "9 months ago",
+  "url": "https://www.youtube.com/post/UgkxSFUdOzAhPvetgiYVBQOr52JDL12kc5-R",
+  "image": "UgkxSFUdOzAhPvetgiYVBQOr52JDL12kc5-R_1.jpg",
+  "image_kind": "other",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "NAS100"
+  ],
+  "timeframes": [
+   "H1",
+   "H4"
+  ],
+  "setups": [
+   "typ2",
+   "asia"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 9
+ },
+ {
+  "index": 42,
+  "image_index": 0,
+  "postId": "UgkxUwtklzDPMeUHcSQUccf8PRMM6t4Plkjp",
+  "published": "9 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxUwtklzDPMeUHcSQUccf8PRMM6t4Plkjp",
+  "image": "UgkxUwtklzDPMeUHcSQUccf8PRMM6t4Plkjp_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "H1",
+   "H4"
+  ],
+  "setups": [
+   "peak_formation",
+   "asia"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.99,
+  "mid_pos": 0.41,
+  "has_mid_line": true,
+  "inner_lines": 23,
+  "lines": 32
+ },
+ {
+  "index": 43,
+  "image_index": 0,
+  "postId": "UgkxZt5jhnBsYUJRoxdL8swFSzlB4NERHiks",
+  "published": "10 months ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxZt5jhnBsYUJRoxdL8swFSzlB4NERHiks",
+  "image": "UgkxZt5jhnBsYUJRoxdL8swFSzlB4NERHiks_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "promo",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "promo"
+  ],
+  "box_h": 0.692,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 4,
+  "level_pos": 0.0,
+  "level_side": "top",
+  "lines": 8
+ },
+ {
+  "index": 44,
+  "image_index": 0,
+  "postId": "UgkxJvRXo1GzoeFvvmdJ8ewOg1Aa35d4EjAT",
+  "published": "10 months ago",
+  "url": "https://www.youtube.com/post/UgkxJvRXo1GzoeFvvmdJ8ewOg1Aa35d4EjAT",
+  "image": "UgkxJvRXo1GzoeFvvmdJ8ewOg1Aa35d4EjAT_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 2
+ },
+ {
+  "index": 45,
+  "image_index": 0,
+  "postId": "UgkxMsiRTwRKIYMoKKhKe7QuJ0HyvmkSKOdj",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxMsiRTwRKIYMoKKhKe7QuJ0HyvmkSKOdj",
+  "image": "UgkxMsiRTwRKIYMoKKhKe7QuJ0HyvmkSKOdj_1.jpg",
+  "image_kind": "other",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "BTCUSD"
+  ],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "mixed",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 2
+ },
+ {
+  "index": 46,
+  "image_index": 0,
+  "postId": "UgkxozsG-WMwUCKv1Hnq4RKQiFoGK14M0uJv",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxozsG-WMwUCKv1Hnq4RKQiFoGK14M0uJv",
+  "image": "UgkxozsG-WMwUCKv1Hnq4RKQiFoGK14M0uJv_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 47,
+  "image_index": 0,
+  "postId": "UgkxDl8Fv1Ak8Xym0d6DyGn2cbwJ2KilVtbz",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxDl8Fv1Ak8Xym0d6DyGn2cbwJ2KilVtbz",
+  "image": "UgkxDl8Fv1Ak8Xym0d6DyGn2cbwJ2KilVtbz_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "lesson",
+  "symbols": [
+   "DAX40"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ3"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "box_h": 0.515,
+  "state": "inside",
+  "up_frac": 0.47,
+  "box_frac": 0.081
+ },
+ {
+  "index": 48,
+  "image_index": 0,
+  "postId": "Ugkx3YKtG1eXE3NWzXBFVK6x3AI4VSXhBQ6d",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx3YKtG1eXE3NWzXBFVK6x3AI4VSXhBQ6d",
+  "image": "Ugkx3YKtG1eXE3NWzXBFVK6x3AI4VSXhBQ6d_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "lesson",
+  "symbols": [
+   "ETHBTC"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ2"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "box_h": 0.493,
+  "state": "above",
+  "up_frac": 0.43,
+  "box_frac": 0.069
+ },
+ {
+  "index": 49,
+  "image_index": -1,
+  "postId": "UgkxlQ1MF_9XcQoGkAedYDqHcvD2LyCUWjyd",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxlQ1MF_9XcQoGkAedYDqHcvD2LyCUWjyd",
+  "image": "",
+  "image_kind": "",
+  "image_theme": "",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "bot"
+  ]
+ },
+ {
+  "index": 50,
+  "image_index": 0,
+  "postId": "UgkxjhKDMZ9-T0-6ebCooFoWsq6ukVVii-zj",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxjhKDMZ9-T0-6ebCooFoWsq6ukVVii-zj",
+  "image": "UgkxjhKDMZ9-T0-6ebCooFoWsq6ukVVii-zj_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "lesson",
+  "symbols": [
+   "USDMXN"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "box_h": 0.172,
+  "state": "above",
+  "up_frac": 0.5,
+  "box_frac": 0.037
+ },
+ {
+  "index": 51,
+  "image_index": 0,
+  "postId": "Ugkxt0E3kI0eb-plcM4igSGhycTYakujtAku",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkxt0E3kI0eb-plcM4igSGhycTYakujtAku",
+  "image": "Ugkxt0E3kI0eb-plcM4igSGhycTYakujtAku_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "USDJPY"
+  ],
+  "timeframes": [
+   "D1"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.55
+ },
+ {
+  "index": 52,
+  "image_index": 0,
+  "postId": "UgkxYtWlM6gXx0mr_YMPjMOXE-u25kueHDmN",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxYtWlM6gXx0mr_YMPjMOXE-u25kueHDmN",
+  "image": "UgkxYtWlM6gXx0mr_YMPjMOXE-u25kueHDmN_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "ZECUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 53,
+  "image_index": 0,
+  "postId": "UgkxXc3raZmFP2f6K7Mm4XL-RCPhGB6g5LHH",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxXc3raZmFP2f6K7Mm4XL-RCPhGB6g5LHH",
+  "image": "UgkxXc3raZmFP2f6K7Mm4XL-RCPhGB6g5LHH_1.jpg",
+  "image_kind": "chart_dark",
+  "image_theme": "dark",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 54,
+  "image_index": 0,
+  "postId": "UgkxSQoA0Ocx-ZQvWFJJV_4SQ9cZ07XLS4BU",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxSQoA0Ocx-ZQvWFJJV_4SQ9cZ07XLS4BU",
+  "image": "UgkxSQoA0Ocx-ZQvWFJJV_4SQ9cZ07XLS4BU_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "promo",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 5000,
+  "claim_flags": [
+   "payout"
+  ],
+  "up_frac": 1.0
+ },
+ {
+  "index": 55,
+  "image_index": 0,
+  "postId": "UgkxTm1k9O60BUIwN1hJl766duOC1lr9Hye7",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxTm1k9O60BUIwN1hJl766duOC1lr9Hye7",
+  "image": "UgkxTm1k9O60BUIwN1hJl766duOC1lr9Hye7_1.jpg",
+  "image_kind": "chart_dark",
+  "image_theme": "dark",
+  "kind": "promo",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": 25,
+  "claim_flags": [
+   "account",
+   "promo"
+  ]
+ },
+ {
+  "index": 56,
+  "image_index": 0,
+  "postId": "Ugkxs6_i-QbfdUO5N8XEkILoIBTUoYbuYMbR",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkxs6_i-QbfdUO5N8XEkILoIBTUoYbuYMbR",
+  "image": "Ugkxs6_i-QbfdUO5N8XEkILoIBTUoYbuYMbR_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "account",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.01
+ },
+ {
+  "index": 57,
+  "image_index": 0,
+  "postId": "UgkxAmc1f44QZMRGj1Es1wV4Iwygulr9Xob7",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxAmc1f44QZMRGj1Es1wV4Iwygulr9Xob7",
+  "image": "UgkxAmc1f44QZMRGj1Es1wV4Iwygulr9Xob7_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "H1"
+  ],
+  "setups": [
+   "asia",
+   "london",
+   "consolidation"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.35
+ },
+ {
+  "index": 57,
+  "image_index": 1,
+  "postId": "UgkxAmc1f44QZMRGj1Es1wV4Iwygulr9Xob7",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxAmc1f44QZMRGj1Es1wV4Iwygulr9Xob7",
+  "image": "UgkxAmc1f44QZMRGj1Es1wV4Iwygulr9Xob7_2.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "H1"
+  ],
+  "setups": [
+   "asia",
+   "london",
+   "consolidation"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.35
+ },
+ {
+  "index": 58,
+  "image_index": 0,
+  "postId": "Ugkx-7isSCdAgKPG_j3LwkIRihwEH4aaIjiG",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkx-7isSCdAgKPG_j3LwkIRihwEH4aaIjiG",
+  "image": "Ugkx-7isSCdAgKPG_j3LwkIRihwEH4aaIjiG_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": 300,
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.49
+ },
+ {
+  "index": 59,
+  "image_index": 0,
+  "postId": "Ugkx4P-qV4Lc96KjYEmLKxYNOPG-P7HyZtqu",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkx4P-qV4Lc96KjYEmLKxYNOPG-P7HyZtqu",
+  "image": "Ugkx4P-qV4Lc96KjYEmLKxYNOPG-P7HyZtqu_1.jpg",
+  "image_kind": "other",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "JPN225"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "asia"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 1
+ },
+ {
+  "index": 60,
+  "image_index": 0,
+  "postId": "Ugkxm21kRuWXWa1pL42dNBdbsv0ImeMGeCz-",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxm21kRuWXWa1pL42dNBdbsv0ImeMGeCz-",
+  "image": "Ugkxm21kRuWXWa1pL42dNBdbsv0ImeMGeCz-_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD",
+   "US30",
+   "RUSSELL2000",
+   "US500"
+  ],
+  "timeframes": [
+   "MN"
+  ],
+  "setups": [
+   "peak_formation",
+   "box_trade",
+   "trap",
+   "breakout"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.56
+ },
+ {
+  "index": 61,
+  "image_index": 0,
+  "postId": "UgkxNk_2MAJuNQSwZb639FfmIaEb_dzOiP4z",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxNk_2MAJuNQSwZb639FfmIaEb_dzOiP4z",
+  "image": "UgkxNk_2MAJuNQSwZb639FfmIaEb_dzOiP4z_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 62,
+  "image_index": 0,
+  "postId": "Ugkx5d1ToPakmkJ7bK_o42BY8KcbVom4eNNy",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx5d1ToPakmkJ7bK_o42BY8KcbVom4eNNy",
+  "image": "Ugkx5d1ToPakmkJ7bK_o42BY8KcbVom4eNNy_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "RUSSELL2000"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [
+   "trap",
+   "end_of_month"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.91
+ },
+ {
+  "index": 63,
+  "image_index": 0,
+  "postId": "UgkxrNtaYqkZnWoMfIrmMwmkrG0HPVq0bB7k",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxrNtaYqkZnWoMfIrmMwmkrG0HPVq0bB7k",
+  "image": "UgkxrNtaYqkZnWoMfIrmMwmkrG0HPVq0bB7k_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "EURUSD"
+  ],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 330417,
+  "claim_flags": [
+   "winner",
+   "gain"
+  ]
+ },
+ {
+  "index": 64,
+  "image_index": 0,
+  "postId": "UgkxMOf12bWvl1mKfPkSqNR91B2T-3MCe184",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxMOf12bWvl1mKfPkSqNR91B2T-3MCe184",
+  "image": "UgkxMOf12bWvl1mKfPkSqNR91B2T-3MCe184_1.jpg",
+  "image_kind": "other",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ2",
+   "trap"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "box_h": 0.996,
+  "has_mid_line": false,
+  "inner_lines": 0,
+  "lines": 2
+ },
+ {
+  "index": 65,
+  "image_index": 0,
+  "postId": "UgkxDggRSFeAItZZ7Bm1z7zfSKI8Q-cijSV6",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxDggRSFeAItZZ7Bm1z7zfSKI8Q-cijSV6",
+  "image": "UgkxDggRSFeAItZZ7Bm1z7zfSKI8Q-cijSV6_1.jpg",
+  "image_kind": "other",
+  "image_theme": "dark",
+  "kind": "account",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "trap",
+   "asia"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "payout"
+  ],
+  "lines": 1
+ },
+ {
+  "index": 66,
+  "image_index": 0,
+  "postId": "UgkxrH71B1v4sWuuzt1z_-9JHpuC5KcRYBDE",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxrH71B1v4sWuuzt1z_-9JHpuC5KcRYBDE",
+  "image": "UgkxrH71B1v4sWuuzt1z_-9JHpuC5KcRYBDE_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "M15",
+   "D1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "LV2",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "lines": 0
+ },
+ {
+  "index": 67,
+  "image_index": 0,
+  "postId": "UgkxFH6koG3dYTvjzAFm5drBu4X_qn05C2oe",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxFH6koG3dYTvjzAFm5drBu4X_qn05C2oe",
+  "image": "UgkxFH6koG3dYTvjzAFm5drBu4X_qn05C2oe_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "ETHUSD"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [
+   "typ2"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": 500,
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.582,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 2,
+  "level_pos": 0.11,
+  "level_side": "top",
+  "lines": 5
+ },
+ {
+  "index": 68,
+  "image_index": 0,
+  "postId": "UgkxCvgaiip0pMmjuh8Xw1p4xfnzces0_eCF",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxCvgaiip0pMmjuh8Xw1p4xfnzces0_eCF",
+  "image": "UgkxCvgaiip0pMmjuh8Xw1p4xfnzces0_eCF_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "BTCUSD"
+  ],
+  "timeframes": [
+   "D1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": 900,
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 4
+ },
+ {
+  "index": 69,
+  "image_index": 0,
+  "postId": "UgkxvTP9AmK2oJT4iRZ5motuRie7fUgZVqbU",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxvTP9AmK2oJT4iRZ5motuRie7fUgZVqbU",
+  "image": "UgkxvTP9AmK2oJT4iRZ5motuRie7fUgZVqbU_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURUSD"
+  ],
+  "timeframes": [],
+  "setups": [
+   "typ2",
+   "trap",
+   "reversal"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": 1200,
+  "target_usd": "",
+  "claim_flags": [
+   "promo"
+  ],
+  "box_h": 0.583,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.93,
+  "level_side": "bottom",
+  "lines": 5
+ },
+ {
+  "index": 70,
+  "image_index": 0,
+  "postId": "UgkxLY6d3SbapQK8JVFS0T4VOOmakAtd35Q-",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxLY6d3SbapQK8JVFS0T4VOOmakAtd35Q-",
+  "image": "UgkxLY6d3SbapQK8JVFS0T4VOOmakAtd35Q-_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "AUDUSD"
+  ],
+  "timeframes": [
+   "D1"
+  ],
+  "setups": [
+   "peak_formation"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "box_h": 0.268,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.03,
+  "level_side": "top",
+  "lines": 5
+ },
+ {
+  "index": 71,
+  "image_index": 0,
+  "postId": "UgkxpgvH_AkA41xTuhUnElNu2XKQLWIohvD7",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxpgvH_AkA41xTuhUnElNu2XKQLWIohvD7",
+  "image": "UgkxpgvH_AkA41xTuhUnElNu2XKQLWIohvD7_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": 500,
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 5
+ },
+ {
+  "index": 72,
+  "image_index": 0,
+  "postId": "UgkxlDJbEAHNtWUFsH6QrQAgu0mNhI0wFZN2",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxlDJbEAHNtWUFsH6QrQAgu0mNhI0wFZN2",
+  "image": "UgkxlDJbEAHNtWUFsH6QrQAgu0mNhI0wFZN2_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 73,
+  "image_index": 0,
+  "postId": "UgkxhELhBsVP6sDO_gHOt6617LggNlqIXXvc",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxhELhBsVP6sDO_gHOt6617LggNlqIXXvc",
+  "image": "UgkxhELhBsVP6sDO_gHOt6617LggNlqIXXvc_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAGUSD"
+  ],
+  "timeframes": [
+   "D1"
+  ],
+  "setups": [
+   "half_bat"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.23,
+  "mid_pos": 0.52,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.34,
+  "level_side": "inside",
+  "lines": 4
+ },
+ {
+  "index": 74,
+  "image_index": 0,
+  "postId": "Ugkx8Qewg0mUYN6bqozhxPBpqpJW0B2Ty4u5",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkx8Qewg0mUYN6bqozhxPBpqpJW0B2Ty4u5",
+  "image": "Ugkx8Qewg0mUYN6bqozhxPBpqpJW0B2Ty4u5_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [],
+  "setups": [
+   "typ2",
+   "box_trade"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": 500,
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.898,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.01,
+  "level_side": "top",
+  "lines": 5
+ },
+ {
+  "index": 75,
+  "image_index": 0,
+  "postId": "Ugkxsnc9EYqaWaGIYkMu3XZpu6ZDV7DfyH_r",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkxsnc9EYqaWaGIYkMu3XZpu6ZDV7DfyH_r",
+  "image": "Ugkxsnc9EYqaWaGIYkMu3XZpu6ZDV7DfyH_r_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "lesson",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "box_h": 0.675,
+  "mid_pos": 0.49,
+  "has_mid_line": true,
+  "inner_lines": 0,
+  "level_pos": 0.49,
+  "level_side": "inside",
+  "lines": 3
+ },
+ {
+  "index": 75,
+  "image_index": 1,
+  "postId": "Ugkxsnc9EYqaWaGIYkMu3XZpu6ZDV7DfyH_r",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkxsnc9EYqaWaGIYkMu3XZpu6ZDV7DfyH_r",
+  "image": "Ugkxsnc9EYqaWaGIYkMu3XZpu6ZDV7DfyH_r_2.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "lesson",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "box_h": 0.734,
+  "mid_pos": 0.49,
+  "has_mid_line": true,
+  "inner_lines": 0,
+  "level_pos": 0.49,
+  "level_side": "inside",
+  "lines": 4
+ },
+ {
+  "index": 75,
+  "image_index": 2,
+  "postId": "Ugkxsnc9EYqaWaGIYkMu3XZpu6ZDV7DfyH_r",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkxsnc9EYqaWaGIYkMu3XZpu6ZDV7DfyH_r",
+  "image": "Ugkxsnc9EYqaWaGIYkMu3XZpu6ZDV7DfyH_r_3.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "lesson",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "box_h": 0.828,
+  "mid_pos": 0.49,
+  "has_mid_line": true,
+  "inner_lines": 0,
+  "level_pos": 0.49,
+  "level_side": "inside",
+  "lines": 3
+ },
+ {
+  "index": 76,
+  "image_index": 0,
+  "postId": "UgkxavbACcldBll537HOcW3yrsKEKvt4Qrvo",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxavbACcldBll537HOcW3yrsKEKvt4Qrvo",
+  "image": "UgkxavbACcldBll537HOcW3yrsKEKvt4Qrvo_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [
+   "typ2",
+   "style22"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": 400,
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 2
+ },
+ {
+  "index": 77,
+  "image_index": 0,
+  "postId": "Ugkxr8HgHDkNVrMmgNwmfDOdiwIfIiTpUGaY",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkxr8HgHDkNVrMmgNwmfDOdiwIfIiTpUGaY",
+  "image": "Ugkxr8HgHDkNVrMmgNwmfDOdiwIfIiTpUGaY_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "DAX40"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 78,
+  "image_index": 0,
+  "postId": "UgkxxGz08uchx8ZXeBmVPBHFLJyUjveisbYb",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxxGz08uchx8ZXeBmVPBHFLJyUjveisbYb",
+  "image": "UgkxxGz08uchx8ZXeBmVPBHFLJyUjveisbYb_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "USDJPY"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ2"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.44
+ },
+ {
+  "index": 79,
+  "image_index": 0,
+  "postId": "UgkxAxecmdieZ3cHXYhyNBBK10tdGIiXsrr6",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxAxecmdieZ3cHXYhyNBBK10tdGIiXsrr6",
+  "image": "UgkxAxecmdieZ3cHXYhyNBBK10tdGIiXsrr6_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "H4"
+  ],
+  "setups": [
+   "asia"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": 450,
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "up_frac": 0.37
+ },
+ {
+  "index": 80,
+  "image_index": 0,
+  "postId": "UgkxNp-_GGHcfmeyruSnte2IJmSAqeBpNpBc",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxNp-_GGHcfmeyruSnte2IJmSAqeBpNpBc",
+  "image": "UgkxNp-_GGHcfmeyruSnte2IJmSAqeBpNpBc_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "XAUUSD",
+   "US30"
+  ],
+  "timeframes": [],
+  "setups": [
+   "double_top"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": 300,
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "up_frac": 0.56
+ },
+ {
+  "index": 81,
+  "image_index": 0,
+  "postId": "Ugkx82Wl9OjIxGv5X_ibaEQ_ksaCPGa8HjYA",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkx82Wl9OjIxGv5X_ibaEQ_ksaCPGa8HjYA",
+  "image": "Ugkx82Wl9OjIxGv5X_ibaEQ_ksaCPGa8HjYA_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": 280,
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.555,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.08,
+  "level_side": "top",
+  "lines": 4
+ },
+ {
+  "index": 82,
+  "image_index": 0,
+  "postId": "UgkxZ5l9zjsInhRPaZiZBbbT8CKkG9E6XwPa",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxZ5l9zjsInhRPaZiZBbbT8CKkG9E6XwPa",
+  "image": "UgkxZ5l9zjsInhRPaZiZBbbT8CKkG9E6XwPa_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "US30",
+   "NZDCHF"
+  ],
+  "timeframes": [
+   "W1"
+  ],
+  "setups": [
+   "manipulation",
+   "breakout"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "lines": 1
+ },
+ {
+  "index": 82,
+  "image_index": 1,
+  "postId": "UgkxZ5l9zjsInhRPaZiZBbbT8CKkG9E6XwPa",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxZ5l9zjsInhRPaZiZBbbT8CKkG9E6XwPa",
+  "image": "UgkxZ5l9zjsInhRPaZiZBbbT8CKkG9E6XwPa_2.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "US30",
+   "NZDCHF"
+  ],
+  "timeframes": [
+   "W1"
+  ],
+  "setups": [
+   "manipulation",
+   "breakout"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "lines": 0
+ },
+ {
+  "index": 83,
+  "image_index": 0,
+  "postId": "UgkxTUZ0Nwz13cAbesb-UgUV9rTDxS06azsh",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxTUZ0Nwz13cAbesb-UgUV9rTDxS06azsh",
+  "image": "UgkxTUZ0Nwz13cAbesb-UgUV9rTDxS06azsh_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "stop_hunt"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 3
+ },
+ {
+  "index": 84,
+  "image_index": 0,
+  "postId": "UgkxQ5ZF3On1Fr4398yrWUTBA3q8ts8ZFP1p",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxQ5ZF3On1Fr4398yrWUTBA3q8ts8ZFP1p",
+  "image": "UgkxQ5ZF3On1Fr4398yrWUTBA3q8ts8ZFP1p_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPCAD"
+  ],
+  "timeframes": [
+   "H4",
+   "W1"
+  ],
+  "setups": [
+   "typ2",
+   "double_top"
+  ],
+  "cycle": "",
+  "level": "LV1",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.697,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.39,
+  "level_side": "inside",
+  "lines": 5
+ },
+ {
+  "index": 85,
+  "image_index": 0,
+  "postId": "UgkxWTXo_elsx89TCcgIW0l_MBaA2eeA7qV-",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxWTXo_elsx89TCcgIW0l_MBaA2eeA7qV-",
+  "image": "UgkxWTXo_elsx89TCcgIW0l_MBaA2eeA7qV-_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [
+   "half_bat"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.564,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 2,
+  "level_pos": 0.02,
+  "level_side": "top",
+  "lines": 5
+ },
+ {
+  "index": 86,
+  "image_index": 0,
+  "postId": "Ugkxjxtb7nRP40gxW1VPEgvqe4_zsoKo9vsv",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxjxtb7nRP40gxW1VPEgvqe4_zsoKo9vsv",
+  "image": "Ugkxjxtb7nRP40gxW1VPEgvqe4_zsoKo9vsv_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPCHF",
+   "NZDCAD"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [
+   "typ2",
+   "style22"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.472,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.02,
+  "level_side": "top",
+  "lines": 4
+ },
+ {
+  "index": 87,
+  "image_index": 0,
+  "postId": "UgkxWj65g5cx70zMOTVuS5qfmOz2fTjU9WcZ",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxWj65g5cx70zMOTVuS5qfmOz2fTjU9WcZ",
+  "image": "UgkxWj65g5cx70zMOTVuS5qfmOz2fTjU9WcZ_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "BTCUSD"
+  ],
+  "timeframes": [
+   "H4",
+   "D1"
+  ],
+  "setups": [
+   "typ1",
+   "style22",
+   "trap"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": 1200,
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.561,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.08,
+  "level_side": "top",
+  "lines": 5
+ },
+ {
+  "index": 87,
+  "image_index": 1,
+  "postId": "UgkxWj65g5cx70zMOTVuS5qfmOz2fTjU9WcZ",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxWj65g5cx70zMOTVuS5qfmOz2fTjU9WcZ",
+  "image": "UgkxWj65g5cx70zMOTVuS5qfmOz2fTjU9WcZ_2.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "BTCUSD"
+  ],
+  "timeframes": [
+   "H4",
+   "D1"
+  ],
+  "setups": [
+   "typ1",
+   "style22",
+   "trap"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": 1200,
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.803,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.02,
+  "level_side": "top",
+  "lines": 4
+ },
+ {
+  "index": 88,
+  "image_index": 0,
+  "postId": "Ugkxwuv80bryASWgfmCsiTsKq9fgFbEU6wgp",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkxwuv80bryASWgfmCsiTsKq9fgFbEU6wgp",
+  "image": "Ugkxwuv80bryASWgfmCsiTsKq9fgFbEU6wgp_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "NZDJPY"
+  ],
+  "timeframes": [
+   "H4",
+   "W1"
+  ],
+  "setups": [
+   "typ1",
+   "wvvm",
+   "wyckoff_wolf",
+   "reversal"
+  ],
+  "cycle": "W",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "box_h": 0.395,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.21,
+  "level_side": "inside",
+  "lines": 4
+ },
+ {
+  "index": 89,
+  "image_index": 0,
+  "postId": "UgkxenmgGJmztyFVxYzc1sbfzm7ovQfVHh_p",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxenmgGJmztyFVxYzc1sbfzm7ovQfVHh_p",
+  "image": "UgkxenmgGJmztyFVxYzc1sbfzm7ovQfVHh_p_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "D1"
+  ],
+  "setups": [
+   "hs_pattern"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.743,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 2,
+  "level_pos": 0.01,
+  "level_side": "top",
+  "lines": 5
+ },
+ {
+  "index": 90,
+  "image_index": 0,
+  "postId": "Ugkx8b1Y3hsECtQrIM8bmWVoRyIDKmeHz94X",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkx8b1Y3hsECtQrIM8bmWVoRyIDKmeHz94X",
+  "image": "Ugkx8b1Y3hsECtQrIM8bmWVoRyIDKmeHz94X_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "H4",
+   "W1"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": 1000,
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.599,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 2,
+  "level_pos": 0.73,
+  "level_side": "inside",
+  "lines": 5
+ },
+ {
+  "index": 91,
+  "image_index": 0,
+  "postId": "Ugkxm9KRfb-DGhlApNFTZS-orwlcEKK7ZBm_",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxm9KRfb-DGhlApNFTZS-orwlcEKK7ZBm_",
+  "image": "Ugkxm9KRfb-DGhlApNFTZS-orwlcEKK7ZBm__1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "AUDCHF"
+  ],
+  "timeframes": [
+   "M15",
+   "H4"
+  ],
+  "setups": [
+   "typ2",
+   "box_trade"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "lines": 1
+ },
+ {
+  "index": 92,
+  "image_index": 0,
+  "postId": "UgkxlbUxF89enz0oWAN-VOqzNk0Jm808sVd0",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxlbUxF89enz0oWAN-VOqzNk0Jm808sVd0",
+  "image": "UgkxlbUxF89enz0oWAN-VOqzNk0Jm808sVd0_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "AUDJPY"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [
+   "typ2",
+   "box_trade"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": 100,
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.882,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.01,
+  "level_side": "top",
+  "lines": 5
+ },
+ {
+  "index": 92,
+  "image_index": 1,
+  "postId": "UgkxlbUxF89enz0oWAN-VOqzNk0Jm808sVd0",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxlbUxF89enz0oWAN-VOqzNk0Jm808sVd0",
+  "image": "UgkxlbUxF89enz0oWAN-VOqzNk0Jm808sVd0_2.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "AUDJPY"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [
+   "typ2",
+   "box_trade"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": 100,
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.689,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.98,
+  "level_side": "bottom",
+  "lines": 4
+ },
+ {
+  "index": 93,
+  "image_index": 0,
+  "postId": "UgkxF6igYS8fklHNID1rT8qUM6qnYip1oAYJ",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxF6igYS8fklHNID1rT8qUM6qnYip1oAYJ",
+  "image": "UgkxF6igYS8fklHNID1rT8qUM6qnYip1oAYJ_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [],
+  "timeframes": [
+   "M1",
+   "M15",
+   "H4"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.42
+ },
+ {
+  "index": 93,
+  "image_index": 1,
+  "postId": "UgkxF6igYS8fklHNID1rT8qUM6qnYip1oAYJ",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxF6igYS8fklHNID1rT8qUM6qnYip1oAYJ",
+  "image": "UgkxF6igYS8fklHNID1rT8qUM6qnYip1oAYJ_2.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [],
+  "timeframes": [
+   "M1",
+   "M15",
+   "H4"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.866,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 2,
+  "level_pos": 0.01,
+  "level_side": "top",
+  "lines": 5
+ },
+ {
+  "index": 93,
+  "image_index": 2,
+  "postId": "UgkxF6igYS8fklHNID1rT8qUM6qnYip1oAYJ",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxF6igYS8fklHNID1rT8qUM6qnYip1oAYJ",
+  "image": "UgkxF6igYS8fklHNID1rT8qUM6qnYip1oAYJ_3.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [],
+  "timeframes": [
+   "M1",
+   "M15",
+   "H4"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 94,
+  "image_index": 0,
+  "postId": "UgkxaLu2GhMI-UJpkP865Ddu3Xh_Y4ArMCHh",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxaLu2GhMI-UJpkP865Ddu3Xh_Y4ArMCHh",
+  "image": "UgkxaLu2GhMI-UJpkP865Ddu3Xh_Y4ArMCHh_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURGBP"
+  ],
+  "timeframes": [
+   "M15",
+   "H4",
+   "D1",
+   "W1"
+  ],
+  "setups": [
+   "typ1",
+   "wolf_wave",
+   "wyckoff_wolf"
+  ],
+  "cycle": "W",
+  "level": "",
+  "direction": "none",
+  "target_pips": 100,
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.914,
+  "mid_pos": 0.55,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.03,
+  "level_side": "top",
+  "lines": 11
+ },
+ {
+  "index": 94,
+  "image_index": 1,
+  "postId": "UgkxaLu2GhMI-UJpkP865Ddu3Xh_Y4ArMCHh",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxaLu2GhMI-UJpkP865Ddu3Xh_Y4ArMCHh",
+  "image": "UgkxaLu2GhMI-UJpkP865Ddu3Xh_Y4ArMCHh_2.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURGBP"
+  ],
+  "timeframes": [
+   "M15",
+   "H4",
+   "D1",
+   "W1"
+  ],
+  "setups": [
+   "typ1",
+   "wolf_wave",
+   "wyckoff_wolf"
+  ],
+  "cycle": "W",
+  "level": "",
+  "direction": "none",
+  "target_pips": 100,
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.716,
+  "mid_pos": 0.4,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.01,
+  "level_side": "top",
+  "lines": 5
+ },
+ {
+  "index": 94,
+  "image_index": 2,
+  "postId": "UgkxaLu2GhMI-UJpkP865Ddu3Xh_Y4ArMCHh",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxaLu2GhMI-UJpkP865Ddu3Xh_Y4ArMCHh",
+  "image": "UgkxaLu2GhMI-UJpkP865Ddu3Xh_Y4ArMCHh_3.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURGBP"
+  ],
+  "timeframes": [
+   "M15",
+   "H4",
+   "D1",
+   "W1"
+  ],
+  "setups": [
+   "typ1",
+   "wolf_wave",
+   "wyckoff_wolf"
+  ],
+  "cycle": "W",
+  "level": "",
+  "direction": "none",
+  "target_pips": 100,
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 95,
+  "image_index": 0,
+  "postId": "Ugkxn0KcxWA9OV5LGT5iUvcR7Svtml53qf5n",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkxn0KcxWA9OV5LGT5iUvcR7Svtml53qf5n",
+  "image": "Ugkxn0KcxWA9OV5LGT5iUvcR7Svtml53qf5n_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [],
+  "timeframes": [
+   "M1",
+   "M15",
+   "D1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": 70,
+  "target_usd": "",
+  "claim_flags": [
+   "winner"
+  ],
+  "box_h": 0.716,
+  "mid_pos": 0.57,
+  "has_mid_line": true,
+  "inner_lines": 2,
+  "level_pos": 0.03,
+  "level_side": "top",
+  "lines": 14
+ },
+ {
+  "index": 95,
+  "image_index": 1,
+  "postId": "Ugkxn0KcxWA9OV5LGT5iUvcR7Svtml53qf5n",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkxn0KcxWA9OV5LGT5iUvcR7Svtml53qf5n",
+  "image": "Ugkxn0KcxWA9OV5LGT5iUvcR7Svtml53qf5n_2.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [],
+  "timeframes": [
+   "M1",
+   "M15",
+   "D1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": 70,
+  "target_usd": "",
+  "claim_flags": [
+   "winner"
+  ],
+  "box_h": 0.658,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "level_pos": 0.22,
+  "level_side": "inside",
+  "lines": 6
+ },
+ {
+  "index": 95,
+  "image_index": 2,
+  "postId": "Ugkxn0KcxWA9OV5LGT5iUvcR7Svtml53qf5n",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkxn0KcxWA9OV5LGT5iUvcR7Svtml53qf5n",
+  "image": "Ugkxn0KcxWA9OV5LGT5iUvcR7Svtml53qf5n_3.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [],
+  "timeframes": [
+   "M1",
+   "M15",
+   "D1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": 70,
+  "target_usd": "",
+  "claim_flags": [
+   "winner"
+  ],
+  "lines": 0
+ },
+ {
+  "index": 96,
+  "image_index": 0,
+  "postId": "UgkxJVw4sKtZ9p1vF2DhyZdWm5QhjcEFvSPy",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxJVw4sKtZ9p1vF2DhyZdWm5QhjcEFvSPy",
+  "image": "UgkxJVw4sKtZ9p1vF2DhyZdWm5QhjcEFvSPy_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "H4"
+  ],
+  "setups": [
+   "stop_hunt"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": 300,
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.7
+ },
+ {
+  "index": 96,
+  "image_index": 1,
+  "postId": "UgkxJVw4sKtZ9p1vF2DhyZdWm5QhjcEFvSPy",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxJVw4sKtZ9p1vF2DhyZdWm5QhjcEFvSPy",
+  "image": "UgkxJVw4sKtZ9p1vF2DhyZdWm5QhjcEFvSPy_2.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "H4"
+  ],
+  "setups": [
+   "stop_hunt"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": 300,
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.83
+ },
+ {
+  "index": 97,
+  "image_index": 0,
+  "postId": "Ugkx5hXjSgGouZVAUTc_KBGNK1Px-r8yHrP0",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx5hXjSgGouZVAUTc_KBGNK1Px-r8yHrP0",
+  "image": "Ugkx5hXjSgGouZVAUTc_KBGNK1Px-r8yHrP0_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "RUSSELL2000"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ2"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": 500,
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.34
+ },
+ {
+  "index": 98,
+  "image_index": 0,
+  "postId": "UgkxlrscOCSE5bNQOMLpgtJaJNuwQO_zca3w",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxlrscOCSE5bNQOMLpgtJaJNuwQO_zca3w",
+  "image": "UgkxlrscOCSE5bNQOMLpgtJaJNuwQO_zca3w_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "RUSSELL2000"
+  ],
+  "timeframes": [
+   "M15",
+   "W1"
+  ],
+  "setups": [
+   "ats_wave"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.47
+ },
+ {
+  "index": 99,
+  "image_index": 0,
+  "postId": "UgkxX2F5Cgd0R_QbbYPN99PZS0GgiPVXkRna",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxX2F5Cgd0R_QbbYPN99PZS0GgiPVXkRna",
+  "image": "UgkxX2F5Cgd0R_QbbYPN99PZS0GgiPVXkRna_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30",
+   "RUSSELL2000",
+   "USOIL"
+  ],
+  "timeframes": [
+   "H1",
+   "W1"
+  ],
+  "setups": [
+   "typ1",
+   "ats_wave"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.43
+ },
+ {
+  "index": 100,
+  "image_index": 0,
+  "postId": "UgkxZ_EwSRc6SuJtBBwZA95hoEuzqOxUFxsv",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxZ_EwSRc6SuJtBBwZA95hoEuzqOxUFxsv",
+  "image": "UgkxZ_EwSRc6SuJtBBwZA95hoEuzqOxUFxsv_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "USDJPY"
+  ],
+  "timeframes": [
+   "M15",
+   "W1"
+  ],
+  "setups": [
+   "asia",
+   "reversal",
+   "false_break"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.52
+ },
+ {
+  "index": 101,
+  "image_index": -1,
+  "postId": "UgkxG_HlxRW76cp2oHsOAwXC0zwukkrcdQPE",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxG_HlxRW76cp2oHsOAwXC0zwukkrcdQPE",
+  "image": "",
+  "image_kind": "",
+  "image_theme": "",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 102,
+  "image_index": 0,
+  "postId": "Ugkx0CtrxV3jfNBS0IGzccRK83Z_OLm0KHDp",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkx0CtrxV3jfNBS0IGzccRK83Z_OLm0KHDp",
+  "image": "Ugkx0CtrxV3jfNBS0IGzccRK83Z_OLm0KHDp_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "promo",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 500,
+  "claim_flags": [
+   "promo"
+  ]
+ },
+ {
+  "index": 103,
+  "image_index": 0,
+  "postId": "UgkxfBcEgEAhl55kRlSyUWpuRdJ8ZTqkwIZH",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxfBcEgEAhl55kRlSyUWpuRdJ8ZTqkwIZH",
+  "image": "UgkxfBcEgEAhl55kRlSyUWpuRdJ8ZTqkwIZH_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [
+   "ny_open"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "up_frac": 0.48
+ },
+ {
+  "index": 104,
+  "image_index": 0,
+  "postId": "UgkxOENbK_DFmjNOkkL5MSokg-FyzEZs3uPE",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxOENbK_DFmjNOkkL5MSokg-FyzEZs3uPE",
+  "image": "UgkxOENbK_DFmjNOkkL5MSokg-FyzEZs3uPE_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "RUSSELL2000"
+  ],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "LV1",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "booked"
+  ],
+  "box_h": 0.933,
+  "mid_pos": 0.5,
+  "has_mid_line": true,
+  "inner_lines": 4,
+  "lines": 8
+ },
+ {
+  "index": 105,
+  "image_index": 0,
+  "postId": "Ugkx5Ee_zk9-ONbJykysuQ1COjUSxpt9O1O2",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkx5Ee_zk9-ONbJykysuQ1COjUSxpt9O1O2",
+  "image": "Ugkx5Ee_zk9-ONbJykysuQ1COjUSxpt9O1O2_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "RUSSELL2000"
+  ],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": 50,
+  "target_usd": "",
+  "claim_flags": [
+   "winner"
+  ],
+  "lines": 1
+ },
+ {
+  "index": 106,
+  "image_index": 0,
+  "postId": "UgkxFXNJh-fVbeioEQXgEi3OOnA7C7i9tkGS",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxFXNJh-fVbeioEQXgEi3OOnA7C7i9tkGS",
+  "image": "UgkxFXNJh-fVbeioEQXgEi3OOnA7C7i9tkGS_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "RUSSELL2000"
+  ],
+  "timeframes": [],
+  "setups": [
+   "box_trade"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "winner"
+  ],
+  "box_h": 0.871,
+  "has_mid_line": false,
+  "inner_lines": 5,
+  "lines": 7
+ },
+ {
+  "index": 107,
+  "image_index": 0,
+  "postId": "Ugkx1hGdEhJXo7F_uhFOK2ROdGeNzcx3iGI2",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx1hGdEhJXo7F_uhFOK2ROdGeNzcx3iGI2",
+  "image": "Ugkx1hGdEhJXo7F_uhFOK2ROdGeNzcx3iGI2_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "RUSSELL2000"
+  ],
+  "timeframes": [],
+  "setups": [
+   "typ1",
+   "ny_open",
+   "reversal"
+  ],
+  "cycle": "W",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "booked"
+  ],
+  "lines": 1
+ },
+ {
+  "index": 108,
+  "image_index": 0,
+  "postId": "UgkxDg9K50NF2MVgKag_WtQsI9wVPBmITosl",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxDg9K50NF2MVgKag_WtQsI9wVPBmITosl",
+  "image": "UgkxDg9K50NF2MVgKag_WtQsI9wVPBmITosl_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "RUSSELL2000"
+  ],
+  "timeframes": [],
+  "setups": [
+   "typ2",
+   "3dc"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "winner"
+  ],
+  "lines": 0
+ },
+ {
+  "index": 109,
+  "image_index": 0,
+  "postId": "UgkxlQ0WuWddD53LeBUVPJCafySQGXmOgIee",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxlQ0WuWddD53LeBUVPJCafySQGXmOgIee",
+  "image": "UgkxlQ0WuWddD53LeBUVPJCafySQGXmOgIee_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "promo",
+  "symbols": [
+   "RUSSELL2000"
+  ],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken",
+   "promo"
+  ]
+ },
+ {
+  "index": 110,
+  "image_index": 0,
+  "postId": "Ugkx-ncYS8xruDOP0FnXb1hhhN-1NTEl3e-M",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx-ncYS8xruDOP0FnXb1hhhN-1NTEl3e-M",
+  "image": "Ugkx-ncYS8xruDOP0FnXb1hhhN-1NTEl3e-M_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "USDJPY"
+  ],
+  "timeframes": [],
+  "setups": [
+   "typ1",
+   "ny_open",
+   "reversal"
+  ],
+  "cycle": "W",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 111,
+  "image_index": 0,
+  "postId": "UgkxQe5c9vlwSGjXCGQMM3iIZH9MtMm22BTT",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxQe5c9vlwSGjXCGQMM3iIZH9MtMm22BTT",
+  "image": "UgkxQe5c9vlwSGjXCGQMM3iIZH9MtMm22BTT_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ1",
+   "style22"
+  ],
+  "cycle": "",
+  "level": "LV1",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.671,
+  "mid_pos": 0.41,
+  "has_mid_line": true,
+  "inner_lines": 1,
+  "lines": 5
+ },
+ {
+  "index": 112,
+  "image_index": 0,
+  "postId": "Ugkx0qDx425dBhqHwu-8W1wWS661_legeJYn",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx0qDx425dBhqHwu-8W1wWS661_legeJYn",
+  "image": "Ugkx0qDx425dBhqHwu-8W1wWS661_legeJYn_1.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "DAX40",
+   "UK100",
+   "STOXX50"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "LV1",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 113,
+  "image_index": 0,
+  "postId": "Ugkx-kpNYv8TGESlSMsifCgxz2RmlWbNjqFh",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkx-kpNYv8TGESlSMsifCgxz2RmlWbNjqFh",
+  "image": "Ugkx-kpNYv8TGESlSMsifCgxz2RmlWbNjqFh_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "UK100"
+  ],
+  "timeframes": [
+   "M1",
+   "W1"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 114,
+  "image_index": 0,
+  "postId": "Ugkxlnd9VdcxQCBDR7cgXlF_ezxTOJO9fn_f",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxlnd9VdcxQCBDR7cgXlF_ezxTOJO9fn_f",
+  "image": "Ugkxlnd9VdcxQCBDR7cgXlF_ezxTOJO9fn_f_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "BTCUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "W1"
+  ],
+  "setups": [
+   "half_bat",
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 115,
+  "image_index": 0,
+  "postId": "UgkxaiuDgK715dJ56sFQKreeXe8Je71FY3j_",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxaiuDgK715dJ56sFQKreeXe8Je71FY3j_",
+  "image": "UgkxaiuDgK715dJ56sFQKreeXe8Je71FY3j__1.jpg",
+  "image_kind": "other",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "FR40"
+  ],
+  "timeframes": [
+   "M1",
+   "M15"
+  ],
+  "setups": [],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 116,
+  "image_index": 0,
+  "postId": "Ugkxe43hRyy8iBPnO8bjUM-Iocr-NgtGyUT5",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxe43hRyy8iBPnO8bjUM-Iocr-NgtGyUT5",
+  "image": "Ugkxe43hRyy8iBPnO8bjUM-Iocr-NgtGyUT5_1.jpg",
+  "image_kind": "other",
+  "image_theme": "light",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 116,
+  "image_index": 1,
+  "postId": "Ugkxe43hRyy8iBPnO8bjUM-Iocr-NgtGyUT5",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxe43hRyy8iBPnO8bjUM-Iocr-NgtGyUT5",
+  "image": "Ugkxe43hRyy8iBPnO8bjUM-Iocr-NgtGyUT5_2.jpg",
+  "image_kind": "other",
+  "image_theme": "light",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 117,
+  "image_index": 0,
+  "postId": "UgkxS-3EkIKwHNLKeqjlZYG740ZA0BK2QAVs",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxS-3EkIKwHNLKeqjlZYG740ZA0BK2QAVs",
+  "image": "UgkxS-3EkIKwHNLKeqjlZYG740ZA0BK2QAVs_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "FR40"
+  ],
+  "timeframes": [
+   "H1"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.58
+ },
+ {
+  "index": 118,
+  "image_index": 0,
+  "postId": "Ugkx1E1DchYH0aLLgyNcdxsx6Kedh6Ev-rrK",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkx1E1DchYH0aLLgyNcdxsx6Kedh6Ev-rrK",
+  "image": "Ugkx1E1DchYH0aLLgyNcdxsx6Kedh6Ev-rrK_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "bot",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "bot"
+  ],
+  "up_frac": 0.39
+ },
+ {
+  "index": 119,
+  "image_index": 0,
+  "postId": "Ugkxn_400JbejtyGNAat3hQtxNoYfDTc9nhS",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkxn_400JbejtyGNAat3hQtxNoYfDTc9nhS",
+  "image": "Ugkxn_400JbejtyGNAat3hQtxNoYfDTc9nhS_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [
+   "double_top"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.68
+ },
+ {
+  "index": 120,
+  "image_index": 0,
+  "postId": "Ugkx1jkjc2n4ebQuBDzG8N0fRBpCKodRTfTr",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/Ugkx1jkjc2n4ebQuBDzG8N0fRBpCKodRTfTr",
+  "image": "Ugkx1jkjc2n4ebQuBDzG8N0fRBpCKodRTfTr_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "H1"
+  ],
+  "setups": [
+   "asia"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.6
+ },
+ {
+  "index": 121,
+  "image_index": 0,
+  "postId": "UgkxHbsYIZWWUOlOOmbyBcqpCBbCysQgkFN9",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxHbsYIZWWUOlOOmbyBcqpCBbCysQgkFN9",
+  "image": "UgkxHbsYIZWWUOlOOmbyBcqpCBbCysQgkFN9_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "ats_wave",
+   "ny_open"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "up_frac": 0.31
+ },
+ {
+  "index": 121,
+  "image_index": 1,
+  "postId": "UgkxHbsYIZWWUOlOOmbyBcqpCBbCysQgkFN9",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxHbsYIZWWUOlOOmbyBcqpCBbCysQgkFN9",
+  "image": "UgkxHbsYIZWWUOlOOmbyBcqpCBbCysQgkFN9_2.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "ats_wave",
+   "ny_open"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "up_frac": 0.53
+ },
+ {
+  "index": 122,
+  "image_index": 0,
+  "postId": "UgkxIUS1nFHKfxiJq9xbOFULvrnQHaOyrfsE",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxIUS1nFHKfxiJq9xbOFULvrnQHaOyrfsE",
+  "image": "UgkxIUS1nFHKfxiJq9xbOFULvrnQHaOyrfsE_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "asia"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "up_frac": 0.11
+ },
+ {
+  "index": 123,
+  "image_index": 0,
+  "postId": "UgkxiwDt1ZxZCAQk9w_ZHRUxbY2foU_PILaG",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxiwDt1ZxZCAQk9w_ZHRUxbY2foU_PILaG",
+  "image": "UgkxiwDt1ZxZCAQk9w_ZHRUxbY2foU_PILaG_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "JPM"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "hs_pattern"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.44
+ },
+ {
+  "index": 124,
+  "image_index": 0,
+  "postId": "UgkxZ_m85PmfW8NtUcYJQZnIDK2EUJt2l1-s",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxZ_m85PmfW8NtUcYJQZnIDK2EUJt2l1-s",
+  "image": "UgkxZ_m85PmfW8NtUcYJQZnIDK2EUJt2l1-s_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "up_frac": 0.49
+ },
+ {
+  "index": 125,
+  "image_index": 0,
+  "postId": "UgkxoUNThRK1GuGbOGX7THzXTP725FKy56ii",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxoUNThRK1GuGbOGX7THzXTP725FKy56ii",
+  "image": "UgkxoUNThRK1GuGbOGX7THzXTP725FKy56ii_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "up_frac": 0.53
+ },
+ {
+  "index": 126,
+  "image_index": 0,
+  "postId": "UgkxiSugsrWrOKfI414PvhrxuiV3MvtXo26L",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxiSugsrWrOKfI414PvhrxuiV3MvtXo26L",
+  "image": "UgkxiSugsrWrOKfI414PvhrxuiV3MvtXo26L_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "JPM"
+  ],
+  "timeframes": [
+   "H1"
+  ],
+  "setups": [
+   "double_top"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.49
+ },
+ {
+  "index": 127,
+  "image_index": 0,
+  "postId": "UgkxqOj30J2FQ6BPcqzMlX3mSP_iy5_v_n2h",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxqOj30J2FQ6BPcqzMlX3mSP_iy5_v_n2h",
+  "image": "UgkxqOj30J2FQ6BPcqzMlX3mSP_iy5_v_n2h_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "M15",
+   "W1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.42
+ },
+ {
+  "index": 128,
+  "image_index": 0,
+  "postId": "UgkxKZVdvULSnJHzyih3rqHx0_fb-wg25BTz",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxKZVdvULSnJHzyih3rqHx0_fb-wg25BTz",
+  "image": "UgkxKZVdvULSnJHzyih3rqHx0_fb-wg25BTz_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAGUSD"
+  ],
+  "timeframes": [
+   "H1"
+  ],
+  "setups": [
+   "ats_wave"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.45
+ },
+ {
+  "index": 129,
+  "image_index": 0,
+  "postId": "UgkxKm3MD0Xba-y132jFDV9Oe1yqX8PTBpKQ",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxKm3MD0Xba-y132jFDV9Oe1yqX8PTBpKQ",
+  "image": "UgkxKm3MD0Xba-y132jFDV9Oe1yqX8PTBpKQ_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "id50"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.42
+ },
+ {
+  "index": 130,
+  "image_index": 0,
+  "postId": "UgkxPpchs1Jv77gsLJG_pYCpM8R_N_QiRzHG",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxPpchs1Jv77gsLJG_pYCpM8R_N_QiRzHG",
+  "image": "UgkxPpchs1Jv77gsLJG_pYCpM8R_N_QiRzHG_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.47
+ },
+ {
+  "index": 131,
+  "image_index": 0,
+  "postId": "UgkxrxMEvmMfwQEWZeKoeucKGGz84ZOTRvYv",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxrxMEvmMfwQEWZeKoeucKGGz84ZOTRvYv",
+  "image": "UgkxrxMEvmMfwQEWZeKoeucKGGz84ZOTRvYv_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ2"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.55
+ },
+ {
+  "index": 132,
+  "image_index": 0,
+  "postId": "UgkxCC9dYOrnFRNIrmywLT-Cn8WRaycF3fa3",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxCC9dYOrnFRNIrmywLT-Cn8WRaycF3fa3",
+  "image": "UgkxCC9dYOrnFRNIrmywLT-Cn8WRaycF3fa3_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "W1"
+  ],
+  "setups": [
+   "stop_hunt"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.29
+ },
+ {
+  "index": 133,
+  "image_index": 0,
+  "postId": "UgkxSjy1bcMNDo90xYN7blDn-a1hbMhw7rQc",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxSjy1bcMNDo90xYN7blDn-a1hbMhw7rQc",
+  "image": "UgkxSjy1bcMNDo90xYN7blDn-a1hbMhw7rQc_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XRPUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "D1"
+  ],
+  "setups": [
+   "ats_wave"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.48
+ },
+ {
+  "index": 134,
+  "image_index": 0,
+  "postId": "UgkxpH6fGtZoblvb8MEeUz8D1TJV8oKfXujn",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxpH6fGtZoblvb8MEeUz8D1TJV8oKfXujn",
+  "image": "UgkxpH6fGtZoblvb8MEeUz8D1TJV8oKfXujn_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XPTUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "H4",
+   "W1"
+  ],
+  "setups": [
+   "typ2",
+   "box_trade",
+   "id50"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.54
+ },
+ {
+  "index": 135,
+  "image_index": 0,
+  "postId": "UgkxgbGejlXoloah8tXNwPW_VcrW-kCBHsnq",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxgbGejlXoloah8tXNwPW_VcrW-kCBHsnq",
+  "image": "UgkxgbGejlXoloah8tXNwPW_VcrW-kCBHsnq_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "W1"
+  ],
+  "setups": [
+   "typ1",
+   "ats_wave"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.49
+ },
+ {
+  "index": 136,
+  "image_index": 0,
+  "postId": "UgkxJz8MYWW2UweGNsDEzigvvPyGrYZNM4p9",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxJz8MYWW2UweGNsDEzigvvPyGrYZNM4p9",
+  "image": "UgkxJz8MYWW2UweGNsDEzigvvPyGrYZNM4p9_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [
+   "typ1",
+   "peak_formation",
+   "consolidation"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "up_frac": 0.56
+ },
+ {
+  "index": 137,
+  "image_index": 0,
+  "postId": "Ugkxr0JpDYXEG8r-0S1A674Hl0c0MpFR8Pjl",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxr0JpDYXEG8r-0S1A674Hl0c0MpFR8Pjl",
+  "image": "Ugkxr0JpDYXEG8r-0S1A674Hl0c0MpFR8Pjl_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "W1"
+  ],
+  "setups": [
+   "typ2"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "mixed",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "up_frac": 0.38
+ },
+ {
+  "index": 138,
+  "image_index": 0,
+  "postId": "UgkxM2DNZIY1PhpO5Mv4L0SlYLO6D7NmGK0E",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxM2DNZIY1PhpO5Mv4L0SlYLO6D7NmGK0E",
+  "image": "UgkxM2DNZIY1PhpO5Mv4L0SlYLO6D7NmGK0E_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M1",
+   "M15",
+   "D1"
+  ],
+  "setups": [
+   "hs_pattern",
+   "asia"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.53
+ },
+ {
+  "index": 139,
+  "image_index": 0,
+  "postId": "UgkxDOiJLxOff1PvwRScIJyloZBCYKiNe-jg",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxDOiJLxOff1PvwRScIJyloZBCYKiNe-jg",
+  "image": "UgkxDOiJLxOff1PvwRScIJyloZBCYKiNe-jg_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD",
+   "US30"
+  ],
+  "timeframes": [
+   "H1",
+   "H4"
+  ],
+  "setups": [
+   "wolf_wave",
+   "wyckoff_wolf"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.49
+ },
+ {
+  "index": 140,
+  "image_index": 0,
+  "postId": "UgkxgENQtysCAXBSO1n5t2MgTNe3CDbFfUdV",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxgENQtysCAXBSO1n5t2MgTNe3CDbFfUdV",
+  "image": "UgkxgENQtysCAXBSO1n5t2MgTNe3CDbFfUdV_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURUSD"
+  ],
+  "timeframes": [],
+  "setups": [
+   "typ1",
+   "ats_wave"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.46
+ },
+ {
+  "index": 141,
+  "image_index": 0,
+  "postId": "UgkxKKNymCfNTjKh0kMzN7Pu6fcDVSA4RlPn",
+  "published": "1 year ago",
+  "url": "https://www.youtube.com/post/UgkxKKNymCfNTjKh0kMzN7Pu6fcDVSA4RlPn",
+  "image": "UgkxKKNymCfNTjKh0kMzN7Pu6fcDVSA4RlPn_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURNZD"
+  ],
+  "timeframes": [
+   "M15",
+   "W1"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.55
+ },
+ {
+  "index": 142,
+  "image_index": 0,
+  "postId": "Ugkxd-SYaOJGik0xszAerQb3czzwPIFxGoQn",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxd-SYaOJGik0xszAerQb3czzwPIFxGoQn",
+  "image": "Ugkxd-SYaOJGik0xszAerQb3czzwPIFxGoQn_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "ats_wave",
+   "trap",
+   "end_of_day",
+   "ny_open",
+   "reversal"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "tp_hit"
+  ],
+  "up_frac": 0.55
+ },
+ {
+  "index": 143,
+  "image_index": 0,
+  "postId": "UgkxmMbT2H4CtaQ49UR1KkyaZfPVOBqNbmZS",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxmMbT2H4CtaQ49UR1KkyaZfPVOBqNbmZS",
+  "image": "UgkxmMbT2H4CtaQ49UR1KkyaZfPVOBqNbmZS_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ2",
+   "style22",
+   "trap",
+   "stop_hunt",
+   "london"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "up_frac": 0.52
+ },
+ {
+  "index": 144,
+  "image_index": 0,
+  "postId": "UgkxQLqphKEyz5IKxl92iOLbTH8q5Gb6yVbv",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxQLqphKEyz5IKxl92iOLbTH8q5Gb6yVbv",
+  "image": "UgkxQLqphKEyz5IKxl92iOLbTH8q5Gb6yVbv_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURNZD"
+  ],
+  "timeframes": [
+   "D1"
+  ],
+  "setups": [
+   "3dc",
+   "trap",
+   "reversal",
+   "false_break"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.54
+ },
+ {
+  "index": 145,
+  "image_index": 0,
+  "postId": "UgkxCmUvUbi7wvLL5aAbVMO6YJNYDGkQbs9H",
+  "published": "1 year ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxCmUvUbi7wvLL5aAbVMO6YJNYDGkQbs9H",
+  "image": "UgkxCmUvUbi7wvLL5aAbVMO6YJNYDGkQbs9H_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "H1"
+  ],
+  "setups": [
+   "typ1",
+   "brinks"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "booked"
+  ],
+  "up_frac": 0.57
+ },
+ {
+  "index": 146,
+  "image_index": 0,
+  "postId": "UgkxNlDHVuJWyzEgeYeHyBWQtG477zzK7K_b",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxNlDHVuJWyzEgeYeHyBWQtG477zzK7K_b",
+  "image": "UgkxNlDHVuJWyzEgeYeHyBWQtG477zzK7K_b_1.jpg",
+  "image_kind": "chart_dark",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 147,
+  "image_index": 0,
+  "postId": "UgkxWCMFSXxA14hj5-4kqBVakIFXS-rSBvQD",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxWCMFSXxA14hj5-4kqBVakIFXS-rSBvQD",
+  "image": "UgkxWCMFSXxA14hj5-4kqBVakIFXS-rSBvQD_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "promo",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 10,
+  "claim_flags": [
+   "promo"
+  ],
+  "up_frac": 0.04
+ },
+ {
+  "index": 148,
+  "image_index": 0,
+  "postId": "UgkxFTDAR_crJRZxrcUnJTwHEmrhYmKlPUgC",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxFTDAR_crJRZxrcUnJTwHEmrhYmKlPUgC",
+  "image": "UgkxFTDAR_crJRZxrcUnJTwHEmrhYmKlPUgC_1.jpg",
+  "image_kind": "other",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "trap",
+   "end_of_day"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 149,
+  "image_index": 0,
+  "postId": "Ugkx0mxJbBKSgLqgC_l1Wq7dmnms8-mUpIeD",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx0mxJbBKSgLqgC_l1Wq7dmnms8-mUpIeD",
+  "image": "Ugkx0mxJbBKSgLqgC_l1Wq7dmnms8-mUpIeD_1.jpg",
+  "image_kind": "other",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "H4",
+   "W1"
+  ],
+  "setups": [
+   "breakout"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 150,
+  "image_index": 0,
+  "postId": "UgkxN4Ppx5Z7T31uHSMpoRyYXIi8h6h7799k",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxN4Ppx5Z7T31uHSMpoRyYXIi8h6h7799k",
+  "image": "UgkxN4Ppx5Z7T31uHSMpoRyYXIi8h6h7799k_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "ETHUSD"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [
+   "half_bat"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 151,
+  "image_index": 0,
+  "postId": "UgkxGWwvXF6nqUEggnhuc3-PyF6LZoWB3nsx",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxGWwvXF6nqUEggnhuc3-PyF6LZoWB3nsx",
+  "image": "UgkxGWwvXF6nqUEggnhuc3-PyF6LZoWB3nsx_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "ETHUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "lines": 0
+ },
+ {
+  "index": 152,
+  "image_index": -1,
+  "postId": "UgkxlZfmYZHb4bvM_-KGGQxhnF4a-nMyDZFC",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxlZfmYZHb4bvM_-KGGQxhnF4a-nMyDZFC",
+  "image": "",
+  "image_kind": "",
+  "image_theme": "",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD",
+   "US30",
+   "NAS100",
+   "ETHUSD"
+  ],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "promo"
+  ]
+ },
+ {
+  "index": 153,
+  "image_index": 0,
+  "postId": "UgkxvRYkmMQ21ysWQLXRx4Rn9cyHcEgezxR2",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxvRYkmMQ21ysWQLXRx4Rn9cyHcEgezxR2",
+  "image": "UgkxvRYkmMQ21ysWQLXRx4Rn9cyHcEgezxR2_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "account"
+  ]
+ },
+ {
+  "index": 154,
+  "image_index": 0,
+  "postId": "UgkxrxQjy7HyzBNv4_TiuuwmJsYn6C6npus3",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxrxQjy7HyzBNv4_TiuuwmJsYn6C6npus3",
+  "image": "UgkxrxQjy7HyzBNv4_TiuuwmJsYn6C6npus3_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 1
+ },
+ {
+  "index": 154,
+  "image_index": 1,
+  "postId": "UgkxrxQjy7HyzBNv4_TiuuwmJsYn6C6npus3",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxrxQjy7HyzBNv4_TiuuwmJsYn6C6npus3",
+  "image": "UgkxrxQjy7HyzBNv4_TiuuwmJsYn6C6npus3_2.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 155,
+  "image_index": 0,
+  "postId": "UgkxlSIjBkwcjk1ZoHg1gR-vCJEfdGicfEKI",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxlSIjBkwcjk1ZoHg1gR-vCJEfdGicfEKI",
+  "image": "UgkxlSIjBkwcjk1ZoHg1gR-vCJEfdGicfEKI_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.49
+ },
+ {
+  "index": 156,
+  "image_index": 0,
+  "postId": "Ugkxb4E4rUgBqWoaKGvltIfc0OVBcZbdNbI7",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkxb4E4rUgBqWoaKGvltIfc0OVBcZbdNbI7",
+  "image": "Ugkxb4E4rUgBqWoaKGvltIfc0OVBcZbdNbI7_1.jpg",
+  "image_kind": "diagram",
+  "image_theme": "light",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [
+   "W1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "box_h": 0.412,
+  "has_mid_line": false,
+  "inner_lines": 1,
+  "lines": 3
+ },
+ {
+  "index": 157,
+  "image_index": 0,
+  "postId": "UgkxmYWIm9Pfg8fbXgeVHgVa3kSTwt8erKeb",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxmYWIm9Pfg8fbXgeVHgVa3kSTwt8erKeb",
+  "image": "UgkxmYWIm9Pfg8fbXgeVHgVa3kSTwt8erKeb_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.5
+ },
+ {
+  "index": 158,
+  "image_index": 0,
+  "postId": "UgkxPsybI2EkgT6vuWi3fVh4z4PrrRj6Zlbr",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxPsybI2EkgT6vuWi3fVh4z4PrrRj6Zlbr",
+  "image": "UgkxPsybI2EkgT6vuWi3fVh4z4PrrRj6Zlbr_1.jpg",
+  "image_kind": "chart_dark",
+  "image_theme": "dark",
+  "kind": "account",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [
+   "manipulation"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 200000,
+  "claim_flags": []
+ },
+ {
+  "index": 159,
+  "image_index": 0,
+  "postId": "Ugkx_VZw4TimLDHcDEG67aNeppD7LeD0r6gG",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkx_VZw4TimLDHcDEG67aNeppD7LeD0r6gG",
+  "image": "Ugkx_VZw4TimLDHcDEG67aNeppD7LeD0r6gG_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M1",
+   "M15"
+  ],
+  "setups": [
+   "typ1",
+   "ats_wave"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.33
+ },
+ {
+  "index": 160,
+  "image_index": 0,
+  "postId": "Ugkx_q5zgK_QuExURyPlT89bVf6BgjNdnJLs",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkx_q5zgK_QuExURyPlT89bVf6BgjNdnJLs",
+  "image": "Ugkx_q5zgK_QuExURyPlT89bVf6BgjNdnJLs_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "account",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 160,
+  "image_index": 1,
+  "postId": "Ugkx_q5zgK_QuExURyPlT89bVf6BgjNdnJLs",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkx_q5zgK_QuExURyPlT89bVf6BgjNdnJLs",
+  "image": "Ugkx_q5zgK_QuExURyPlT89bVf6BgjNdnJLs_2.jpg",
+  "image_kind": "light_other",
+  "image_theme": "light",
+  "kind": "account",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 161,
+  "image_index": 0,
+  "postId": "UgkxSKD90SmcZi6vrjGrWJtNoIrRx8eqeZxY",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxSKD90SmcZi6vrjGrWJtNoIrRx8eqeZxY",
+  "image": "UgkxSKD90SmcZi6vrjGrWJtNoIrRx8eqeZxY_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 3000000,
+  "claim_flags": [
+   "winner"
+  ],
+  "up_frac": 0.18
+ },
+ {
+  "index": 162,
+  "image_index": 0,
+  "postId": "UgkxofHxj2NOKduEspTEb8ni4qaNekNOJFJI",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxofHxj2NOKduEspTEb8ni4qaNekNOJFJI",
+  "image": "UgkxofHxj2NOKduEspTEb8ni4qaNekNOJFJI_1.jpg",
+  "image_kind": "other",
+  "image_theme": "light",
+  "kind": "account",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 1
+ },
+ {
+  "index": 163,
+  "image_index": 0,
+  "postId": "Ugkxkx34VQ5MFOZpHdBBZJ94Gl30V57wNEsu",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkxkx34VQ5MFOZpHdBBZJ94Gl30V57wNEsu",
+  "image": "Ugkxkx34VQ5MFOZpHdBBZJ94Gl30V57wNEsu_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURJPY"
+  ],
+  "timeframes": [
+   "M15",
+   "H1",
+   "W1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "LV2",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.47
+ },
+ {
+  "index": 164,
+  "image_index": 0,
+  "postId": "UgkxQjpZvtygur6UKwsSb8HBswGZ7lZrU56R",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxQjpZvtygur6UKwsSb8HBswGZ7lZrU56R",
+  "image": "UgkxQjpZvtygur6UKwsSb8HBswGZ7lZrU56R_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "AUDJPY"
+  ],
+  "timeframes": [
+   "H1",
+   "W1"
+  ],
+  "setups": [
+   "typ1",
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken",
+   "lesson"
+  ],
+  "up_frac": 0.52
+ },
+ {
+  "index": 165,
+  "image_index": 0,
+  "postId": "UgkxLXN_1L40BXLkkrkqaHMQtl3At2xSaEkb",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/UgkxLXN_1L40BXLkkrkqaHMQtl3At2xSaEkb",
+  "image": "UgkxLXN_1L40BXLkkrkqaHMQtl3At2xSaEkb_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "USDJPY"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "ats_wave",
+   "consolidation"
+  ],
+  "cycle": "W",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.38
+ },
+ {
+  "index": 166,
+  "image_index": 0,
+  "postId": "Ugkxip827pYb55mRwFDKEUvE632CQQxPnnQP",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkxip827pYb55mRwFDKEUvE632CQQxPnnQP",
+  "image": "Ugkxip827pYb55mRwFDKEUvE632CQQxPnnQP_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "EURGBP"
+  ],
+  "timeframes": [
+   "H1"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "up_frac": 0.5
+ },
+ {
+  "index": 167,
+  "image_index": 0,
+  "postId": "UgkxTDWz-dTbRAsCEUEotwEdCwDNkFXSA3rO",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/UgkxTDWz-dTbRAsCEUEotwEdCwDNkFXSA3rO",
+  "image": "UgkxTDWz-dTbRAsCEUEotwEdCwDNkFXSA3rO_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPUSD",
+   "EURUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "box_trade",
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "mixed",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.35
+ },
+ {
+  "index": 168,
+  "image_index": 0,
+  "postId": "UgkxaWLiwmI--ceXjyxXASGhwrpdbvC4FD6U",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/UgkxaWLiwmI--ceXjyxXASGhwrpdbvC4FD6U",
+  "image": "UgkxaWLiwmI--ceXjyxXASGhwrpdbvC4FD6U_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "box_trade",
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.52
+ },
+ {
+  "index": 169,
+  "image_index": 0,
+  "postId": "UgkxcMmacAnrph5HICqfgt6qpqeaFzRBxYD1",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxcMmacAnrph5HICqfgt6qpqeaFzRBxYD1",
+  "image": "UgkxcMmacAnrph5HICqfgt6qpqeaFzRBxYD1_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "promo"
+  ],
+  "up_frac": 0.48
+ },
+ {
+  "index": 170,
+  "image_index": 0,
+  "postId": "UgkxRvs7SzTsbTDF6D1O-oJ0Nvr4bYUQxiIe",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/UgkxRvs7SzTsbTDF6D1O-oJ0Nvr4bYUQxiIe",
+  "image": "UgkxRvs7SzTsbTDF6D1O-oJ0Nvr4bYUQxiIe_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "buy",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "up_frac": 1.0
+ },
+ {
+  "index": 171,
+  "image_index": 0,
+  "postId": "Ugkx3Mpfe1Ya002rp3-BKyoD04BUDomI8jBk",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx3Mpfe1Ya002rp3-BKyoD04BUDomI8jBk",
+  "image": "Ugkx3Mpfe1Ya002rp3-BKyoD04BUDomI8jBk_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "EURUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "brinks",
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "up_frac": 0.04
+ },
+ {
+  "index": 172,
+  "image_index": 0,
+  "postId": "Ugkx9hR-vgglgasWm4njRsY4zOLusMDgYMVI",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkx9hR-vgglgasWm4njRsY4zOLusMDgYMVI",
+  "image": "Ugkx9hR-vgglgasWm4njRsY4zOLusMDgYMVI_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "USDJPY"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "up_frac": 0.45
+ },
+ {
+  "index": 173,
+  "image_index": 0,
+  "postId": "UgkxxirTV0DG7EkHVJOiSQ5fADT-v8h80IY0",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/UgkxxirTV0DG7EkHVJOiSQ5fADT-v8h80IY0",
+  "image": "UgkxxirTV0DG7EkHVJOiSQ5fADT-v8h80IY0_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "USDNOK"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.54
+ },
+ {
+  "index": 174,
+  "image_index": 0,
+  "postId": "Ugkx4LVoZHfUgg5i3TWv6L1Xxuck71NuWVwN",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkx4LVoZHfUgg5i3TWv6L1Xxuck71NuWVwN",
+  "image": "Ugkx4LVoZHfUgg5i3TWv6L1Xxuck71NuWVwN_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "up_frac": 0.59
+ },
+ {
+  "index": 175,
+  "image_index": 0,
+  "postId": "UgkxsZM5kieS2hnh5k3f8Zl2PLz8cRQjZAbB",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxsZM5kieS2hnh5k3f8Zl2PLz8cRQjZAbB",
+  "image": "UgkxsZM5kieS2hnh5k3f8Zl2PLz8cRQjZAbB_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 176,
+  "image_index": 0,
+  "postId": "UgkxquHcaKMl-6wIuiOyj9mudC1JOMDCASTV",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxquHcaKMl-6wIuiOyj9mudC1JOMDCASTV",
+  "image": "UgkxquHcaKMl-6wIuiOyj9mudC1JOMDCASTV_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURUSD",
+   "AUDUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "trap",
+   "ny_open"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "up_frac": 0.51
+ },
+ {
+  "index": 176,
+  "image_index": 1,
+  "postId": "UgkxquHcaKMl-6wIuiOyj9mudC1JOMDCASTV",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxquHcaKMl-6wIuiOyj9mudC1JOMDCASTV",
+  "image": "UgkxquHcaKMl-6wIuiOyj9mudC1JOMDCASTV_2.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURUSD",
+   "AUDUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "trap",
+   "ny_open"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "lesson"
+  ],
+  "up_frac": 0.48
+ },
+ {
+  "index": 177,
+  "image_index": 0,
+  "postId": "UgkxnMohyfN4A5xJ5aha_7hk-zfyhG1uHHi4",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxnMohyfN4A5xJ5aha_7hk-zfyhG1uHHi4",
+  "image": "UgkxnMohyfN4A5xJ5aha_7hk-zfyhG1uHHi4_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "EURUSD"
+  ],
+  "timeframes": [
+   "M1",
+   "M15"
+  ],
+  "setups": [
+   "style22",
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "booked",
+   "taken"
+  ],
+  "up_frac": 0.55
+ },
+ {
+  "index": 178,
+  "image_index": 0,
+  "postId": "Ugkx4W9EV7_KMe9i8LUSJtM2WmwKA0_T3-q4",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkx4W9EV7_KMe9i8LUSJtM2WmwKA0_T3-q4",
+  "image": "Ugkx4W9EV7_KMe9i8LUSJtM2WmwKA0_T3-q4_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [
+   "trap",
+   "ny_open"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.41
+ },
+ {
+  "index": 179,
+  "image_index": 0,
+  "postId": "UgkxMhbl5wZPUmfSFzmKrIus87tyycgATcO4",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/UgkxMhbl5wZPUmfSFzmKrIus87tyycgATcO4",
+  "image": "UgkxMhbl5wZPUmfSFzmKrIus87tyycgATcO4_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.41
+ },
+ {
+  "index": 179,
+  "image_index": 1,
+  "postId": "UgkxMhbl5wZPUmfSFzmKrIus87tyycgATcO4",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/UgkxMhbl5wZPUmfSFzmKrIus87tyycgATcO4",
+  "image": "UgkxMhbl5wZPUmfSFzmKrIus87tyycgATcO4_2.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "EURUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.45
+ },
+ {
+  "index": 180,
+  "image_index": 0,
+  "postId": "Ugkx-RMJADjGwwLWsZqHYLjAUeAU4469bVUq",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkx-RMJADjGwwLWsZqHYLjAUeAU4469bVUq",
+  "image": "Ugkx-RMJADjGwwLWsZqHYLjAUeAU4469bVUq_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 181,
+  "image_index": 0,
+  "postId": "Ugkxyl0ZOEEDcG-kFhFgagztKUUp-66H5v1R",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxyl0ZOEEDcG-kFhFgagztKUUp-66H5v1R",
+  "image": "Ugkxyl0ZOEEDcG-kFhFgagztKUUp-66H5v1R_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.51
+ },
+ {
+  "index": 181,
+  "image_index": 1,
+  "postId": "Ugkxyl0ZOEEDcG-kFhFgagztKUUp-66H5v1R",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxyl0ZOEEDcG-kFhFgagztKUUp-66H5v1R",
+  "image": "Ugkxyl0ZOEEDcG-kFhFgagztKUUp-66H5v1R_2.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.56
+ },
+ {
+  "index": 182,
+  "image_index": 0,
+  "postId": "UgkxkFDWxOMhr0cFIUh1XBPZ4BqBG5xRz0Zx",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxkFDWxOMhr0cFIUh1XBPZ4BqBG5xRz0Zx",
+  "image": "UgkxkFDWxOMhr0cFIUh1XBPZ4BqBG5xRz0Zx_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "brinks",
+   "london",
+   "manipulation"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.48
+ },
+ {
+  "index": 183,
+  "image_index": 0,
+  "postId": "Ugkxa-b2H2KY0F8RsbNA4a9jlhBfqZ0tfvT4",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkxa-b2H2KY0F8RsbNA4a9jlhBfqZ0tfvT4",
+  "image": "Ugkxa-b2H2KY0F8RsbNA4a9jlhBfqZ0tfvT4_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "up_frac": 0.33
+ },
+ {
+  "index": 184,
+  "image_index": 0,
+  "postId": "UgkxO77VZ37D2aSyZewppQvEygjKiRzST6RX",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxO77VZ37D2aSyZewppQvEygjKiRzST6RX",
+  "image": "UgkxO77VZ37D2aSyZewppQvEygjKiRzST6RX_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [
+   "trap"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.36
+ },
+ {
+  "index": 185,
+  "image_index": 0,
+  "postId": "UgkxYUXh1AbreaVbG__zC_2FLPvOMSJ8eW_E",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/UgkxYUXh1AbreaVbG__zC_2FLPvOMSJ8eW_E",
+  "image": "UgkxYUXh1AbreaVbG__zC_2FLPvOMSJ8eW_E_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_result",
+  "symbols": [
+   "GBPUSD"
+  ],
+  "timeframes": [
+   "M1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ],
+  "up_frac": 0.53
+ },
+ {
+  "index": 186,
+  "image_index": 0,
+  "postId": "UgkxqRUpjtzOVyzyAQ251K_ADBMbZTUoLUhb",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/UgkxqRUpjtzOVyzyAQ251K_ADBMbZTUoLUhb",
+  "image": "UgkxqRUpjtzOVyzyAQ251K_ADBMbZTUoLUhb_1.jpg",
+  "image_kind": "chart_dark",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "GBPJPY"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ1"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 187,
+  "image_index": 0,
+  "postId": "Ugkx720wMqBRfmtZH6lda3AWGxr9K9lC5Q9B",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkx720wMqBRfmtZH6lda3AWGxr9K9lC5Q9B",
+  "image": "Ugkx720wMqBRfmtZH6lda3AWGxr9K9lC5Q9B_1.jpg",
+  "image_kind": "chart_dark",
+  "image_theme": "dark",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 188,
+  "image_index": 0,
+  "postId": "UgkxjGqpEP7PM0UMgf3pel38afj9EaZGIdKg",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxjGqpEP7PM0UMgf3pel38afj9EaZGIdKg",
+  "image": "UgkxjGqpEP7PM0UMgf3pel38afj9EaZGIdKg_1.jpg",
+  "image_kind": "chart_dark_tv",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "H4"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "LV1",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "up_frac": 0.03
+ },
+ {
+  "index": 189,
+  "image_index": 0,
+  "postId": "Ugkx_jbvaki6gEBwh64avUEHWgVeZNqsNCX6",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/Ugkx_jbvaki6gEBwh64avUEHWgVeZNqsNCX6",
+  "image": "Ugkx_jbvaki6gEBwh64avUEHWgVeZNqsNCX6_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD",
+   "GBPUSD",
+   "EURUSD",
+   "USDZAR"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 1
+ },
+ {
+  "index": 190,
+  "image_index": 0,
+  "postId": "UgkxhFqqaJmCNs8aLlkM_PwcYcyXay1XlUYP",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxhFqqaJmCNs8aLlkM_PwcYcyXay1XlUYP",
+  "image": "UgkxhFqqaJmCNs8aLlkM_PwcYcyXay1XlUYP_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "stop_hunt"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 191,
+  "image_index": 0,
+  "postId": "UgkxqsOnyEKLPvz9YR3lXU23BS3RHQ0WxMjQ",
+  "published": "2 years ago",
+  "url": "https://www.youtube.com/post/UgkxqsOnyEKLPvz9YR3lXU23BS3RHQ0WxMjQ",
+  "image": "UgkxqsOnyEKLPvz9YR3lXU23BS3RHQ0WxMjQ_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_result",
+  "symbols": [
+   "XAUUSD"
+  ],
+  "timeframes": [
+   "M15",
+   "D1"
+  ],
+  "setups": [
+   "typ1",
+   "double_top"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "mixed",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [
+   "taken"
+  ]
+ },
+ {
+  "index": 192,
+  "image_index": 0,
+  "postId": "UgkxDJEP1bzRhexWK_FTz6PZd7Zfy9PeCEEZ",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxDJEP1bzRhexWK_FTz6PZd7Zfy9PeCEEZ",
+  "image": "UgkxDJEP1bzRhexWK_FTz6PZd7Zfy9PeCEEZ_1.jpg",
+  "image_kind": "chart_dark",
+  "image_theme": "dark",
+  "kind": "other",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [
+   "peak_formation"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": []
+ },
+ {
+  "index": 193,
+  "image_index": 0,
+  "postId": "UgkxYd5iEXnnEkddrwrKt0hK5nRY63DXsTt3",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxYd5iEXnnEkddrwrKt0hK5nRY63DXsTt3",
+  "image": "UgkxYd5iEXnnEkddrwrKt0hK5nRY63DXsTt3_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "W1"
+  ],
+  "setups": [],
+  "cycle": "",
+  "level": "LV1",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 470,
+  "claim_flags": [],
+  "lines": 2
+ },
+ {
+  "index": 194,
+  "image_index": 0,
+  "postId": "Ugkxgl7Hscjw2ymZS0wT33lgcNwmdUA27HHv",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkxgl7Hscjw2ymZS0wT33lgcNwmdUA27HHv",
+  "image": "Ugkxgl7Hscjw2ymZS0wT33lgcNwmdUA27HHv_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "LV1",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 1
+ },
+ {
+  "index": 195,
+  "image_index": 0,
+  "postId": "UgkxaCh8XtaflArdZ7e88yIRSeotWMtwxTo1",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxaCh8XtaflArdZ7e88yIRSeotWMtwxTo1",
+  "image": "UgkxaCh8XtaflArdZ7e88yIRSeotWMtwxTo1_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "account",
+  "symbols": [],
+  "timeframes": [],
+  "setups": [
+   "london"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": 1500,
+  "claim_flags": [
+   "taken"
+  ]
+ },
+ {
+  "index": 196,
+  "image_index": 0,
+  "postId": "Ugkx-6H862KX1XMyWH0TOBn3TN8pBghdKSPC",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx-6H862KX1XMyWH0TOBn3TN8pBghdKSPC",
+  "image": "Ugkx-6H862KX1XMyWH0TOBn3TN8pBghdKSPC_1.jpg",
+  "image_kind": "chart_light",
+  "image_theme": "light",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [],
+  "setups": [],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 2
+ },
+ {
+  "index": 197,
+  "image_index": 0,
+  "postId": "Ugkx85gYiT2J_ZVcK8jBPWWNwsytsGgwBJ-j",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/Ugkx85gYiT2J_ZVcK8jBPWWNwsytsGgwBJ-j",
+  "image": "Ugkx85gYiT2J_ZVcK8jBPWWNwsytsGgwBJ-j_1.jpg",
+  "image_kind": "other",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [],
+  "setups": [
+   "trap",
+   "end_of_day"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "none",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 198,
+  "image_index": 0,
+  "postId": "UgkxdYGGtEflGSkILvciayO4yna6NlfPqSVW",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxdYGGtEflGSkILvciayO4yna6NlfPqSVW",
+  "image": "UgkxdYGGtEflGSkILvciayO4yna6NlfPqSVW_1.jpg",
+  "image_kind": "other",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [],
+  "setups": [
+   "stop_hunt"
+  ],
+  "cycle": "",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 0
+ },
+ {
+  "index": 199,
+  "image_index": 0,
+  "postId": "UgkxlB6LdZKJqxwYvoKinHbRg0LaWHu2smj5",
+  "published": "2 years ago (edited)",
+  "url": "https://www.youtube.com/post/UgkxlB6LdZKJqxwYvoKinHbRg0LaWHu2smj5",
+  "image": "UgkxlB6LdZKJqxwYvoKinHbRg0LaWHu2smj5_1.jpg",
+  "image_kind": "other",
+  "image_theme": "dark",
+  "kind": "trade_plan",
+  "symbols": [
+   "US30"
+  ],
+  "timeframes": [
+   "M15"
+  ],
+  "setups": [
+   "typ2",
+   "style22"
+  ],
+  "cycle": "M",
+  "level": "",
+  "direction": "sell",
+  "target_pips": "",
+  "target_usd": "",
+  "claim_flags": [],
+  "lines": 2
+ }
+]

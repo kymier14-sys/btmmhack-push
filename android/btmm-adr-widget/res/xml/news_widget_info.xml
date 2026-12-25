@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- News Releases widget. Default drop size 4x4 (270 x 290 dp). It can be
+     resized down to 1x1 cell: minResize 40 x 40 dp lets every launcher pick
+     any cell count from 1x1 up. The provider switches to the mini card
+     (widget_news_mini.xml) below 162 x 174 dp and uses the full card above. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/news_widget_desc"
+    android:initialLayout="@layout/widget_news"
+    android:minWidth="270dp"
+    android:minHeight="290dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewLayout="@layout/widget_news"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

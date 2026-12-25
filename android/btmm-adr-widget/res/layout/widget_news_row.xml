@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One release row of the News Releases widget:
+       line 1: time cell (UTC) | currency cell | event title
+       line 2: impact badge (HIGH red / MED amber) | forecast and previous | moved / tentative
+     NewsWidgetProvider adds one copy per upcoming release and clears the row
+     box with removeAllViews first, because the launcher re-applies the same
+     layout to the existing view tree on every update. The row has height 0dp
+     with a weight so the rows fill the list at any widget size. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_marginBottom="2dp"
+    android:layout_weight="1"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.15"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/n_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="2dp"
+            android:background="#3D4B5C"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingLeft="2dp"
+            android:paddingTop="1dp"
+            android:paddingRight="2dp"
+            android:paddingBottom="1dp"
+            android:singleLine="true"
+            android:text="13:30"
+            android:textColor="#F4F8FC"
+            android:textSize="6.8sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/n_ccy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="2dp"
+            android:background="#2E7BD6"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:minWidth="20dp"
+            android:paddingLeft="2dp"
+            android:paddingTop="1dp"
+            android:paddingRight="2dp"
+            android:paddingBottom="1dp"
+            android:singleLine="true"
+            android:text="USD"
+            android:textColor="#F4F8FC"
+            android:textSize="6.8sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/n_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:paddingLeft="1dp"
+            android:singleLine="true"
+            android:text="Event"
+            android:textColor="#16233A"
+            android:textSize="7.4sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/n_imp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:layout_marginRight="2dp"
+            android:background="#C0392B"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:minWidth="20dp"
+            android:paddingLeft="2dp"
+            android:paddingTop="1dp"
+            android:paddingRight="2dp"
+            android:paddingBottom="1dp"
+            android:singleLine="true"
+            android:text="HIGH"
+            android:textColor="#F4F8FC"
+            android:textSize="5.8sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/n_vals"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:paddingLeft="1dp"
+            android:singleLine="true"
+            android:text="F 0.2% &#183; P 0.3%"
+            android:textColor="#5E6F85"
+            android:textSize="6.8sp" />
+    </LinearLayout>
+</LinearLayout>

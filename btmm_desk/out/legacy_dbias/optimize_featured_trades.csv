@@ -1,0 +1,933 @@
+model,setting,sym,side,dir,date,entry_time,entry,sl,tp,riskPips,result,pips,netPips,R
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DOW,HIGH,short,2026-09-02,2026-09-02 08:45,52726.72,52741.72,52576.72,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DOW,HIGH,short,2026-09-10,2026-09-10 08:00,52557.87,52572.87,52407.87,15.0,TP,150.0,148.0,9.867
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DOW,HIGH,short,2026-09-18,2026-09-18 09:30,51818.67,51833.67,51668.67,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DOW,HIGH,short,2026-09-22,2026-09-22 07:00,52049.67,52064.67,51899.67,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DOW,HIGH,short,2026-09-28,2026-09-28 09:00,51571.92,51586.92,51421.92,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DOW,HIGH,short,2026-10-20,2026-10-20 09:00,52033.82,52048.82,51883.82,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DOW,HIGH,short,2026-10-29,2026-10-29 07:30,52675.42,52690.42,52525.42,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DOW,HIGH,short,2026-11-10,2026-11-10 09:00,52539.52,52554.52,52389.52,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DOW,HIGH,short,2026-12-14,2026-12-14 10:00,49251.99,49266.99,49101.99,15.0,TP,150.0,148.0,9.867
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DOW,HIGH,short,2026-12-15,2026-12-15 08:45,48815.64,48830.64,48665.64,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-08-25,2026-08-25 08:00,29143.47,29158.47,28993.47,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-08-31,2026-08-31 09:30,29412.62,29427.62,29262.62,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-09-01,2026-09-01 07:30,29411.32,29426.32,29261.32,15.0,TP,150.0,148.0,9.867
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-09-07,2026-09-07 09:15,29587.12,29602.12,29437.12,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-09-09,2026-09-09 08:30,29517.27,29532.27,29367.27,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-09-10,2026-09-10 07:15,29407.32,29422.32,29257.32,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-09-23,2026-09-23 08:30,30715.52,30730.52,30565.52,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-10-01,2026-10-01 08:15,30517.67,30532.67,30367.67,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-10-19,2026-10-19 07:45,29526.87,29541.87,29376.87,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-11-19,2026-11-19 09:15,27547.67,27562.67,27397.67,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-11-30,2026-11-30 08:00,27001.07,27016.07,26851.07,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-12-03,2026-12-03 08:30,27368.97,27383.97,27218.97,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-12-08,2026-12-08 08:00,26641.07,26656.07,26491.07,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-12-14,2026-12-14 10:15,26242.77,26257.77,26092.77,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-12-15,2026-12-15 09:15,26121.77,26136.77,25971.77,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NSDQ,HIGH,short,2026-12-21,2026-12-21 10:45,27987.17,28002.17,27837.17,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,SP,HIGH,short,2026-09-10,2026-09-10 08:30,7647.7,7662.7,7497.7,15.0,TIME,52.5,50.5,3.367
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,SP,HIGH,short,2026-09-18,2026-09-18 09:15,7656.2,7671.2,7506.2,15.0,TIME,-0.8,-2.8,-0.187
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,SP,HIGH,short,2026-10-16,2026-10-16 09:45,7752.15,7767.15,7602.15,15.0,TIME,94.7,92.7,6.18
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,SP,HIGH,short,2026-11-10,2026-11-10 09:00,7551.85,7566.85,7401.85,15.0,TIME,19.6,17.6,1.173
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,SP,HIGH,short,2026-11-19,2026-11-19 09:15,7385.7,7400.7,7235.7,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,SP,HIGH,short,2026-12-07,2026-12-07 10:30,7284.4,7299.4,7134.4,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,SP,HIGH,short,2026-12-14,2026-12-14 10:00,7096.7,7111.7,6946.7,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-08-25,2026-08-25 08:00,65758,65773.0,65608.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-09-01,2026-09-01 07:30,66018,66033.0,65868.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-09-14,2026-09-14 07:45,63328,63343.0,63178.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-09-16,2026-09-16 08:00,63968,63983.0,63818.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-09-18,2026-09-18 09:30,65431,65446.0,65281.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-10-01,2026-10-01 08:00,68120,68135.0,67970.0,15.0,TP,150.0,148.0,9.867
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-10-05,2026-10-05 08:00,69923,69938.0,69773.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-10-29,2026-10-29 07:45,64424,64439.0,64274.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-11-06,2026-11-06 10:45,58169,58184.0,58019.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-11-19,2026-11-19 09:15,59682,59697.0,59532.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-11-30,2026-11-30 09:00,59944,59959.0,59794.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-12-08,2026-12-08 08:00,59712,59727.0,59562.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-12-14,2026-12-14 10:00,58709,58724.0,58559.0,15.0,TP,150.0,148.0,9.867
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,NIKKEI,HIGH,short,2026-12-15,2026-12-15 08:45,58110,58125.0,57960.0,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-09-02,2026-09-02 08:45,25811.94,25826.94,25661.94,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-09-04,2026-09-04 09:15,25977.09,25992.09,25827.09,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-09-14,2026-09-14 08:15,25389.84,25404.84,25239.84,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-09-23,2026-09-23 08:00,25546.04,25561.04,25396.04,15.0,TP,150.0,148.0,9.867
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-10-16,2026-10-16 09:30,25614.14,25629.14,25464.14,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-10-20,2026-10-20 09:00,25053.54,25068.54,24903.54,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-10-29,2026-10-29 07:45,25675.26,25690.26,25525.26,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-11-05,2026-11-05 08:00,26531.04,26546.04,26381.04,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-11-23,2026-11-23 08:00,24877.84,24892.84,24727.84,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-12-03,2026-12-03 09:45,25828.14,25843.14,25678.14,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-12-07,2026-12-07 08:30,25783.09,25798.09,25633.09,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-12-08,2026-12-08 09:15,25904.34,25919.34,25754.34,15.0,TP,150.0,148.0,9.867
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-12-09,2026-12-09 10:15,25899.24,25914.24,25749.24,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-12-15,2026-12-15 10:00,25218.69,25233.69,25068.69,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,DAX,HIGH,short,2026-12-18,2026-12-18 10:15,25267.69,25282.69,25117.69,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-09-01,2026-09-01 08:00,78245.19,78260.19,78095.19,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-09-02,2026-09-02 08:15,77183.58,77198.58,77033.58,15.0,TP,150.0,148.0,9.867
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-09-03,2026-09-03 07:45,77588.39,77603.39,77438.39,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-09-24,2026-09-24 09:30,83085.24,83100.24,82935.24,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-10-01,2026-10-01 07:00,83978.82,83993.82,83828.82,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-10-02,2026-10-02 07:30,85748.15,85763.15,85598.15,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-10-12,2026-10-12 08:45,83436.03,83451.03,83286.03,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-10-14,2026-10-14 09:15,83195.01,83210.01,83045.01,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-10-17,2026-10-17 09:45,81540.71,81555.71,81390.71,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-10-30,2026-10-30 08:30,77882.11,77897.11,77732.11,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-11-07,2026-11-07 10:15,75895.08,75910.08,75745.08,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-11-11,2026-11-11 09:00,73596.31,73611.31,73446.31,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-11-18,2026-11-18 10:15,64283.55,64298.55,64133.55,15.0,TP,150.0,148.0,9.867
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-11-27,2026-11-27 09:00,61611.61,61626.61,61461.61,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-12-02,2026-12-02 10:00,59580.9,59595.9,59430.9,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-12-05,2026-12-05 09:45,44303.52,44318.52,44153.52,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-12-08,2026-12-08 10:30,47300.72,47315.72,47150.72,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,BTCUSD,HIGH,short,2026-12-12,2026-12-12 08:00,47367.01,47382.01,47217.01,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPUSD,HIGH,short,2026-09-04,2026-09-04 09:00,1.35277,1.35427,1.33777,15.0,TIME,24.8,22.8,1.52
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPUSD,HIGH,short,2026-09-09,2026-09-09 09:45,1.35323,1.35473,1.33823,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPUSD,HIGH,short,2026-09-16,2026-09-16 07:45,1.34713,1.34863,1.33213,15.0,TIME,95.8,93.8,6.253
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPUSD,HIGH,short,2026-09-25,2026-09-25 07:00,1.32208,1.32358,1.30708,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPUSD,HIGH,short,2026-09-28,2026-09-28 09:30,1.32607,1.32757,1.31107,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPUSD,HIGH,short,2026-11-03,2026-11-03 10:00,1.34091,1.34241,1.32591,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPUSD,HIGH,short,2026-11-05,2026-11-05 09:45,1.34636,1.34786,1.33136,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPUSD,HIGH,short,2026-11-10,2026-11-10 09:30,1.3428,1.3443,1.3278,15.0,TIME,85.1,83.1,5.54
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPUSD,HIGH,short,2026-11-23,2026-11-23 09:30,1.31209,1.31359,1.29709,15.0,TIME,90.8,88.8,5.92
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPJPY,HIGH,short,2026-08-24,2026-08-24 08:45,216.839,216.989,215.339,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPJPY,HIGH,short,2026-09-01,2026-09-01 08:00,216.466,216.616,214.966,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPJPY,HIGH,short,2026-09-24,2026-09-24 07:30,209.555,209.705,208.055,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPJPY,HIGH,short,2026-10-12,2026-10-12 08:00,209.748,209.898,208.248,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPJPY,HIGH,short,2026-11-24,2026-11-24 10:45,208.148,208.298,206.648,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPCHF,HIGH,short,2026-09-02,2026-09-02 09:30,1.0995,1.101,1.0845,15.0,TIME,34.5,32.5,2.167
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPCHF,HIGH,short,2026-09-04,2026-09-04 09:15,1.0939,1.0954,1.0789,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPCHF,HIGH,short,2026-09-11,2026-09-11 08:00,1.09946,1.10096,1.08446,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPCHF,HIGH,short,2026-09-21,2026-09-21 09:45,1.10098,1.10248,1.08598,15.0,TIME,35.4,33.4,2.227
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPCHF,HIGH,short,2026-09-22,2026-09-22 08:15,1.09644,1.09794,1.08144,15.0,TIME,24.6,22.6,1.507
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPCHF,HIGH,short,2026-09-24,2026-09-24 09:45,1.09426,1.09576,1.07926,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPCHF,HIGH,short,2026-10-01,2026-10-01 07:15,1.10811,1.10961,1.09311,15.0,TIME,119.2,117.2,7.813
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPCHF,HIGH,short,2026-10-16,2026-10-16 07:15,1.09875,1.10025,1.08375,15.0,TIME,11.5,9.5,0.633
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPCHF,HIGH,short,2026-10-20,2026-10-20 09:00,1.10022,1.10172,1.08522,15.0,SL,-15.0,-17.0,-1.133
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPCHF,HIGH,short,2026-11-20,2026-11-20 09:30,1.10344,1.10494,1.08844,15.0,TIME,60.3,58.3,3.887
+N1_notes_london,N1_notes_london / det:poke5 / SL15 / TP150 / exit:ny_close / side:HIGH,GBPCHF,HIGH,short,2026-11-30,2026-11-30 10:30,1.09641,1.09791,1.08141,15.0,SL,-15.0,-17.0,-1.133
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DOW,LOW,long,2026-08-24,2026-08-24 13:30,53329.12,53136.82,53521.42,192.3,TIME,126.5,124.5,0.647
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DOW,LOW,long,2026-08-25,2026-08-25 15:45,53530.42,53363.92,53696.92,166.5,TIME,41.5,39.5,0.237
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DOW,LOW,long,2026-08-27,2026-08-27 14:30,53589.92,53304.57,53875.27,285.35,TIME,-45.5,-47.5,-0.166
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DOW,LOW,long,2026-10-07,2026-10-07 15:30,51032.77,50892.77,51172.77,140.0,TP,140.0,138.0,0.986
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DOW,LOW,long,2026-10-19,2026-10-19 14:00,52042.92,51825.32,52260.52,217.6,TIME,-31.0,-33.0,-0.152
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DOW,LOW,long,2026-10-23,2026-10-23 15:15,52379.72,52023.97,52735.47,355.75,TIME,-119.3,-121.3,-0.341
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DOW,LOW,long,2026-11-12,2026-11-12 16:00,52727.52,52217.42,53237.62,510.1,TIME,-395.0,-397.0,-0.778
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DOW,LOW,long,2026-11-25,2026-11-25 16:45,49446.84,48880.84,50012.84,566.0,TP,566.0,564.0,0.996
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DOW,LOW,long,2026-11-27,2026-11-27 16:30,50751.64,50385.64,51117.64,366.0,TIME,56.03,54.03,0.148
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DOW,LOW,long,2026-11-30,2026-11-30 14:15,51002.84,50789.34,51216.34,213.5,SL,-213.5,-215.5,-1.009
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DOW,LOW,long,2026-12-16,2026-12-16 16:30,47790.84,47484.84,48096.84,306.0,TIME,146.35,144.35,0.472
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NSDQ,LOW,long,2026-08-24,2026-08-24 15:15,29044.67,28861.57,29227.77,183.1,TIME,10.6,8.6,0.047
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NSDQ,LOW,long,2026-08-25,2026-08-25 15:15,29202.27,29072.37,29332.17,129.9,TIME,7.85,5.85,0.045
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NSDQ,LOW,long,2026-09-01,2026-09-01 15:30,29234.87,28977.37,29492.37,257.5,SL,-257.5,-259.5,-1.008
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NSDQ,LOW,long,2026-09-10,2026-09-10 13:30,29111.57,29007.02,29216.12,104.55,TP,104.55,102.55,0.981
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NSDQ,LOW,long,2026-10-07,2026-10-07 15:00,31040.62,30889.12,31192.12,151.5,TIME,117.2,115.2,0.76
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NSDQ,LOW,long,2026-10-23,2026-10-23 14:30,29093.17,28804.67,29381.67,288.5,TIME,-88.7,-90.7,-0.314
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NSDQ,LOW,long,2026-11-10,2026-11-10 14:45,27914.27,27490.97,28337.57,423.3,SL,-423.3,-425.3,-1.005
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NSDQ,LOW,long,2026-11-12,2026-11-12 14:30,28232.27,27921.37,28543.17,310.9,TP,310.9,308.9,0.994
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NSDQ,LOW,long,2026-11-20,2026-11-20 14:45,26349.97,25906.87,26793.07,443.1,SL,-443.1,-445.1,-1.005
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NSDQ,LOW,long,2026-11-30,2026-11-30 14:15,26956.87,26817.67,27096.07,139.2,TP,139.2,137.2,0.986
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,SP,LOW,long,2026-08-24,2026-08-24 15:30,7660.6,7630.5,7690.7,30.1,TIME,-2.1,-4.1,-0.136
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,SP,LOW,long,2026-08-27,2026-08-27 14:15,7715.4,7678.9,7751.9,36.5,TIME,3.7,1.7,0.047
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,SP,LOW,long,2026-09-25,2026-09-25 15:45,7729.1,7681.6,7776.6,47.5,TIME,15.4,13.4,0.282
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,SP,LOW,long,2026-10-07,2026-10-07 15:30,7786.7,7753.0,7820.4,33.7,TIME,10.2,8.2,0.243
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,SP,LOW,long,2026-10-09,2026-10-09 14:45,7797.65,7765.55,7829.75,32.1,TIME,18.8,16.8,0.523
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,SP,LOW,long,2026-11-12,2026-11-12 14:30,7595.15,7540.75,7649.55,54.4,TP,54.4,52.4,0.963
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,SP,LOW,long,2026-11-30,2026-11-30 14:30,7339.8,7299.1,7380.5,40.7,TIME,7.3,5.3,0.13
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NIKKEI,LOW,long,2026-08-24,2026-08-24 15:15,65256,64841.0,65671.0,415.0,TIME,105.0,103.0,0.248
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NIKKEI,LOW,long,2026-09-03,2026-09-03 14:45,64224,63683.0,64765.0,541.0,TIME,417.0,415.0,0.767
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NIKKEI,LOW,long,2026-09-28,2026-09-28 15:45,65576,65311.0,65841.0,265.0,TP,265.0,263.0,0.992
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NIKKEI,LOW,long,2026-10-07,2026-10-07 15:30,69551,69006.0,70096.0,545.0,TIME,60.0,58.0,0.106
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NIKKEI,LOW,long,2026-10-23,2026-10-23 14:30,62651,61941.0,63361.0,710.0,TIME,-132.0,-134.0,-0.189
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NIKKEI,LOW,long,2026-11-10,2026-11-10 14:15,59964,59552.0,60376.0,412.0,TP,412.0,410.0,0.995
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,NIKKEI,LOW,long,2026-11-30,2026-11-30 14:30,59877,59669.0,60085.0,208.0,TP,208.0,206.0,0.99
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DAX,LOW,long,2026-09-25,2026-09-25 15:00,25390.69,25334.24,25447.14,56.45,TP,56.45,54.45,0.965
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DAX,LOW,long,2026-10-07,2026-10-07 15:30,25114.44,25020.94,25207.94,93.5,TIME,-0.18,-2.18,-0.023
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DAX,LOW,long,2026-10-23,2026-10-23 15:15,25142.54,24994.54,25290.54,148.0,TIME,11.64,9.64,0.065
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DAX,LOW,long,2026-10-30,2026-10-30 13:30,25900.84,25771.34,26030.34,129.5,SL,-129.5,-131.5,-1.015
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DAX,LOW,long,2026-11-24,2026-11-24 14:15,25122.64,25028.64,25216.64,94.0,TP,94.0,92.0,0.979
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DAX,LOW,long,2026-12-03,2026-12-03 14:00,25809.14,25701.14,25917.14,108.0,TIME,50.14,48.14,0.446
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,DAX,LOW,long,2026-12-17,2026-12-17 14:45,25112.94,24988.94,25236.94,124.0,TP,124.0,122.0,0.984
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-08-31,2026-08-31 14:30,78448.98,77625.14,79272.82,823.84,TIME,352.44,350.44,0.425
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-09-10,2026-09-10 13:45,77104.36,76591.31,77617.41,513.05,TIME,95.76,93.76,0.183
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-10-07,2026-10-07 15:45,83378.21,82677.92,84078.5,700.29,TIME,-22.9,-24.9,-0.036
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-10-19,2026-10-19 14:45,82240.4,81680.79,82800.01,559.61,SL,-559.61,-561.61,-1.004
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-10-22,2026-10-22 14:30,81834.77,81292.04,82377.5,542.73,SL,-542.73,-544.73,-1.004
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-10-30,2026-10-30 14:45,77175.42,76557.29,77793.55,618.13,TP,618.13,616.13,0.997
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-11-06,2026-11-06 15:45,75799.62,74800.21,76799.03,999.41,TIME,57.1,55.1,0.055
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-11-11,2026-11-11 15:30,73866.91,73314.24,74419.58,552.67,TP,552.67,550.67,0.996
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-11-12,2026-11-12 15:45,71647.52,71174.3,72120.74,473.22,TP,473.22,471.22,0.996
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-11-27,2026-11-27 16:30,60238.77,58710.55,61766.99,1528.22,TIME,-503.73,-505.73,-0.331
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-12-07,2026-12-07 15:30,47554.45,46007.38,49101.52,1547.07,TIME,85.87,83.87,0.054
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,BTCUSD,LOW,long,2026-12-18,2026-12-18 14:15,44155.97,43764.61,44547.33,391.36,TP,391.36,389.36,0.995
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPUSD,LOW,long,2026-08-31,2026-08-31 13:15,1.35476,1.35251,1.35701,22.5,TIME,-0.4,-2.4,-0.107
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPUSD,LOW,long,2026-09-10,2026-09-10 14:45,1.353,1.34807,1.35793,49.3,TIME,-19.7,-21.7,-0.44
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPUSD,LOW,long,2026-09-18,2026-09-18 14:30,1.33552,1.33251,1.33853,30.1,TP,30.1,28.1,0.934
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPUSD,LOW,long,2026-10-05,2026-10-05 14:30,1.321,1.31797,1.32403,30.3,TIME,9.9,7.9,0.261
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPUSD,LOW,long,2026-11-25,2026-11-25 16:30,1.30867,1.30357,1.31377,51.0,TIME,26.2,24.2,0.475
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPUSD,LOW,long,2026-12-07,2026-12-07 15:15,1.29997,1.29681,1.30313,31.6,TIME,-9.7,-11.7,-0.37
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPUSD,LOW,long,2026-12-16,2026-12-16 14:15,1.27756,1.27254,1.28258,50.2,TIME,-19.9,-21.9,-0.436
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPJPY,LOW,long,2026-09-03,2026-09-03 15:00,210.626,209.769,211.483,85.7,TIME,7.1,5.1,0.06
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPJPY,LOW,long,2026-09-11,2026-09-11 14:15,207.711,207.197,208.225,51.4,TIME,-11.9,-13.9,-0.27
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPJPY,LOW,long,2026-10-02,2026-10-02 13:15,208.23,207.602,208.858,62.8,TP,62.8,60.8,0.968
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPJPY,LOW,long,2026-10-30,2026-10-30 14:30,210.662,210.181,211.143,48.1,TP,48.1,46.1,0.958
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPJPY,LOW,long,2026-11-19,2026-11-19 16:30,209.714,209.288,210.14,42.6,SL,-42.6,-44.6,-1.047
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPJPY,LOW,long,2026-11-30,2026-11-30 15:45,208.128,207.576,208.68,55.2,TIME,-0.6,-2.6,-0.047
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPJPY,LOW,long,2026-12-01,2026-12-01 16:45,208.9,207.992,209.808,90.8,TIME,39.1,37.1,0.409
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPJPY,LOW,long,2026-12-14,2026-12-14 16:00,208.327,208.001,208.653,32.6,SL,-32.6,-34.6,-1.061
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPJPY,LOW,long,2026-12-17,2026-12-17 15:45,205.967,205.315,206.619,65.2,TP,65.2,63.2,0.969
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPCHF,LOW,long,2026-08-27,2026-08-27 15:30,1.09236,1.09035,1.09437,20.1,TIME,5.1,3.1,0.154
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPCHF,LOW,long,2026-09-09,2026-09-09 14:15,1.09529,1.09259,1.09799,27.0,TP,27.0,25.0,0.926
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPCHF,LOW,long,2026-09-18,2026-09-18 15:30,1.10184,1.09936,1.10432,24.8,TIME,-16.2,-18.2,-0.734
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPCHF,LOW,long,2026-11-16,2026-11-16 16:00,1.10697,1.10413,1.10981,28.4,TIME,0.5,-1.5,-0.053
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPCHF,LOW,long,2026-11-30,2026-11-30 14:00,1.09666,1.09379,1.09953,28.7,TIME,-2.1,-4.1,-0.143
+N2_notes_ny,N2_notes_ny / det:retest / SL=ext+10 / TP1R / exit:ny_close / side:LOW,GBPCHF,LOW,long,2026-12-07,2026-12-07 15:15,1.10702,1.1042,1.10984,28.2,TIME,7.6,5.6,0.199
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-26,2026-08-26 07:15,53581.12,53647.12,53515.12,66.0,SL,-66.0,-68.0,-1.03
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-02,2026-09-02 06:15,52749.67,52813.22,52686.12,63.55,SL,-63.55,-65.55,-1.031
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-10,2026-09-10 04:30,52561.42,52581.92,52540.92,20.5,SL,-20.5,-22.5,-1.098
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-21,2026-09-21 05:00,51858.32,51886.52,51830.12,28.2,SL,-28.2,-30.2,-1.071
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-30,2026-09-30 05:15,51549.72,51593.22,51506.22,43.5,TP,43.5,41.5,0.954
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-13,2026-10-13 04:45,51980.82,52011.82,51949.82,31.0,SL,-31.0,-33.0,-1.065
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-16,2026-10-16 07:15,52282.22,52315.72,52248.72,33.5,SL,-33.5,-35.5,-1.06
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-26,2026-10-26 05:30,52363.42,52411.42,52315.42,48.0,TP,48.0,46.0,0.958
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-27,2026-10-27 05:15,52488.42,52541.42,52435.42,53.0,TP,53.0,51.0,0.962
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-11,2026-11-11 05:30,52345.52,52408.02,52283.02,62.5,TP,62.5,60.5,0.968
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-27,2026-11-27 05:30,50702.59,50757.09,50648.09,54.5,TP,54.5,52.5,0.963
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-30,2026-11-30 08:15,50997.84,51053.84,50941.84,56.0,TP,56.0,54.0,0.964
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-15,2026-12-15 06:00,48818.59,48911.09,48726.09,92.5,SL,-92.5,-94.5,-1.022
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-08-26,2026-08-26 04:30,29181.92,29222.62,29141.22,40.7,TP,40.7,38.7,0.951
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-03,2026-09-03 04:30,29170.82,29216.62,29125.02,45.8,TP,45.8,43.8,0.956
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-09,2026-09-09 08:30,29517.27,29619.62,29414.92,102.35,TP,102.35,100.35,0.98
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-10,2026-09-10 08:30,29390.42,29490.82,29290.02,100.4,TP,100.4,98.4,0.98
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-02,2026-10-02 05:45,30603.62,30674.92,30532.32,71.3,SL,-71.3,-73.3,-1.028
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-16,2026-10-16 05:15,29969.77,30030.47,29909.07,60.7,TP,60.7,58.7,0.967
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-19,2026-10-19 05:15,29572.17,29610.17,29534.17,38.0,SL,-38.0,-40.0,-1.053
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-02,2026-11-02 06:15,28636.87,28702.77,28570.97,65.9,TP,65.9,63.9,0.97
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-16,2026-12-16 05:45,26004.07,26092.97,25915.17,88.9,SL,-88.9,-90.9,-1.022
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-21,2026-12-21 07:45,27992.47,28039.87,27945.07,47.4,SL,-47.4,-49.4,-1.042
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-03,2026-09-03 04:30,7671.5,7684.7,7658.3,13.2,TP,13.2,11.2,0.848
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-10,2026-09-10 04:30,7650.3,7661.8,7638.8,11.5,TP,11.5,9.5,0.826
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-17,2026-09-17 04:15,7598,7611.0,7585.0,13.0,SL,-13.0,-15.0,-1.154
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-21,2026-09-21 05:00,7676.3,7688.8,7663.8,12.5,SL,-12.5,-14.5,-1.16
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-09,2026-10-09 04:30,7787.75,7800.05,7775.45,12.3,SL,-12.3,-14.3,-1.163
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-12,2026-10-12 05:30,7832.85,7847.85,7817.85,15.0,TP,15.0,13.0,0.867
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-19,2026-10-19 04:30,7718.85,7734.71,7702.99,15.86,TP,15.86,13.86,0.874
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-23,2026-10-23 08:45,7660.95,7682.15,7639.75,21.2,TP,21.2,19.2,0.906
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-02,2026-11-02 06:15,7616.25,7634.85,7597.65,18.6,SL,-18.6,-20.6,-1.108
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-11,2026-11-11 05:45,7566.55,7582.55,7550.55,16.0,SL,-16.0,-18.0,-1.125
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-26,2026-11-26 05:30,7230.2,7251.4,7209.0,21.2,TP,21.2,19.2,0.906
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-30,2026-11-30 05:15,7349.1,7367.5,7330.7,18.4,TP,18.4,16.4,0.891
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-16,2026-12-16 05:15,6941.4,6956.2,6926.6,14.8,TP,14.8,12.8,0.865
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-21,2026-12-21 07:45,7326.1,7340.9,7311.3,14.8,SL,-14.8,-16.8,-1.135
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-01,2026-09-01 06:15,66174,66546.0,65802.0,372.0,TP,372.0,370.0,0.995
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-14,2026-09-14 07:30,63351,63713.0,62989.0,362.0,TP,362.0,360.0,0.994
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-05,2026-10-05 08:30,69693,70142.0,69244.0,449.0,SL,-449.0,-451.0,-1.004
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-16,2026-10-16 05:15,65559,65736.0,65382.0,177.0,TP,177.0,175.0,0.989
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-23,2026-10-23 04:15,62242,62496.0,61988.0,254.0,SL,-254.0,-256.0,-1.008
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-10,2026-11-10 06:30,60310,60751.0,59869.0,441.0,TP,441.0,439.0,0.995
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-12-03,2026-12-03 05:15,61601,61771.0,61431.0,170.0,TP,170.0,168.0,0.988
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-12-16,2026-12-16 05:30,58114,58389.0,57839.0,275.0,SL,-275.0,-277.0,-1.007
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-08-27,2026-08-27 06:00,26334.86,26386.36,26283.36,51.5,SL,-51.5,-53.5,-1.039
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-14,2026-09-14 07:30,25448.34,25561.34,25335.34,113.0,TP,113.0,111.0,0.982
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-16,2026-09-16 06:15,25478.96,25510.04,25447.88,31.08,SL,-31.08,-33.08,-1.064
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-17,2026-09-17 04:15,25688.74,25719.74,25657.74,31.0,TP,31.0,29.0,0.935
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-13,2026-10-13 04:30,25238.64,25275.14,25202.14,36.5,SL,-36.5,-38.5,-1.055
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-14,2026-10-14 05:00,25332.16,25358.94,25305.38,26.78,TP,26.78,24.78,0.925
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-16,2026-10-16 04:15,25560.64,25590.14,25531.14,29.5,TP,29.5,27.5,0.932
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-20,2026-10-20 07:15,25119.64,25269.46,24969.82,149.82,SL,-149.82,-151.82,-1.013
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-26,2026-10-26 05:30,25206.34,25253.84,25158.84,47.5,SL,-47.5,-49.5,-1.042
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-27,2026-10-27 04:30,25413.44,25447.94,25378.94,34.5,TP,34.5,32.5,0.942
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-29,2026-10-29 07:45,25675.26,25807.26,25543.26,132.0,SL,-132.0,-134.0,-1.015
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-02,2026-11-02 06:00,25833.14,25912.14,25754.14,79.0,TP,79.0,77.0,0.975
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-05,2026-11-05 07:45,26549.76,26651.36,26448.16,101.6,TP,101.6,99.6,0.98
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-11,2026-11-11 05:45,26587.34,26626.34,26548.34,39.0,TP,39.0,37.0,0.949
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-03,2026-12-03 06:00,25814.14,25852.64,25775.64,38.5,SL,-38.5,-40.5,-1.052
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-08,2026-12-08 05:30,25937.34,25964.34,25910.34,27.0,SL,-27.0,-29.0,-1.074
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-16,2026-12-16 05:15,25013.44,25044.99,24981.89,31.55,TP,31.55,29.55,0.937
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-03,2026-09-03 07:45,77588.39,78121.6,77055.18,533.21,SL,-533.21,-535.21,-1.004
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-10,2026-09-10 06:00,78245.91,78510.21,77981.61,264.3,TP,264.3,262.3,0.992
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-14,2026-09-14 06:15,77489.21,77841.61,77136.81,352.4,SL,-352.4,-354.4,-1.006
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-23,2026-09-23 05:45,86413.75,87223.49,85604.01,809.74,TP,809.74,807.74,0.998
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-03,2026-10-03 04:15,84451.52,84667.11,84235.93,215.59,SL,-215.59,-217.59,-1.009
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-09,2026-10-09 04:45,82176.87,82472.16,81881.58,295.29,SL,-295.29,-297.29,-1.007
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-14,2026-10-14 08:30,83404.05,84090.41,82717.69,686.36,TP,686.36,684.36,0.997
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-20,2026-10-20 04:15,82016.9,82215.41,81818.39,198.51,TP,198.51,196.51,0.99
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-11,2026-11-11 08:45,73668.25,74133.51,73202.99,465.26,SL,-465.26,-467.26,-1.004
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-19,2026-11-19 07:15,63517.55,63828.21,63206.89,310.66,SL,-310.66,-312.66,-1.006
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-01,2026-12-01 05:45,60394.45,60716.56,60072.34,322.11,SL,-322.11,-324.11,-1.006
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-02,2026-12-02 08:45,60031.28,60698.12,59364.44,666.84,TP,666.84,664.84,0.997
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-12,2026-12-12 07:45,47436.91,47725.41,47148.41,288.5,SL,-288.5,-290.5,-1.007
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-08-31,2026-08-31 07:00,1.35391,1.35586,1.35196,19.5,SL,-19.5,-21.5,-1.103
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-03,2026-09-03 05:00,1.34915,1.35082,1.34748,16.7,SL,-16.7,-18.7,-1.12
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-08,2026-09-08 06:15,1.3537,1.35626,1.35114,25.6,TIME,-6.0,-8.0,-0.313
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-18,2026-09-18 04:30,1.33712,1.33856,1.33568,14.4,TP,14.4,12.4,0.861
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-28,2026-09-28 05:30,1.32405,1.32572,1.32238,16.7,SL,-16.7,-18.7,-1.12
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-09,2026-10-09 06:00,1.32361,1.32598,1.32124,23.7,TP,23.7,21.7,0.916
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-14,2026-10-14 05:45,1.32695,1.3285,1.3254,15.5,TP,15.5,13.5,0.871
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-16,2026-10-16 05:00,1.32978,1.33166,1.3279,18.8,SL,-18.8,-20.8,-1.106
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-21,2026-10-21 04:30,1.33738,1.33884,1.33592,14.6,SL,-14.6,-16.6,-1.137
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-05,2026-11-05 07:15,1.34768,1.35107,1.34429,33.9,TP,33.9,31.9,0.941
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-17,2026-11-17 06:45,1.31893,1.32125,1.31661,23.2,SL,-23.2,-25.2,-1.086
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-20,2026-11-20 05:15,1.31053,1.31188,1.30918,13.5,SL,-13.5,-15.5,-1.148
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-30,2026-11-30 05:15,1.30847,1.31011,1.30683,16.4,TP,16.4,14.4,0.878
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-12-02,2026-12-02 07:30,1.30188,1.3034,1.30036,15.2,SL,-15.2,-17.2,-1.132
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-12-14,2026-12-14 05:45,1.29139,1.29328,1.2895,18.9,TP,18.9,16.9,0.894
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-04,2026-09-04 04:30,211.456,211.756,211.156,30.0,SL,-30.0,-32.0,-1.067
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-15,2026-09-15 06:15,208.523,208.965,208.081,44.2,SL,-44.2,-46.2,-1.045
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-01,2026-10-01 06:30,209.589,209.956,209.222,36.7,SL,-36.7,-38.7,-1.054
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-02,2026-10-02 04:30,208.455,208.727,208.183,27.2,TP,27.2,25.2,0.926
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-19,2026-10-19 06:00,210.68,210.937,210.423,25.7,SL,-25.7,-27.7,-1.078
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-03,2026-11-03 06:00,211.696,211.909,211.483,21.3,SL,-21.3,-23.3,-1.094
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-30,2026-11-30 05:15,208.738,208.877,208.599,13.9,SL,-13.9,-15.9,-1.144
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-09,2026-12-09 05:15,209.505,209.692,209.318,18.7,SL,-18.7,-20.7,-1.107
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-08-26,2026-08-26 05:15,1.09512,1.09647,1.09377,13.5,TP,13.5,11.5,0.852
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-07,2026-09-07 04:45,1.09507,1.09631,1.09383,12.4,SL,-12.4,-14.4,-1.161
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-16,2026-09-16 06:00,1.10299,1.10525,1.10073,22.6,TP,22.6,20.6,0.912
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-22,2026-09-22 04:45,1.09772,1.099,1.09644,12.8,TP,12.8,10.8,0.844
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-14,2026-10-14 06:00,1.10404,1.10543,1.10265,13.9,SL,-13.9,-15.9,-1.144
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-29,2026-10-29 06:15,1.10348,1.10509,1.10187,16.1,TP,16.1,14.1,0.876
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-10,2026-11-10 06:00,1.10167,1.1032,1.10014,15.3,TP,15.3,13.3,0.869
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-20,2026-11-20 06:30,1.10373,1.10543,1.10203,17.0,SL,-17.0,-19.0,-1.118
+J1_ict_judas_london,J1_ict_judas_london / SL=ext+10 / TP1R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-23,2026-11-23 07:30,1.09983,1.10264,1.09702,28.1,TP,28.1,26.1,0.929
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-25,2026-08-25 07:15,53463.92,53490.92,53363.92,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-26,2026-08-26 10:00,53593.62,53620.62,53493.62,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-28,2026-08-28 08:45,53658.22,53685.22,53558.22,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-31,2026-08-31 09:30,53491.32,53518.32,53391.32,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-02,2026-09-02 07:15,52805.72,52832.72,52705.72,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-03,2026-09-03 09:45,53098.07,53125.07,52998.07,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-11,2026-09-11 07:30,52261.97,52288.97,52161.97,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-17,2026-09-17 08:00,51811.07,51838.07,51711.07,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-18,2026-09-18 08:00,51876.67,51903.67,51776.67,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-28,2026-09-28 08:30,51642.92,51669.92,51542.92,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-29,2026-09-29 07:45,51428.92,51455.92,51328.92,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-30,2026-09-30 09:00,51499.22,51526.22,51399.22,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-09,2026-10-09 10:15,51266.32,51293.32,51166.32,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-20,2026-10-20 07:15,52114.82,52141.82,52014.82,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-26,2026-10-26 07:45,52336.12,52363.12,52236.12,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-05,2026-11-05 08:45,53592.22,53619.22,53492.22,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-10,2026-11-10 07:45,52602.02,52629.02,52502.02,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-19,2026-11-19 09:00,50495.84,50522.84,50395.84,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-20,2026-11-20 08:45,49075.04,49102.04,48975.04,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-25,2026-11-25 08:45,49844.84,49871.84,49744.84,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-30,2026-11-30 08:30,50920.34,50947.34,50820.34,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-01,2026-12-01 08:15,50922.74,50949.74,50822.74,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-08,2026-12-08 09:45,50501.19,50528.19,50401.19,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-08-25,2026-08-25 07:15,29172.77,29199.77,29072.77,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-08-27,2026-08-27 09:00,29518.17,29545.17,29418.17,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-08-31,2026-08-31 08:30,29428.47,29455.47,29328.47,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-03,2026-09-03 09:15,29139.82,29166.82,29039.82,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-07,2026-09-07 07:15,29607.42,29634.42,29507.42,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-11,2026-09-11 07:15,29211.32,29238.32,29111.32,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-16,2026-09-16 08:00,29040.07,29067.07,28940.07,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-23,2026-10-23 09:15,28978.57,29005.57,28878.57,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-28,2026-10-28 08:30,29772.67,29799.67,29672.67,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-19,2026-11-19 09:15,27547.67,27574.67,27447.67,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-30,2026-11-30 07:30,27053.57,27080.57,26953.57,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-08,2026-12-08 09:45,26612.27,26639.27,26512.27,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-14,2026-12-14 08:15,26441.27,26468.27,26341.27,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-08-25,2026-08-25 07:15,7669.2,7696.2,7569.2,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-08-31,2026-08-31 09:45,7696.3,7723.3,7596.3,27.0,TIME,3.7,1.7,0.063
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-07,2026-09-07 07:15,7714.8,7741.8,7614.8,27.0,TIME,7.8,5.8,0.215
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-11,2026-09-11 07:15,7621.9,7648.9,7521.9,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-29,2026-09-29 07:45,7681.6,7708.6,7581.6,27.0,TIME,-9.8,-11.8,-0.437
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-30,2026-09-30 08:30,7686.8,7713.8,7586.8,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-23,2026-10-23 08:30,7664.15,7691.15,7564.15,27.0,TIME,30.4,28.4,1.052
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-06,2026-11-06 09:45,7379.25,7406.25,7279.25,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-19,2026-11-19 09:15,7385.7,7412.7,7285.7,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-30,2026-11-30 08:00,7349.4,7376.4,7249.4,27.0,TIME,-11.4,-13.4,-0.496
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-15,2026-12-15 08:00,7035.6,7062.6,6935.6,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-16,2026-12-16 10:00,6937.2,6964.2,6837.2,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-21,2026-12-21 07:45,7326.1,7353.1,7226.1,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-08-25,2026-08-25 07:15,65839,65866.0,65739.0,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-08-31,2026-08-31 09:30,66306,66333.0,66206.0,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-11,2026-09-11 07:15,64199,64226.0,64099.0,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-16,2026-09-16 08:00,63968,63995.0,63868.0,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-05,2026-10-05 08:00,69923,69950.0,69823.0,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-09,2026-10-09 08:00,69152,69179.0,69052.0,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-13,2026-10-13 08:45,67769,67796.0,67669.0,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-27,2026-11-27 09:45,58682,58709.0,58582.0,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-30,2026-11-30 09:00,59944,59971.0,59844.0,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-12-14,2026-12-14 08:15,58833,58860.0,58733.0,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-02,2026-09-02 07:45,25855.89,25882.89,25755.89,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-04,2026-09-04 08:00,26041.09,26068.09,25941.09,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-07,2026-09-07 07:15,25986.19,26013.19,25886.19,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-09,2026-09-09 08:30,25780.34,25807.34,25680.34,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-11,2026-09-11 07:45,25425.39,25452.39,25325.39,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-14,2026-09-14 07:30,25448.34,25475.34,25348.34,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-16,2026-09-16 07:30,25451.54,25478.54,25351.54,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-17,2026-09-17 08:00,25614.14,25641.14,25514.14,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-21,2026-09-21 07:30,25449.79,25476.79,25349.79,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-24,2026-09-24 07:45,25310.24,25337.24,25210.24,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-28,2026-09-28 08:30,25473.54,25500.54,25373.54,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-30,2026-09-30 08:30,25412.54,25439.54,25312.54,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-15,2026-10-15 08:15,25206.04,25233.04,25106.04,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-21,2026-10-21 10:00,25423.69,25450.69,25323.69,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-05,2026-11-05 09:15,26571.04,26598.04,26471.04,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-11,2026-11-11 09:15,26531.34,26558.34,26431.34,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-23,2026-11-23 08:00,24877.84,24904.84,24777.84,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-08,2026-12-08 07:30,25933.79,25960.79,25833.79,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-16,2026-12-16 07:45,24995.49,25022.49,24895.49,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-17,2026-12-17 07:30,25071.89,25098.89,24971.89,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-08-24,2026-08-24 07:30,77301.62,77328.62,77201.62,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-08-31,2026-08-31 08:15,78031.52,78058.52,77931.52,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-03,2026-09-03 07:45,77588.39,77615.39,77488.39,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-11,2026-09-11 09:15,77071.61,77098.61,76971.61,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-24,2026-09-24 08:15,83698.22,83725.22,83598.22,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-26,2026-09-26 09:00,83939.41,83966.41,83839.41,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-09,2026-10-09 08:15,82495.21,82522.21,82395.21,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-10,2026-10-10 10:00,82758.71,82785.71,82658.71,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-11,2026-10-11 07:15,82999.72,83026.72,82899.72,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-14,2026-10-14 08:30,83404.05,83431.05,83304.05,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-17,2026-10-17 09:45,81540.71,81567.71,81440.71,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-19,2026-10-19 07:45,82661.41,82688.41,82561.41,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-08,2026-11-08 08:15,75826.86,75853.86,75726.86,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-19,2026-11-19 07:15,63517.55,63544.55,63417.55,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-27,2026-11-27 08:30,61707.82,61734.82,61607.82,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-29,2026-11-29 07:45,59315.01,59342.01,59215.01,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-02,2026-12-02 08:45,60031.28,60058.28,59931.28,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-07,2026-12-07 09:30,48079.27,48106.27,47979.27,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-12,2026-12-12 07:30,47525.53,47552.53,47425.53,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-19,2026-12-19 08:45,46976.86,47003.86,46876.86,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-08-31,2026-08-31 08:30,1.35423,1.35693,1.34423,27.0,TIME,-6.2,-8.2,-0.304
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-03,2026-09-03 10:30,1.34866,1.35136,1.33866,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-04,2026-09-04 07:45,1.35338,1.35608,1.34338,27.0,TIME,30.9,28.9,1.07
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-09,2026-09-09 08:00,1.3549,1.3576,1.3449,27.0,TIME,-0.4,-2.4,-0.089
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-24,2026-09-24 08:15,1.32382,1.32652,1.31382,27.0,TIME,29.2,27.2,1.007
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-02,2026-10-02 08:15,1.32106,1.32376,1.31106,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-05,2026-11-05 07:15,1.34768,1.35038,1.33768,27.0,TIME,21.4,19.4,0.719
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-10,2026-11-10 09:00,1.34332,1.34602,1.33332,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-13,2026-11-13 07:15,1.3233,1.326,1.3133,27.0,TIME,30.4,28.4,1.052
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-16,2026-11-16 09:15,1.31981,1.32251,1.30981,27.0,TIME,14.6,12.6,0.467
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-17,2026-11-17 10:00,1.31876,1.32146,1.30876,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-20,2026-11-20 08:30,1.31039,1.31309,1.30039,27.0,TIME,26.9,24.9,0.922
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-23,2026-11-23 07:45,1.31228,1.31498,1.30228,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-12-18,2026-12-18 07:15,1.27997,1.28267,1.26997,27.0,TIME,43.8,41.8,1.548
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-04,2026-09-04 07:45,211.537,211.807,210.537,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-08,2026-09-08 07:45,208.112,208.382,207.112,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-10,2026-09-10 09:30,208.137,208.407,207.137,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-14,2026-09-14 07:30,208.194,208.464,207.194,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-15,2026-09-15 10:00,208.609,208.879,207.609,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-22,2026-09-22 07:30,210.745,211.015,209.745,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-01,2026-10-01 07:30,209.398,209.668,208.398,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-02,2026-10-02 07:30,208.302,208.572,207.302,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-05,2026-10-05 09:30,208.775,209.045,207.775,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-15,2026-10-15 07:45,209.078,209.348,208.078,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-20,2026-10-20 09:00,210.88,211.15,209.88,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-30,2026-10-30 08:00,211.106,211.376,210.106,27.0,TIME,24.8,22.8,0.844
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-02,2026-11-02 08:00,211.521,211.791,210.521,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-10,2026-11-10 09:00,212.419,212.689,211.419,27.0,TIME,57.8,55.8,2.067
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-23,2026-11-23 07:15,208.608,208.878,207.608,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-24,2026-11-24 08:15,207.622,207.892,206.622,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-27,2026-11-27 07:15,209.066,209.336,208.066,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-30,2026-11-30 10:00,208.726,208.996,207.726,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-07,2026-12-07 09:15,208.78,209.05,207.78,27.0,TIME,39.0,37.0,1.37
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-14,2026-12-14 07:15,208.517,208.787,207.517,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-17,2026-12-17 11:45,206.839,207.109,205.839,27.0,TP,100.0,98.0,3.63
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-08-26,2026-08-26 07:45,1.09478,1.09748,1.08478,27.0,TIME,2.7,0.7,0.026
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-08-27,2026-08-27 08:30,1.09422,1.09692,1.08422,27.0,TIME,14.1,12.1,0.448
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-07,2026-09-07 07:15,1.09596,1.09866,1.08596,27.0,TIME,1.9,-0.1,-0.004
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-09,2026-09-09 07:45,1.09582,1.09852,1.08582,27.0,TIME,-16.0,-18.0,-0.667
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-11,2026-09-11 08:00,1.09946,1.10216,1.08946,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-21,2026-09-21 07:30,1.10099,1.10369,1.09099,27.0,TIME,34.6,32.6,1.207
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-25,2026-09-25 08:00,1.09678,1.09948,1.08678,27.0,TIME,6.0,4.0,0.148
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-29,2026-09-29 07:15,1.10256,1.10526,1.09256,27.0,TIME,-10.8,-12.8,-0.474
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-05,2026-10-05 07:45,1.09637,1.09907,1.08637,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-15,2026-10-15 10:00,1.09989,1.10259,1.08989,27.0,TIME,14.0,12.0,0.444
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-23,2026-10-23 08:45,1.10101,1.10371,1.09101,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-30,2026-10-30 11:30,1.10199,1.10469,1.09199,27.0,SL,-27.0,-29.0,-1.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-10,2026-11-10 11:00,1.10149,1.10419,1.09149,27.0,TIME,2.7,0.7,0.026
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-16,2026-11-16 09:15,1.10849,1.11119,1.09849,27.0,TIME,10.7,8.7,0.322
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-20,2026-11-20 09:30,1.10344,1.10614,1.09344,27.0,TIME,60.3,58.3,2.159
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-30,2026-11-30 07:30,1.09663,1.09933,1.08663,27.0,TIME,-6.9,-8.9,-0.33
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-12-03,2026-12-03 08:15,1.10419,1.10689,1.09419,27.0,TIME,-15.8,-17.8,-0.659
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-12-09,2026-12-09 08:15,1.11403,1.11673,1.10403,27.0,TIME,4.0,2.0,0.074
+J2_london_judas_mss,J2_london_judas_mss / SL27 / TP100 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-12-18,2026-12-18 07:30,1.10784,1.11054,1.09784,27.0,SL,-27.0,-29.0,-1.074
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-25,2026-08-25 07:00,53501.42,53541.42,53381.42,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-26,2026-08-26 08:00,53623.62,53663.62,53503.62,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-28,2026-08-28 07:00,53692.22,53732.22,53572.22,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-31,2026-08-31 09:15,53501.82,53541.82,53381.82,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-02,2026-09-02 07:15,52805.72,52845.72,52685.72,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-03,2026-09-03 09:30,53139.12,53179.12,53019.12,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-11,2026-09-11 07:00,52285.47,52325.47,52165.47,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-17,2026-09-17 07:45,51864.07,51904.07,51744.07,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-18,2026-09-18 07:30,51921.17,51961.17,51801.17,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-22,2026-09-22 08:45,52114.72,52154.72,51994.72,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-25,2026-09-25 07:30,51421.07,51461.07,51301.07,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-28,2026-09-28 08:15,51697.92,51737.92,51577.92,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-29,2026-09-29 07:30,51474.92,51514.92,51354.92,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-30,2026-09-30 07:15,51588.72,51628.72,51468.72,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-02,2026-10-02 07:45,51115.92,51155.92,50995.92,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-09,2026-10-09 08:15,51308.82,51348.82,51188.82,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-13,2026-10-13 07:15,52104.42,52144.42,51984.42,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-16,2026-10-16 07:00,52295.22,52335.22,52175.22,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-20,2026-10-20 07:00,52131.82,52171.82,52011.82,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-26,2026-10-26 07:30,52379.62,52419.62,52259.62,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-29,2026-10-29 09:00,52793.92,52833.92,52673.92,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-30,2026-10-30 09:15,52382.12,52422.12,52262.12,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-02,2026-11-02 09:15,52024.02,52064.02,51904.02,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-05,2026-11-05 08:30,53605.22,53645.22,53485.22,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-10,2026-11-10 07:30,52664.02,52704.02,52544.02,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-19,2026-11-19 07:00,50517.37,50557.37,50397.37,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-20,2026-11-20 08:30,49129.54,49169.54,49009.54,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-23,2026-11-23 08:30,48997.14,49037.14,48877.14,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-25,2026-11-25 08:30,49928.84,49968.84,49808.84,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-27,2026-11-27 07:45,50714.69,50754.69,50594.69,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-30,2026-11-30 08:00,50983.84,51023.84,50863.84,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-01,2026-12-01 08:15,50922.74,50962.74,50802.74,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-02,2026-12-02 08:00,50962.39,51002.39,50842.39,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-08,2026-12-08 08:45,50550.64,50590.64,50430.64,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-14,2026-12-14 07:15,49312.49,49352.49,49192.49,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-15,2026-12-15 08:00,48832.14,48872.14,48712.14,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-16,2026-12-16 07:45,47860.89,47900.89,47740.89,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-17,2026-12-17 08:15,48126.44,48166.44,48006.44,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-18,2026-12-18 09:30,48991.54,49031.54,48871.54,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-08-25,2026-08-25 07:00,29177.77,29217.77,29057.77,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-08-27,2026-08-27 08:30,29566.57,29606.57,29446.57,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-08-31,2026-08-31 08:00,29449.97,29489.97,29329.97,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-03,2026-09-03 08:00,29199.32,29239.32,29079.32,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-04,2026-09-04 09:00,29578.22,29618.22,29458.22,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-07,2026-09-07 07:00,29636.62,29676.62,29516.62,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-11,2026-09-11 07:00,29232.57,29272.57,29112.57,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-16,2026-09-16 07:30,29065.12,29105.12,28945.12,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-18,2026-09-18 08:00,29619.67,29659.67,29499.67,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-25,2026-09-25 07:30,30580.32,30620.32,30460.32,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-29,2026-09-29 07:30,30309.17,30349.17,30189.17,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-02,2026-10-02 07:15,30611.37,30651.37,30491.37,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-06,2026-10-06 09:00,31153.52,31193.52,31033.52,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-09,2026-10-09 07:00,30974.27,31014.27,30854.27,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-23,2026-10-23 08:00,29067.97,29107.97,28947.97,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-28,2026-10-28 07:15,29806.17,29846.17,29686.17,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-04,2026-11-04 08:15,28219.37,28259.37,28099.37,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-06,2026-11-06 09:45,27026.77,27066.77,26906.77,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-11,2026-11-11 08:00,28172.67,28212.67,28052.67,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-19,2026-11-19 07:00,27584.17,27624.17,27464.17,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-23,2026-11-23 08:00,25812.17,25852.17,25692.17,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-30,2026-11-30 07:00,27091.77,27131.77,26971.77,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-08,2026-12-08 09:15,26676.17,26716.17,26556.17,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-14,2026-12-14 08:00,26516.27,26556.27,26396.27,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-15,2026-12-15 08:00,26149.77,26189.77,26029.77,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-17,2026-12-17 08:15,26606.67,26646.67,26486.67,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-18,2026-12-18 08:45,27208.97,27248.97,27088.97,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-21,2026-12-21 07:30,27991.57,28031.57,27871.57,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-08-25,2026-08-25 07:00,7672.2,7712.2,7552.2,40.0,TIME,4.7,2.7,0.067
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-08-31,2026-08-31 08:00,7699.7,7739.7,7579.7,40.0,TIME,7.1,5.1,0.127
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-03,2026-09-03 07:45,7673.3,7713.3,7553.3,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-07,2026-09-07 07:15,7714.8,7754.8,7594.8,40.0,TIME,7.8,5.8,0.145
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-11,2026-09-11 07:00,7625.1,7665.1,7505.1,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-17,2026-09-17 08:00,7604.9,7644.9,7484.9,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-18,2026-09-18 07:00,7666,7706.0,7546.0,40.0,TIME,9.0,7.0,0.175
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-22,2026-09-22 09:45,7770.5,7810.5,7650.5,40.0,TIME,3.0,1.0,0.025
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-25,2026-09-25 07:00,7716.2,7756.2,7596.2,40.0,TIME,-28.3,-30.3,-0.758
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-29,2026-09-29 07:30,7685.9,7725.9,7565.9,40.0,TIME,-5.5,-7.5,-0.188
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-30,2026-09-30 07:15,7690.1,7730.1,7570.1,40.0,TIME,4.8,2.8,0.07
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-06,2026-10-06 07:15,7788.8,7828.8,7668.8,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-09,2026-10-09 07:00,7788.25,7828.25,7668.25,40.0,TIME,-28.2,-30.2,-0.755
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-13,2026-10-13 07:00,7803.15,7843.15,7683.15,40.0,TIME,0.1,-1.9,-0.048
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-16,2026-10-16 08:00,7759.75,7799.75,7639.75,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-23,2026-10-23 08:15,7668.45,7708.45,7548.45,40.0,TIME,34.7,32.7,0.817
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-26,2026-10-26 08:30,7646.05,7686.05,7526.05,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-28,2026-10-28 08:00,7730.15,7770.15,7610.15,40.0,TIME,11.9,9.9,0.247
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-04,2026-11-04 08:15,7577.15,7617.15,7457.15,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-06,2026-11-06 09:45,7379.25,7419.25,7259.25,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-11,2026-11-11 08:45,7574.95,7614.95,7454.95,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-19,2026-11-19 07:00,7396.2,7436.2,7276.2,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-23,2026-11-23 08:00,7079.5,7119.5,6959.5,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-27,2026-11-27 08:30,7319.6,7359.6,7199.6,40.0,TIME,21.99,19.99,0.5
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-30,2026-11-30 07:00,7358.6,7398.6,7238.6,40.0,TIME,-2.2,-4.2,-0.105
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-08,2026-12-08 09:45,7250.1,7290.1,7130.1,40.0,TIME,21.0,19.0,0.475
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-14,2026-12-14 07:15,7112,7152.0,6992.0,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-15,2026-12-15 07:45,7050.1,7090.1,6930.1,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-16,2026-12-16 09:45,6943.4,6983.4,6823.4,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-21,2026-12-21 07:15,7328.9,7368.9,7208.9,40.0,TIME,-29.3,-31.3,-0.783
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-08-25,2026-08-25 07:00,65859,65899.0,65739.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-08-31,2026-08-31 09:15,66391,66431.0,66271.0,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-11,2026-09-11 07:15,64199,64239.0,64079.0,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-16,2026-09-16 07:45,64021,64061.0,63901.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-18,2026-09-18 07:45,65506,65546.0,65386.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-21,2026-09-21 07:00,65596,65636.0,65476.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-25,2026-09-25 08:00,66440,66480.0,66320.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-05,2026-10-05 07:15,70019,70059.0,69899.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-06,2026-10-06 08:00,70827,70867.0,70707.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-09,2026-10-09 08:00,69152,69192.0,69032.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-13,2026-10-13 07:45,67876,67916.0,67756.0,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-04,2026-11-04 09:45,63044,63084.0,62924.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-11,2026-11-11 08:00,61343,61383.0,61223.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-19,2026-11-19 07:00,59743,59783.0,59623.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-23,2026-11-23 09:30,56274,56314.0,56154.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-27,2026-11-27 09:30,58805,58845.0,58685.0,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-30,2026-11-30 08:00,60062,60102.0,59942.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-12-01,2026-12-01 08:00,60497,60537.0,60377.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-12-14,2026-12-14 08:00,59006,59046.0,58886.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-12-18,2026-12-18 09:30,60887,60927.0,60767.0,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-08-25,2026-08-25 07:00,26186.74,26226.74,26066.74,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-08-28,2026-08-28 07:30,26487.44,26527.44,26367.44,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-02,2026-09-02 07:45,25855.89,25895.89,25735.89,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-03,2026-09-03 08:45,25891.04,25931.04,25771.04,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-04,2026-09-04 07:45,26050.09,26090.09,25930.09,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-07,2026-09-07 07:00,26045.19,26085.19,25925.19,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-09,2026-09-09 07:00,25878.84,25918.84,25758.84,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-11,2026-09-11 07:00,25452.74,25492.74,25332.74,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-14,2026-09-14 07:00,25532.84,25572.84,25412.84,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-16,2026-09-16 07:00,25486.04,25526.04,25366.04,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-17,2026-09-17 07:45,25644.09,25684.09,25524.09,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-21,2026-09-21 07:00,25489.34,25529.34,25369.34,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-24,2026-09-24 07:45,25310.24,25350.24,25190.24,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-25,2026-09-25 09:15,25467.74,25507.74,25347.74,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-28,2026-09-28 08:30,25473.54,25513.54,25353.54,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-29,2026-09-29 09:45,25489.74,25529.74,25369.74,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-30,2026-09-30 07:00,25558.34,25598.34,25438.34,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-06,2026-10-06 07:15,25413.94,25453.94,25293.94,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-13,2026-10-13 07:00,25321.64,25361.64,25201.64,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-14,2026-10-14 08:30,25359.04,25399.04,25239.04,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-15,2026-10-15 08:00,25237.04,25277.04,25117.04,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-16,2026-10-16 09:45,25578.14,25618.14,25458.14,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-21,2026-10-21 09:45,25447.19,25487.19,25327.19,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-26,2026-10-26 07:00,25233.16,25273.16,25113.16,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-29,2026-10-29 08:00,25789.54,25829.54,25669.54,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-02,2026-11-02 09:15,25894.74,25934.74,25774.74,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-04,2026-11-04 07:15,25839.66,25879.66,25719.66,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-05,2026-11-05 09:15,26571.04,26611.04,26451.04,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-09,2026-11-09 08:00,25835.54,25875.54,25715.54,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-10,2026-11-10 07:00,26527.26,26567.26,26407.26,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-11,2026-11-11 08:15,26599.84,26639.84,26479.84,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-12,2026-11-12 08:45,26928.29,26968.29,26808.29,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-19,2026-11-19 07:00,25814.94,25854.94,25694.94,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-23,2026-11-23 07:15,24955.79,24995.79,24835.79,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-27,2026-11-27 08:00,25405.84,25445.84,25285.84,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-01,2026-12-01 09:45,25498.49,25538.49,25378.49,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-03,2026-12-03 09:45,25828.14,25868.14,25708.14,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-07,2026-12-07 09:15,25896.04,25936.04,25776.04,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-08,2026-12-08 07:00,25950.34,25990.34,25830.34,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-09,2026-12-09 07:45,25901.19,25941.19,25781.19,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-14,2026-12-14 08:15,25319.44,25359.44,25199.44,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-15,2026-12-15 08:00,25294.74,25334.74,25174.74,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-16,2026-12-16 07:45,24995.49,25035.49,24875.49,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-17,2026-12-17 07:15,25108.89,25148.89,24988.89,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-18,2026-12-18 07:45,25194.69,25234.69,25074.69,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-08-24,2026-08-24 07:15,77547.99,77587.99,77427.99,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-08-31,2026-08-31 08:00,78099.63,78139.63,77979.63,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-03,2026-09-03 07:30,77826.35,77866.35,77706.35,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-05,2026-09-05 07:45,79639.92,79679.92,79519.92,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-09,2026-09-09 07:00,79185.66,79225.66,79065.66,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-11,2026-09-11 08:15,77322.78,77362.78,77202.78,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-12,2026-09-12 09:00,77303.72,77343.72,77183.72,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-14,2026-09-14 08:15,77682.05,77722.05,77562.05,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-18,2026-09-18 07:00,77553.62,77593.62,77433.62,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-24,2026-09-24 07:30,84348.33,84388.33,84228.33,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-26,2026-09-26 09:00,83939.41,83979.41,83819.41,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-27,2026-09-27 09:00,84583.32,84623.32,84463.32,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-29,2026-09-29 07:00,83913.33,83953.33,83793.33,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-30,2026-09-30 09:30,83499.06,83539.06,83379.06,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-04,2026-10-04 08:30,84999.05,85039.05,84879.05,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-06,2026-10-06 09:45,85915.92,85955.92,85795.92,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-09,2026-10-09 08:15,82495.21,82535.21,82375.21,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-10,2026-10-10 09:00,82809.44,82849.44,82689.44,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-11,2026-10-11 07:00,83070.87,83110.87,82950.87,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-13,2026-10-13 07:30,83777.01,83817.01,83657.01,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-14,2026-10-14 08:00,83853.81,83893.81,83733.81,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-17,2026-10-17 08:30,81606.2,81646.2,81486.2,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-19,2026-10-19 07:30,82821.23,82861.23,82701.23,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-21,2026-10-21 07:30,83091.66,83131.66,82971.66,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-26,2026-10-26 08:30,80246.91,80286.91,80126.91,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-01,2026-11-01 09:15,77947.41,77987.41,77827.41,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-04,2026-11-04 07:30,78117.13,78157.13,77997.13,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-07,2026-11-07 07:45,76022.28,76062.28,75902.28,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-08,2026-11-08 07:45,75905.82,75945.82,75785.82,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-11,2026-11-11 08:15,73749.15,73789.15,73629.15,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-15,2026-11-15 09:30,65402.11,65442.11,65282.11,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-19,2026-11-19 07:00,63567.39,63607.39,63447.39,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-22,2026-11-22 08:30,59733.72,59773.72,59613.72,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-27,2026-11-27 08:15,61776.71,61816.71,61656.71,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-29,2026-11-29 07:30,59452.35,59492.35,59332.35,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-01,2026-12-01 08:00,60553.36,60593.36,60433.36,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-02,2026-12-02 08:30,60158.84,60198.84,60038.84,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-07,2026-12-07 08:30,48342.37,48382.37,48222.37,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-08,2026-12-08 08:15,47362.13,47402.13,47242.13,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-12,2026-12-12 07:15,47566.84,47606.84,47446.84,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-19,2026-12-19 07:30,47040.81,47080.81,46920.81,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-08-25,2026-08-25 07:00,1.36402,1.36802,1.35202,40.0,TIME,-5.4,-7.4,-0.185
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-08-31,2026-08-31 08:00,1.35455,1.35855,1.34255,40.0,TIME,-3.0,-5.0,-0.125
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-03,2026-09-03 07:00,1.34947,1.35347,1.33747,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-04,2026-09-04 07:00,1.35412,1.35812,1.34212,40.0,TIME,38.3,36.3,0.907
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-09,2026-09-09 07:15,1.35611,1.36011,1.34411,40.0,TIME,11.7,9.7,0.242
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-24,2026-09-24 07:45,1.3246,1.3286,1.3126,40.0,TIME,37.0,35.0,0.875
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-30,2026-09-30 08:00,1.32565,1.32965,1.31365,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-02,2026-10-02 08:00,1.32128,1.32528,1.30928,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-06,2026-10-06 08:00,1.32284,1.32684,1.31084,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-15,2026-10-15 08:30,1.32579,1.32979,1.31379,40.0,TIME,-12.7,-14.7,-0.367
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-16,2026-10-16 07:45,1.33113,1.33513,1.31913,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-22,2026-10-22 07:00,1.3404,1.3444,1.3284,40.0,TIME,0.8,-1.2,-0.03
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-30,2026-10-30 07:30,1.34019,1.34419,1.32819,40.0,TIME,14.4,12.4,0.31
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-02,2026-11-02 07:00,1.34036,1.34436,1.32836,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-03,2026-11-03 08:15,1.34168,1.34568,1.32968,40.0,TIME,-16.4,-18.4,-0.46
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-04,2026-11-04 07:45,1.34769,1.35169,1.33569,40.0,TIME,0.1,-1.9,-0.047
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-05,2026-11-05 07:00,1.34906,1.35306,1.33706,40.0,TIME,35.2,33.2,0.83
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-09,2026-11-09 07:00,1.33847,1.34247,1.32647,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-10,2026-11-10 07:15,1.34535,1.34935,1.33335,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-13,2026-11-13 07:00,1.32357,1.32757,1.31157,40.0,TIME,33.1,31.1,0.777
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-16,2026-11-16 08:45,1.32163,1.32563,1.30963,40.0,TIME,32.8,30.8,0.77
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-17,2026-11-17 09:45,1.31973,1.32373,1.30773,40.0,TIME,-6.5,-8.5,-0.213
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-19,2026-11-19 07:30,1.31479,1.31879,1.30279,40.0,TIME,62.2,60.2,1.505
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-20,2026-11-20 07:15,1.31145,1.31545,1.29945,40.0,TIME,37.5,35.5,0.887
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-23,2026-11-23 07:00,1.31237,1.31637,1.30037,40.0,TIME,89.4,87.4,2.185
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-24,2026-11-24 08:30,1.3047,1.3087,1.2927,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-12-02,2026-12-02 07:15,1.30197,1.30597,1.28997,40.0,TIME,3.2,1.2,0.03
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-12-07,2026-12-07 07:00,1.2994,1.3034,1.2874,40.0,TIME,-3.7,-5.7,-0.142
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-12-18,2026-12-18 07:00,1.28109,1.28509,1.26909,40.0,TIME,55.0,53.0,1.325
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-08-24,2026-08-24 08:45,216.839,217.239,215.639,40.0,TIME,-17.1,-19.1,-0.477
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-04,2026-09-04 07:00,211.753,212.153,210.553,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-08,2026-09-08 07:00,208.435,208.835,207.235,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-10,2026-09-10 09:15,208.278,208.678,207.078,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-14,2026-09-14 07:30,208.194,208.594,206.994,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-15,2026-09-15 08:15,208.731,209.131,207.531,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-22,2026-09-22 07:30,210.745,211.145,209.545,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-30,2026-09-30 08:15,208.259,208.659,207.059,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-01,2026-10-01 07:15,209.759,210.159,208.559,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-02,2026-10-02 07:15,208.582,208.982,207.382,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-05,2026-10-05 08:45,208.852,209.252,207.652,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-09,2026-10-09 08:45,209.266,209.666,208.066,40.0,TIME,-16.2,-18.2,-0.455
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-12,2026-10-12 09:30,209.921,210.321,208.721,40.0,TIME,50.9,48.9,1.222
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-13,2026-10-13 08:45,208.94,209.34,207.74,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-14,2026-10-14 09:30,210.177,210.577,208.977,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-15,2026-10-15 07:30,209.246,209.646,208.046,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-19,2026-10-19 08:45,210.811,211.211,209.611,40.0,TIME,-16.5,-18.5,-0.462
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-20,2026-10-20 08:45,211.096,211.496,209.896,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-21,2026-10-21 09:00,211.789,212.189,210.589,40.0,TIME,-4.3,-6.3,-0.158
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-30,2026-10-30 07:00,211.233,211.633,210.033,40.0,TIME,37.5,35.5,0.887
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-02,2026-11-02 07:30,211.578,211.978,210.378,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-09,2026-11-09 09:00,211.831,212.231,210.631,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-10,2026-11-10 07:30,212.506,212.906,211.306,40.0,TIME,66.5,64.5,1.612
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-23,2026-11-23 07:00,208.694,209.094,207.494,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-24,2026-11-24 07:45,207.742,208.142,206.542,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-26,2026-11-26 09:15,208.734,209.134,207.534,40.0,TIME,-3.0,-5.0,-0.125
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-27,2026-11-27 07:00,209.1,209.5,207.9,40.0,TIME,26.3,24.3,0.608
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-30,2026-11-30 09:15,208.985,209.385,207.785,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-01,2026-12-01 07:00,208.659,209.059,207.459,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-02,2026-12-02 07:15,209.325,209.725,208.125,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-07,2026-12-07 08:15,208.987,209.387,207.787,40.0,TIME,59.7,57.7,1.443
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-08,2026-12-08 07:45,208.609,209.009,207.409,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-11,2026-12-11 08:30,208.718,209.118,207.518,40.0,TIME,32.2,30.2,0.755
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-14,2026-12-14 07:15,208.517,208.917,207.317,40.0,TIME,68.2,66.2,1.655
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-17,2026-12-17 09:45,207.033,207.433,205.833,40.0,TP,120.0,118.0,2.95
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-08-24,2026-08-24 08:45,1.09267,1.09667,1.08067,40.0,TIME,-13.6,-15.6,-0.39
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-08-25,2026-08-25 08:00,1.09573,1.09973,1.08373,40.0,TIME,16.4,14.4,0.36
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-08-26,2026-08-26 07:00,1.09534,1.09934,1.08334,40.0,TIME,8.3,6.3,0.157
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-08-27,2026-08-27 08:30,1.09422,1.09822,1.08222,40.0,TIME,14.1,12.1,0.302
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-01,2026-09-01 07:30,1.09657,1.10057,1.08457,40.0,TIME,-5.5,-7.5,-0.188
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-04,2026-09-04 07:45,1.0941,1.0981,1.0821,40.0,TIME,8.8,6.8,0.17
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-07,2026-09-07 07:15,1.09596,1.09996,1.08396,40.0,TIME,1.9,-0.1,-0.002
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-09,2026-09-09 07:30,1.09618,1.10018,1.08418,40.0,TIME,-12.4,-14.4,-0.36
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-11,2026-09-11 07:15,1.09984,1.10384,1.08784,40.0,SL,-40.0,-42.0,-1.05
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-17,2026-09-17 07:30,1.10467,1.10867,1.09267,40.0,TIME,29.5,27.5,0.688
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-18,2026-09-18 07:15,1.10259,1.10659,1.09059,40.0,TIME,23.7,21.7,0.542
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-21,2026-09-21 07:15,1.10139,1.10539,1.08939,40.0,TIME,38.6,36.6,0.915
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-25,2026-09-25 07:45,1.09724,1.10124,1.08524,40.0,TIME,10.6,8.6,0.215
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-28,2026-09-28 07:15,1.10017,1.10417,1.08817,40.0,TIME,-22.8,-24.8,-0.62
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-29,2026-09-29 07:00,1.10279,1.10679,1.09079,40.0,TIME,-8.5,-10.5,-0.263
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-05,2026-10-05 07:30,1.09678,1.10078,1.08478,40.0,TIME,-20.5,-22.5,-0.562
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-08,2026-10-08 08:00,1.10072,1.10472,1.08872,40.0,TIME,6.6,4.6,0.115
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-09,2026-10-09 08:45,1.10022,1.10422,1.08822,40.0,TIME,25.1,23.1,0.578
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-12,2026-10-12 07:15,1.10104,1.10504,1.08904,40.0,TIME,-7.8,-9.8,-0.245
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-15,2026-10-15 09:15,1.10014,1.10414,1.08814,40.0,TIME,16.5,14.5,0.362
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-19,2026-10-19 09:15,1.0992,1.1032,1.0872,40.0,TIME,-13.0,-15.0,-0.375
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-21,2026-10-21 09:15,1.10495,1.10895,1.09295,40.0,TIME,10.4,8.4,0.21
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-23,2026-10-23 08:45,1.10101,1.10501,1.08901,40.0,TIME,-8.1,-10.1,-0.252
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-28,2026-10-28 08:45,1.10362,1.10762,1.09162,40.0,TIME,2.1,0.1,0.003
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-30,2026-10-30 09:00,1.10313,1.10713,1.09113,40.0,TIME,-10.6,-12.6,-0.315
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-10,2026-11-10 09:45,1.10191,1.10591,1.08991,40.0,TIME,6.9,4.9,0.122
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-11,2026-11-11 07:15,1.10314,1.10714,1.09114,40.0,TIME,-19.0,-21.0,-0.525
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-13,2026-11-13 08:00,1.10609,1.11009,1.09409,40.0,TIME,-9.4,-11.4,-0.285
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-16,2026-11-16 08:45,1.10912,1.11312,1.09712,40.0,TIME,17.0,15.0,0.375
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-19,2026-11-19 07:00,1.10862,1.11262,1.09662,40.0,TIME,38.6,36.6,0.915
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-20,2026-11-20 07:15,1.10421,1.10821,1.09221,40.0,TIME,68.0,66.0,1.65
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-24,2026-11-24 07:00,1.09823,1.10223,1.08623,40.0,TIME,24.2,22.2,0.555
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-30,2026-11-30 07:00,1.09733,1.10133,1.08533,40.0,TIME,0.1,-1.9,-0.048
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-12-03,2026-12-03 08:00,1.10478,1.10878,1.09278,40.0,TIME,-9.9,-11.9,-0.297
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-12-07,2026-12-07 08:00,1.10828,1.11228,1.09628,40.0,TIME,3.9,1.9,0.047
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-12-09,2026-12-09 08:00,1.11458,1.11858,1.10258,40.0,TIME,9.5,7.5,0.188
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-12-17,2026-12-17 08:00,1.11454,1.11854,1.10254,40.0,TIME,58.1,56.1,1.403
+J3_london_judas_reject,J3_london_judas_reject / SL40 / TP3R / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-12-18,2026-12-18 07:15,1.1087,1.1127,1.0967,40.0,TIME,1.6,-0.4,-0.01
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-25,2026-08-25 12:30,53627.42,53735.42,53597.42,108.0,TP,30.0,28.0,0.259
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-26,2026-08-26 12:30,53589.67,53713.27,53559.67,123.6,TP,30.0,28.0,0.227
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-08-28,2026-08-28 14:00,53574.77,53745.72,53544.77,170.95,TP,30.0,28.0,0.164
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-02,2026-09-02 12:45,52852.67,52965.72,52822.67,113.05,SL,-113.05,-115.05,-1.018
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-16,2026-09-16 12:15,52224.87,52277.87,52194.87,53.0,TP,30.0,28.0,0.528
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-21,2026-09-21 12:45,52089.07,52164.02,52059.07,74.95,TP,30.0,28.0,0.374
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-24,2026-09-24 14:45,51221.77,51486.72,51191.77,264.95,TP,30.0,28.0,0.106
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-09-29,2026-09-29 12:15,51579.92,51659.92,51549.92,80.0,TP,30.0,28.0,0.35
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-01,2026-10-01 12:45,51054.12,51194.12,51024.12,140.0,TP,30.0,28.0,0.2
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-02,2026-10-02 13:45,51161.92,51486.42,51131.92,324.5,TP,30.0,28.0,0.086
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-06,2026-10-06 14:15,51470.12,51658.12,51440.12,188.0,SL,-188.0,-190.0,-1.011
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-10-15,2026-10-15 13:30,51737.32,51945.82,51707.32,208.5,TP,30.0,28.0,0.134
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-09,2026-11-09 13:00,51788.02,51923.52,51758.02,135.5,SL,-135.5,-137.5,-1.015
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-24,2026-11-24 15:15,49608.54,49966.04,49578.54,357.5,TP,30.0,28.0,0.078
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-26,2026-11-26 12:45,50376.99,50422.99,50346.99,46.0,TP,30.0,28.0,0.609
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-11-30,2026-11-30 14:45,50874.34,51089.84,50844.34,215.5,TP,30.0,28.0,0.13
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-04,2026-12-04 12:45,51236.14,51316.09,51206.14,79.95,TP,30.0,28.0,0.35
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-08,2026-12-08 15:00,50450.02,50657.14,50420.02,207.12,TP,30.0,28.0,0.135
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-10,2026-12-10 13:45,50101.44,50570.97,50071.44,469.53,TP,30.0,28.0,0.06
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-17,2026-12-17 13:30,48139.44,48295.44,48109.44,156.0,TP,30.0,28.0,0.179
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DOW,HIGH,short,2026-12-18,2026-12-18 12:45,48982.09,49049.59,48952.09,67.5,TP,30.0,28.0,0.415
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-02,2026-09-02 12:30,29020.62,29105.02,28990.62,84.4,TP,30.0,28.0,0.332
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-15,2026-09-15 14:00,29030.72,29174.87,29000.72,144.15,TP,30.0,28.0,0.194
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-16,2026-09-16 12:30,29063.52,29138.12,29033.52,74.6,SL,-74.6,-76.6,-1.027
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-21,2026-09-21 12:15,29933.62,29987.37,29903.62,53.75,SL,-53.75,-55.75,-1.037
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-24,2026-09-24 14:45,30253.22,30348.82,30223.22,95.6,TP,30.0,28.0,0.293
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-09-29,2026-09-29 12:15,30395.57,30443.17,30365.57,47.6,TP,30.0,28.0,0.588
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-06,2026-10-06 12:30,31220.02,31293.32,31190.02,73.3,SL,-73.3,-75.3,-1.027
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-08,2026-10-08 15:00,30984.67,31132.07,30954.67,147.4,TP,30.0,28.0,0.19
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-19,2026-10-19 13:45,29515.27,29617.77,29485.27,102.5,TP,30.0,28.0,0.273
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-22,2026-10-22 12:45,29313.17,29373.37,29283.17,60.2,TP,30.0,28.0,0.465
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-23,2026-10-23 15:00,29058.87,29157.77,29028.87,98.9,TP,30.0,28.0,0.283
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-26,2026-10-26 13:15,29067.27,29195.57,29037.27,128.3,TP,30.0,28.0,0.218
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-10-27,2026-10-27 13:00,29393.57,29468.27,29363.57,74.7,SL,-74.7,-76.7,-1.027
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-11,2026-11-11 14:30,28190.57,28332.67,28160.57,142.1,TP,30.0,28.0,0.197
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-13,2026-11-13 12:15,28322.47,28378.67,28292.47,56.2,TP,30.0,28.0,0.498
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-19,2026-11-19 15:00,27481.57,27758.07,27451.57,276.5,TP,30.0,28.0,0.101
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-20,2026-11-20 15:15,25972.77,26425.87,25942.77,453.1,TP,30.0,28.0,0.062
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-11-26,2026-11-26 14:15,26181.27,26289.27,26151.27,108.0,TIME,-16.2,-18.2,-0.169
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-01,2026-12-01 15:00,27138.07,27399.17,27108.07,261.1,SL,-261.1,-263.1,-1.008
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-08,2026-12-08 15:00,26554.97,26792.87,26524.97,237.9,TP,30.0,28.0,0.118
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-10,2026-12-10 13:45,26515.87,26801.47,26485.87,285.6,TP,30.0,28.0,0.098
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-14,2026-12-14 16:45,26273.17,26703.97,26243.17,430.8,TP,30.0,28.0,0.065
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-16,2026-12-16 14:30,26025.97,26149.87,25995.97,123.9,TP,30.0,28.0,0.226
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-17,2026-12-17 12:45,26734.07,26791.47,26704.07,57.4,TP,30.0,28.0,0.488
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NSDQ,HIGH,short,2026-12-18,2026-12-18 12:30,27278.57,27332.07,27248.57,53.5,TP,30.0,28.0,0.523
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-08-26,2026-08-26 12:30,7666.4,7687.1,7636.4,20.7,SL,-20.7,-22.7,-1.097
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-02,2026-09-02 12:45,7630.1,7653.8,7600.1,23.7,SL,-23.7,-25.7,-1.084
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-14,2026-09-14 14:15,7601.4,7629.3,7571.4,27.9,SL,-27.9,-29.9,-1.072
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-16,2026-09-16 12:30,7604.2,7620.4,7574.2,16.2,SL,-16.2,-18.2,-1.123
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-21,2026-09-21 12:15,7695.8,7707.7,7665.8,11.9,SL,-11.9,-13.9,-1.168
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-09-22,2026-09-22 13:45,7767.2,7785.4,7737.2,18.2,TIME,-0.3,-2.3,-0.126
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-06,2026-10-06 12:15,7807.7,7820.3,7777.7,12.6,SL,-12.6,-14.6,-1.159
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-09,2026-10-09 12:30,7786.75,7807.35,7756.75,20.6,SL,-20.6,-22.6,-1.097
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-21,2026-10-21 13:30,7726.95,7747.05,7696.95,20.1,SL,-20.1,-22.1,-1.1
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-22,2026-10-22 14:00,7680.65,7705.95,7650.65,25.3,TP,30.0,28.0,1.107
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-26,2026-10-26 12:30,7645.05,7663.35,7615.05,18.3,SL,-18.3,-20.3,-1.109
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-10-27,2026-10-27 13:00,7698.45,7717.45,7668.45,19.0,SL,-19.0,-21.0,-1.105
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-05,2026-11-05 12:15,7696.95,7713.75,7666.95,16.8,TP,30.0,28.0,1.667
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-09,2026-11-09 13:00,7429.95,7458.95,7399.95,29.0,SL,-29.0,-31.0,-1.069
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-13,2026-11-13 12:15,7611.35,7621.55,7581.35,10.2,SL,-10.2,-12.2,-1.196
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-17,2026-11-17 12:30,7414.4,7440.7,7384.4,26.3,TP,30.0,28.0,1.065
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-11-20,2026-11-20 15:15,7119.7,7202.3,7089.7,82.6,TP,30.0,28.0,0.339
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-01,2026-12-01 15:00,7353.5,7405.8,7323.5,52.3,SL,-52.3,-54.3,-1.038
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-08,2026-12-08 15:00,7231.7,7274.2,7201.7,42.5,TIME,2.6,0.6,0.014
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-10,2026-12-10 13:45,7185.6,7257.2,7155.6,71.6,SL,-71.6,-73.6,-1.028
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,SP,HIGH,short,2026-12-21,2026-12-21 13:45,7339.6,7354.1,7309.6,14.5,SL,-14.5,-16.5,-1.138
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-08-28,2026-08-28 14:00,66221,66828.0,66191.0,607.0,TP,30.0,28.0,0.046
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-02,2026-09-02 14:45,64339,64612.0,64309.0,273.0,SL,-273.0,-275.0,-1.007
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-04,2026-09-04 12:30,64896,65356.0,64866.0,460.0,TP,30.0,28.0,0.061
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-08,2026-09-08 13:30,65318,65615.0,65288.0,297.0,TP,30.0,28.0,0.094
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-14,2026-09-14 14:15,63217,63590.0,63187.0,373.0,TP,30.0,28.0,0.075
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-15,2026-09-15 13:30,63708,64018.0,63678.0,310.0,TP,30.0,28.0,0.09
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-09-29,2026-09-29 12:45,65582,65782.0,65552.0,200.0,TP,30.0,28.0,0.14
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-05,2026-10-05 14:30,69963,70163.0,69933.0,200.0,TP,30.0,28.0,0.14
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-06,2026-10-06 12:15,71171,71337.0,71141.0,166.0,TP,30.0,28.0,0.169
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-08,2026-10-08 13:30,68881,69073.0,68851.0,192.0,TP,30.0,28.0,0.146
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-26,2026-10-26 13:45,62393,62873.0,62363.0,480.0,TP,30.0,28.0,0.058
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-10-28,2026-10-28 14:00,64325,64530.0,64295.0,205.0,TP,30.0,28.0,0.137
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-06,2026-11-06 15:15,58264,58706.0,58234.0,442.0,TP,30.0,28.0,0.063
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-09,2026-11-09 13:00,59015,59320.0,58985.0,305.0,SL,-305.0,-307.0,-1.007
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-12,2026-11-12 12:15,60902,61142.0,60872.0,240.0,TP,30.0,28.0,0.117
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-13,2026-11-13 12:15,61476,61610.0,61446.0,134.0,TP,30.0,28.0,0.209
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-19,2026-11-19 14:45,59820,60197.0,59790.0,377.0,TP,30.0,28.0,0.074
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-11-26,2026-11-26 14:00,57749,58009.0,57719.0,260.0,TP,30.0,28.0,0.108
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-12-01,2026-12-01 13:15,60859,61074.0,60829.0,215.0,TP,30.0,28.0,0.13
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-12-10,2026-12-10 13:45,59728,60333.0,59698.0,605.0,TP,30.0,28.0,0.046
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,NIKKEI,HIGH,short,2026-12-18,2026-12-18 12:45,60907,61082.0,60877.0,175.0,TP,30.0,28.0,0.16
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-08-27,2026-08-27 12:15,26358.44,26399.94,26328.44,41.5,TP,30.0,28.0,0.675
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-15,2026-09-15 14:15,25410.39,25486.84,25380.39,76.45,TP,30.0,28.0,0.366
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-17,2026-09-17 13:00,25728.64,25807.64,25698.64,79.0,TP,30.0,28.0,0.354
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-21,2026-09-21 13:30,25550.29,25631.84,25520.29,81.55,SL,-81.55,-83.55,-1.025
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-24,2026-09-24 13:30,25376.24,25431.74,25346.24,55.5,TP,30.0,28.0,0.505
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-09-28,2026-09-28 13:15,25460.49,25528.49,25430.49,68.0,SL,-68.0,-70.0,-1.029
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-01,2026-10-01 12:45,25163.14,25223.14,25133.14,60.0,TP,30.0,28.0,0.467
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-05,2026-10-05 12:15,25290.44,25335.44,25260.44,45.0,TP,30.0,28.0,0.622
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-09,2026-10-09 13:30,25106.04,25170.04,25076.04,64.0,SL,-64.0,-66.0,-1.031
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-12,2026-10-12 12:30,25274.69,25326.94,25244.69,52.25,TP,30.0,28.0,0.536
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-14,2026-10-14 12:30,25336.04,25465.64,25306.04,129.6,TP,30.0,28.0,0.216
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-16,2026-10-16 15:15,25624.64,25702.64,25594.64,78.0,TP,30.0,28.0,0.359
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-10-26,2026-10-26 13:45,25401.34,25472.34,25371.34,71.0,SL,-71.0,-73.0,-1.028
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-11-05,2026-11-05 14:00,26626.54,26692.04,26596.54,65.5,TP,30.0,28.0,0.427
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-04,2026-12-04 12:15,25927.24,25969.74,25897.24,42.5,SL,-42.5,-44.5,-1.047
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-14,2026-12-14 14:15,25403.99,25465.94,25373.99,61.95,TP,30.0,28.0,0.452
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,DAX,HIGH,short,2026-12-18,2026-12-18 12:45,25343.64,25397.14,25313.64,53.5,TP,30.0,28.0,0.523
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-08-23,2026-08-23 14:30,76972.11,77742.47,76942.11,770.36,TP,30.0,28.0,0.036
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-13,2026-09-13 15:15,76973.91,77203.61,76943.91,229.7,SL,-229.7,-231.7,-1.009
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-21,2026-09-21 13:15,84861.34,85415.91,84831.34,554.57,TP,30.0,28.0,0.05
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-24,2026-09-24 14:45,83601.76,84873.51,83571.76,1271.75,TP,30.0,28.0,0.022
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-27,2026-09-27 14:15,84630.16,85101.61,84600.16,471.45,TP,30.0,28.0,0.059
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-09-29,2026-09-29 13:30,84114.41,84485.16,84084.41,370.75,TP,30.0,28.0,0.076
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-05,2026-10-05 14:30,85677.75,86655.81,85647.75,978.06,TP,30.0,28.0,0.029
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-06,2026-10-06 12:15,86080.78,86343.61,86050.78,262.83,TP,30.0,28.0,0.107
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-11,2026-10-11 12:15,83058.93,83202.06,83028.93,143.13,TP,30.0,28.0,0.196
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-23,2026-10-23 14:15,81397.56,82004.4,81367.56,606.84,TP,30.0,28.0,0.046
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-10-31,2026-10-31 12:45,77476.91,77676.21,77446.91,199.3,TP,30.0,28.0,0.14
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-06,2026-11-06 12:45,75971.93,76322.76,75941.93,350.83,TP,30.0,28.0,0.08
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-08,2026-11-08 13:30,75867.14,76140.71,75837.14,273.57,TP,30.0,28.0,0.102
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-09,2026-11-09 13:30,74566.44,75059.21,74536.44,492.77,TP,30.0,28.0,0.057
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-13,2026-11-13 14:45,68951.58,70159.72,68921.58,1208.14,TP,30.0,28.0,0.023
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-16,2026-11-16 15:00,64298.02,65630.36,64268.02,1332.34,TP,30.0,28.0,0.021
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-11-24,2026-11-24 13:00,59892.05,60593.01,59862.05,700.96,TP,30.0,28.0,0.04
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-08,2026-12-08 12:45,47572.11,48111.1,47542.11,538.99,TP,30.0,28.0,0.052
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-17,2026-12-17 12:45,45554.05,45896.88,45524.05,342.83,TP,30.0,28.0,0.082
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,BTCUSD,HIGH,short,2026-12-20,2026-12-20 14:15,46397.66,47372.21,46367.66,974.55,TP,30.0,28.0,0.029
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-08-24,2026-08-24 13:30,1.36407,1.36545,1.36107,13.8,TIME,3.7,1.7,0.123
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-08-25,2026-08-25 14:45,1.36325,1.36578,1.36025,25.3,TIME,-13.1,-15.1,-0.597
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-08-27,2026-08-27 14:15,1.35842,1.36074,1.35542,23.2,TIME,-12.7,-14.7,-0.634
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-08-28,2026-08-28 14:15,1.35384,1.36036,1.35084,65.2,TIME,13.2,11.2,0.172
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-01,2026-09-01 15:00,1.3532,1.3557,1.3502,25.0,TIME,19.2,17.2,0.688
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-15,2026-09-15 15:00,1.34839,1.35011,1.34539,17.2,TIME,13.6,11.6,0.674
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-21,2026-09-21 12:15,1.33928,1.34053,1.33628,12.5,TP,30.0,28.0,2.24
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-25,2026-09-25 13:15,1.32498,1.32685,1.32198,18.7,TIME,9.8,7.8,0.417
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-28,2026-09-28 14:30,1.3253,1.32803,1.3223,27.3,TIME,-0.4,-2.4,-0.088
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-29,2026-09-29 12:15,1.32386,1.32572,1.32086,18.6,TP,30.0,28.0,1.505
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-09-30,2026-09-30 13:45,1.32818,1.33157,1.32518,33.9,TP,30.0,28.0,0.826
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-06,2026-10-06 12:15,1.32718,1.32873,1.32418,15.5,TIME,5.7,3.7,0.239
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-08,2026-10-08 12:30,1.32029,1.32183,1.31729,15.4,SL,-15.4,-17.4,-1.13
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-14,2026-10-14 12:30,1.32124,1.32763,1.31824,63.9,TP,30.0,28.0,0.438
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-21,2026-10-21 12:15,1.33948,1.3408,1.33648,13.2,TIME,0.5,-1.5,-0.114
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-23,2026-10-23 13:15,1.33713,1.33932,1.33413,21.9,TIME,5.7,3.7,0.169
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-10-28,2026-10-28 14:00,1.32872,1.33086,1.32572,21.4,SL,-21.4,-23.4,-1.093
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-04,2026-11-04 14:00,1.34852,1.35081,1.34552,22.9,TP,30.0,28.0,1.223
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-13,2026-11-13 14:00,1.3229,1.3255,1.3199,26.0,TIME,26.4,24.4,0.938
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-20,2026-11-20 14:30,1.31081,1.3134,1.30781,25.9,TP,30.0,28.0,1.081
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-26,2026-11-26 14:30,1.31078,1.31281,1.30778,20.3,TIME,1.2,-0.8,-0.039
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-11-27,2026-11-27 12:30,1.31305,1.31396,1.31005,9.1,TP,30.0,28.0,3.077
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-12-03,2026-12-03 13:00,1.29796,1.29958,1.29496,16.2,TIME,14.8,12.8,0.79
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPUSD,HIGH,short,2026-12-21,2026-12-21 13:15,1.27823,1.2801,1.27523,18.7,SL,-18.7,-20.7,-1.107
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-08-24,2026-08-24 13:45,217.035,217.221,216.735,18.6,TP,30.0,28.0,1.505
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-01,2026-09-01 12:45,216.614,216.837,216.314,22.3,TIME,14.2,12.2,0.547
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-08,2026-09-08 12:15,208.636,209.075,208.336,43.9,TP,30.0,28.0,0.638
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-09-10,2026-09-10 12:30,208.471,208.926,208.171,45.5,TP,30.0,28.0,0.615
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-05,2026-10-05 13:00,209.052,209.358,208.752,30.6,TP,30.0,28.0,0.915
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-06,2026-10-06 13:15,209.687,210.089,209.387,40.2,TIME,-32.0,-34.0,-0.846
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-14,2026-10-14 12:30,209.82,210.355,209.52,53.5,TP,30.0,28.0,0.523
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-16,2026-10-16 15:15,210.622,211.012,210.322,39.0,TIME,13.8,11.8,0.303
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-19,2026-10-19 14:30,210.925,211.131,210.625,20.6,TIME,-5.1,-7.1,-0.345
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-26,2026-10-26 12:15,210.11,210.258,209.81,14.8,SL,-14.8,-16.8,-1.135
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-27,2026-10-27 13:15,210.246,210.454,209.946,20.8,SL,-20.8,-22.8,-1.096
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-10-29,2026-10-29 12:45,210.522,210.705,210.222,18.3,TP,30.0,28.0,1.53
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-03,2026-11-03 12:15,212.168,212.323,211.868,15.5,SL,-15.5,-17.5,-1.129
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-05,2026-11-05 14:45,212.84,213.604,212.54,76.4,TP,30.0,28.0,0.366
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-11,2026-11-11 14:00,211.824,212.18,211.524,35.6,SL,-35.6,-37.6,-1.056
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-13,2026-11-13 15:15,211.43,211.855,211.13,42.5,TP,30.0,28.0,0.659
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-11-17,2026-11-17 13:30,210.013,210.289,209.713,27.6,SL,-27.6,-29.6,-1.072
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-04,2026-12-04 12:15,208.494,208.697,208.194,20.3,SL,-20.3,-22.3,-1.099
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-15,2026-12-15 15:00,207.736,208.035,207.436,29.9,SL,-29.9,-31.9,-1.067
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPJPY,HIGH,short,2026-12-21,2026-12-21 14:15,206.794,207.023,206.494,22.9,TP,30.0,28.0,1.223
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-08-24,2026-08-24 12:15,1.09364,1.09486,1.09064,12.2,SL,-12.2,-14.2,-1.164
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-03,2026-09-03 16:00,1.09232,1.09438,1.08932,20.6,TIME,-0.6,-2.6,-0.126
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-08,2026-09-08 12:15,1.09898,1.10032,1.09598,13.4,TP,30.0,28.0,2.09
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-10,2026-09-10 13:15,1.09766,1.09981,1.09466,21.5,TIME,-7.9,-9.9,-0.46
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-28,2026-09-28 12:45,1.10287,1.1041,1.09987,12.3,TIME,4.2,2.2,0.179
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-09-30,2026-09-30 15:15,1.10764,1.11015,1.10464,25.1,TIME,-7.6,-9.6,-0.382
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-12,2026-10-12 15:00,1.10257,1.10365,1.09957,10.8,TIME,7.5,5.5,0.509
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-14,2026-10-14 13:45,1.10408,1.10752,1.10108,34.4,TP,30.0,28.0,0.814
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-16,2026-10-16 13:30,1.09909,1.10052,1.09609,14.3,TIME,20.8,18.8,1.315
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-28,2026-10-28 14:30,1.1035,1.10476,1.1005,12.6,TIME,0.9,-1.1,-0.087
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-10-29,2026-10-29 12:30,1.10361,1.10468,1.10061,10.7,SL,-10.7,-12.7,-1.187
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-05,2026-11-05 14:45,1.09802,1.10313,1.09502,51.1,TIME,7.6,5.6,0.11
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-06,2026-11-06 12:30,1.09577,1.09757,1.09277,18.0,TIME,15.6,13.6,0.756
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-13,2026-11-13 14:15,1.1085,1.10991,1.1055,14.1,TIME,14.7,12.7,0.901
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-11-30,2026-11-30 14:45,1.09657,1.09911,1.09357,25.4,TIME,-7.5,-9.5,-0.374
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-12-02,2026-12-02 12:45,1.10571,1.10711,1.10271,14.0,SL,-14.0,-16.0,-1.143
+J4_ny_judas_mss,J4_ny_judas_mss / SL=ext+5 / TP30 / exit:utc_day / side:HIGH,GBPCHF,HIGH,short,2026-12-08,2026-12-08 13:45,1.11063,1.11244,1.10763,18.1,SL,-18.1,-20.1,-1.11

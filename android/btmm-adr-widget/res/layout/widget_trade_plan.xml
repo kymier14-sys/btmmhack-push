@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trade Plan widget: an exact mirror of the PROP FUNDING TRADE PLAN block of
+     TradePlan.xlsx (sheet "11"), scaled to the linked E8 account balance.
+     Header: sheet title + account chip (tap = next account, colour = sync
+     state). DEPOSIT cell = the account balance the ladder starts from; CHANGE
+     cell = the sheet step change (0.005). Blue TP row (tap = next TP preset)
+     with the sheet's TP labels. Rows box: the 17 step rows (one
+     widget_trade_plan_row.xml each, added by TradePlanWidgetProvider from the
+     ladder: month mark, STEP, BALANCE, PROFIT, lots TP1 / TP2 / TP3); the
+     current step row is blue, done rows are dim. Buttons: SYNC NOW, RESET LOG
+     (two taps), HISTORY (opens /trade-plan; the card tap does the same). The
+     default drop size is 4x6 (270 x 420 dp) so all 17 rows show at once; at
+     smaller sizes the rows around the current step show. -->
+  <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent">
+
+      <LinearLayout
+          android:id="@+id/widget_root"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:background="@drawable/widget_bg"
+          android:orientation="vertical"
+          android:padding="4dp">
+
+          <LinearLayout
+              android:id="@+id/tp_card"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:padding="3dp">
+
+              <!-- 1. Sheet title + account chip (tap = next account; colour = sync state). -->
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal">
+
+                  <TextView
+                      android:id="@+id/w_tp_title"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:ellipsize="end"
+                      android:includeFontPadding="false"
+                      android:singleLine="true"
+                      android:text="PROP FUNDING TRADE PLAN"
+                      android:textColor="#CFA93C"
+                      android:textSize="9sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/w_tp_acct"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:background="#55677C"
+                      android:ellipsize="end"
+                      android:gravity="center"
+                      android:includeFontPadding="false"
+                      android:paddingLeft="5dp"
+                      android:paddingTop="3dp"
+                      android:paddingRight="5dp"
+                      android:paddingBottom="3dp"
+                      android:singleLine="true"
+                      android:text="NO ACCOUNT &#9662;"
+                      android:textColor="#F4F8FC"
+                      android:textSize="8.4sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+
+              <!-- 2. Header cells: DEPOSIT (account balance the ladder starts from) + CHANGE (sheet step change). -->
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="2dp"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal">
+
+                  <TextView
+                      android:id="@+id/w_tp_dep"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:ellipsize="end"
+                      android:includeFontPadding="false"
+                      android:singleLine="true"
+                      android:text="DEPOSIT &#8212;"
+                      android:textColor="#F4F8FC"
+                      android:textSize="8sp"
+                      android:textStyle="bold" />
+
+                  <!-- Vertical cell line between the DEPOSIT and CHANGE cells. -->
+                  <FrameLayout
+                      android:id="@+id/w_tp_hsep"
+                      android:layout_width="1dp"
+                      android:layout_height="12dp"
+                      android:layout_marginLeft="4dp"
+                      android:layout_marginRight="4dp"
+                      android:background="#2B3A4E" />
+
+                  <TextView
+                      android:id="@+id/w_tp_change"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:includeFontPadding="false"
+                      android:singleLine="true"
+                      android:text="CHANGE &#9654; 0.005 &#9664;"
+                      android:textColor="#FFD84D"
+                      android:textSize="7.2sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+
+              <!-- 3. TP row (sheet: TP 50 | 375 | 250, Forex | Index | N/A); tap = next TP preset. -->
+              <TextView
+                  android:id="@+id/w_tp_tp"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="2dp"
+                  android:background="#1F5AA8"
+                  android:ellipsize="end"
+                  android:includeFontPadding="false"
+                  android:paddingLeft="4dp"
+                  android:paddingTop="2dp"
+                  android:paddingRight="4dp"
+                  android:paddingBottom="2dp"
+                  android:singleLine="true"
+                  android:text="TP 50 | 375 | 250  &#183;  Forex | Index | N/A"
+                  android:textColor="#FFFFFF"
+                  android:textSize="7.6sp"
+                  android:textStyle="bold" />
+
+              <!-- Message line: sync / tap errors or no data yet; hidden when all is well. -->
+              <TextView
+                  android:id="@+id/w_tp_msg"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="1dp"
+                  android:ellipsize="end"
+                  android:includeFontPadding="false"
+                  android:singleLine="true"
+                  android:text=""
+                  android:textColor="#FFB1BF"
+                  android:textSize="6.8sp"
+                  android:visibility="gone" />
+
+              <!-- 4. The 17 step rows (widget_trade_plan_row.xml), added by the provider. -->
+              <LinearLayout
+                  android:id="@+id/w_tp_rows"
+                  android:layout_width="match_parent"
+                  android:layout_height="0dp"
+                  android:layout_marginTop="1dp"
+                  android:layout_weight="1"
+                  android:orientation="vertical" />
+
+              <!-- 5. Buttons: SYNC NOW, RESET LOG (two taps), HISTORY. -->
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="2dp"
+                  android:orientation="horizontal">
+
+                  <TextView
+                      android:id="@+id/w_tp_sync"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_marginRight="2dp"
+                      android:layout_weight="1"
+                      android:background="#E2549A"
+                      android:gravity="center"
+                      android:includeFontPadding="false"
+                      android:paddingTop="3dp"
+                      android:paddingBottom="3dp"
+                      android:singleLine="true"
+                      android:text="SYNC NOW"
+                      android:textColor="#141018"
+                      android:textSize="7.4sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/w_tp_reset"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_marginRight="2dp"
+                      android:layout_weight="1.45"
+                      android:background="#C9941A"
+                      android:ellipsize="end"
+                      android:gravity="center"
+                      android:includeFontPadding="false"
+                      android:paddingLeft="1dp"
+                      android:paddingTop="3dp"
+                      android:paddingRight="1dp"
+                      android:paddingBottom="3dp"
+                      android:singleLine="true"
+                      android:text="RESET LOG"
+                      android:textColor="#12161D"
+                      android:textSize="7.4sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/w_tp_open"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="0.95"
+                      android:background="#1F5AA8"
+                      android:gravity="center"
+                      android:includeFontPadding="false"
+                      android:paddingTop="3dp"
+                      android:paddingBottom="3dp"
+                      android:singleLine="true"
+                      android:text="HISTORY"
+                      android:textColor="#F4F8FC"
+                      android:textSize="7.4sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+          </LinearLayout>
+      </LinearLayout>
+  </FrameLayout>

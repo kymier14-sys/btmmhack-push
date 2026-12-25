@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pair picker for the Pair Chart widget (one widget = one pair). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#18232F"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/cf_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Pick a pair for this widget"
+        android:textColor="#F4F8FC"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/cf_sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="4dp"
+        android:paddingBottom="12dp"
+        android:text="Pick any pair from the full E8 list. One widget shows one pair. Add the widget again for another pair. The monitored pairs on the phone server (2 Page Dashboard, alerts, tracker, charts) follow the Pair Chart widgets on this home screen. Max 12 different pairs. Five time frames: tap the blue time frame chip on the card to change it (H1 -> M15 -> H8 -> M5 -> M1 -> H1). H1 = last week and this week with the gold box around last week's high and low; M15 = today's 15-minute chart with the gold Asia range box; H8 = 8-hour chart of last month and this month with the gold box around last month's high and low; M5 = last 2 hours with the gold box on the last 60 minutes; M1 = last 2 hours with gold boxes on the first half hour of each hour. All time labels are Eastern Time (ET)."
+        android:textColor="#9FB0C4"
+        android:textSize="12sp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="vertical">
+
+        <LinearLayout
+            android:id="@+id/cf_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/cf_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="8dp"
+        android:text="Loading the watchlist&#8230;"
+        android:textColor="#9FB0C4"
+        android:textSize="11sp" />
+</LinearLayout>

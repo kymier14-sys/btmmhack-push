@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pattern Agent widget (v3.24): the card in the style of the ADR tracker
+     Market Maker table (the table the user showed): dark table, gold header
+     cells with dark text, a blue SYMBOL cell, coloured value cells (green
+     LONG / LIVE, red SHORT / ERROR, grey NO SETUP, blue time frame and
+     probability, bright blue 70 %+ / READING / ANALYZE) and small gaps
+     between the cells. No chart (the chart with the Asia box stays on the
+     Pair Chart M15 card).
+     Rows: strip (logo, PATTERN AGENT, LIVE, SYNC) / gold header SYMBOL | TF |
+     BIAS | PROB | RECORD / data cells / gold NOTE label + NOTE cell / time
+     frame buttons M15 (default) | H1 | H8 + bright blue ANALYZE button (one
+     tap = scan this pair and time frame at once) / "not financial advice".
+     Tap the table = open the /pattern dashboard. Same card from 2x2 (half
+     size) up; the table rows share the free height. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/pattern_table_bg"
+    android:padding="3dp">
+
+  <LinearLayout
+      android:id="@+id/p_card"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:orientation="vertical"
+      android:padding="1dp">
+
+    <!-- Strip: logo, PATTERN AGENT, LIVE cell, SYNC button cell -->
+    <LinearLayout
+        android:id="@+id/p_strip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="2dp"
+        android:paddingTop="1dp"
+        android:paddingRight="2dp"
+        android:paddingBottom="3dp">
+
+      <ImageView
+          android:id="@+id/p_logo"
+          android:layout_width="17dp"
+          android:layout_height="17dp"
+          android:background="@drawable/pattern_logo_bg"
+          android:importantForAccessibility="no"
+          android:padding="1dp"
+          android:scaleType="fitCenter"
+          android:src="@drawable/ic_company_logo" />
+
+      <TextView
+          android:id="@+id/p_title"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginLeft="4dp"
+          android:layout_weight="1"
+          android:ellipsize="end"
+          android:includeFontPadding="false"
+          android:singleLine="true"
+          android:text="PATTERN AGENT"
+          android:textColor="#F2F6FB"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/p_state"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:background="@drawable/pattern_cell_green"
+          android:gravity="center"
+          android:includeFontPadding="false"
+          android:minWidth="36dp"
+          android:paddingLeft="5dp"
+          android:paddingTop="2.6dp"
+          android:paddingRight="5dp"
+          android:paddingBottom="2.6dp"
+          android:singleLine="true"
+          android:text="LIVE"
+          android:textColor="#FFFFFF"
+          android:textSize="8.2sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/p_sync"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginLeft="1.2dp"
+          android:background="@drawable/pattern_cell_blue"
+          android:gravity="center"
+          android:includeFontPadding="false"
+          android:paddingLeft="5dp"
+          android:paddingTop="2.6dp"
+          android:paddingRight="5dp"
+          android:paddingBottom="2.6dp"
+          android:singleLine="true"
+          android:text="&#8635; SYNC"
+          android:textColor="#FFFFFF"
+          android:textSize="8.2sp"
+          android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Table (tap = open /pattern): gold header row, data cells, NOTE cell -->
+    <LinearLayout
+        android:id="@+id/p_result"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+      <!-- Gold header cells -->
+      <LinearLayout
+          android:id="@+id/p_headrow"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="0.52"
+          android:orientation="horizontal">
+
+        <TextView
+            style="@style/PatternHeadCell"
+            android:id="@+id/p_h_sym"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.3"
+            android:text="SYMBOL" />
+
+        <TextView
+            style="@style/PatternHeadCell"
+            android:id="@+id/p_h_tf"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.2dp"
+            android:layout_weight="0.72"
+            android:text="TF" />
+
+        <TextView
+            style="@style/PatternHeadCell"
+            android:id="@+id/p_h_bias"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.2dp"
+            android:layout_weight="1.45"
+            android:text="BIAS" />
+
+        <TextView
+            style="@style/PatternHeadCell"
+            android:id="@+id/p_h_prob"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.2dp"
+            android:layout_weight="0.85"
+            android:text="PROB" />
+
+        <TextView
+            style="@style/PatternHeadCell"
+            android:id="@+id/p_h_record"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.2dp"
+            android:layout_weight="0.95"
+            android:text="RECORD" />
+      </LinearLayout>
+
+      <!-- Data cells: SYMBOL (blue), TF (blue), BIAS (green / red / grey),
+           PROB (blue, bright blue 70 %+), RECORD (grey) -->
+      <LinearLayout
+          android:id="@+id/p_datarow"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_marginTop="1.2dp"
+          android:layout_weight="1.2"
+          android:orientation="horizontal">
+
+        <TextView
+            style="@style/PatternCell"
+            android:id="@+id/p_sym"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.3"
+            android:background="@drawable/pattern_cell_sym"
+            android:ellipsize="end"
+            android:gravity="start|center_vertical"
+            android:paddingLeft="4dp"
+            android:paddingRight="3dp"
+            android:text="GBP/USD"
+            android:textColor="#FFFFFF"
+            android:textSize="11.5sp" />
+
+        <TextView
+            style="@style/PatternCell"
+            android:id="@+id/p_tf"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.2dp"
+            android:layout_weight="0.72"
+            android:background="@drawable/pattern_cell_blue"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:text="M15"
+            android:textColor="#FFFFFF"
+            android:textSize="11.5sp" />
+
+        <TextView
+            style="@style/PatternCell"
+            android:id="@+id/p_bias"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.2dp"
+            android:layout_weight="1.45"
+            android:ellipsize="end"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:text="NO SETUP"
+            android:textColor="#DCE5F0"
+            android:textSize="11sp" />
+
+        <TextView
+            style="@style/PatternCell"
+            android:id="@+id/p_prob"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.2dp"
+            android:layout_weight="0.85"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:text="-"
+            android:textColor="#B4C2D4"
+            android:textSize="13.5sp" />
+
+        <TextView
+            style="@style/PatternCell"
+            android:id="@+id/p_record"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.2dp"
+            android:layout_weight="0.95"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:text="-"
+            android:textColor="#B4C2D4"
+            android:textSize="11sp" />
+      </LinearLayout>
+
+      <!-- NOTE row: gold label cell + grey note cell (up to 2 lines) -->
+      <LinearLayout
+          android:id="@+id/p_noterow"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_marginTop="1.2dp"
+          android:layout_weight="0.98"
+          android:orientation="horizontal">
+
+        <TextView
+            style="@style/PatternHeadCell"
+            android:id="@+id/p_h_note"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:text="NOTE" />
+
+        <TextView
+            android:id="@+id/p_note"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.2dp"
+            android:layout_weight="1"
+            android:background="@drawable/pattern_cell_grey"
+            android:ellipsize="end"
+            android:gravity="start|center_vertical"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:paddingLeft="4dp"
+            android:paddingTop="2.4dp"
+            android:paddingRight="4dp"
+            android:paddingBottom="2.4dp"
+            android:text="M15 &#183; waiting for chart data"
+            android:textColor="#EDF3FA"
+            android:textSize="9.2sp" />
+      </LinearLayout>
+    </LinearLayout>
+
+    <!-- Time frame buttons M15 (default) / H1 / H8 (the selected one is blue,
+         like the SYMBOL cell) + bright blue ANALYZE button (one tap = scan
+         this pair and time frame now). -->
+    <LinearLayout
+        android:id="@+id/p_tfrow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="1.2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+      <TextView
+          style="@style/PatternBtnCell"
+          android:id="@+id/p_tf_m15"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="0.78"
+          android:paddingTop="6.2dp"
+          android:paddingBottom="6.2dp"
+          android:text="M15" />
+
+      <TextView
+          style="@style/PatternBtnCell"
+          android:id="@+id/p_tf_h1"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginLeft="1.2dp"
+          android:layout_weight="0.52"
+          android:paddingTop="6.2dp"
+          android:paddingBottom="6.2dp"
+          android:text="H1" />
+
+      <TextView
+          style="@style/PatternBtnCell"
+          android:id="@+id/p_tf_h8"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginLeft="1.2dp"
+          android:layout_weight="0.52"
+          android:paddingTop="6.2dp"
+          android:paddingBottom="6.2dp"
+          android:text="H8" />
+
+      <TextView
+          style="@style/PatternBtnCell"
+          android:id="@+id/p_analyze"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginLeft="1.2dp"
+          android:layout_weight="2.88"
+          android:background="@drawable/pattern_cell_hot"
+          android:paddingLeft="5.2dp"
+          android:paddingTop="6.2dp"
+          android:paddingRight="5.2dp"
+          android:paddingBottom="6.2dp"
+          android:text="&#10022; ANALYZE M15"
+          android:textColor="#FFFFFF"
+          android:textSize="12sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/p_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2.4dp"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:singleLine="true"
+        android:text="not financial advice"
+        android:textColor="#8FA3BC"
+        android:textSize="7sp" />
+  </LinearLayout>
+</FrameLayout>

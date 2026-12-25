@@ -1,0 +1,2 @@
+plan,weight,model,sym,side,dir,date,entry_time,entry,sl,tp,riskPips,rewardPips,rr,status,exit_time,netPips,R,wR,expPhase,adrGap,dcAlign,setting
+Q-CONT,0.5,Q_CONT,NSDQ,HIGH,short,2026-12-22,2026-12-22 05:30,27730.07,27770.07,27500.0,40.0,230.1,5.75,OPEN,2026-12-22 07:00,70.5,1.762,0.881,Day 3,315.6,True,Q_CONT / filter:dc_align / SL40 / TP=qtarget / exit:3d

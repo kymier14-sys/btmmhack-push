@@ -1,0 +1,7217 @@
+{
+  "generatedAt": "2026-12-22T12:57:07Z",
+  "window": [
+    "2026-08-23",
+    "2026-12-22"
+  ],
+  "trainEnd": "2026-11-01",
+  "costPips": 2.0,
+  "families": {
+    "C3_adr": {
+      "grid": 1078,
+      "eligible": 490,
+      "posTrain": 139,
+      "posTest": 30,
+      "posBoth": 8,
+      "corr": 0.259,
+      "nEvents": 195,
+      "filterCounts": {
+        "all": 195,
+        "fx_only": 57,
+        "dc_skip2": 61,
+        "dc_day3": 19,
+        "dc_day1": 42,
+        "dc_align": 11,
+        "prev_day3": 18,
+        "adr_near": 49,
+        "lqp_poke": 21,
+        "dc_skip2_adrnear": 18,
+        "dc_align_adrnear": 3
+      },
+      "featuredQualified": false,
+      "featuredLabel": "C3_adr / filter:fx_only / SL40 / TP=nearestLQP / exit:3d",
+      "topRobust": [
+        {
+          "label": "C3_adr / filter:fx_only / SL40 / TP=nearestLQP / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "near",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 16.22,
+            "avgNetR": 0.405,
+            "pfNet": 2.12,
+            "winRate": 30.0,
+            "totalNet": 486.5,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": 7.51,
+            "avgNetR": 0.188,
+            "pfNet": 1.39,
+            "winRate": 25.9,
+            "totalNet": 202.9,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 12.09,
+            "avgNetR": 0.302,
+            "pfNet": 1.72,
+            "winRate": 28.1,
+            "totalNet": 689.4,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:dc_skip2 / SL=ext+10 / TP150 / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 36,
+            "avgNet": -3.11,
+            "avgNetR": 0.148,
+            "pfNet": 0.93,
+            "winRate": 27.8,
+            "totalNet": -112.0,
+            "avgRisk": 87.0
+          },
+          "test": {
+            "n": 25,
+            "avgNet": -35.22,
+            "avgNetR": 0.126,
+            "pfNet": 0.62,
+            "winRate": 36.0,
+            "totalNet": -880.4,
+            "avgRisk": 233.5
+          },
+          "full": {
+            "n": 61,
+            "avgNet": -16.27,
+            "avgNetR": 0.139,
+            "pfNet": 0.75,
+            "winRate": 31.1,
+            "totalNet": -992.4,
+            "avgRisk": 147.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL=ext+10 / TP=nearestLQP / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "near",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 7.91,
+            "avgNetR": 0.116,
+            "pfNet": 1.56,
+            "winRate": 20.0,
+            "totalNet": 237.2,
+            "avgRisk": 22.1
+          },
+          "test": {
+            "n": 27,
+            "avgNet": 4.28,
+            "avgNetR": 0.382,
+            "pfNet": 1.3,
+            "winRate": 18.5,
+            "totalNet": 115.6,
+            "avgRisk": 20.1
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 6.19,
+            "avgNetR": 0.242,
+            "pfNet": 1.43,
+            "winRate": 19.3,
+            "totalNet": 352.8,
+            "avgRisk": 21.2
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL50 / TP=nearestLQP / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 50.0,
+            "tp_mode": "near",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 13.64,
+            "avgNetR": 0.273,
+            "pfNet": 1.8,
+            "winRate": 30.0,
+            "totalNet": 409.1,
+            "avgRisk": 50.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": 4.36,
+            "avgNetR": 0.087,
+            "pfNet": 1.2,
+            "winRate": 25.9,
+            "totalNet": 117.7,
+            "avgRisk": 50.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 9.24,
+            "avgNetR": 0.185,
+            "pfNet": 1.47,
+            "winRate": 28.1,
+            "totalNet": 526.8,
+            "avgRisk": 50.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL60 / TP=nearestLQP / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 60.0,
+            "tp_mode": "near",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 14.54,
+            "avgNetR": 0.242,
+            "pfNet": 1.81,
+            "winRate": 33.3,
+            "totalNet": 436.2,
+            "avgRisk": 60.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": 4.21,
+            "avgNetR": 0.07,
+            "pfNet": 1.17,
+            "winRate": 25.9,
+            "totalNet": 113.8,
+            "avgRisk": 60.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 9.65,
+            "avgNetR": 0.161,
+            "pfNet": 1.46,
+            "winRate": 29.8,
+            "totalNet": 550.0,
+            "avgRisk": 60.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL=ext+10 / TP=nearestLQP / exit:day",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "near",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 3.7,
+            "avgNetR": 0.076,
+            "pfNet": 1.36,
+            "winRate": 13.3,
+            "totalNet": 111.0,
+            "avgRisk": 22.1
+          },
+          "test": {
+            "n": 27,
+            "avgNet": 1.23,
+            "avgNetR": 0.067,
+            "pfNet": 1.15,
+            "winRate": 14.8,
+            "totalNet": 33.2,
+            "avgRisk": 20.1
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 2.53,
+            "avgNetR": 0.071,
+            "pfNet": 1.27,
+            "winRate": 14.0,
+            "totalNet": 144.2,
+            "avgRisk": 21.2
+          }
+        },
+        {
+          "label": "C3_adr / filter:adr_near / SL=ext+10 / TP=nearestLQP / exit:day",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "near",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 23,
+            "avgNet": 2.52,
+            "avgNetR": 0.041,
+            "pfNet": 1.09,
+            "winRate": 26.1,
+            "totalNet": 57.9,
+            "avgRisk": 57.0
+          },
+          "test": {
+            "n": 26,
+            "avgNet": 2.84,
+            "avgNetR": 0.179,
+            "pfNet": 1.06,
+            "winRate": 34.6,
+            "totalNet": 73.9,
+            "avgRisk": 152.4
+          },
+          "full": {
+            "n": 49,
+            "avgNet": 2.69,
+            "avgNetR": 0.114,
+            "pfNet": 1.07,
+            "winRate": 30.6,
+            "totalNet": 131.8,
+            "avgRisk": 107.6
+          }
+        },
+        {
+          "label": "C3_adr / filter:adr_near / SL40 / TP150 / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 23,
+            "avgNet": 4.92,
+            "avgNetR": 0.123,
+            "pfNet": 1.18,
+            "winRate": 17.4,
+            "totalNet": 113.2,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 26,
+            "avgNet": 1.58,
+            "avgNetR": 0.039,
+            "pfNet": 1.05,
+            "winRate": 19.2,
+            "totalNet": 41.0,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 49,
+            "avgNet": 3.15,
+            "avgNetR": 0.079,
+            "pfNet": 1.11,
+            "winRate": 18.4,
+            "totalNet": 154.2,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:adr_near / SL40 / TP=nearestLQP / exit:day",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "near",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 23,
+            "avgNet": 2.35,
+            "avgNetR": 0.059,
+            "pfNet": 1.1,
+            "winRate": 21.7,
+            "totalNet": 54.0,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 26,
+            "avgNet": -0.4,
+            "avgNetR": -0.01,
+            "pfNet": 0.98,
+            "winRate": 19.2,
+            "totalNet": -10.4,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 49,
+            "avgNet": 0.89,
+            "avgNetR": 0.022,
+            "pfNet": 1.04,
+            "winRate": 20.4,
+            "totalNet": 43.6,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL60 / TP1R / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 60.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 5.85,
+            "avgNetR": 0.098,
+            "pfNet": 1.29,
+            "winRate": 33.3,
+            "totalNet": 175.4,
+            "avgRisk": 60.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": -0.75,
+            "avgNetR": -0.012,
+            "pfNet": 0.97,
+            "winRate": 40.7,
+            "totalNet": -20.2,
+            "avgRisk": 60.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 2.72,
+            "avgNetR": 0.046,
+            "pfNet": 1.12,
+            "winRate": 36.8,
+            "totalNet": 155.2,
+            "avgRisk": 60.0
+          }
+        }
+      ],
+      "topTrain": [
+        {
+          "label": "C3_adr / filter:fx_only / SL27 / TP150 / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 19.0,
+            "avgNetR": 0.704,
+            "pfNet": 2.29,
+            "winRate": 13.3,
+            "totalNet": 570.1,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": -12.35,
+            "avgNetR": -0.457,
+            "pfNet": 0.47,
+            "winRate": 3.7,
+            "totalNet": -333.5,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 4.15,
+            "avgNetR": 0.154,
+            "pfNet": 1.22,
+            "winRate": 8.8,
+            "totalNet": 236.6,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL27 / TP=nearestLQP / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "near",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 16.6,
+            "avgNetR": 0.615,
+            "pfNet": 2.3,
+            "winRate": 30.0,
+            "totalNet": 498.0,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": -1.37,
+            "avgNetR": -0.051,
+            "pfNet": 0.92,
+            "winRate": 22.2,
+            "totalNet": -36.9,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 8.09,
+            "avgNetR": 0.3,
+            "pfNet": 1.54,
+            "winRate": 26.3,
+            "totalNet": 461.1,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL27 / TP100 / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 13.65,
+            "avgNetR": 0.506,
+            "pfNet": 1.93,
+            "winRate": 20.0,
+            "totalNet": 409.6,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": -13.91,
+            "avgNetR": -0.515,
+            "pfNet": 0.4,
+            "winRate": 7.4,
+            "totalNet": -375.5,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 0.6,
+            "avgNetR": 0.022,
+            "pfNet": 1.03,
+            "winRate": 14.0,
+            "totalNet": 34.1,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL27 / TP75 / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 75.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 12.05,
+            "avgNetR": 0.447,
+            "pfNet": 1.88,
+            "winRate": 23.3,
+            "totalNet": 361.6,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": -11.98,
+            "avgNetR": -0.444,
+            "pfNet": 0.46,
+            "winRate": 11.1,
+            "totalNet": -323.5,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 0.67,
+            "avgNetR": 0.025,
+            "pfNet": 1.04,
+            "winRate": 17.5,
+            "totalNet": 38.1,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL40 / TP150 / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 17.75,
+            "avgNetR": 0.444,
+            "pfNet": 2.03,
+            "winRate": 13.3,
+            "totalNet": 532.6,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": -8.46,
+            "avgNetR": -0.212,
+            "pfNet": 0.7,
+            "winRate": 7.4,
+            "totalNet": -228.5,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 5.34,
+            "avgNetR": 0.133,
+            "pfNet": 1.24,
+            "winRate": 10.5,
+            "totalNet": 304.1,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL40 / TP=nearestLQP / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "near",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 16.22,
+            "avgNetR": 0.405,
+            "pfNet": 2.12,
+            "winRate": 30.0,
+            "totalNet": 486.5,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": 7.51,
+            "avgNetR": 0.188,
+            "pfNet": 1.39,
+            "winRate": 25.9,
+            "totalNet": 202.9,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 12.09,
+            "avgNetR": 0.302,
+            "pfNet": 1.72,
+            "winRate": 28.1,
+            "totalNet": 689.4,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL40 / TP100 / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 12.4,
+            "avgNetR": 0.31,
+            "pfNet": 1.72,
+            "winRate": 20.0,
+            "totalNet": 372.1,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": -6.57,
+            "avgNetR": -0.164,
+            "pfNet": 0.75,
+            "winRate": 18.5,
+            "totalNet": -177.5,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 3.41,
+            "avgNetR": 0.085,
+            "pfNet": 1.16,
+            "winRate": 19.3,
+            "totalNet": 194.6,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "C3_adr / filter:fx_only / SL40 / TP2R / exit:3d",
+          "cfg": {
+            "model": "C3_adr",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 30,
+            "avgNet": 12.4,
+            "avgNetR": 0.31,
+            "pfNet": 1.78,
+            "winRate": 23.3,
+            "totalNet": 372.1,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": -10.28,
+            "avgNetR": -0.257,
+            "pfNet": 0.61,
+            "winRate": 18.5,
+            "totalNet": -277.5,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 57,
+            "avgNet": 1.66,
+            "avgNetR": 0.041,
+            "pfNet": 1.08,
+            "winRate": 21.1,
+            "totalNet": 94.6,
+            "avgRisk": 40.0
+          }
+        }
+      ]
+    },
+    "Q_OVR": {
+      "grid": 288,
+      "eligible": 240,
+      "posTrain": 19,
+      "posTest": 41,
+      "posBoth": 1,
+      "corr": -0.114,
+      "nEvents": 1207,
+      "filterCounts": {
+        "all": 1207,
+        "fx_only": 195,
+        "dc_skip2": 442,
+        "dc_align": 74,
+        "adr_near": 64,
+        "dc_skip2_adrnear": 26
+      },
+      "featuredQualified": false,
+      "featuredLabel": "Q_OVR / filter:fx_only / SL27 / TP150 / exit:3d",
+      "topRobust": [
+        {
+          "label": "Q_OVR / filter:fx_only / SL27 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 121,
+            "avgNet": 1.1,
+            "avgNetR": 0.041,
+            "pfNet": 1.06,
+            "winRate": 8.3,
+            "totalNet": 132.9,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 74,
+            "avgNet": 1.13,
+            "avgNetR": 0.042,
+            "pfNet": 1.05,
+            "winRate": 8.1,
+            "totalNet": 83.8,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 195,
+            "avgNet": 1.11,
+            "avgNetR": 0.041,
+            "pfNet": 1.06,
+            "winRate": 8.2,
+            "totalNet": 216.7,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_OVR / filter:fx_only / SL40 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 121,
+            "avgNet": -0.57,
+            "avgNetR": -0.014,
+            "pfNet": 0.98,
+            "winRate": 18.2,
+            "totalNet": -68.7,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 74,
+            "avgNet": 1.28,
+            "avgNetR": 0.032,
+            "pfNet": 1.05,
+            "winRate": 16.2,
+            "totalNet": 95.0,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 195,
+            "avgNet": 0.13,
+            "avgNetR": 0.003,
+            "pfNet": 1.01,
+            "winRate": 17.4,
+            "totalNet": 26.3,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_OVR / filter:fx_only / SL40 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 121,
+            "avgNet": -0.89,
+            "avgNetR": -0.022,
+            "pfNet": 0.96,
+            "winRate": 9.1,
+            "totalNet": -107.3,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 74,
+            "avgNet": 4.43,
+            "avgNetR": 0.111,
+            "pfNet": 1.18,
+            "winRate": 10.8,
+            "totalNet": 328.0,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 195,
+            "avgNet": 1.13,
+            "avgNetR": 0.028,
+            "pfNet": 1.05,
+            "winRate": 9.7,
+            "totalNet": 220.7,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_OVR / filter:fx_only / SL27 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 121,
+            "avgNet": 1.12,
+            "avgNetR": 0.042,
+            "pfNet": 1.06,
+            "winRate": 15.7,
+            "totalNet": 135.6,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 74,
+            "avgNet": -0.84,
+            "avgNetR": -0.031,
+            "pfNet": 0.96,
+            "winRate": 13.5,
+            "totalNet": -62.2,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 195,
+            "avgNet": 0.38,
+            "avgNetR": 0.014,
+            "pfNet": 1.02,
+            "winRate": 14.9,
+            "totalNet": 73.4,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_OVR / filter:fx_only / SL40 / TP=qtarget / exit:day",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 120,
+            "avgNet": -1.44,
+            "avgNetR": -0.036,
+            "pfNet": 0.91,
+            "winRate": 0.8,
+            "totalNet": -172.5,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 74,
+            "avgNet": 0.01,
+            "avgNetR": 0.0,
+            "pfNet": 1.0,
+            "winRate": 0.0,
+            "totalNet": 0.4,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 194,
+            "avgNet": -0.89,
+            "avgNetR": -0.022,
+            "pfNet": 0.94,
+            "winRate": 0.5,
+            "totalNet": -172.1,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_OVR / filter:fx_only / SL40 / TP1R / exit:day",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 120,
+            "avgNet": -1.54,
+            "avgNetR": -0.038,
+            "pfNet": 0.89,
+            "winRate": 25.8,
+            "totalNet": -184.4,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 74,
+            "avgNet": 0.15,
+            "avgNetR": 0.004,
+            "pfNet": 1.01,
+            "winRate": 32.4,
+            "totalNet": 10.8,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 194,
+            "avgNet": -0.89,
+            "avgNetR": -0.022,
+            "pfNet": 0.94,
+            "winRate": 28.4,
+            "totalNet": -173.6,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_OVR / filter:fx_only / SL40 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 120,
+            "avgNet": -1.7,
+            "avgNetR": -0.042,
+            "pfNet": 0.89,
+            "winRate": 1.7,
+            "totalNet": -203.6,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 74,
+            "avgNet": 0.3,
+            "avgNetR": 0.007,
+            "pfNet": 1.02,
+            "winRate": 1.4,
+            "totalNet": 22.1,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 194,
+            "avgNet": -0.94,
+            "avgNetR": -0.023,
+            "pfNet": 0.94,
+            "winRate": 1.5,
+            "totalNet": -181.5,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_OVR / filter:fx_only / SL40 / TP1R / exit:3d",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 121,
+            "avgNet": -1.57,
+            "avgNetR": -0.039,
+            "pfNet": 0.92,
+            "winRate": 44.6,
+            "totalNet": -190.3,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 74,
+            "avgNet": -1.69,
+            "avgNetR": -0.042,
+            "pfNet": 0.92,
+            "winRate": 47.3,
+            "totalNet": -125.0,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 195,
+            "avgNet": -1.62,
+            "avgNetR": -0.04,
+            "pfNet": 0.92,
+            "winRate": 45.6,
+            "totalNet": -315.3,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_OVR / filter:fx_only / SL40 / TP100 / exit:day",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 120,
+            "avgNet": -1.97,
+            "avgNetR": -0.049,
+            "pfNet": 0.87,
+            "winRate": 5.8,
+            "totalNet": -236.3,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 74,
+            "avgNet": 0.82,
+            "avgNetR": 0.021,
+            "pfNet": 1.05,
+            "winRate": 6.8,
+            "totalNet": 60.8,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 194,
+            "avgNet": -0.9,
+            "avgNetR": -0.023,
+            "pfNet": 0.94,
+            "winRate": 6.2,
+            "totalNet": -175.5,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_OVR / filter:fx_only / SL27 / TP100 / exit:day",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 120,
+            "avgNet": -1.53,
+            "avgNetR": -0.057,
+            "pfNet": 0.89,
+            "winRate": 5.0,
+            "totalNet": -183.3,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 74,
+            "avgNet": -0.4,
+            "avgNetR": -0.015,
+            "pfNet": 0.97,
+            "winRate": 5.4,
+            "totalNet": -29.8,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 194,
+            "avgNet": -1.1,
+            "avgNetR": -0.041,
+            "pfNet": 0.92,
+            "winRate": 5.2,
+            "totalNet": -213.1,
+            "avgRisk": 27.0
+          }
+        }
+      ],
+      "topTrain": [
+        {
+          "label": "Q_OVR / filter:dc_align / SL=ext+5 / TP2R / exit:day",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 37,
+            "avgNet": -2.46,
+            "avgNetR": 0.112,
+            "pfNet": 0.94,
+            "winRate": 37.8,
+            "totalNet": -91.2,
+            "avgRisk": 58.2
+          },
+          "test": {
+            "n": 37,
+            "avgNet": -15.08,
+            "avgNetR": -0.419,
+            "pfNet": 0.66,
+            "winRate": 21.6,
+            "totalNet": -558.1,
+            "avgRisk": 57.7
+          },
+          "full": {
+            "n": 74,
+            "avgNet": -8.77,
+            "avgNetR": -0.153,
+            "pfNet": 0.79,
+            "winRate": 29.7,
+            "totalNet": -649.3,
+            "avgRisk": 57.9
+          }
+        },
+        {
+          "label": "Q_OVR / filter:dc_align / SL=ext+10 / TP2R / exit:day",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 37,
+            "avgNet": -3.13,
+            "avgNetR": 0.1,
+            "pfNet": 0.93,
+            "winRate": 32.4,
+            "totalNet": -115.8,
+            "avgRisk": 63.2
+          },
+          "test": {
+            "n": 37,
+            "avgNet": -9.67,
+            "avgNetR": -0.243,
+            "pfNet": 0.79,
+            "winRate": 27.0,
+            "totalNet": -357.6,
+            "avgRisk": 62.7
+          },
+          "full": {
+            "n": 74,
+            "avgNet": -6.4,
+            "avgNetR": -0.071,
+            "pfNet": 0.86,
+            "winRate": 29.7,
+            "totalNet": -473.5,
+            "avgRisk": 62.9
+          }
+        },
+        {
+          "label": "Q_OVR / filter:dc_align / SL=ext+5 / TP1R / exit:day",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 37,
+            "avgNet": 1.59,
+            "avgNetR": 0.096,
+            "pfNet": 1.06,
+            "winRate": 59.5,
+            "totalNet": 58.7,
+            "avgRisk": 58.2
+          },
+          "test": {
+            "n": 37,
+            "avgNet": -23.18,
+            "avgNetR": -0.473,
+            "pfNet": 0.43,
+            "winRate": 29.7,
+            "totalNet": -857.6,
+            "avgRisk": 57.7
+          },
+          "full": {
+            "n": 74,
+            "avgNet": -10.8,
+            "avgNetR": -0.188,
+            "pfNet": 0.69,
+            "winRate": 44.6,
+            "totalNet": -798.9,
+            "avgRisk": 57.9
+          }
+        },
+        {
+          "label": "Q_OVR / filter:dc_align / SL=ext+5 / TP1R / exit:3d",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 37,
+            "avgNet": 1.59,
+            "avgNetR": 0.096,
+            "pfNet": 1.06,
+            "winRate": 59.5,
+            "totalNet": 58.7,
+            "avgRisk": 58.2
+          },
+          "test": {
+            "n": 37,
+            "avgNet": -23.18,
+            "avgNetR": -0.473,
+            "pfNet": 0.43,
+            "winRate": 29.7,
+            "totalNet": -857.6,
+            "avgRisk": 57.7
+          },
+          "full": {
+            "n": 74,
+            "avgNet": -10.8,
+            "avgNetR": -0.188,
+            "pfNet": 0.69,
+            "winRate": 44.6,
+            "totalNet": -798.9,
+            "avgRisk": 57.9
+          }
+        },
+        {
+          "label": "Q_OVR / filter:adr_near / SL40 / TP1R / exit:3d",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 38,
+            "avgNet": 3.8,
+            "avgNetR": 0.095,
+            "pfNet": 1.25,
+            "winRate": 44.7,
+            "totalNet": 144.3,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 26,
+            "avgNet": -8.15,
+            "avgNetR": -0.204,
+            "pfNet": 0.66,
+            "winRate": 42.3,
+            "totalNet": -212.0,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 64,
+            "avgNet": -1.06,
+            "avgNetR": -0.026,
+            "pfNet": 0.94,
+            "winRate": 43.8,
+            "totalNet": -67.7,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_OVR / filter:dc_align / SL=ext+10 / TP1R / exit:day",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 37,
+            "avgNet": -2.49,
+            "avgNetR": 0.067,
+            "pfNet": 0.92,
+            "winRate": 56.8,
+            "totalNet": -92.3,
+            "avgRisk": 63.2
+          },
+          "test": {
+            "n": 37,
+            "avgNet": -20.3,
+            "avgNetR": -0.351,
+            "pfNet": 0.51,
+            "winRate": 35.1,
+            "totalNet": -751.0,
+            "avgRisk": 62.7
+          },
+          "full": {
+            "n": 74,
+            "avgNet": -11.4,
+            "avgNetR": -0.142,
+            "pfNet": 0.69,
+            "winRate": 45.9,
+            "totalNet": -843.3,
+            "avgRisk": 62.9
+          }
+        },
+        {
+          "label": "Q_OVR / filter:dc_align / SL=ext+10 / TP1R / exit:3d",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 37,
+            "avgNet": -2.49,
+            "avgNetR": 0.067,
+            "pfNet": 0.92,
+            "winRate": 56.8,
+            "totalNet": -92.3,
+            "avgRisk": 63.2
+          },
+          "test": {
+            "n": 37,
+            "avgNet": -20.3,
+            "avgNetR": -0.351,
+            "pfNet": 0.51,
+            "winRate": 35.1,
+            "totalNet": -751.0,
+            "avgRisk": 62.7
+          },
+          "full": {
+            "n": 74,
+            "avgNet": -11.4,
+            "avgNetR": -0.142,
+            "pfNet": 0.69,
+            "winRate": 45.9,
+            "totalNet": -843.3,
+            "avgRisk": 62.9
+          }
+        },
+        {
+          "label": "Q_OVR / filter:dc_align / SL=ext+10 / TP2R / exit:3d",
+          "cfg": {
+            "model": "Q_OVR",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 37,
+            "avgNet": -5.4,
+            "avgNetR": 0.067,
+            "pfNet": 0.88,
+            "winRate": 37.8,
+            "totalNet": -199.7,
+            "avgRisk": 63.2
+          },
+          "test": {
+            "n": 37,
+            "avgNet": -9.67,
+            "avgNetR": -0.243,
+            "pfNet": 0.79,
+            "winRate": 27.0,
+            "totalNet": -357.6,
+            "avgRisk": 62.7
+          },
+          "full": {
+            "n": 74,
+            "avgNet": -7.53,
+            "avgNetR": -0.088,
+            "pfNet": 0.83,
+            "winRate": 32.4,
+            "totalNet": -557.3,
+            "avgRisk": 62.9
+          }
+        }
+      ]
+    },
+    "Q_HES": {
+      "grid": 288,
+      "eligible": 240,
+      "posTrain": 81,
+      "posTest": 17,
+      "posBoth": 8,
+      "corr": 0.349,
+      "nEvents": 1192,
+      "filterCounts": {
+        "all": 1192,
+        "fx_only": 152,
+        "dc_skip2": 453,
+        "dc_align": 68,
+        "adr_near": 78,
+        "dc_skip2_adrnear": 31
+      },
+      "featuredQualified": false,
+      "featuredLabel": "Q_HES / filter:adr_near / SL=ext+5 / TP100 / exit:3d",
+      "topRobust": [
+        {
+          "label": "Q_HES / filter:adr_near / SL=ext+5 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 4.88,
+            "avgNetR": 0.186,
+            "pfNet": 1.37,
+            "winRate": 16.7,
+            "totalNet": 205.2,
+            "avgRisk": 20.7
+          },
+          "test": {
+            "n": 36,
+            "avgNet": 6.72,
+            "avgNetR": 0.25,
+            "pfNet": 1.45,
+            "winRate": 22.2,
+            "totalNet": 241.8,
+            "avgRisk": 20.8
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 5.73,
+            "avgNetR": 0.216,
+            "pfNet": 1.41,
+            "winRate": 19.2,
+            "totalNet": 446.9,
+            "avgRisk": 20.7
+          }
+        },
+        {
+          "label": "Q_HES / filter:adr_near / SL=ext+5 / TP100 / exit:day",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 4.23,
+            "avgNetR": 0.122,
+            "pfNet": 1.37,
+            "winRate": 11.9,
+            "totalNet": 177.8,
+            "avgRisk": 20.7
+          },
+          "test": {
+            "n": 36,
+            "avgNet": 7.77,
+            "avgNetR": 0.193,
+            "pfNet": 1.71,
+            "winRate": 11.1,
+            "totalNet": 279.6,
+            "avgRisk": 20.8
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 5.86,
+            "avgNetR": 0.155,
+            "pfNet": 1.52,
+            "winRate": 11.5,
+            "totalNet": 457.4,
+            "avgRisk": 20.7
+          }
+        },
+        {
+          "label": "Q_HES / filter:dc_align / SL40 / TP2R / exit:3d",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 4.59,
+            "avgNetR": 0.115,
+            "pfNet": 1.19,
+            "winRate": 35.3,
+            "totalNet": 156.2,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 34,
+            "avgNet": 3.88,
+            "avgNetR": 0.097,
+            "pfNet": 1.15,
+            "winRate": 38.2,
+            "totalNet": 132.0,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 68,
+            "avgNet": 4.24,
+            "avgNetR": 0.106,
+            "pfNet": 1.17,
+            "winRate": 36.8,
+            "totalNet": 288.2,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_HES / filter:adr_near / SL=ext+5 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 4.38,
+            "avgNetR": 0.28,
+            "pfNet": 1.35,
+            "winRate": 23.8,
+            "totalNet": 183.9,
+            "avgRisk": 20.7
+          },
+          "test": {
+            "n": 36,
+            "avgNet": 4.58,
+            "avgNetR": 0.079,
+            "pfNet": 1.35,
+            "winRate": 27.8,
+            "totalNet": 164.8,
+            "avgRisk": 20.8
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 4.47,
+            "avgNetR": 0.187,
+            "pfNet": 1.35,
+            "winRate": 25.6,
+            "totalNet": 348.6,
+            "avgRisk": 20.7
+          }
+        },
+        {
+          "label": "Q_HES / filter:adr_near / SL=ext+5 / TP=qtarget / exit:day",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 1.59,
+            "avgNetR": 0.078,
+            "pfNet": 1.14,
+            "winRate": 16.7,
+            "totalNet": 66.8,
+            "avgRisk": 20.7
+          },
+          "test": {
+            "n": 36,
+            "avgNet": 5.2,
+            "avgNetR": 0.096,
+            "pfNet": 1.48,
+            "winRate": 19.4,
+            "totalNet": 187.3,
+            "avgRisk": 20.8
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 3.26,
+            "avgNetR": 0.086,
+            "pfNet": 1.29,
+            "winRate": 17.9,
+            "totalNet": 254.1,
+            "avgRisk": 20.7
+          }
+        },
+        {
+          "label": "Q_HES / filter:adr_near / SL27 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 1.79,
+            "avgNetR": 0.066,
+            "pfNet": 1.1,
+            "winRate": 26.2,
+            "totalNet": 75.3,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 36,
+            "avgNet": 1.1,
+            "avgNetR": 0.041,
+            "pfNet": 1.06,
+            "winRate": 30.6,
+            "totalNet": 39.5,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 1.47,
+            "avgNetR": 0.055,
+            "pfNet": 1.08,
+            "winRate": 28.2,
+            "totalNet": 114.8,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HES / filter:adr_near / SL=ext+10 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 5.29,
+            "avgNetR": 0.242,
+            "pfNet": 1.33,
+            "winRate": 19.0,
+            "totalNet": 222.3,
+            "avgRisk": 25.7
+          },
+          "test": {
+            "n": 36,
+            "avgNet": 2.83,
+            "avgNetR": 0.007,
+            "pfNet": 1.15,
+            "winRate": 22.2,
+            "totalNet": 101.8,
+            "avgRisk": 25.8
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 4.16,
+            "avgNetR": 0.133,
+            "pfNet": 1.24,
+            "winRate": 20.5,
+            "totalNet": 324.1,
+            "avgRisk": 25.7
+          }
+        },
+        {
+          "label": "Q_HES / filter:adr_near / SL=ext+10 / TP100 / exit:day",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 8.23,
+            "avgNetR": 0.387,
+            "pfNet": 1.66,
+            "winRate": 14.3,
+            "totalNet": 345.8,
+            "avgRisk": 25.7
+          },
+          "test": {
+            "n": 36,
+            "avgNet": 4.71,
+            "avgNetR": 0.004,
+            "pfNet": 1.34,
+            "winRate": 11.1,
+            "totalNet": 169.6,
+            "avgRisk": 25.8
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 6.61,
+            "avgNetR": 0.21,
+            "pfNet": 1.5,
+            "winRate": 12.8,
+            "totalNet": 515.4,
+            "avgRisk": 25.7
+          }
+        },
+        {
+          "label": "Q_HES / filter:dc_align / SL=ext+5 / TP2R / exit:3d",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 9.0,
+            "avgNetR": -0.006,
+            "pfNet": 1.21,
+            "winRate": 35.3,
+            "totalNet": 306.1,
+            "avgRisk": 68.5
+          },
+          "test": {
+            "n": 34,
+            "avgNet": 16.55,
+            "avgNetR": 0.01,
+            "pfNet": 1.37,
+            "winRate": 35.3,
+            "totalNet": 562.7,
+            "avgRisk": 73.9
+          },
+          "full": {
+            "n": 68,
+            "avgNet": 12.78,
+            "avgNetR": 0.002,
+            "pfNet": 1.29,
+            "winRate": 35.3,
+            "totalNet": 868.8,
+            "avgRisk": 71.2
+          }
+        },
+        {
+          "label": "Q_HES / filter:adr_near / SL27 / TP=qtarget / exit:day",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 2.01,
+            "avgNetR": 0.075,
+            "pfNet": 1.15,
+            "winRate": 16.7,
+            "totalNet": 84.5,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 36,
+            "avgNet": -0.33,
+            "avgNetR": -0.012,
+            "pfNet": 0.98,
+            "winRate": 16.7,
+            "totalNet": -11.8,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 0.93,
+            "avgNetR": 0.035,
+            "pfNet": 1.06,
+            "winRate": 16.7,
+            "totalNet": 72.7,
+            "avgRisk": 27.0
+          }
+        }
+      ],
+      "topTrain": [
+        {
+          "label": "Q_HES / filter:adr_near / SL=ext+10 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 9.74,
+            "avgNetR": 0.425,
+            "pfNet": 1.78,
+            "winRate": 4.8,
+            "totalNet": 409.2,
+            "avgRisk": 25.7
+          },
+          "test": {
+            "n": 36,
+            "avgNet": -1.84,
+            "avgNetR": -0.321,
+            "pfNet": 0.88,
+            "winRate": 2.8,
+            "totalNet": -66.2,
+            "avgRisk": 25.8
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 4.4,
+            "avgNetR": 0.08,
+            "pfNet": 1.32,
+            "winRate": 3.8,
+            "totalNet": 343.0,
+            "avgRisk": 25.7
+          }
+        },
+        {
+          "label": "Q_HES / filter:adr_near / SL=ext+10 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 7.24,
+            "avgNetR": 0.417,
+            "pfNet": 1.49,
+            "winRate": 31.0,
+            "totalNet": 304.1,
+            "avgRisk": 25.7
+          },
+          "test": {
+            "n": 36,
+            "avgNet": 0.97,
+            "avgNetR": -0.105,
+            "pfNet": 1.06,
+            "winRate": 27.8,
+            "totalNet": 34.8,
+            "avgRisk": 25.8
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 4.34,
+            "avgNetR": 0.176,
+            "pfNet": 1.28,
+            "winRate": 29.5,
+            "totalNet": 338.8,
+            "avgRisk": 25.7
+          }
+        },
+        {
+          "label": "Q_HES / filter:adr_near / SL=ext+10 / TP100 / exit:day",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 8.23,
+            "avgNetR": 0.387,
+            "pfNet": 1.66,
+            "winRate": 14.3,
+            "totalNet": 345.8,
+            "avgRisk": 25.7
+          },
+          "test": {
+            "n": 36,
+            "avgNet": 4.71,
+            "avgNetR": 0.004,
+            "pfNet": 1.34,
+            "winRate": 11.1,
+            "totalNet": 169.6,
+            "avgRisk": 25.8
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 6.61,
+            "avgNetR": 0.21,
+            "pfNet": 1.5,
+            "winRate": 12.8,
+            "totalNet": 515.4,
+            "avgRisk": 25.7
+          }
+        },
+        {
+          "label": "Q_HES / filter:dc_align / SL=ext+5 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 6.7,
+            "avgNetR": 0.364,
+            "pfNet": 1.17,
+            "winRate": 29.4,
+            "totalNet": 227.8,
+            "avgRisk": 68.5
+          },
+          "test": {
+            "n": 34,
+            "avgNet": -4.01,
+            "avgNetR": -0.426,
+            "pfNet": 0.91,
+            "winRate": 26.5,
+            "totalNet": -136.3,
+            "avgRisk": 73.9
+          },
+          "full": {
+            "n": 68,
+            "avgNet": 1.34,
+            "avgNetR": -0.031,
+            "pfNet": 1.03,
+            "winRate": 27.9,
+            "totalNet": 91.5,
+            "avgRisk": 71.2
+          }
+        },
+        {
+          "label": "Q_HES / filter:dc_align / SL=ext+10 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 8.8,
+            "avgNetR": 0.343,
+            "pfNet": 1.21,
+            "winRate": 32.4,
+            "totalNet": 299.4,
+            "avgRisk": 73.5
+          },
+          "test": {
+            "n": 34,
+            "avgNet": -7.69,
+            "avgNetR": -0.434,
+            "pfNet": 0.84,
+            "winRate": 26.5,
+            "totalNet": -261.3,
+            "avgRisk": 78.9
+          },
+          "full": {
+            "n": 68,
+            "avgNet": 0.56,
+            "avgNetR": -0.046,
+            "pfNet": 1.01,
+            "winRate": 29.4,
+            "totalNet": 38.0,
+            "avgRisk": 76.2
+          }
+        },
+        {
+          "label": "Q_HES / filter:adr_near / SL=ext+10 / TP=qtarget / exit:day",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 5.17,
+            "avgNetR": 0.307,
+            "pfNet": 1.41,
+            "winRate": 21.4,
+            "totalNet": 217.2,
+            "avgRisk": 25.7
+          },
+          "test": {
+            "n": 36,
+            "avgNet": 2.15,
+            "avgNetR": -0.071,
+            "pfNet": 1.15,
+            "winRate": 19.4,
+            "totalNet": 77.3,
+            "avgRisk": 25.8
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 3.78,
+            "avgNetR": 0.132,
+            "pfNet": 1.29,
+            "winRate": 20.5,
+            "totalNet": 294.5,
+            "avgRisk": 25.7
+          }
+        },
+        {
+          "label": "Q_HES / filter:dc_align / SL=ext+10 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 7.11,
+            "avgNetR": 0.286,
+            "pfNet": 1.17,
+            "winRate": 32.4,
+            "totalNet": 241.9,
+            "avgRisk": 73.5
+          },
+          "test": {
+            "n": 34,
+            "avgNet": -1.09,
+            "avgNetR": -0.32,
+            "pfNet": 0.97,
+            "winRate": 26.5,
+            "totalNet": -37.1,
+            "avgRisk": 78.9
+          },
+          "full": {
+            "n": 68,
+            "avgNet": 3.01,
+            "avgNetR": -0.017,
+            "pfNet": 1.07,
+            "winRate": 29.4,
+            "totalNet": 204.7,
+            "avgRisk": 76.2
+          }
+        },
+        {
+          "label": "Q_HES / filter:adr_near / SL=ext+5 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_HES",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 42,
+            "avgNet": 4.38,
+            "avgNetR": 0.28,
+            "pfNet": 1.35,
+            "winRate": 23.8,
+            "totalNet": 183.9,
+            "avgRisk": 20.7
+          },
+          "test": {
+            "n": 36,
+            "avgNet": 4.58,
+            "avgNetR": 0.079,
+            "pfNet": 1.35,
+            "winRate": 27.8,
+            "totalNet": 164.8,
+            "avgRisk": 20.8
+          },
+          "full": {
+            "n": 78,
+            "avgNet": 4.47,
+            "avgNetR": 0.187,
+            "pfNet": 1.35,
+            "winRate": 25.6,
+            "totalNet": 348.6,
+            "avgRisk": 20.7
+          }
+        }
+      ]
+    },
+    "Q_HALF": {
+      "grid": 288,
+      "eligible": 240,
+      "posTrain": 19,
+      "posTest": 17,
+      "posBoth": 4,
+      "corr": 0.377,
+      "nEvents": 1230,
+      "filterCounts": {
+        "all": 1230,
+        "fx_only": 173,
+        "dc_skip2": 492,
+        "dc_align": 70,
+        "adr_near": 72,
+        "dc_skip2_adrnear": 26
+      },
+      "featuredQualified": false,
+      "featuredLabel": "Q_HALF / filter:dc_align / SL27 / TP2R / exit:day",
+      "topRobust": [
+        {
+          "label": "Q_HALF / filter:dc_align / SL27 / TP2R / exit:day",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 35,
+            "avgNet": 2.33,
+            "avgNetR": 0.086,
+            "pfNet": 1.13,
+            "winRate": 37.1,
+            "totalNet": 81.4,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": 2.48,
+            "avgNetR": 0.092,
+            "pfNet": 1.14,
+            "winRate": 37.1,
+            "totalNet": 86.7,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 70,
+            "avgNet": 2.4,
+            "avgNetR": 0.089,
+            "pfNet": 1.14,
+            "winRate": 37.1,
+            "totalNet": 168.1,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:dc_align / SL27 / TP2R / exit:3d",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 35,
+            "avgNet": 1.65,
+            "avgNetR": 0.061,
+            "pfNet": 1.09,
+            "winRate": 37.1,
+            "totalNet": 57.6,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": 1.09,
+            "avgNetR": 0.04,
+            "pfNet": 1.06,
+            "winRate": 37.1,
+            "totalNet": 38.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 70,
+            "avgNet": 1.37,
+            "avgNetR": 0.051,
+            "pfNet": 1.08,
+            "winRate": 37.1,
+            "totalNet": 95.6,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:dc_align / SL27 / TP50 / exit:day",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 50.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 35,
+            "avgNet": 0.84,
+            "avgNetR": 0.031,
+            "pfNet": 1.05,
+            "winRate": 37.1,
+            "totalNet": 29.4,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": 0.99,
+            "avgNetR": 0.037,
+            "pfNet": 1.06,
+            "winRate": 37.1,
+            "totalNet": 34.7,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 70,
+            "avgNet": 0.92,
+            "avgNetR": 0.034,
+            "pfNet": 1.05,
+            "winRate": 37.1,
+            "totalNet": 64.1,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:adr_near / SL27 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 32,
+            "avgNet": 0.78,
+            "avgNetR": 0.029,
+            "pfNet": 1.04,
+            "winRate": 9.4,
+            "totalNet": 25.1,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 40,
+            "avgNet": 0.39,
+            "avgNetR": 0.014,
+            "pfNet": 1.02,
+            "winRate": 2.5,
+            "totalNet": 15.5,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 72,
+            "avgNet": 0.56,
+            "avgNetR": 0.021,
+            "pfNet": 1.03,
+            "winRate": 5.6,
+            "totalNet": 40.6,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:adr_near / SL40 / TP1R / exit:day",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 32,
+            "avgNet": 0.14,
+            "avgNetR": 0.003,
+            "pfNet": 1.01,
+            "winRate": 37.5,
+            "totalNet": 4.4,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 40,
+            "avgNet": -0.01,
+            "avgNetR": -0.0,
+            "pfNet": 1.0,
+            "winRate": 45.0,
+            "totalNet": -0.4,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 72,
+            "avgNet": 0.06,
+            "avgNetR": 0.001,
+            "pfNet": 1.0,
+            "winRate": 41.7,
+            "totalNet": 4.0,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:dc_align / SL27 / TP50 / exit:3d",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 50.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 35,
+            "avgNet": 0.16,
+            "avgNetR": 0.006,
+            "pfNet": 1.01,
+            "winRate": 37.1,
+            "totalNet": 5.6,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": -0.4,
+            "avgNetR": -0.015,
+            "pfNet": 0.98,
+            "winRate": 37.1,
+            "totalNet": -14.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 70,
+            "avgNet": -0.12,
+            "avgNetR": -0.004,
+            "pfNet": 0.99,
+            "winRate": 37.1,
+            "totalNet": -8.4,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:adr_near / SL40 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 32,
+            "avgNet": -0.95,
+            "avgNetR": -0.024,
+            "pfNet": 0.95,
+            "winRate": 9.4,
+            "totalNet": -30.3,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 40,
+            "avgNet": 5.75,
+            "avgNetR": 0.144,
+            "pfNet": 1.28,
+            "winRate": 5.0,
+            "totalNet": 230.1,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 72,
+            "avgNet": 2.77,
+            "avgNetR": 0.069,
+            "pfNet": 1.14,
+            "winRate": 6.9,
+            "totalNet": 199.8,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:all / SL=ext+10 / TP2R / exit:day",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 676,
+            "avgNet": 0.84,
+            "avgNetR": -0.012,
+            "pfNet": 1.02,
+            "winRate": 32.0,
+            "totalNet": 566.2,
+            "avgRisk": 69.9
+          },
+          "test": {
+            "n": 545,
+            "avgNet": 2.29,
+            "avgNetR": -0.041,
+            "pfNet": 1.05,
+            "winRate": 31.0,
+            "totalNet": 1250.7,
+            "avgRisk": 74.2
+          },
+          "full": {
+            "n": 1221,
+            "avgNet": 1.49,
+            "avgNetR": -0.025,
+            "pfNet": 1.03,
+            "winRate": 31.5,
+            "totalNet": 1816.9,
+            "avgRisk": 71.8
+          }
+        },
+        {
+          "label": "Q_HALF / filter:adr_near / SL27 / TP2R / exit:3d",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 32,
+            "avgNet": -1.16,
+            "avgNetR": -0.043,
+            "pfNet": 0.94,
+            "winRate": 34.4,
+            "totalNet": -37.0,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 40,
+            "avgNet": 0.23,
+            "avgNetR": 0.009,
+            "pfNet": 1.01,
+            "winRate": 35.0,
+            "totalNet": 9.2,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 72,
+            "avgNet": -0.39,
+            "avgNetR": -0.014,
+            "pfNet": 0.98,
+            "winRate": 34.7,
+            "totalNet": -27.8,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:dc_skip2 / SL=ext+10 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 263,
+            "avgNet": -0.31,
+            "avgNetR": -0.029,
+            "pfNet": 0.99,
+            "winRate": 34.2,
+            "totalNet": -80.9,
+            "avgRisk": 63.8
+          },
+          "test": {
+            "n": 229,
+            "avgNet": -6.98,
+            "avgNetR": -0.047,
+            "pfNet": 0.83,
+            "winRate": 34.5,
+            "totalNet": -1597.3,
+            "avgRisk": 69.8
+          },
+          "full": {
+            "n": 492,
+            "avgNet": -3.41,
+            "avgNetR": -0.038,
+            "pfNet": 0.91,
+            "winRate": 34.3,
+            "totalNet": -1678.2,
+            "avgRisk": 66.6
+          }
+        }
+      ],
+      "topTrain": [
+        {
+          "label": "Q_HALF / filter:adr_near / SL=ext+10 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 32,
+            "avgNet": 13.71,
+            "avgNetR": 0.208,
+            "pfNet": 1.73,
+            "winRate": 18.8,
+            "totalNet": 438.6,
+            "avgRisk": 37.2
+          },
+          "test": {
+            "n": 40,
+            "avgNet": -1.21,
+            "avgNetR": -0.101,
+            "pfNet": 0.93,
+            "winRate": 2.5,
+            "totalNet": -48.6,
+            "avgRisk": 24.1
+          },
+          "full": {
+            "n": 72,
+            "avgNet": 5.42,
+            "avgNetR": 0.036,
+            "pfNet": 1.3,
+            "winRate": 9.7,
+            "totalNet": 390.1,
+            "avgRisk": 29.9
+          }
+        },
+        {
+          "label": "Q_HALF / filter:dc_align / SL27 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 35,
+            "avgNet": 4.38,
+            "avgNetR": 0.162,
+            "pfNet": 1.2,
+            "winRate": 14.3,
+            "totalNet": 153.3,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": -5.79,
+            "avgNetR": -0.214,
+            "pfNet": 0.76,
+            "winRate": 11.4,
+            "totalNet": -202.7,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 70,
+            "avgNet": -0.71,
+            "avgNetR": -0.026,
+            "pfNet": 0.97,
+            "winRate": 12.9,
+            "totalNet": -49.4,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:dc_align / SL27 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 35,
+            "avgNet": 4.22,
+            "avgNetR": 0.156,
+            "pfNet": 1.2,
+            "winRate": 25.7,
+            "totalNet": 147.6,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": -3.6,
+            "avgNetR": -0.133,
+            "pfNet": 0.84,
+            "winRate": 20.0,
+            "totalNet": -126.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 70,
+            "avgNet": 0.31,
+            "avgNetR": 0.012,
+            "pfNet": 1.01,
+            "winRate": 22.9,
+            "totalNet": 21.6,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:dc_align / SL27 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 35,
+            "avgNet": 3.12,
+            "avgNetR": 0.116,
+            "pfNet": 1.14,
+            "winRate": 14.3,
+            "totalNet": 109.2,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": -3.71,
+            "avgNetR": -0.138,
+            "pfNet": 0.85,
+            "winRate": 14.3,
+            "totalNet": -130.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 70,
+            "avgNet": -0.3,
+            "avgNetR": -0.011,
+            "pfNet": 0.99,
+            "winRate": 14.3,
+            "totalNet": -20.8,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:dc_align / SL27 / TP2R / exit:day",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 35,
+            "avgNet": 2.33,
+            "avgNetR": 0.086,
+            "pfNet": 1.13,
+            "winRate": 37.1,
+            "totalNet": 81.4,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": 2.48,
+            "avgNetR": 0.092,
+            "pfNet": 1.14,
+            "winRate": 37.1,
+            "totalNet": 86.7,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 70,
+            "avgNet": 2.4,
+            "avgNetR": 0.089,
+            "pfNet": 1.14,
+            "winRate": 37.1,
+            "totalNet": 168.1,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:dc_align / SL27 / TP100 / exit:day",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 35,
+            "avgNet": 1.97,
+            "avgNetR": 0.073,
+            "pfNet": 1.1,
+            "winRate": 20.0,
+            "totalNet": 69.1,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": -4.25,
+            "avgNetR": -0.157,
+            "pfNet": 0.81,
+            "winRate": 17.1,
+            "totalNet": -148.7,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 70,
+            "avgNet": -1.14,
+            "avgNetR": -0.042,
+            "pfNet": 0.95,
+            "winRate": 18.6,
+            "totalNet": -79.6,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:dc_align / SL40 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 35,
+            "avgNet": 2.93,
+            "avgNetR": 0.073,
+            "pfNet": 1.11,
+            "winRate": 31.4,
+            "totalNet": 102.6,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": -10.0,
+            "avgNetR": -0.25,
+            "pfNet": 0.69,
+            "winRate": 22.9,
+            "totalNet": -350.0,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 70,
+            "avgNet": -3.53,
+            "avgNetR": -0.088,
+            "pfNet": 0.88,
+            "winRate": 27.1,
+            "totalNet": -247.4,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_HALF / filter:dc_align / SL27 / TP2R / exit:3d",
+          "cfg": {
+            "model": "Q_HALF",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 35,
+            "avgNet": 1.65,
+            "avgNetR": 0.061,
+            "pfNet": 1.09,
+            "winRate": 37.1,
+            "totalNet": 57.6,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": 1.09,
+            "avgNetR": 0.04,
+            "pfNet": 1.06,
+            "winRate": 37.1,
+            "totalNet": 38.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 70,
+            "avgNet": 1.37,
+            "avgNetR": 0.051,
+            "pfNet": 1.08,
+            "winRate": 37.1,
+            "totalNet": 95.6,
+            "avgRisk": 27.0
+          }
+        }
+      ]
+    },
+    "Q_3DAY": {
+      "grid": 288,
+      "eligible": 144,
+      "posTrain": 72,
+      "posTest": 95,
+      "posBoth": 45,
+      "corr": -0.034,
+      "nEvents": 24,
+      "filterCounts": {
+        "all": 24,
+        "fx_only": 17,
+        "dc_skip2": 16,
+        "dc_align": 4,
+        "adr_near": 8,
+        "dc_skip2_adrnear": 4
+      },
+      "featuredQualified": false,
+      "featuredLabel": "Q_3DAY / filter:all / SL40 / TP50 / exit:24h",
+      "topRobust": [
+        {
+          "label": "Q_3DAY / filter:all / SL40 / TP50 / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 50.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 13,
+            "avgNet": 16.88,
+            "avgNetR": 0.422,
+            "pfNet": 2.86,
+            "winRate": 38.5,
+            "totalNet": 219.5,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 11,
+            "avgNet": 12.54,
+            "avgNetR": 0.313,
+            "pfNet": 2.0,
+            "winRate": 36.4,
+            "totalNet": 137.9,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 24,
+            "avgNet": 14.89,
+            "avgNetR": 0.372,
+            "pfNet": 2.39,
+            "winRate": 37.5,
+            "totalNet": 357.4,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:all / SL40 / TP1R / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 13,
+            "avgNet": 14.81,
+            "avgNetR": 0.37,
+            "pfNet": 2.63,
+            "winRate": 53.8,
+            "totalNet": 192.5,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 11,
+            "avgNet": 8.44,
+            "avgNetR": 0.211,
+            "pfNet": 1.67,
+            "winRate": 54.5,
+            "totalNet": 92.8,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 24,
+            "avgNet": 11.89,
+            "avgNetR": 0.297,
+            "pfNet": 2.11,
+            "winRate": 54.2,
+            "totalNet": 285.3,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:all / SL40 / TP150 / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 13,
+            "avgNet": 7.8,
+            "avgNetR": 0.195,
+            "pfNet": 1.63,
+            "winRate": 0.0,
+            "totalNet": 101.4,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 11,
+            "avgNet": 9.87,
+            "avgNetR": 0.247,
+            "pfNet": 1.58,
+            "winRate": 9.1,
+            "totalNet": 108.6,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 24,
+            "avgNet": 8.75,
+            "avgNetR": 0.219,
+            "pfNet": 1.6,
+            "winRate": 4.2,
+            "totalNet": 210.0,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:dc_skip2 / SL40 / TP50 / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 50.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 8,
+            "avgNet": 9.99,
+            "avgNetR": 0.25,
+            "pfNet": 2.05,
+            "winRate": 25.0,
+            "totalNet": 79.9,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 8,
+            "avgNet": 7.81,
+            "avgNetR": 0.195,
+            "pfNet": 1.5,
+            "winRate": 37.5,
+            "totalNet": 62.5,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 16,
+            "avgNet": 8.9,
+            "avgNetR": 0.222,
+            "pfNet": 1.7,
+            "winRate": 31.2,
+            "totalNet": 142.4,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:all / SL=ext+10 / TP50 / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 50.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 13,
+            "avgNet": 20.39,
+            "avgNetR": 0.252,
+            "pfNet": 4.65,
+            "winRate": 38.5,
+            "totalNet": 265.1,
+            "avgRisk": 52.3
+          },
+          "test": {
+            "n": 11,
+            "avgNet": 16.48,
+            "avgNetR": 0.187,
+            "pfNet": 2.91,
+            "winRate": 36.4,
+            "totalNet": 181.3,
+            "avgRisk": 48.8
+          },
+          "full": {
+            "n": 24,
+            "avgNet": 18.6,
+            "avgNetR": 0.223,
+            "pfNet": 3.67,
+            "winRate": 37.5,
+            "totalNet": 446.4,
+            "avgRisk": 50.7
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:dc_skip2 / SL27 / TP1R / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 8,
+            "avgNet": 4.75,
+            "avgNetR": 0.176,
+            "pfNet": 1.44,
+            "winRate": 62.5,
+            "totalNet": 38.0,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 8,
+            "avgNet": 4.75,
+            "avgNetR": 0.176,
+            "pfNet": 1.44,
+            "winRate": 62.5,
+            "totalNet": 38.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 16,
+            "avgNet": 4.75,
+            "avgNetR": 0.176,
+            "pfNet": 1.44,
+            "winRate": 62.5,
+            "totalNet": 76.0,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:dc_skip2 / SL27 / TP1R / exit:3d",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 8,
+            "avgNet": 4.75,
+            "avgNetR": 0.176,
+            "pfNet": 1.44,
+            "winRate": 62.5,
+            "totalNet": 38.0,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 8,
+            "avgNet": 4.75,
+            "avgNetR": 0.176,
+            "pfNet": 1.44,
+            "winRate": 62.5,
+            "totalNet": 38.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 16,
+            "avgNet": 4.75,
+            "avgNetR": 0.176,
+            "pfNet": 1.44,
+            "winRate": 62.5,
+            "totalNet": 76.0,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:all / SL40 / TP=qtarget / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 13,
+            "avgNet": 7.55,
+            "avgNetR": 0.189,
+            "pfNet": 1.61,
+            "winRate": 23.1,
+            "totalNet": 98.1,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 11,
+            "avgNet": 6.65,
+            "avgNetR": 0.166,
+            "pfNet": 1.39,
+            "winRate": 18.2,
+            "totalNet": 73.2,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 24,
+            "avgNet": 7.14,
+            "avgNetR": 0.178,
+            "pfNet": 1.49,
+            "winRate": 20.8,
+            "totalNet": 171.3,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:all / SL40 / TP50 / exit:3d",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 50.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 13,
+            "avgNet": 15.58,
+            "avgNetR": 0.389,
+            "pfNet": 2.12,
+            "winRate": 61.5,
+            "totalNet": 202.5,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 11,
+            "avgNet": 6.51,
+            "avgNetR": 0.163,
+            "pfNet": 1.34,
+            "winRate": 45.5,
+            "totalNet": 71.6,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 24,
+            "avgNet": 11.42,
+            "avgNetR": 0.286,
+            "pfNet": 1.7,
+            "winRate": 54.2,
+            "totalNet": 274.1,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:dc_skip2 / SL27 / TP2R / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 8,
+            "avgNet": 4.1,
+            "avgNetR": 0.152,
+            "pfNet": 1.28,
+            "winRate": 25.0,
+            "totalNet": 32.8,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 8,
+            "avgNet": 14.19,
+            "avgNetR": 0.525,
+            "pfNet": 2.3,
+            "winRate": 37.5,
+            "totalNet": 113.5,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 16,
+            "avgNet": 9.14,
+            "avgNetR": 0.339,
+            "pfNet": 1.72,
+            "winRate": 31.2,
+            "totalNet": 146.3,
+            "avgRisk": 27.0
+          }
+        }
+      ],
+      "topTrain": [
+        {
+          "label": "Q_3DAY / filter:fx_only / SL=ext+10 / TP1R / exit:3d",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 10,
+            "avgNet": 26.23,
+            "avgNetR": 0.63,
+            "pfNet": 6.09,
+            "winRate": 70.0,
+            "totalNet": 262.3,
+            "avgRisk": 52.2
+          },
+          "test": {
+            "n": 7,
+            "avgNet": 2.74,
+            "avgNetR": -0.115,
+            "pfNet": 1.22,
+            "winRate": 28.6,
+            "totalNet": 19.2,
+            "avgRisk": 47.3
+          },
+          "full": {
+            "n": 17,
+            "avgNet": 16.56,
+            "avgNetR": 0.323,
+            "pfNet": 3.02,
+            "winRate": 52.9,
+            "totalNet": 281.5,
+            "avgRisk": 50.2
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:fx_only / SL=ext+10 / TP1R / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 10,
+            "avgNet": 25.05,
+            "avgNetR": 0.624,
+            "pfNet": 56.67,
+            "winRate": 60.0,
+            "totalNet": 250.5,
+            "avgRisk": 52.2
+          },
+          "test": {
+            "n": 7,
+            "avgNet": 1.84,
+            "avgNetR": -0.056,
+            "pfNet": 1.17,
+            "winRate": 28.6,
+            "totalNet": 12.9,
+            "avgRisk": 47.3
+          },
+          "full": {
+            "n": 17,
+            "avgNet": 15.49,
+            "avgNetR": 0.344,
+            "pfNet": 4.23,
+            "winRate": 47.1,
+            "totalNet": 263.4,
+            "avgRisk": 50.2
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:all / SL=ext+10 / TP1R / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 13,
+            "avgNet": 24.24,
+            "avgNetR": 0.507,
+            "pfNet": 11.61,
+            "winRate": 53.8,
+            "totalNet": 315.1,
+            "avgRisk": 52.3
+          },
+          "test": {
+            "n": 11,
+            "avgNet": 1.11,
+            "avgNetR": -0.058,
+            "pfNet": 1.07,
+            "winRate": 36.4,
+            "totalNet": 12.2,
+            "avgRisk": 48.8
+          },
+          "full": {
+            "n": 24,
+            "avgNet": 13.64,
+            "avgNetR": 0.248,
+            "pfNet": 2.56,
+            "winRate": 45.8,
+            "totalNet": 327.3,
+            "avgRisk": 50.7
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:all / SL=ext+10 / TP1R / exit:3d",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 13,
+            "avgNet": 23.54,
+            "avgNetR": 0.491,
+            "pfNet": 4.99,
+            "winRate": 61.5,
+            "totalNet": 306.0,
+            "avgRisk": 52.3
+          },
+          "test": {
+            "n": 11,
+            "avgNet": 1.68,
+            "avgNetR": -0.096,
+            "pfNet": 1.1,
+            "winRate": 36.4,
+            "totalNet": 18.5,
+            "avgRisk": 48.8
+          },
+          "full": {
+            "n": 24,
+            "avgNet": 13.52,
+            "avgNetR": 0.222,
+            "pfNet": 2.21,
+            "winRate": 50.0,
+            "totalNet": 324.5,
+            "avgRisk": 50.7
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:dc_skip2 / SL=ext+10 / TP1R / exit:3d",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 8,
+            "avgNet": 22.4,
+            "avgNetR": 0.427,
+            "pfNet": 3.45,
+            "winRate": 62.5,
+            "totalNet": 179.2,
+            "avgRisk": 43.1
+          },
+          "test": {
+            "n": 8,
+            "avgNet": -1.11,
+            "avgNetR": -0.077,
+            "pfNet": 0.94,
+            "winRate": 50.0,
+            "totalNet": -8.9,
+            "avgRisk": 39.2
+          },
+          "full": {
+            "n": 16,
+            "avgNet": 10.64,
+            "avgNetR": 0.175,
+            "pfNet": 1.73,
+            "winRate": 56.2,
+            "totalNet": 170.3,
+            "avgRisk": 41.2
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:all / SL40 / TP50 / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 50.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 13,
+            "avgNet": 16.88,
+            "avgNetR": 0.422,
+            "pfNet": 2.86,
+            "winRate": 38.5,
+            "totalNet": 219.5,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 11,
+            "avgNet": 12.54,
+            "avgNetR": 0.313,
+            "pfNet": 2.0,
+            "winRate": 36.4,
+            "totalNet": 137.9,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 24,
+            "avgNet": 14.89,
+            "avgNetR": 0.372,
+            "pfNet": 2.39,
+            "winRate": 37.5,
+            "totalNet": 357.4,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:dc_skip2 / SL=ext+10 / TP1R / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 1.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 8,
+            "avgNet": 20.64,
+            "avgNetR": 0.418,
+            "pfNet": 6.81,
+            "winRate": 50.0,
+            "totalNet": 165.1,
+            "avgRisk": 43.1
+          },
+          "test": {
+            "n": 8,
+            "avgNet": -1.11,
+            "avgNetR": -0.077,
+            "pfNet": 0.94,
+            "winRate": 50.0,
+            "totalNet": -8.9,
+            "avgRisk": 39.2
+          },
+          "full": {
+            "n": 16,
+            "avgNet": 9.76,
+            "avgNetR": 0.171,
+            "pfNet": 1.82,
+            "winRate": 50.0,
+            "totalNet": 156.2,
+            "avgRisk": 41.2
+          }
+        },
+        {
+          "label": "Q_3DAY / filter:fx_only / SL40 / TP50 / exit:24h",
+          "cfg": {
+            "model": "Q_3DAY",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 50.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 10,
+            "avgNet": 16.5,
+            "avgNetR": 0.412,
+            "pfNet": 2.89,
+            "winRate": 40.0,
+            "totalNet": 165.0,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 7,
+            "avgNet": 6.04,
+            "avgNetR": 0.151,
+            "pfNet": 1.44,
+            "winRate": 28.6,
+            "totalNet": 42.3,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 17,
+            "avgNet": 12.19,
+            "avgNetR": 0.305,
+            "pfNet": 2.13,
+            "winRate": 35.3,
+            "totalNet": 207.3,
+            "avgRisk": 40.0
+          }
+        }
+      ]
+    },
+    "Q_FAIL": {
+      "grid": 288,
+      "eligible": 240,
+      "posTrain": 112,
+      "posTest": 29,
+      "posBoth": 1,
+      "corr": -0.678,
+      "nEvents": 882,
+      "filterCounts": {
+        "all": 882,
+        "fx_only": 85,
+        "dc_skip2": 313,
+        "dc_align": 58,
+        "adr_near": 29,
+        "dc_skip2_adrnear": 11
+      },
+      "featuredQualified": false,
+      "featuredLabel": "Q_FAIL / filter:fx_only / SL40 / TP150 / exit:3d",
+      "topRobust": [
+        {
+          "label": "Q_FAIL / filter:fx_only / SL40 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 55,
+            "avgNet": 7.45,
+            "avgNetR": 0.186,
+            "pfNet": 1.38,
+            "winRate": 10.9,
+            "totalNet": 410.0,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 30,
+            "avgNet": 0.6,
+            "avgNetR": 0.015,
+            "pfNet": 1.02,
+            "winRate": 10.0,
+            "totalNet": 18.1,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 85,
+            "avgNet": 5.04,
+            "avgNetR": 0.126,
+            "pfNet": 1.23,
+            "winRate": 10.6,
+            "totalNet": 428.1,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:dc_skip2 / SL=ext+5 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 171,
+            "avgNet": -9.14,
+            "avgNetR": -0.023,
+            "pfNet": 0.87,
+            "winRate": 32.7,
+            "totalNet": -1562.1,
+            "avgRisk": 131.8
+          },
+          "test": {
+            "n": 131,
+            "avgNet": 3.24,
+            "avgNetR": 0.008,
+            "pfNet": 1.04,
+            "winRate": 40.5,
+            "totalNet": 424.1,
+            "avgRisk": 157.8
+          },
+          "full": {
+            "n": 302,
+            "avgNet": -3.77,
+            "avgNetR": -0.01,
+            "pfNet": 0.95,
+            "winRate": 36.1,
+            "totalNet": -1138.0,
+            "avgRisk": 143.1
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:fx_only / SL40 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 54,
+            "avgNet": 4.0,
+            "avgNetR": 0.1,
+            "pfNet": 1.35,
+            "winRate": 1.9,
+            "totalNet": 216.1,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 30,
+            "avgNet": -1.04,
+            "avgNetR": -0.026,
+            "pfNet": 0.95,
+            "winRate": 3.3,
+            "totalNet": -31.1,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 84,
+            "avgNet": 2.2,
+            "avgNetR": 0.055,
+            "pfNet": 1.15,
+            "winRate": 2.4,
+            "totalNet": 185.0,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:fx_only / SL40 / TP=qtarget / exit:day",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 54,
+            "avgNet": 3.07,
+            "avgNetR": 0.077,
+            "pfNet": 1.27,
+            "winRate": 0.0,
+            "totalNet": 166.0,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 30,
+            "avgNet": -1.76,
+            "avgNetR": -0.044,
+            "pfNet": 0.91,
+            "winRate": 0.0,
+            "totalNet": -52.8,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 84,
+            "avgNet": 1.35,
+            "avgNetR": 0.034,
+            "pfNet": 1.09,
+            "winRate": 0.0,
+            "totalNet": 113.2,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:fx_only / SL40 / TP100 / exit:day",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 54,
+            "avgNet": 4.42,
+            "avgNetR": 0.111,
+            "pfNet": 1.38,
+            "winRate": 7.4,
+            "totalNet": 238.9,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 30,
+            "avgNet": -2.16,
+            "avgNetR": -0.054,
+            "pfNet": 0.89,
+            "winRate": 10.0,
+            "totalNet": -64.9,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 84,
+            "avgNet": 2.07,
+            "avgNetR": 0.052,
+            "pfNet": 1.14,
+            "winRate": 8.3,
+            "totalNet": 174.0,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:all / SL40 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 499,
+            "avgNet": -2.26,
+            "avgNetR": -0.057,
+            "pfNet": 0.93,
+            "winRate": 18.6,
+            "totalNet": -1129.5,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 383,
+            "avgNet": 0.66,
+            "avgNetR": 0.016,
+            "pfNet": 1.02,
+            "winRate": 21.4,
+            "totalNet": 252.0,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 882,
+            "avgNet": -0.99,
+            "avgNetR": -0.025,
+            "pfNet": 0.97,
+            "winRate": 19.8,
+            "totalNet": -877.5,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:dc_skip2 / SL40 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 171,
+            "avgNet": -2.35,
+            "avgNetR": -0.059,
+            "pfNet": 0.93,
+            "winRate": 14.6,
+            "totalNet": -402.6,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 131,
+            "avgNet": 7.78,
+            "avgNetR": 0.195,
+            "pfNet": 1.24,
+            "winRate": 19.8,
+            "totalNet": 1019.3,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 302,
+            "avgNet": 2.04,
+            "avgNetR": 0.051,
+            "pfNet": 1.06,
+            "winRate": 16.9,
+            "totalNet": 616.7,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:dc_skip2 / SL=ext+10 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 171,
+            "avgNet": -12.21,
+            "avgNetR": -0.067,
+            "pfNet": 0.83,
+            "winRate": 32.7,
+            "totalNet": -2087.1,
+            "avgRisk": 136.8
+          },
+          "test": {
+            "n": 131,
+            "avgNet": 0.44,
+            "avgNetR": -0.02,
+            "pfNet": 1.01,
+            "winRate": 40.5,
+            "totalNet": 57.7,
+            "avgRisk": 162.8
+          },
+          "full": {
+            "n": 302,
+            "avgNet": -6.72,
+            "avgNetR": -0.046,
+            "pfNet": 0.91,
+            "winRate": 36.1,
+            "totalNet": -2029.4,
+            "avgRisk": 148.1
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:all / SL40 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 497,
+            "avgNet": -2.94,
+            "avgNetR": -0.073,
+            "pfNet": 0.9,
+            "winRate": 16.3,
+            "totalNet": -1460.1,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 383,
+            "avgNet": -0.07,
+            "avgNetR": -0.002,
+            "pfNet": 1.0,
+            "winRate": 19.3,
+            "totalNet": -25.8,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 880,
+            "avgNet": -1.69,
+            "avgNetR": -0.042,
+            "pfNet": 0.94,
+            "winRate": 17.6,
+            "totalNet": -1485.9,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:all / SL40 / TP=qtarget / exit:day",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 479,
+            "avgNet": -2.91,
+            "avgNetR": -0.073,
+            "pfNet": 0.91,
+            "winRate": 12.7,
+            "totalNet": -1393.0,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 370,
+            "avgNet": -1.35,
+            "avgNetR": -0.034,
+            "pfNet": 0.96,
+            "winRate": 14.3,
+            "totalNet": -498.4,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 849,
+            "avgNet": -2.23,
+            "avgNetR": -0.056,
+            "pfNet": 0.93,
+            "winRate": 13.4,
+            "totalNet": -1891.4,
+            "avgRisk": 40.0
+          }
+        }
+      ],
+      "topTrain": [
+        {
+          "label": "Q_FAIL / filter:dc_align / SL27 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 28,
+            "avgNet": 26.55,
+            "avgNetR": 0.983,
+            "pfNet": 2.28,
+            "winRate": 21.4,
+            "totalNet": 743.4,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": -16.73,
+            "avgNetR": -0.62,
+            "pfNet": 0.38,
+            "winRate": 7.4,
+            "totalNet": -451.8,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 5.3,
+            "avgNetR": 0.196,
+            "pfNet": 1.22,
+            "winRate": 14.5,
+            "totalNet": 291.6,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:adr_near / SL27 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 19,
+            "avgNet": 24.68,
+            "avgNetR": 0.914,
+            "pfNet": 3.31,
+            "winRate": 21.1,
+            "totalNet": 468.9,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 10,
+            "avgNet": -29.0,
+            "avgNetR": -1.074,
+            "pfNet": 0.0,
+            "winRate": 0.0,
+            "totalNet": -290.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 29,
+            "avgNet": 6.17,
+            "avgNetR": 0.229,
+            "pfNet": 1.36,
+            "winRate": 13.8,
+            "totalNet": 178.8,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:dc_align / SL40 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 28,
+            "avgNet": 34.65,
+            "avgNetR": 0.866,
+            "pfNet": 2.28,
+            "winRate": 25.0,
+            "totalNet": 970.2,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 27,
+            "avgNet": -12.28,
+            "avgNetR": -0.307,
+            "pfNet": 0.66,
+            "winRate": 11.1,
+            "totalNet": -331.7,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 11.61,
+            "avgNetR": 0.29,
+            "pfNet": 1.37,
+            "winRate": 18.2,
+            "totalNet": 638.6,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:adr_near / SL27 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 19,
+            "avgNet": 21.56,
+            "avgNetR": 0.798,
+            "pfNet": 2.77,
+            "winRate": 10.5,
+            "totalNet": 409.6,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 10,
+            "avgNet": -29.0,
+            "avgNetR": -1.074,
+            "pfNet": 0.0,
+            "winRate": 0.0,
+            "totalNet": -290.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 29,
+            "avgNet": 4.12,
+            "avgNetR": 0.153,
+            "pfNet": 1.23,
+            "winRate": 6.9,
+            "totalNet": 119.5,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:dc_align / SL=ext+5 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 28,
+            "avgNet": 32.59,
+            "avgNetR": 0.693,
+            "pfNet": 1.75,
+            "winRate": 35.7,
+            "totalNet": 912.4,
+            "avgRisk": 85.7
+          },
+          "test": {
+            "n": 27,
+            "avgNet": -38.81,
+            "avgNetR": -0.307,
+            "pfNet": 0.55,
+            "winRate": 25.9,
+            "totalNet": -1048.0,
+            "avgRisk": 146.8
+          },
+          "full": {
+            "n": 55,
+            "avgNet": -2.46,
+            "avgNetR": 0.202,
+            "pfNet": 0.96,
+            "winRate": 30.9,
+            "totalNet": -135.5,
+            "avgRisk": 115.7
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:adr_near / SL=ext+5 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 19,
+            "avgNet": 22.9,
+            "avgNetR": 0.675,
+            "pfNet": 3.03,
+            "winRate": 21.1,
+            "totalNet": 435.1,
+            "avgRisk": 45.8
+          },
+          "test": {
+            "n": 10,
+            "avgNet": -43.93,
+            "avgNetR": -0.841,
+            "pfNet": 0.18,
+            "winRate": 10.0,
+            "totalNet": -439.3,
+            "avgRisk": 60.5
+          },
+          "full": {
+            "n": 29,
+            "avgNet": -0.14,
+            "avgNetR": 0.152,
+            "pfNet": 0.99,
+            "winRate": 17.2,
+            "totalNet": -4.2,
+            "avgRisk": 50.9
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:adr_near / SL27 / TP50 / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 50.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 19,
+            "avgNet": 17.67,
+            "avgNetR": 0.655,
+            "pfNet": 2.93,
+            "winRate": 42.1,
+            "totalNet": 335.8,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 10,
+            "avgNet": -29.0,
+            "avgNetR": -1.074,
+            "pfNet": 0.0,
+            "winRate": 0.0,
+            "totalNet": -290.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 29,
+            "avgNet": 1.58,
+            "avgNetR": 0.059,
+            "pfNet": 1.1,
+            "winRate": 27.6,
+            "totalNet": 45.8,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_FAIL / filter:adr_near / SL27 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_FAIL",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 19,
+            "avgNet": 17.36,
+            "avgNetR": 0.643,
+            "pfNet": 2.26,
+            "winRate": 5.3,
+            "totalNet": 329.9,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 10,
+            "avgNet": -29.0,
+            "avgNetR": -1.074,
+            "pfNet": 0.0,
+            "winRate": 0.0,
+            "totalNet": -290.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 29,
+            "avgNet": 1.38,
+            "avgNetR": 0.051,
+            "pfNet": 1.07,
+            "winRate": 3.4,
+            "totalNet": 39.9,
+            "avgRisk": 27.0
+          }
+        }
+      ]
+    },
+    "Q_CONT": {
+      "grid": 288,
+      "eligible": 240,
+      "posTrain": 57,
+      "posTest": 22,
+      "posBoth": 12,
+      "corr": 0.01,
+      "nEvents": 1211,
+      "filterCounts": {
+        "all": 1211,
+        "fx_only": 175,
+        "dc_skip2": 456,
+        "dc_align": 69,
+        "adr_near": 55,
+        "dc_skip2_adrnear": 23
+      },
+      "featuredQualified": false,
+      "featuredLabel": "Q_CONT / filter:adr_near / SL=ext+5 / TP150 / exit:day",
+      "topRobust": [
+        {
+          "label": "Q_CONT / filter:adr_near / SL=ext+5 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 8.09,
+            "avgNetR": 0.391,
+            "pfNet": 2.04,
+            "winRate": 5.9,
+            "totalNet": 275.2,
+            "avgRisk": 11.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -5.7,
+            "avgNetR": 0.539,
+            "pfNet": 0.63,
+            "winRate": 0.0,
+            "totalNet": -119.7,
+            "avgRisk": 17.5
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 2.83,
+            "avgNetR": 0.447,
+            "pfNet": 1.26,
+            "winRate": 3.6,
+            "totalNet": 155.5,
+            "avgRisk": 13.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:adr_near / SL=ext+5 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 4.9,
+            "avgNetR": 0.347,
+            "pfNet": 1.55,
+            "winRate": 11.8,
+            "totalNet": 166.7,
+            "avgRisk": 11.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -6.43,
+            "avgNetR": 0.347,
+            "pfNet": 0.64,
+            "winRate": 9.5,
+            "totalNet": -135.0,
+            "avgRisk": 17.5
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 0.58,
+            "avgNetR": 0.347,
+            "pfNet": 1.05,
+            "winRate": 10.9,
+            "totalNet": 31.7,
+            "avgRisk": 13.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:adr_near / SL=ext+10 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 6.72,
+            "avgNetR": 0.161,
+            "pfNet": 1.67,
+            "winRate": 5.9,
+            "totalNet": 228.4,
+            "avgRisk": 16.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -4.45,
+            "avgNetR": 0.272,
+            "pfNet": 0.74,
+            "winRate": 0.0,
+            "totalNet": -93.4,
+            "avgRisk": 22.5
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 2.45,
+            "avgNetR": 0.203,
+            "pfNet": 1.19,
+            "winRate": 3.6,
+            "totalNet": 135.0,
+            "avgRisk": 18.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:adr_near / SL=ext+5 / TP100 / exit:day",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 4.96,
+            "avgNetR": 0.149,
+            "pfNet": 1.64,
+            "winRate": 8.8,
+            "totalNet": 168.6,
+            "avgRisk": 11.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -3.02,
+            "avgNetR": 0.747,
+            "pfNet": 0.8,
+            "winRate": 4.8,
+            "totalNet": -63.4,
+            "avgRisk": 17.5
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 1.91,
+            "avgNetR": 0.377,
+            "pfNet": 1.18,
+            "winRate": 7.3,
+            "totalNet": 105.2,
+            "avgRisk": 13.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:adr_near / SL=ext+10 / TP50 / exit:3d",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 50.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 2.92,
+            "avgNetR": 0.145,
+            "pfNet": 1.27,
+            "winRate": 23.5,
+            "totalNet": 99.4,
+            "avgRisk": 16.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -6.04,
+            "avgNetR": 0.21,
+            "pfNet": 0.69,
+            "winRate": 28.6,
+            "totalNet": -126.9,
+            "avgRisk": 22.5
+          },
+          "full": {
+            "n": 55,
+            "avgNet": -0.5,
+            "avgNetR": 0.17,
+            "pfNet": 0.96,
+            "winRate": 25.5,
+            "totalNet": -27.5,
+            "avgRisk": 18.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:adr_near / SL=ext+10 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 7.1,
+            "avgNetR": 0.373,
+            "pfNet": 1.62,
+            "winRate": 11.8,
+            "totalNet": 241.3,
+            "avgRisk": 16.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -6.25,
+            "avgNetR": 0.088,
+            "pfNet": 0.7,
+            "winRate": 9.5,
+            "totalNet": -131.2,
+            "avgRisk": 22.5
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 2.0,
+            "avgNetR": 0.264,
+            "pfNet": 1.13,
+            "winRate": 10.9,
+            "totalNet": 110.2,
+            "avgRisk": 18.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:adr_near / SL=ext+5 / TP50 / exit:3d",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "fixed",
+            "tp_val": 50.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 1.34,
+            "avgNetR": 0.014,
+            "pfNet": 1.16,
+            "winRate": 20.6,
+            "totalNet": 45.5,
+            "avgRisk": 11.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -8.31,
+            "avgNetR": 0.236,
+            "pfNet": 0.52,
+            "winRate": 19.0,
+            "totalNet": -174.5,
+            "avgRisk": 17.5
+          },
+          "full": {
+            "n": 55,
+            "avgNet": -2.35,
+            "avgNetR": 0.099,
+            "pfNet": 0.8,
+            "winRate": 20.0,
+            "totalNet": -129.0,
+            "avgRisk": 13.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:fx_only / SL40 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 112,
+            "avgNet": 0.52,
+            "avgNetR": 0.013,
+            "pfNet": 1.04,
+            "winRate": 1.8,
+            "totalNet": 57.9,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 62,
+            "avgNet": 0.83,
+            "avgNetR": 0.021,
+            "pfNet": 1.05,
+            "winRate": 1.6,
+            "totalNet": 51.4,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 174,
+            "avgNet": 0.63,
+            "avgNetR": 0.016,
+            "pfNet": 1.04,
+            "winRate": 1.7,
+            "totalNet": 109.3,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_CONT / filter:fx_only / SL40 / TP=qtarget / exit:day",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 112,
+            "avgNet": 0.79,
+            "avgNetR": 0.02,
+            "pfNet": 1.06,
+            "winRate": 0.9,
+            "totalNet": 89.0,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 62,
+            "avgNet": 0.48,
+            "avgNetR": 0.012,
+            "pfNet": 1.03,
+            "winRate": 0.0,
+            "totalNet": 29.7,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 174,
+            "avgNet": 0.68,
+            "avgNetR": 0.017,
+            "pfNet": 1.05,
+            "winRate": 0.6,
+            "totalNet": 118.7,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_CONT / filter:fx_only / SL40 / TP100 / exit:day",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "fx_only",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 112,
+            "avgNet": 0.32,
+            "avgNetR": 0.008,
+            "pfNet": 1.02,
+            "winRate": 7.1,
+            "totalNet": 35.5,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 62,
+            "avgNet": 1.46,
+            "avgNetR": 0.036,
+            "pfNet": 1.09,
+            "winRate": 8.1,
+            "totalNet": 90.5,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 174,
+            "avgNet": 0.72,
+            "avgNetR": 0.018,
+            "pfNet": 1.05,
+            "winRate": 7.5,
+            "totalNet": 126.0,
+            "avgRisk": 40.0
+          }
+        }
+      ],
+      "topTrain": [
+        {
+          "label": "Q_CONT / filter:dc_align / SL40 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 21.7,
+            "avgNetR": 0.542,
+            "pfNet": 1.76,
+            "winRate": 20.6,
+            "totalNet": 737.8,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": -19.08,
+            "avgNetR": -0.477,
+            "pfNet": 0.49,
+            "winRate": 8.6,
+            "totalNet": -667.7,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 69,
+            "avgNet": 1.02,
+            "avgNetR": 0.025,
+            "pfNet": 1.03,
+            "winRate": 14.5,
+            "totalNet": 70.1,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_CONT / filter:dc_align / SL40 / TP=qtarget / exit:day",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 40.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 18.4,
+            "avgNetR": 0.46,
+            "pfNet": 1.67,
+            "winRate": 17.6,
+            "totalNet": 625.6,
+            "avgRisk": 40.0
+          },
+          "test": {
+            "n": 35,
+            "avgNet": -18.12,
+            "avgNetR": -0.453,
+            "pfNet": 0.5,
+            "winRate": 8.6,
+            "totalNet": -634.3,
+            "avgRisk": 40.0
+          },
+          "full": {
+            "n": 69,
+            "avgNet": -0.12,
+            "avgNetR": -0.003,
+            "pfNet": 1.0,
+            "winRate": 13.0,
+            "totalNet": -8.6,
+            "avgRisk": 40.0
+          }
+        },
+        {
+          "label": "Q_CONT / filter:adr_near / SL=ext+10 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 10.56,
+            "avgNetR": 0.454,
+            "pfNet": 1.92,
+            "winRate": 8.8,
+            "totalNet": 359.0,
+            "avgRisk": 16.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -12.7,
+            "avgNetR": -0.303,
+            "pfNet": 0.42,
+            "winRate": 0.0,
+            "totalNet": -266.7,
+            "avgRisk": 22.5
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 1.68,
+            "avgNetR": 0.165,
+            "pfNet": 1.11,
+            "winRate": 5.5,
+            "totalNet": 92.4,
+            "avgRisk": 18.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:adr_near / SL=ext+5 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 8.36,
+            "avgNetR": 0.423,
+            "pfNet": 1.93,
+            "winRate": 8.8,
+            "totalNet": 284.4,
+            "avgRisk": 11.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -12.64,
+            "avgNetR": -0.212,
+            "pfNet": 0.32,
+            "winRate": 0.0,
+            "totalNet": -265.5,
+            "avgRisk": 17.5
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 0.34,
+            "avgNetR": 0.181,
+            "pfNet": 1.03,
+            "winRate": 5.5,
+            "totalNet": 18.9,
+            "avgRisk": 13.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:adr_near / SL=ext+5 / TP150 / exit:day",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 8.09,
+            "avgNetR": 0.391,
+            "pfNet": 2.04,
+            "winRate": 5.9,
+            "totalNet": 275.2,
+            "avgRisk": 11.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -5.7,
+            "avgNetR": 0.539,
+            "pfNet": 0.63,
+            "winRate": 0.0,
+            "totalNet": -119.7,
+            "avgRisk": 17.5
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 2.83,
+            "avgNetR": 0.447,
+            "pfNet": 1.26,
+            "winRate": 3.6,
+            "totalNet": 155.5,
+            "avgRisk": 13.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:adr_near / SL=ext+10 / TP100 / exit:3d",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 100.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 7.1,
+            "avgNetR": 0.373,
+            "pfNet": 1.62,
+            "winRate": 11.8,
+            "totalNet": 241.3,
+            "avgRisk": 16.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -6.25,
+            "avgNetR": 0.088,
+            "pfNet": 0.7,
+            "winRate": 9.5,
+            "totalNet": -131.2,
+            "avgRisk": 22.5
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 2.0,
+            "avgNetR": 0.264,
+            "pfNet": 1.13,
+            "winRate": 10.9,
+            "totalNet": 110.2,
+            "avgRisk": 18.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:dc_align / SL=ext+5 / TP=qtarget / exit:day",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "day"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 17.36,
+            "avgNetR": 0.372,
+            "pfNet": 1.95,
+            "winRate": 20.6,
+            "totalNet": 590.4,
+            "avgRisk": 43.2
+          },
+          "test": {
+            "n": 35,
+            "avgNet": -7.38,
+            "avgNetR": -0.555,
+            "pfNet": 0.73,
+            "winRate": 14.3,
+            "totalNet": -258.2,
+            "avgRisk": 41.8
+          },
+          "full": {
+            "n": 69,
+            "avgNet": 4.81,
+            "avgNetR": -0.098,
+            "pfNet": 1.21,
+            "winRate": 17.4,
+            "totalNet": 332.2,
+            "avgRisk": 42.5
+          }
+        },
+        {
+          "label": "Q_CONT / filter:adr_near / SL27 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_CONT",
+            "filter": "adr_near",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 34,
+            "avgNet": 9.48,
+            "avgNetR": 0.351,
+            "pfNet": 1.56,
+            "winRate": 8.8,
+            "totalNet": 322.4,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 21,
+            "avgNet": -12.86,
+            "avgNetR": -0.476,
+            "pfNet": 0.45,
+            "winRate": 0.0,
+            "totalNet": -270.1,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 55,
+            "avgNet": 0.95,
+            "avgNetR": 0.035,
+            "pfNet": 1.05,
+            "winRate": 5.5,
+            "totalNet": 52.3,
+            "avgRisk": 27.0
+          }
+        }
+      ]
+    },
+    "Q_WAVE": {
+      "grid": 288,
+      "eligible": 240,
+      "posTrain": 86,
+      "posTest": 57,
+      "posBoth": 16,
+      "corr": -0.125,
+      "nEvents": 706,
+      "filterCounts": {
+        "all": 706,
+        "fx_only": 23,
+        "dc_skip2": 243,
+        "dc_align": 41,
+        "adr_near": 148,
+        "dc_skip2_adrnear": 43
+      },
+      "featuredQualified": true,
+      "featuredLabel": "Q_WAVE / filter:all / SL=ext+10 / TP150 / exit:3d",
+      "topRobust": [
+        {
+          "label": "Q_WAVE / filter:all / SL=ext+10 / TP2R / exit:24h",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 376,
+            "avgNet": 8.09,
+            "avgNetR": 0.047,
+            "pfNet": 1.06,
+            "winRate": 32.2,
+            "totalNet": 3040.2,
+            "avgRisk": 197.5
+          },
+          "test": {
+            "n": 330,
+            "avgNet": 10.16,
+            "avgNetR": 0.058,
+            "pfNet": 1.07,
+            "winRate": 33.9,
+            "totalNet": 3353.3,
+            "avgRisk": 218.4
+          },
+          "full": {
+            "n": 706,
+            "avgNet": 9.06,
+            "avgNetR": 0.052,
+            "pfNet": 1.07,
+            "winRate": 33.0,
+            "totalNet": 6393.4,
+            "avgRisk": 207.2
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:all / SL=ext+5 / TP2R / exit:3d",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 376,
+            "avgNet": 7.3,
+            "avgNetR": 0.042,
+            "pfNet": 1.06,
+            "winRate": 34.0,
+            "totalNet": 2743.5,
+            "avgRisk": 192.5
+          },
+          "test": {
+            "n": 330,
+            "avgNet": 5.69,
+            "avgNetR": 0.042,
+            "pfNet": 1.04,
+            "winRate": 33.6,
+            "totalNet": 1878.5,
+            "avgRisk": 213.4
+          },
+          "full": {
+            "n": 706,
+            "avgNet": 6.55,
+            "avgNetR": 0.042,
+            "pfNet": 1.05,
+            "winRate": 33.9,
+            "totalNet": 4622.0,
+            "avgRisk": 202.2
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:all / SL=ext+5 / TP2R / exit:24h",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 376,
+            "avgNet": 7.52,
+            "avgNetR": 0.041,
+            "pfNet": 1.06,
+            "winRate": 32.7,
+            "totalNet": 2826.2,
+            "avgRisk": 192.5
+          },
+          "test": {
+            "n": 330,
+            "avgNet": 8.46,
+            "avgNetR": 0.048,
+            "pfNet": 1.06,
+            "winRate": 33.6,
+            "totalNet": 2791.8,
+            "avgRisk": 213.4
+          },
+          "full": {
+            "n": 706,
+            "avgNet": 7.96,
+            "avgNetR": 0.044,
+            "pfNet": 1.06,
+            "winRate": 33.1,
+            "totalNet": 5618.0,
+            "avgRisk": 202.2
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:all / SL=ext+10 / TP2R / exit:3d",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 376,
+            "avgNet": 6.55,
+            "avgNetR": 0.034,
+            "pfNet": 1.05,
+            "winRate": 33.8,
+            "totalNet": 2464.0,
+            "avgRisk": 197.5
+          },
+          "test": {
+            "n": 330,
+            "avgNet": 7.18,
+            "avgNetR": 0.051,
+            "pfNet": 1.05,
+            "winRate": 33.9,
+            "totalNet": 2368.9,
+            "avgRisk": 218.4
+          },
+          "full": {
+            "n": 706,
+            "avgNet": 6.85,
+            "avgNetR": 0.042,
+            "pfNet": 1.05,
+            "winRate": 33.9,
+            "totalNet": 4832.9,
+            "avgRisk": 207.2
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:dc_align / SL=ext+5 / TP=qtarget / exit:24h",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 18,
+            "avgNet": 13.57,
+            "avgNetR": 0.02,
+            "pfNet": 1.28,
+            "winRate": 61.1,
+            "totalNet": 244.3,
+            "avgRisk": 161.8
+          },
+          "test": {
+            "n": 21,
+            "avgNet": 19.56,
+            "avgNetR": 0.071,
+            "pfNet": 1.47,
+            "winRate": 66.7,
+            "totalNet": 410.7,
+            "avgRisk": 175.5
+          },
+          "full": {
+            "n": 39,
+            "avgNet": 16.79,
+            "avgNetR": 0.047,
+            "pfNet": 1.38,
+            "winRate": 64.1,
+            "totalNet": 655.0,
+            "avgRisk": 169.2
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:dc_align / SL=ext+5 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 18,
+            "avgNet": 13.57,
+            "avgNetR": 0.02,
+            "pfNet": 1.28,
+            "winRate": 61.1,
+            "totalNet": 244.3,
+            "avgRisk": 161.8
+          },
+          "test": {
+            "n": 21,
+            "avgNet": 13.49,
+            "avgNetR": 0.032,
+            "pfNet": 1.28,
+            "winRate": 66.7,
+            "totalNet": 283.3,
+            "avgRisk": 175.5
+          },
+          "full": {
+            "n": 39,
+            "avgNet": 13.53,
+            "avgNetR": 0.026,
+            "pfNet": 1.28,
+            "winRate": 64.1,
+            "totalNet": 527.6,
+            "avgRisk": 169.2
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:all / SL=ext+10 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 376,
+            "avgNet": 5.57,
+            "avgNetR": 0.014,
+            "pfNet": 1.07,
+            "winRate": 54.3,
+            "totalNet": 2093.0,
+            "avgRisk": 197.5
+          },
+          "test": {
+            "n": 330,
+            "avgNet": 7.42,
+            "avgNetR": 0.039,
+            "pfNet": 1.1,
+            "winRate": 55.5,
+            "totalNet": 2448.0,
+            "avgRisk": 218.4
+          },
+          "full": {
+            "n": 706,
+            "avgNet": 6.43,
+            "avgNetR": 0.026,
+            "pfNet": 1.09,
+            "winRate": 54.8,
+            "totalNet": 4541.1,
+            "avgRisk": 207.2
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:all / SL=ext+10 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 362,
+            "avgNet": 0.71,
+            "avgNetR": 0.01,
+            "pfNet": 1.01,
+            "winRate": 56.6,
+            "totalNet": 256.7,
+            "avgRisk": 190.8
+          },
+          "test": {
+            "n": 315,
+            "avgNet": -0.62,
+            "avgNetR": 0.032,
+            "pfNet": 0.99,
+            "winRate": 58.7,
+            "totalNet": -195.6,
+            "avgRisk": 207.9
+          },
+          "full": {
+            "n": 677,
+            "avgNet": 0.09,
+            "avgNetR": 0.02,
+            "pfNet": 1.0,
+            "winRate": 57.6,
+            "totalNet": 61.1,
+            "avgRisk": 198.8
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:all / SL=ext+5 / TP=qtarget / exit:3d",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "tgt",
+            "tp_val": 0.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 362,
+            "avgNet": 0.76,
+            "avgNetR": 0.009,
+            "pfNet": 1.01,
+            "winRate": 55.8,
+            "totalNet": 274.0,
+            "avgRisk": 185.8
+          },
+          "test": {
+            "n": 315,
+            "avgNet": -2.1,
+            "avgNetR": 0.024,
+            "pfNet": 0.97,
+            "winRate": 57.8,
+            "totalNet": -662.7,
+            "avgRisk": 202.9
+          },
+          "full": {
+            "n": 677,
+            "avgNet": -0.57,
+            "avgNetR": 0.016,
+            "pfNet": 0.99,
+            "winRate": 56.7,
+            "totalNet": -388.7,
+            "avgRisk": 193.8
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:all / SL=ext+10 / TP150 / exit:24h",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "all",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 376,
+            "avgNet": 4.84,
+            "avgNetR": 0.007,
+            "pfNet": 1.06,
+            "winRate": 54.0,
+            "totalNet": 1819.4,
+            "avgRisk": 197.5
+          },
+          "test": {
+            "n": 330,
+            "avgNet": 7.55,
+            "avgNetR": 0.04,
+            "pfNet": 1.1,
+            "winRate": 55.2,
+            "totalNet": 2491.6,
+            "avgRisk": 218.4
+          },
+          "full": {
+            "n": 706,
+            "avgNet": 6.11,
+            "avgNetR": 0.022,
+            "pfNet": 1.08,
+            "winRate": 54.5,
+            "totalNet": 4311.1,
+            "avgRisk": 207.2
+          }
+        }
+      ],
+      "topTrain": [
+        {
+          "label": "Q_WAVE / filter:dc_skip2_adrnear / SL27 / TP150 / exit:24h",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "dc_skip2_adrnear",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 21,
+            "avgNet": 13.14,
+            "avgNetR": 0.487,
+            "pfNet": 1.59,
+            "winRate": 23.8,
+            "totalNet": 276.0,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 22,
+            "avgNet": -20.95,
+            "avgNetR": -0.776,
+            "pfNet": 0.24,
+            "winRate": 4.5,
+            "totalNet": -461.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 43,
+            "avgNet": -4.3,
+            "avgNetR": -0.159,
+            "pfNet": 0.83,
+            "winRate": 14.0,
+            "totalNet": -185.0,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:dc_skip2_adrnear / SL27 / TP150 / exit:3d",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "dc_skip2_adrnear",
+            "side": "both",
+            "sl_mode": "fixed",
+            "sl_val": 27.0,
+            "tp_mode": "fixed",
+            "tp_val": 150.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 21,
+            "avgNet": 13.14,
+            "avgNetR": 0.487,
+            "pfNet": 1.59,
+            "winRate": 23.8,
+            "totalNet": 276.0,
+            "avgRisk": 27.0
+          },
+          "test": {
+            "n": 22,
+            "avgNet": -20.95,
+            "avgNetR": -0.776,
+            "pfNet": 0.24,
+            "winRate": 4.5,
+            "totalNet": -461.0,
+            "avgRisk": 27.0
+          },
+          "full": {
+            "n": 43,
+            "avgNet": -4.3,
+            "avgNetR": -0.159,
+            "pfNet": 0.83,
+            "winRate": 14.0,
+            "totalNet": -185.0,
+            "avgRisk": 27.0
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:dc_align / SL=ext+10 / TP2R / exit:24h",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 19,
+            "avgNet": 106.23,
+            "avgNetR": 0.408,
+            "pfNet": 2.34,
+            "winRate": 47.4,
+            "totalNet": 2018.4,
+            "avgRisk": 171.3
+          },
+          "test": {
+            "n": 22,
+            "avgNet": -84.39,
+            "avgNetR": -0.294,
+            "pfNet": 0.49,
+            "winRate": 22.7,
+            "totalNet": -1856.7,
+            "avgRisk": 211.6
+          },
+          "full": {
+            "n": 41,
+            "avgNet": 3.94,
+            "avgNetR": 0.031,
+            "pfNet": 1.03,
+            "winRate": 34.1,
+            "totalNet": 161.7,
+            "avgRisk": 192.9
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:dc_align / SL=ext+10 / TP2R / exit:3d",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 19,
+            "avgNet": 106.23,
+            "avgNetR": 0.408,
+            "pfNet": 2.34,
+            "winRate": 47.4,
+            "totalNet": 2018.4,
+            "avgRisk": 171.3
+          },
+          "test": {
+            "n": 22,
+            "avgNet": -90.41,
+            "avgNetR": -0.331,
+            "pfNet": 0.47,
+            "winRate": 22.7,
+            "totalNet": -1989.1,
+            "avgRisk": 211.6
+          },
+          "full": {
+            "n": 41,
+            "avgNet": 0.71,
+            "avgNetR": 0.011,
+            "pfNet": 1.01,
+            "winRate": 34.1,
+            "totalNet": 29.3,
+            "avgRisk": 192.9
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:dc_align / SL=ext+5 / TP2R / exit:24h",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 19,
+            "avgNet": 104.12,
+            "avgNetR": 0.407,
+            "pfNet": 2.36,
+            "winRate": 47.4,
+            "totalNet": 1978.4,
+            "avgRisk": 166.3
+          },
+          "test": {
+            "n": 22,
+            "avgNet": -83.03,
+            "avgNetR": -0.294,
+            "pfNet": 0.49,
+            "winRate": 22.7,
+            "totalNet": -1826.7,
+            "avgRisk": 206.6
+          },
+          "full": {
+            "n": 41,
+            "avgNet": 3.7,
+            "avgNetR": 0.031,
+            "pfNet": 1.03,
+            "winRate": 34.1,
+            "totalNet": 151.7,
+            "avgRisk": 187.9
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:dc_align / SL=ext+5 / TP2R / exit:3d",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "dc_align",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 5.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 19,
+            "avgNet": 104.12,
+            "avgNetR": 0.407,
+            "pfNet": 2.36,
+            "winRate": 47.4,
+            "totalNet": 1978.4,
+            "avgRisk": 166.3
+          },
+          "test": {
+            "n": 22,
+            "avgNet": -88.82,
+            "avgNetR": -0.332,
+            "pfNet": 0.47,
+            "winRate": 22.7,
+            "totalNet": -1954.1,
+            "avgRisk": 206.6
+          },
+          "full": {
+            "n": 41,
+            "avgNet": 0.59,
+            "avgNetR": 0.011,
+            "pfNet": 1.0,
+            "winRate": 34.1,
+            "totalNet": 24.3,
+            "avgRisk": 187.9
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:dc_skip2 / SL=ext+10 / TP2R / exit:3d",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "3d"
+          },
+          "train": {
+            "n": 121,
+            "avgNet": 53.95,
+            "avgNetR": 0.259,
+            "pfNet": 1.53,
+            "winRate": 42.1,
+            "totalNet": 6527.9,
+            "avgRisk": 183.1
+          },
+          "test": {
+            "n": 122,
+            "avgNet": -19.76,
+            "avgNetR": -0.054,
+            "pfNet": 0.86,
+            "winRate": 30.3,
+            "totalNet": -2410.7,
+            "avgRisk": 207.0
+          },
+          "full": {
+            "n": 243,
+            "avgNet": 16.94,
+            "avgNetR": 0.102,
+            "pfNet": 1.14,
+            "winRate": 36.2,
+            "totalNet": 4117.2,
+            "avgRisk": 195.1
+          }
+        },
+        {
+          "label": "Q_WAVE / filter:dc_skip2 / SL=ext+10 / TP2R / exit:24h",
+          "cfg": {
+            "model": "Q_WAVE",
+            "filter": "dc_skip2",
+            "side": "both",
+            "sl_mode": "struct",
+            "sl_val": 10.0,
+            "tp_mode": "R",
+            "tp_val": 2.0,
+            "exit": "24h"
+          },
+          "train": {
+            "n": 121,
+            "avgNet": 52.5,
+            "avgNetR": 0.246,
+            "pfNet": 1.52,
+            "winRate": 39.7,
+            "totalNet": 6352.3,
+            "avgRisk": 183.1
+          },
+          "test": {
+            "n": 122,
+            "avgNet": -19.82,
+            "avgNetR": -0.057,
+            "pfNet": 0.86,
+            "winRate": 30.3,
+            "totalNet": -2417.6,
+            "avgRisk": 207.0
+          },
+          "full": {
+            "n": 243,
+            "avgNet": 16.19,
+            "avgNetR": 0.094,
+            "pfNet": 1.13,
+            "winRate": 35.0,
+            "totalNet": 3934.7,
+            "avgRisk": 195.1
+          }
+        }
+      ]
+    }
+  },
+  "featured": {
+    "C3_adr": {
+      "label": "C3_adr / filter:fx_only / SL40 / TP=nearestLQP / exit:3d",
+      "cfg": {
+        "model": "C3_adr",
+        "filter": "fx_only",
+        "side": "both",
+        "sl_mode": "fixed",
+        "sl_val": 40.0,
+        "tp_mode": "near",
+        "tp_val": 0.0,
+        "exit": "3d"
+      },
+      "train": {
+        "n": 30,
+        "avgNet": 16.22,
+        "avgNetR": 0.405,
+        "pfNet": 2.12,
+        "winRate": 30.0,
+        "totalNet": 486.5,
+        "avgRisk": 40.0
+      },
+      "test": {
+        "n": 27,
+        "avgNet": 7.51,
+        "avgNetR": 0.188,
+        "pfNet": 1.39,
+        "winRate": 25.9,
+        "totalNet": 202.9,
+        "avgRisk": 40.0
+      },
+      "full": {
+        "n": 57,
+        "avgNet": 12.09,
+        "avgNetR": 0.302,
+        "pfNet": 1.72,
+        "winRate": 28.1,
+        "totalNet": 689.4,
+        "avgRisk": 40.0
+      },
+      "monthsNet": {
+        "2026-08": -25.0,
+        "2026-09": 16.62,
+        "2026-10": 23.09,
+        "2026-11": 13.29,
+        "2026-12": -4.03
+      },
+      "monthsNetR": {
+        "2026-08": -0.625,
+        "2026-09": 0.415,
+        "2026-10": 0.577,
+        "2026-11": 0.332,
+        "2026-12": -0.101
+      },
+      "monthsPositive": 3,
+      "monthsTotal": 5,
+      "byPairNet": {
+        "GBPUSD": 6.51,
+        "GBPJPY": 23.07,
+        "GBPCHF": 10.19
+      },
+      "byPairNetR": {
+        "GBPUSD": 0.163,
+        "GBPJPY": 0.577,
+        "GBPCHF": 0.255
+      },
+      "positivePairsR": 3,
+      "pairsWithTrades": 3,
+      "bestPairR": "GBPJPY",
+      "avgWithoutBestPairR": 0.204,
+      "medianRisk": 40.0,
+      "totalNetPips": 689.4,
+      "resultMix": {
+        "TP": {
+          "n": 16,
+          "avgNetPips": 47.07,
+          "avgNetR": 1.177
+        },
+        "SL": {
+          "n": 22,
+          "avgNetPips": -42.0,
+          "avgNetR": -1.05
+        },
+        "TIME": {
+          "n": 19,
+          "avgNetPips": 45.28,
+          "avgNetR": 1.132
+        }
+      },
+      "bySide": {
+        "HIGH": {
+          "n": 16,
+          "avgNet": 37.85,
+          "avgNetR": 0.946
+        },
+        "LOW": {
+          "n": 41,
+          "avgNet": 2.04,
+          "avgNetR": 0.051
+        }
+      },
+      "breadthQualified": false,
+      "robustExists": true
+    },
+    "Q_OVR": {
+      "label": "Q_OVR / filter:fx_only / SL27 / TP150 / exit:3d",
+      "cfg": {
+        "model": "Q_OVR",
+        "filter": "fx_only",
+        "side": "both",
+        "sl_mode": "fixed",
+        "sl_val": 27.0,
+        "tp_mode": "fixed",
+        "tp_val": 150.0,
+        "exit": "3d"
+      },
+      "train": {
+        "n": 121,
+        "avgNet": 1.1,
+        "avgNetR": 0.041,
+        "pfNet": 1.06,
+        "winRate": 8.3,
+        "totalNet": 132.9,
+        "avgRisk": 27.0
+      },
+      "test": {
+        "n": 74,
+        "avgNet": 1.13,
+        "avgNetR": 0.042,
+        "pfNet": 1.05,
+        "winRate": 8.1,
+        "totalNet": 83.8,
+        "avgRisk": 27.0
+      },
+      "full": {
+        "n": 195,
+        "avgNet": 1.11,
+        "avgNetR": 0.041,
+        "pfNet": 1.06,
+        "winRate": 8.2,
+        "totalNet": 216.7,
+        "avgRisk": 27.0
+      },
+      "monthsNet": {
+        "2026-08": null,
+        "2026-09": 8.19,
+        "2026-10": -6.36,
+        "2026-11": 9.0,
+        "2026-12": -8.64
+      },
+      "monthsNetR": {
+        "2026-08": null,
+        "2026-09": 0.303,
+        "2026-10": -0.235,
+        "2026-11": 0.333,
+        "2026-12": -0.32
+      },
+      "monthsPositive": 2,
+      "monthsTotal": 4,
+      "byPairNet": {
+        "GBPUSD": -2.61,
+        "GBPJPY": 7.38,
+        "GBPCHF": -2.51
+      },
+      "byPairNetR": {
+        "GBPUSD": -0.097,
+        "GBPJPY": 0.273,
+        "GBPCHF": -0.093
+      },
+      "positivePairsR": 1,
+      "pairsWithTrades": 3,
+      "bestPairR": "GBPJPY",
+      "avgWithoutBestPairR": -0.095,
+      "medianRisk": 27.0,
+      "totalNetPips": 216.7,
+      "resultMix": {
+        "TP": {
+          "n": 16,
+          "avgNetPips": 148.0,
+          "avgNetR": 5.481
+        },
+        "SL": {
+          "n": 133,
+          "avgNetPips": -29.0,
+          "avgNetR": -1.074
+        },
+        "TIME": {
+          "n": 46,
+          "avgNetPips": 37.08,
+          "avgNetR": 1.373
+        }
+      },
+      "bySide": {
+        "HIGH": {
+          "n": 93,
+          "avgNet": 9.0,
+          "avgNetR": 0.333
+        },
+        "LOW": {
+          "n": 102,
+          "avgNet": -6.08,
+          "avgNetR": -0.225
+        }
+      },
+      "breadthQualified": false,
+      "robustExists": true
+    },
+    "Q_HES": {
+      "label": "Q_HES / filter:adr_near / SL=ext+5 / TP100 / exit:3d",
+      "cfg": {
+        "model": "Q_HES",
+        "filter": "adr_near",
+        "side": "both",
+        "sl_mode": "struct",
+        "sl_val": 5.0,
+        "tp_mode": "fixed",
+        "tp_val": 100.0,
+        "exit": "3d"
+      },
+      "train": {
+        "n": 42,
+        "avgNet": 4.88,
+        "avgNetR": 0.186,
+        "pfNet": 1.37,
+        "winRate": 16.7,
+        "totalNet": 205.2,
+        "avgRisk": 20.7
+      },
+      "test": {
+        "n": 36,
+        "avgNet": 6.72,
+        "avgNetR": 0.25,
+        "pfNet": 1.45,
+        "winRate": 22.2,
+        "totalNet": 241.8,
+        "avgRisk": 20.8
+      },
+      "full": {
+        "n": 78,
+        "avgNet": 5.73,
+        "avgNetR": 0.216,
+        "pfNet": 1.41,
+        "winRate": 19.2,
+        "totalNet": 446.9,
+        "avgRisk": 20.7
+      },
+      "monthsNet": {
+        "2026-08": 4.66,
+        "2026-09": 11.09,
+        "2026-10": -2.93,
+        "2026-11": 11.12,
+        "2026-12": -4.72
+      },
+      "monthsNetR": {
+        "2026-08": -0.326,
+        "2026-09": 0.346,
+        "2026-10": 0.347,
+        "2026-11": 0.377,
+        "2026-12": -0.079
+      },
+      "monthsPositive": 3,
+      "monthsTotal": 5,
+      "byPairNet": {
+        "SP": 17.84,
+        "DAX": 55.17,
+        "GBPUSD": 3.96,
+        "GBPJPY": -6.51,
+        "GBPCHF": -7.29
+      },
+      "byPairNetR": {
+        "SP": 1.109,
+        "DAX": 0.684,
+        "GBPUSD": 0.285,
+        "GBPJPY": -0.424,
+        "GBPCHF": -0.619
+      },
+      "positivePairsR": 3,
+      "pairsWithTrades": 5,
+      "bestPairR": "SP",
+      "avgWithoutBestPairR": -0.257,
+      "medianRisk": 15.4,
+      "totalNetPips": 446.9,
+      "resultMix": {
+        "TP": {
+          "n": 15,
+          "avgNetPips": 98.0,
+          "avgNetR": 5.229
+        },
+        "SL": {
+          "n": 58,
+          "avgNetPips": -18.82,
+          "avgNetR": -1.159
+        },
+        "TIME": {
+          "n": 5,
+          "avgNetPips": 13.75,
+          "avgNetR": 1.127
+        }
+      },
+      "bySide": {
+        "HIGH": {
+          "n": 36,
+          "avgNet": 15.35,
+          "avgNetR": 0.761
+        },
+        "LOW": {
+          "n": 42,
+          "avgNet": -2.52,
+          "avgNetR": -0.251
+        }
+      },
+      "breadthQualified": false,
+      "robustExists": true
+    },
+    "Q_HALF": {
+      "label": "Q_HALF / filter:dc_align / SL27 / TP2R / exit:day",
+      "cfg": {
+        "model": "Q_HALF",
+        "filter": "dc_align",
+        "side": "both",
+        "sl_mode": "fixed",
+        "sl_val": 27.0,
+        "tp_mode": "R",
+        "tp_val": 2.0,
+        "exit": "day"
+      },
+      "train": {
+        "n": 35,
+        "avgNet": 2.33,
+        "avgNetR": 0.086,
+        "pfNet": 1.13,
+        "winRate": 37.1,
+        "totalNet": 81.4,
+        "avgRisk": 27.0
+      },
+      "test": {
+        "n": 35,
+        "avgNet": 2.48,
+        "avgNetR": 0.092,
+        "pfNet": 1.14,
+        "winRate": 37.1,
+        "totalNet": 86.7,
+        "avgRisk": 27.0
+      },
+      "full": {
+        "n": 70,
+        "avgNet": 2.4,
+        "avgNetR": 0.089,
+        "pfNet": 1.14,
+        "winRate": 37.1,
+        "totalNet": 168.1,
+        "avgRisk": 27.0
+      },
+      "monthsNet": {
+        "2026-08": 52.0,
+        "2026-09": -12.15,
+        "2026-10": 11.5,
+        "2026-11": 9.57,
+        "2026-12": -8.16
+      },
+      "monthsNetR": {
+        "2026-08": 1.926,
+        "2026-09": -0.45,
+        "2026-10": 0.426,
+        "2026-11": 0.355,
+        "2026-12": -0.302
+      },
+      "monthsPositive": 3,
+      "monthsTotal": 5,
+      "byPairNet": {
+        "DOW": 11.5,
+        "NSDQ": 11.5,
+        "SP": 25.0,
+        "NIKKEI": -6.91,
+        "DAX": -7.4,
+        "BTCUSD": -2.0,
+        "GBPUSD": 14.4,
+        "GBPJPY": -4.34,
+        "GBPCHF": -22.6
+      },
+      "byPairNetR": {
+        "DOW": 0.426,
+        "NSDQ": 0.426,
+        "SP": 0.926,
+        "NIKKEI": -0.256,
+        "DAX": -0.274,
+        "BTCUSD": -0.074,
+        "GBPUSD": 0.533,
+        "GBPJPY": -0.161,
+        "GBPCHF": -0.837
+      },
+      "positivePairsR": 4,
+      "pairsWithTrades": 9,
+      "bestPairR": "SP",
+      "avgWithoutBestPairR": 0.011,
+      "medianRisk": 27.0,
+      "totalNetPips": 168.1,
+      "resultMix": {
+        "TP": {
+          "n": 26,
+          "avgNetPips": 52.0,
+          "avgNetR": 1.926
+        },
+        "SL": {
+          "n": 41,
+          "avgNetPips": -29.0,
+          "avgNetR": -1.074
+        },
+        "TIME": {
+          "n": 3,
+          "avgNetPips": 1.7,
+          "avgNetR": 0.063
+        }
+      },
+      "bySide": {
+        "HIGH": {
+          "n": 29,
+          "avgNet": 17.37,
+          "avgNetR": 0.643
+        },
+        "LOW": {
+          "n": 41,
+          "avgNet": -8.19,
+          "avgNetR": -0.303
+        }
+      },
+      "breadthQualified": false,
+      "robustExists": true
+    },
+    "Q_3DAY": {
+      "label": "Q_3DAY / filter:all / SL40 / TP50 / exit:24h",
+      "cfg": {
+        "model": "Q_3DAY",
+        "filter": "all",
+        "side": "both",
+        "sl_mode": "fixed",
+        "sl_val": 40.0,
+        "tp_mode": "fixed",
+        "tp_val": 50.0,
+        "exit": "24h"
+      },
+      "train": {
+        "n": 13,
+        "avgNet": 16.88,
+        "avgNetR": 0.422,
+        "pfNet": 2.86,
+        "winRate": 38.5,
+        "totalNet": 219.5,
+        "avgRisk": 40.0
+      },
+      "test": {
+        "n": 11,
+        "avgNet": 12.54,
+        "avgNetR": 0.313,
+        "pfNet": 2.0,
+        "winRate": 36.4,
+        "totalNet": 137.9,
+        "avgRisk": 40.0
+      },
+      "full": {
+        "n": 24,
+        "avgNet": 14.89,
+        "avgNetR": 0.372,
+        "pfNet": 2.39,
+        "winRate": 37.5,
+        "totalNet": 357.4,
+        "avgRisk": 40.0
+      },
+      "monthsNet": {
+        "2026-08": null,
+        "2026-09": 11.87,
+        "2026-10": 22.73,
+        "2026-11": 12.49,
+        "2026-12": 12.62
+      },
+      "monthsNetR": {
+        "2026-08": null,
+        "2026-09": 0.297,
+        "2026-10": 0.568,
+        "2026-11": 0.312,
+        "2026-12": 0.316
+      },
+      "monthsPositive": 4,
+      "monthsTotal": 4,
+      "byPairNet": {
+        "SP": 21.44,
+        "GBPUSD": -25.27,
+        "GBPJPY": 30.0,
+        "GBPCHF": 19.8
+      },
+      "byPairNetR": {
+        "SP": 0.536,
+        "GBPUSD": -0.632,
+        "GBPJPY": 0.75,
+        "GBPCHF": 0.495
+      },
+      "positivePairsR": 3,
+      "pairsWithTrades": 4,
+      "bestPairR": "GBPJPY",
+      "avgWithoutBestPairR": 0.273,
+      "medianRisk": 40.0,
+      "totalNetPips": 357.4,
+      "resultMix": {
+        "TP": {
+          "n": 9,
+          "avgNetPips": 48.0,
+          "avgNetR": 1.2
+        },
+        "SL": {
+          "n": 5,
+          "avgNetPips": -42.0,
+          "avgNetR": -1.05
+        },
+        "TIME": {
+          "n": 10,
+          "avgNetPips": 13.54,
+          "avgNetR": 0.339
+        }
+      },
+      "bySide": {
+        "HIGH": {
+          "n": 10,
+          "avgNet": 11.41,
+          "avgNetR": 0.285
+        },
+        "LOW": {
+          "n": 14,
+          "avgNet": 17.38,
+          "avgNetR": 0.434
+        }
+      },
+      "breadthQualified": false,
+      "robustExists": true
+    },
+    "Q_FAIL": {
+      "label": "Q_FAIL / filter:fx_only / SL40 / TP150 / exit:3d",
+      "cfg": {
+        "model": "Q_FAIL",
+        "filter": "fx_only",
+        "side": "both",
+        "sl_mode": "fixed",
+        "sl_val": 40.0,
+        "tp_mode": "fixed",
+        "tp_val": 150.0,
+        "exit": "3d"
+      },
+      "train": {
+        "n": 55,
+        "avgNet": 7.45,
+        "avgNetR": 0.186,
+        "pfNet": 1.38,
+        "winRate": 10.9,
+        "totalNet": 410.0,
+        "avgRisk": 40.0
+      },
+      "test": {
+        "n": 30,
+        "avgNet": 0.6,
+        "avgNetR": 0.015,
+        "pfNet": 1.02,
+        "winRate": 10.0,
+        "totalNet": 18.1,
+        "avgRisk": 40.0
+      },
+      "full": {
+        "n": 85,
+        "avgNet": 5.04,
+        "avgNetR": 0.126,
+        "pfNet": 1.23,
+        "winRate": 10.6,
+        "totalNet": 428.1,
+        "avgRisk": 40.0
+      },
+      "monthsNet": {
+        "2026-08": null,
+        "2026-09": 23.01,
+        "2026-10": -7.54,
+        "2026-11": 6.89,
+        "2026-12": -7.62
+      },
+      "monthsNetR": {
+        "2026-08": null,
+        "2026-09": 0.575,
+        "2026-10": -0.189,
+        "2026-11": 0.172,
+        "2026-12": -0.191
+      },
+      "monthsPositive": 2,
+      "monthsTotal": 4,
+      "byPairNet": {
+        "GBPUSD": -7.25,
+        "GBPJPY": 35.62,
+        "GBPCHF": -16.74
+      },
+      "byPairNetR": {
+        "GBPUSD": -0.181,
+        "GBPJPY": 0.891,
+        "GBPCHF": -0.418
+      },
+      "positivePairsR": 1,
+      "pairsWithTrades": 3,
+      "bestPairR": "GBPJPY",
+      "avgWithoutBestPairR": -0.313,
+      "medianRisk": 40.0,
+      "totalNetPips": 428.1,
+      "resultMix": {
+        "TP": {
+          "n": 9,
+          "avgNetPips": 148.0,
+          "avgNetR": 3.7
+        },
+        "SL": {
+          "n": 43,
+          "avgNetPips": -42.0,
+          "avgNetR": -1.05
+        },
+        "TIME": {
+          "n": 33,
+          "avgNetPips": 27.34,
+          "avgNetR": 0.683
+        }
+      },
+      "bySide": {
+        "HIGH": {
+          "n": 34,
+          "avgNet": 11.2,
+          "avgNetR": 0.28
+        },
+        "LOW": {
+          "n": 51,
+          "avgNet": 0.93,
+          "avgNetR": 0.023
+        }
+      },
+      "breadthQualified": false,
+      "robustExists": true
+    },
+    "Q_CONT": {
+      "label": "Q_CONT / filter:adr_near / SL=ext+5 / TP150 / exit:day",
+      "cfg": {
+        "model": "Q_CONT",
+        "filter": "adr_near",
+        "side": "both",
+        "sl_mode": "struct",
+        "sl_val": 5.0,
+        "tp_mode": "fixed",
+        "tp_val": 150.0,
+        "exit": "day"
+      },
+      "train": {
+        "n": 34,
+        "avgNet": 8.09,
+        "avgNetR": 0.391,
+        "pfNet": 2.04,
+        "winRate": 5.9,
+        "totalNet": 275.2,
+        "avgRisk": 11.0
+      },
+      "test": {
+        "n": 21,
+        "avgNet": -5.7,
+        "avgNetR": 0.539,
+        "pfNet": 0.63,
+        "winRate": 0.0,
+        "totalNet": -119.7,
+        "avgRisk": 17.5
+      },
+      "full": {
+        "n": 55,
+        "avgNet": 2.83,
+        "avgNetR": 0.447,
+        "pfNet": 1.26,
+        "winRate": 3.6,
+        "totalNet": 155.5,
+        "avgRisk": 13.5
+      },
+      "monthsNet": {
+        "2026-08": 11.3,
+        "2026-09": 7.82,
+        "2026-10": 8.01,
+        "2026-11": -9.37,
+        "2026-12": 3.48
+      },
+      "monthsNetR": {
+        "2026-08": 1.145,
+        "2026-09": 0.74,
+        "2026-10": -0.235,
+        "2026-11": 0.08,
+        "2026-12": 1.686
+      },
+      "monthsPositive": 4,
+      "monthsTotal": 5,
+      "byPairNet": {
+        "DOW": 148.0,
+        "SP": -3.83,
+        "DAX": -15.92,
+        "GBPUSD": 0.65,
+        "GBPJPY": 22.6,
+        "GBPCHF": -6.28
+      },
+      "byPairNetR": {
+        "DOW": 11.986,
+        "SP": 0.652,
+        "DAX": -0.984,
+        "GBPUSD": 0.51,
+        "GBPJPY": -0.05,
+        "GBPCHF": -0.626
+      },
+      "positivePairsR": 3,
+      "pairsWithTrades": 6,
+      "bestPairR": "DOW",
+      "avgWithoutBestPairR": 0.012,
+      "medianRisk": 8.3,
+      "totalNetPips": 155.5,
+      "resultMix": {
+        "TP": {
+          "n": 2,
+          "avgNetPips": 148.0,
+          "avgNetR": 11.986
+        },
+        "SL": {
+          "n": 39,
+          "avgNetPips": -14.65,
+          "avgNetR": -1.231
+        },
+        "TIME": {
+          "n": 14,
+          "avgNetPips": 30.78,
+          "avgNetR": 3.475
+        }
+      },
+      "bySide": {
+        "HIGH": {
+          "n": 29,
+          "avgNet": 8.79,
+          "avgNetR": 1.19
+        },
+        "LOW": {
+          "n": 26,
+          "avgNet": -3.83,
+          "avgNetR": -0.381
+        }
+      },
+      "breadthQualified": false,
+      "robustExists": true
+    },
+    "Q_WAVE": {
+      "label": "Q_WAVE / filter:all / SL=ext+10 / TP150 / exit:3d",
+      "cfg": {
+        "model": "Q_WAVE",
+        "filter": "all",
+        "side": "both",
+        "sl_mode": "struct",
+        "sl_val": 10.0,
+        "tp_mode": "fixed",
+        "tp_val": 150.0,
+        "exit": "3d"
+      },
+      "train": {
+        "n": 376,
+        "avgNet": 5.57,
+        "avgNetR": 0.014,
+        "pfNet": 1.07,
+        "winRate": 54.3,
+        "totalNet": 2093.0,
+        "avgRisk": 197.5
+      },
+      "test": {
+        "n": 330,
+        "avgNet": 7.42,
+        "avgNetR": 0.039,
+        "pfNet": 1.1,
+        "winRate": 55.5,
+        "totalNet": 2448.0,
+        "avgRisk": 218.4
+      },
+      "full": {
+        "n": 706,
+        "avgNet": 6.43,
+        "avgNetR": 0.026,
+        "pfNet": 1.09,
+        "winRate": 54.8,
+        "totalNet": 4541.1,
+        "avgRisk": 207.2
+      },
+      "monthsNet": {
+        "2026-08": 12.02,
+        "2026-09": 9.6,
+        "2026-10": -0.24,
+        "2026-11": 12.88,
+        "2026-12": -0.18
+      },
+      "monthsNetR": {
+        "2026-08": 0.123,
+        "2026-09": 0.041,
+        "2026-10": -0.044,
+        "2026-11": 0.034,
+        "2026-12": 0.047
+      },
+      "monthsPositive": 4,
+      "monthsTotal": 5,
+      "byPairNet": {
+        "DOW": -3.17,
+        "NSDQ": 3.48,
+        "SP": 33.1,
+        "NIKKEI": 30.77,
+        "DAX": 8.21,
+        "BTCUSD": -2.92,
+        "GBPUSD": 14.82,
+        "GBPJPY": -45.46,
+        "GBPCHF": -11.64
+      },
+      "byPairNetR": {
+        "DOW": 0.019,
+        "NSDQ": 0.02,
+        "SP": 0.391,
+        "NIKKEI": 0.123,
+        "DAX": 0.095,
+        "BTCUSD": -0.043,
+        "GBPUSD": 0.104,
+        "GBPJPY": -0.353,
+        "GBPCHF": -0.124
+      },
+      "positivePairsR": 6,
+      "pairsWithTrades": 9,
+      "bestPairR": "SP",
+      "avgWithoutBestPairR": 0.023,
+      "medianRisk": 159.0,
+      "totalNetPips": 4541.1,
+      "resultMix": {
+        "TP": {
+          "n": 387,
+          "avgNetPips": 148.0,
+          "avgNetR": 0.831
+        },
+        "SL": {
+          "n": 300,
+          "avgNetPips": -176.04,
+          "avgNetR": -1.014
+        },
+        "TIME": {
+          "n": 19,
+          "avgNetPips": 4.02,
+          "avgNetR": 0.035
+        }
+      },
+      "bySide": {
+        "HIGH": {
+          "n": 367,
+          "avgNet": 3.21,
+          "avgNetR": 0.003
+        },
+        "LOW": {
+          "n": 339,
+          "avgNet": 9.92,
+          "avgNetR": 0.051
+        }
+      },
+      "breadthQualified": true,
+      "robustExists": true
+    }
+  },
+  "geminiPicks": [
+    {
+      "label": "C3_adr / filter:dc_skip2_adrnear / SL50 / TP=nearestLQP / exit:day",
+      "cfg": {
+        "model": "C3_adr",
+        "filter": "dc_skip2_adrnear",
+        "side": "both",
+        "sl_mode": "fixed",
+        "sl_val": 50.0,
+        "tp_mode": "near",
+        "tp_val": 0.0,
+        "exit": "day"
+      },
+      "train": {
+        "n": 8,
+        "avgNet": -16.25,
+        "avgNetR": -0.325,
+        "pfNet": 0.57,
+        "winRate": 12.5,
+        "totalNet": -130.0,
+        "avgRisk": 50.0
+      },
+      "test": {
+        "n": 10,
+        "avgNet": -35.73,
+        "avgNetR": -0.715,
+        "pfNet": 0.06,
+        "winRate": 0.0,
+        "totalNet": -357.3,
+        "avgRisk": 50.0
+      },
+      "full": {
+        "n": 18,
+        "avgNet": -27.07,
+        "avgNetR": -0.541,
+        "pfNet": 0.29,
+        "winRate": 5.6,
+        "totalNet": -487.3,
+        "avgRisk": 50.0
+      },
+      "monthsNet": {
+        "2026-08": null,
+        "2026-09": -3.54,
+        "2026-10": -37.43,
+        "2026-11": -35.98,
+        "2026-12": -34.75
+      },
+      "monthsNetR": {
+        "2026-08": null,
+        "2026-09": -0.071,
+        "2026-10": -0.749,
+        "2026-11": -0.72,
+        "2026-12": -0.695
+      },
+      "monthsPositive": 0,
+      "monthsTotal": 4,
+      "byPairNet": {
+        "DOW": 59.04,
+        "NSDQ": -52.0,
+        "SP": -45.27,
+        "NIKKEI": -52.0,
+        "DAX": -52.0,
+        "BTCUSD": -52.0,
+        "GBPUSD": 2.23,
+        "GBPCHF": -8.3
+      },
+      "byPairNetR": {
+        "DOW": 1.181,
+        "NSDQ": -1.04,
+        "SP": -0.905,
+        "NIKKEI": -1.04,
+        "DAX": -1.04,
+        "BTCUSD": -1.04,
+        "GBPUSD": 0.045,
+        "GBPCHF": -0.166
+      },
+      "positivePairsR": 2,
+      "pairsWithTrades": 8,
+      "bestPairR": "DOW",
+      "avgWithoutBestPairR": -0.757,
+      "medianRisk": 50.0,
+      "totalNetPips": -487.3,
+      "resultMix": {
+        "TP": {
+          "n": 1,
+          "avgNetPips": 170.08,
+          "avgNetR": 3.402
+        },
+        "SL": {
+          "n": 12,
+          "avgNetPips": -52.0,
+          "avgNetR": -1.04
+        },
+        "TIME": {
+          "n": 5,
+          "avgNetPips": -6.68,
+          "avgNetR": -0.134
+        }
+      },
+      "bySide": {
+        "HIGH": {
+          "n": 5,
+          "avgNet": -35.52,
+          "avgNetR": -0.71
+        },
+        "LOW": {
+          "n": 13,
+          "avgNet": -23.82,
+          "avgNetR": -0.476
+        }
+      },
+      "pick_name": "G1 c3_adr_skip2",
+      "robustExists": false,
+      "breadthQualified": false
+    },
+    {
+      "label": "Q_FAIL / filter:dc_align / SL27 / TP=qtarget / exit:3d",
+      "cfg": {
+        "model": "Q_FAIL",
+        "filter": "dc_align",
+        "side": "both",
+        "sl_mode": "fixed",
+        "sl_val": 27.0,
+        "tp_mode": "tgt",
+        "tp_val": 0.0,
+        "exit": "3d"
+      },
+      "train": {
+        "n": 28,
+        "avgNet": 26.55,
+        "avgNetR": 0.983,
+        "pfNet": 2.28,
+        "winRate": 21.4,
+        "totalNet": 743.4,
+        "avgRisk": 27.0
+      },
+      "test": {
+        "n": 27,
+        "avgNet": -16.73,
+        "avgNetR": -0.62,
+        "pfNet": 0.38,
+        "winRate": 7.4,
+        "totalNet": -451.8,
+        "avgRisk": 27.0
+      },
+      "full": {
+        "n": 55,
+        "avgNet": 5.3,
+        "avgNetR": 0.196,
+        "pfNet": 1.22,
+        "winRate": 14.5,
+        "totalNet": 291.6,
+        "avgRisk": 27.0
+      },
+      "monthsNet": {
+        "2026-08": 92.46,
+        "2026-09": -0.43,
+        "2026-10": 37.55,
+        "2026-11": -29.0,
+        "2026-12": -1.4
+      },
+      "monthsNetR": {
+        "2026-08": 3.425,
+        "2026-09": -0.016,
+        "2026-10": 1.391,
+        "2026-11": -1.074,
+        "2026-12": -0.052
+      },
+      "monthsPositive": 2,
+      "monthsTotal": 5,
+      "byPairNet": {
+        "DOW": 21.15,
+        "NSDQ": 5.16,
+        "SP": -29.0,
+        "NIKKEI": -29.0,
+        "DAX": -1.69,
+        "BTCUSD": 77.9,
+        "GBPUSD": -8.4,
+        "GBPJPY": -29.0,
+        "GBPCHF": -16.7
+      },
+      "byPairNetR": {
+        "DOW": 0.783,
+        "NSDQ": 0.191,
+        "SP": -1.074,
+        "NIKKEI": -1.074,
+        "DAX": -0.063,
+        "BTCUSD": 2.885,
+        "GBPUSD": -0.311,
+        "GBPJPY": -1.074,
+        "GBPCHF": -0.619
+      },
+      "positivePairsR": 3,
+      "pairsWithTrades": 9,
+      "bestPairR": "BTCUSD",
+      "avgWithoutBestPairR": -0.196,
+      "medianRisk": 27.0,
+      "totalNetPips": 291.6,
+      "resultMix": {
+        "TP": {
+          "n": 8,
+          "avgNetPips": 195.53,
+          "avgNetR": 7.242
+        },
+        "SL": {
+          "n": 45,
+          "avgNetPips": -29.0,
+          "avgNetR": -1.074
+        },
+        "TIME": {
+          "n": 2,
+          "avgNetPips": 16.2,
+          "avgNetR": 0.6
+        }
+      },
+      "bySide": {
+        "HIGH": {
+          "n": 27,
+          "avgNet": 2.07,
+          "avgNetR": 0.077
+        },
+        "LOW": {
+          "n": 28,
+          "avgNet": 8.42,
+          "avgNetR": 0.312
+        }
+      },
+      "pick_name": "G2 q_fail_align",
+      "robustExists": false,
+      "breadthQualified": false
+    }
+  ],
+  "eventCounts": {
+    "C3_adr": 195,
+    "Q_OVR": 1207,
+    "Q_HES": 1192,
+    "Q_HALF": 1230,
+    "Q_3DAY": 24,
+    "Q_FAIL": 882,
+    "Q_CONT": 1211,
+    "Q_WAVE": 706
+  },
+  "c3Baselines": [
+    {
+      "label": "C3_adr / filter:all / SL27 / TP50 / exit:day",
+      "train": {
+        "n": 112,
+        "avgNet": -6.13,
+        "avgNetR": -0.227,
+        "pfNet": 0.64,
+        "winRate": 18.8,
+        "totalNet": -686.8,
+        "avgRisk": 27.0
+      },
+      "test": {
+        "n": 83,
+        "avgNet": -16.13,
+        "avgNetR": -0.597,
+        "pfNet": 0.25,
+        "winRate": 8.4,
+        "totalNet": -1338.6,
+        "avgRisk": 27.0
+      },
+      "full": {
+        "n": 195,
+        "avgNet": -10.39,
+        "avgNetR": -0.385,
+        "pfNet": 0.45,
+        "winRate": 14.4,
+        "totalNet": -2025.4,
+        "avgRisk": 27.0
+      }
+    },
+    {
+      "label": "C3_adr / filter:all / SL27 / TP100 / exit:day",
+      "train": {
+        "n": 112,
+        "avgNet": -3.89,
+        "avgNetR": -0.144,
+        "pfNet": 0.79,
+        "winRate": 10.7,
+        "totalNet": -436.0,
+        "avgRisk": 27.0
+      },
+      "test": {
+        "n": 83,
+        "avgNet": -14.72,
+        "avgNetR": -0.545,
+        "pfNet": 0.33,
+        "winRate": 4.8,
+        "totalNet": -1221.6,
+        "avgRisk": 27.0
+      },
+      "full": {
+        "n": 195,
+        "avgNet": -8.5,
+        "avgNetR": -0.315,
+        "pfNet": 0.57,
+        "winRate": 8.2,
+        "totalNet": -1657.6,
+        "avgRisk": 27.0
+      }
+    },
+    {
+      "label": "C3_adr / filter:all / SL40 / TP100 / exit:day",
+      "train": {
+        "n": 112,
+        "avgNet": -3.33,
+        "avgNetR": -0.083,
+        "pfNet": 0.85,
+        "winRate": 14.3,
+        "totalNet": -373.5,
+        "avgRisk": 40.0
+      },
+      "test": {
+        "n": 83,
+        "avgNet": -14.85,
+        "avgNetR": -0.371,
+        "pfNet": 0.47,
+        "winRate": 10.8,
+        "totalNet": -1232.2,
+        "avgRisk": 40.0
+      },
+      "full": {
+        "n": 195,
+        "avgNet": -8.23,
+        "avgNetR": -0.206,
+        "pfNet": 0.67,
+        "winRate": 12.8,
+        "totalNet": -1605.7,
+        "avgRisk": 40.0
+      }
+    },
+    {
+      "label": "C3_adr / filter:all / SL40 / TP150 / exit:day",
+      "train": {
+        "n": 112,
+        "avgNet": 1.29,
+        "avgNetR": 0.032,
+        "pfNet": 1.06,
+        "winRate": 11.6,
+        "totalNet": 144.4,
+        "avgRisk": 40.0
+      },
+      "test": {
+        "n": 83,
+        "avgNet": -13.35,
+        "avgNetR": -0.334,
+        "pfNet": 0.53,
+        "winRate": 7.2,
+        "totalNet": -1108.3,
+        "avgRisk": 40.0
+      },
+      "full": {
+        "n": 195,
+        "avgNet": -4.94,
+        "avgNetR": -0.124,
+        "pfNet": 0.8,
+        "winRate": 9.7,
+        "totalNet": -963.9,
+        "avgRisk": 40.0
+      }
+    },
+    {
+      "label": "C3_adr / filter:all / SL40 / TP100 / exit:3d",
+      "train": {
+        "n": 112,
+        "avgNet": -1.81,
+        "avgNetR": -0.045,
+        "pfNet": 0.93,
+        "winRate": 22.3,
+        "totalNet": -203.1,
+        "avgRisk": 40.0
+      },
+      "test": {
+        "n": 83,
+        "avgNet": -15.3,
+        "avgNetR": -0.382,
+        "pfNet": 0.53,
+        "winRate": 16.9,
+        "totalNet": -1269.5,
+        "avgRisk": 40.0
+      },
+      "full": {
+        "n": 195,
+        "avgNet": -7.55,
+        "avgNetR": -0.189,
+        "pfNet": 0.74,
+        "winRate": 20.0,
+        "totalNet": -1472.6,
+        "avgRisk": 40.0
+      }
+    }
+  ],
+  "geminiPicksQualified": false
+}

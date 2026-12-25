@@ -1,0 +1,503 @@
+{
+  "C3_adr": {
+    "n": 195,
+    "train": 112,
+    "byPhase": {
+      "Day 1": 42,
+      "Day 2": 134,
+      "Day 3": 19,
+      "null": 0
+    },
+    "byPrevTag": {
+      "Day 1": 134,
+      "Day 2": 19,
+      "Day 3": 18,
+      "Reset/Pause": 24,
+      "null": 0
+    },
+    "dcAlign": 11,
+    "adrNear": 49,
+    "lqpPoke": 21,
+    "bySide": {
+      "HIGH": 62,
+      "LOW": 133
+    },
+    "byPair": {
+      "DOW": 22,
+      "NSDQ": 24,
+      "SP": 19,
+      "NIKKEI": 20,
+      "DAX": 30,
+      "BTCUSD": 23,
+      "GBPUSD": 23,
+      "GBPJPY": 15,
+      "GBPCHF": 19
+    },
+    "filterCounts": {
+      "all": 195,
+      "fx_only": 57,
+      "dc_skip2": 61,
+      "dc_day3": 19,
+      "dc_day1": 42,
+      "dc_align": 11,
+      "prev_day3": 18,
+      "adr_near": 49,
+      "lqp_poke": 21,
+      "dc_skip2_adrnear": 18,
+      "dc_align_adrnear": 3
+    }
+  },
+  "Q_OVR": {
+    "n": 1207,
+    "train": 690,
+    "byPhase": {
+      "Day 1": 247,
+      "Day 2": 765,
+      "Day 3": 148,
+      "null": 47
+    },
+    "byPrevTag": {
+      "Day 1": 765,
+      "Day 2": 148,
+      "Day 3": 117,
+      "Reset/Pause": 130,
+      "null": 47
+    },
+    "dcAlign": 74,
+    "adrNear": 64,
+    "lqpPoke": 1207,
+    "bySide": {
+      "HIGH": 594,
+      "LOW": 613
+    },
+    "byPair": {
+      "DOW": 177,
+      "NSDQ": 177,
+      "SP": 62,
+      "NIKKEI": 186,
+      "DAX": 166,
+      "BTCUSD": 244,
+      "GBPUSD": 61,
+      "GBPJPY": 72,
+      "GBPCHF": 62
+    },
+    "filterCounts": {
+      "all": 1207,
+      "fx_only": 195,
+      "dc_skip2": 442,
+      "dc_align": 74,
+      "adr_near": 64,
+      "dc_skip2_adrnear": 26
+    }
+  },
+  "Q_HES": {
+    "n": 1192,
+    "train": 659,
+    "byPhase": {
+      "Day 1": 253,
+      "Day 2": 739,
+      "Day 3": 136,
+      "null": 64
+    },
+    "byPrevTag": {
+      "Day 1": 739,
+      "Day 2": 136,
+      "Day 3": 114,
+      "Reset/Pause": 139,
+      "null": 64
+    },
+    "dcAlign": 68,
+    "adrNear": 78,
+    "lqpPoke": 0,
+    "bySide": {
+      "HIGH": 591,
+      "LOW": 601
+    },
+    "byPair": {
+      "DOW": 182,
+      "NSDQ": 184,
+      "SP": 74,
+      "NIKKEI": 195,
+      "DAX": 161,
+      "BTCUSD": 244,
+      "GBPUSD": 30,
+      "GBPJPY": 91,
+      "GBPCHF": 31
+    },
+    "filterCounts": {
+      "all": 1192,
+      "fx_only": 152,
+      "dc_skip2": 453,
+      "dc_align": 68,
+      "adr_near": 78,
+      "dc_skip2_adrnear": 31
+    }
+  },
+  "Q_HALF": {
+    "n": 1230,
+    "train": 680,
+    "byPhase": {
+      "Day 1": 273,
+      "Day 2": 738,
+      "Day 3": 141,
+      "null": 78
+    },
+    "byPrevTag": {
+      "Day 1": 738,
+      "Day 2": 141,
+      "Day 3": 113,
+      "Reset/Pause": 160,
+      "null": 78
+    },
+    "dcAlign": 70,
+    "adrNear": 72,
+    "lqpPoke": 0,
+    "bySide": {
+      "HIGH": 608,
+      "LOW": 622
+    },
+    "byPair": {
+      "DOW": 184,
+      "NSDQ": 190,
+      "SP": 71,
+      "NIKKEI": 200,
+      "DAX": 168,
+      "BTCUSD": 244,
+      "GBPUSD": 50,
+      "GBPJPY": 104,
+      "GBPCHF": 19
+    },
+    "filterCounts": {
+      "all": 1230,
+      "fx_only": 173,
+      "dc_skip2": 492,
+      "dc_align": 70,
+      "adr_near": 72,
+      "dc_skip2_adrnear": 26
+    }
+  },
+  "Q_3DAY": {
+    "n": 24,
+    "train": 13,
+    "byPhase": {
+      "Day 1": 4,
+      "Day 2": 8,
+      "Day 3": 4,
+      "null": 8
+    },
+    "byPrevTag": {
+      "Day 1": 8,
+      "Day 2": 4,
+      "Day 3": 2,
+      "Reset/Pause": 2,
+      "null": 8
+    },
+    "dcAlign": 4,
+    "adrNear": 8,
+    "lqpPoke": 0,
+    "bySide": {
+      "HIGH": 10,
+      "LOW": 14
+    },
+    "byPair": {
+      "DOW": 0,
+      "NSDQ": 0,
+      "SP": 7,
+      "NIKKEI": 0,
+      "DAX": 0,
+      "BTCUSD": 0,
+      "GBPUSD": 4,
+      "GBPJPY": 5,
+      "GBPCHF": 8
+    },
+    "filterCounts": {
+      "all": 24,
+      "fx_only": 17,
+      "dc_skip2": 16,
+      "dc_align": 4,
+      "adr_near": 8,
+      "dc_skip2_adrnear": 4
+    }
+  },
+  "Q_FAIL": {
+    "n": 882,
+    "train": 499,
+    "byPhase": {
+      "Day 1": 187,
+      "Day 2": 569,
+      "Day 3": 99,
+      "null": 27
+    },
+    "byPrevTag": {
+      "Day 1": 569,
+      "Day 2": 99,
+      "Day 3": 84,
+      "Reset/Pause": 103,
+      "null": 27
+    },
+    "dcAlign": 58,
+    "adrNear": 29,
+    "lqpPoke": 301,
+    "bySide": {
+      "HIGH": 444,
+      "LOW": 438
+    },
+    "byPair": {
+      "DOW": 140,
+      "NSDQ": 121,
+      "SP": 24,
+      "NIKKEI": 176,
+      "DAX": 97,
+      "BTCUSD": 239,
+      "GBPUSD": 24,
+      "GBPJPY": 31,
+      "GBPCHF": 30
+    },
+    "filterCounts": {
+      "all": 882,
+      "fx_only": 85,
+      "dc_skip2": 313,
+      "dc_align": 58,
+      "adr_near": 29,
+      "dc_skip2_adrnear": 11
+    }
+  },
+  "Q_CONT": {
+    "n": 1211,
+    "train": 699,
+    "byPhase": {
+      "Day 1": 245,
+      "Day 2": 755,
+      "Day 3": 142,
+      "null": 69
+    },
+    "byPrevTag": {
+      "Day 1": 755,
+      "Day 2": 142,
+      "Day 3": 114,
+      "Reset/Pause": 131,
+      "null": 69
+    },
+    "dcAlign": 69,
+    "adrNear": 55,
+    "lqpPoke": 504,
+    "bySide": {
+      "HIGH": 602,
+      "LOW": 609
+    },
+    "byPair": {
+      "DOW": 187,
+      "NSDQ": 181,
+      "SP": 53,
+      "NIKKEI": 198,
+      "DAX": 173,
+      "BTCUSD": 244,
+      "GBPUSD": 52,
+      "GBPJPY": 66,
+      "GBPCHF": 57
+    },
+    "filterCounts": {
+      "all": 1211,
+      "fx_only": 175,
+      "dc_skip2": 456,
+      "dc_align": 69,
+      "adr_near": 55,
+      "dc_skip2_adrnear": 23
+    }
+  },
+  "Q_WAVE": {
+    "n": 706,
+    "train": 376,
+    "byPhase": {
+      "Day 1": 154,
+      "Day 2": 463,
+      "Day 3": 79,
+      "null": 10
+    },
+    "byPrevTag": {
+      "Day 1": 463,
+      "Day 2": 79,
+      "Day 3": 64,
+      "Reset/Pause": 90,
+      "null": 10
+    },
+    "dcAlign": 41,
+    "adrNear": 148,
+    "lqpPoke": 56,
+    "bySide": {
+      "HIGH": 367,
+      "LOW": 339
+    },
+    "byPair": {
+      "DOW": 112,
+      "NSDQ": 114,
+      "SP": 6,
+      "NIKKEI": 163,
+      "DAX": 63,
+      "BTCUSD": 225,
+      "GBPUSD": 5,
+      "GBPJPY": 13,
+      "GBPCHF": 5
+    },
+    "filterCounts": {
+      "all": 706,
+      "fx_only": 23,
+      "dc_skip2": 243,
+      "dc_align": 41,
+      "adr_near": 148,
+      "dc_skip2_adrnear": 43
+    }
+  },
+  "C3_baselines": [
+    {
+      "label": "C3_adr / filter:all / SL27 / TP50 / exit:day",
+      "train": {
+        "n": 112,
+        "avgNet": -6.13,
+        "avgNetR": -0.227,
+        "pfNet": 0.64,
+        "winRate": 18.8,
+        "totalNet": -686.8,
+        "avgRisk": 27.0
+      },
+      "test": {
+        "n": 83,
+        "avgNet": -16.13,
+        "avgNetR": -0.597,
+        "pfNet": 0.25,
+        "winRate": 8.4,
+        "totalNet": -1338.6,
+        "avgRisk": 27.0
+      },
+      "full": {
+        "n": 195,
+        "avgNet": -10.39,
+        "avgNetR": -0.385,
+        "pfNet": 0.45,
+        "winRate": 14.4,
+        "totalNet": -2025.4,
+        "avgRisk": 27.0
+      }
+    },
+    {
+      "label": "C3_adr / filter:all / SL27 / TP100 / exit:day",
+      "train": {
+        "n": 112,
+        "avgNet": -3.89,
+        "avgNetR": -0.144,
+        "pfNet": 0.79,
+        "winRate": 10.7,
+        "totalNet": -436.0,
+        "avgRisk": 27.0
+      },
+      "test": {
+        "n": 83,
+        "avgNet": -14.72,
+        "avgNetR": -0.545,
+        "pfNet": 0.33,
+        "winRate": 4.8,
+        "totalNet": -1221.6,
+        "avgRisk": 27.0
+      },
+      "full": {
+        "n": 195,
+        "avgNet": -8.5,
+        "avgNetR": -0.315,
+        "pfNet": 0.57,
+        "winRate": 8.2,
+        "totalNet": -1657.6,
+        "avgRisk": 27.0
+      }
+    },
+    {
+      "label": "C3_adr / filter:all / SL40 / TP100 / exit:day",
+      "train": {
+        "n": 112,
+        "avgNet": -3.33,
+        "avgNetR": -0.083,
+        "pfNet": 0.85,
+        "winRate": 14.3,
+        "totalNet": -373.5,
+        "avgRisk": 40.0
+      },
+      "test": {
+        "n": 83,
+        "avgNet": -14.85,
+        "avgNetR": -0.371,
+        "pfNet": 0.47,
+        "winRate": 10.8,
+        "totalNet": -1232.2,
+        "avgRisk": 40.0
+      },
+      "full": {
+        "n": 195,
+        "avgNet": -8.23,
+        "avgNetR": -0.206,
+        "pfNet": 0.67,
+        "winRate": 12.8,
+        "totalNet": -1605.7,
+        "avgRisk": 40.0
+      }
+    },
+    {
+      "label": "C3_adr / filter:all / SL40 / TP150 / exit:day",
+      "train": {
+        "n": 112,
+        "avgNet": 1.29,
+        "avgNetR": 0.032,
+        "pfNet": 1.06,
+        "winRate": 11.6,
+        "totalNet": 144.4,
+        "avgRisk": 40.0
+      },
+      "test": {
+        "n": 83,
+        "avgNet": -13.35,
+        "avgNetR": -0.334,
+        "pfNet": 0.53,
+        "winRate": 7.2,
+        "totalNet": -1108.3,
+        "avgRisk": 40.0
+      },
+      "full": {
+        "n": 195,
+        "avgNet": -4.94,
+        "avgNetR": -0.124,
+        "pfNet": 0.8,
+        "winRate": 9.7,
+        "totalNet": -963.9,
+        "avgRisk": 40.0
+      }
+    },
+    {
+      "label": "C3_adr / filter:all / SL40 / TP100 / exit:3d",
+      "train": {
+        "n": 112,
+        "avgNet": -1.81,
+        "avgNetR": -0.045,
+        "pfNet": 0.93,
+        "winRate": 22.3,
+        "totalNet": -203.1,
+        "avgRisk": 40.0
+      },
+      "test": {
+        "n": 83,
+        "avgNet": -15.3,
+        "avgNetR": -0.382,
+        "pfNet": 0.53,
+        "winRate": 16.9,
+        "totalNet": -1269.5,
+        "avgRisk": 40.0
+      },
+      "full": {
+        "n": 195,
+        "avgNet": -7.55,
+        "avgNetR": -0.189,
+        "pfNet": 0.74,
+        "winRate": 20.0,
+        "totalNet": -1472.6,
+        "avgRisk": 40.0
+      }
+    }
+  ]
+}

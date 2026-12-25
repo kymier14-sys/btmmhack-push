@@ -1,0 +1,170 @@
+{
+  "V2_core_pairs_TP100": {
+    "n": 391,
+    "winRate": 19.7,
+    "avgPips": 14.54,
+    "expectancyR": 0.364,
+    "profitFactor": 1.9,
+    "totalPips": 5686.2,
+    "maxDD": -940.7,
+    "netMinus2Pips": 12.54
+  },
+  "V2_core_pairs_TP100_cap3": {
+    "signals": 391,
+    "n": 234,
+    "winRate": 18.8,
+    "avgPips": 16.49,
+    "expectancyR": 0.412,
+    "profitFactor": 2.11,
+    "totalPips": 3858.6,
+    "maxDD": -575.0,
+    "netMinus2Pips": 14.49
+  },
+  "V2_core_pairs_TP150": {
+    "n": 391,
+    "winRate": 13.3,
+    "avgPips": 16.53,
+    "expectancyR": 0.413,
+    "profitFactor": 1.96,
+    "totalPips": 6461.3,
+    "maxDD": -940.7,
+    "netMinus2Pips": 14.53
+  },
+  "V2_core_pairs_TP150_cap3": {
+    "signals": 391,
+    "n": 234,
+    "winRate": 11.5,
+    "avgPips": 17.07,
+    "expectancyR": 0.427,
+    "profitFactor": 2.07,
+    "totalPips": 3994.6,
+    "maxDD": -575.0,
+    "netMinus2Pips": 15.07
+  },
+  "V4_ema200_align_TP100": {
+    "n": 160,
+    "winRate": 25.0,
+    "avgPips": 23.86,
+    "expectancyR": 0.597,
+    "profitFactor": 2.69,
+    "totalPips": 3818.1,
+    "maxDD": -200.4,
+    "netMinus2Pips": 21.86
+  },
+  "V4_ema200_align_TP100_cap3": {
+    "signals": 160,
+    "n": 123,
+    "winRate": 20.3,
+    "avgPips": 20.45,
+    "expectancyR": 0.511,
+    "profitFactor": 2.45,
+    "totalPips": 2515.0,
+    "maxDD": -142.0,
+    "netMinus2Pips": 18.45
+  },
+  "V4_ema200_align_TP150": {
+    "n": 160,
+    "winRate": 16.9,
+    "avgPips": 27.87,
+    "expectancyR": 0.697,
+    "profitFactor": 2.84,
+    "totalPips": 4459.4,
+    "maxDD": -200.4,
+    "netMinus2Pips": 25.87
+  },
+  "V4_ema200_align_TP150_cap3": {
+    "signals": 160,
+    "n": 123,
+    "winRate": 13.8,
+    "avgPips": 24.47,
+    "expectancyR": 0.612,
+    "profitFactor": 2.65,
+    "totalPips": 3009.4,
+    "maxDD": -142.0,
+    "netMinus2Pips": 22.47
+  },
+  "V2+V4_combo_TP100": {
+    "n": 141,
+    "winRate": 26.2,
+    "avgPips": 29.49,
+    "expectancyR": 0.737,
+    "profitFactor": 3.57,
+    "totalPips": 4158.1,
+    "maxDD": -121.0,
+    "netMinus2Pips": 27.49
+  },
+  "V2+V4_combo_TP100_cap3": {
+    "signals": 141,
+    "n": 116,
+    "winRate": 22.4,
+    "avgPips": 27.89,
+    "expectancyR": 0.697,
+    "profitFactor": 3.57,
+    "totalPips": 3235.1,
+    "maxDD": -120.0,
+    "netMinus2Pips": 25.89
+  },
+  "V2+V4_combo_TP150": {
+    "n": 141,
+    "winRate": 17.0,
+    "avgPips": 32.97,
+    "expectancyR": 0.824,
+    "profitFactor": 3.61,
+    "totalPips": 4649.4,
+    "maxDD": -141.9,
+    "netMinus2Pips": 30.97
+  },
+  "V2+V4_combo_TP150_cap3": {
+    "signals": 141,
+    "n": 116,
+    "winRate": 12.9,
+    "avgPips": 28.66,
+    "expectancyR": 0.717,
+    "profitFactor": 3.34,
+    "totalPips": 3324.8,
+    "maxDD": -120.0,
+    "netMinus2Pips": 26.66
+  },
+  "V2+V4+session_TP100": {
+    "n": 93,
+    "winRate": 31.2,
+    "avgPips": 29.38,
+    "expectancyR": 0.735,
+    "profitFactor": 3.26,
+    "totalPips": 2732.8,
+    "maxDD": -170.3,
+    "netMinus2Pips": 27.38
+  },
+  "V2+V4+session_TP100_cap3": {
+    "signals": 93,
+    "n": 80,
+    "winRate": 26.2,
+    "avgPips": 24.5,
+    "expectancyR": 0.612,
+    "profitFactor": 2.8,
+    "totalPips": 1959.8,
+    "maxDD": -170.3,
+    "netMinus2Pips": 22.5
+  },
+  "V2+V4+session_TP150": {
+    "n": 93,
+    "winRate": 19.4,
+    "avgPips": 33.36,
+    "expectancyR": 0.834,
+    "profitFactor": 3.33,
+    "totalPips": 3102.1,
+    "maxDD": -170.3,
+    "netMinus2Pips": 31.36
+  },
+  "V2+V4+session_TP150_cap3": {
+    "signals": 93,
+    "n": 80,
+    "winRate": 15.0,
+    "avgPips": 25.97,
+    "expectancyR": 0.649,
+    "profitFactor": 2.71,
+    "totalPips": 2077.5,
+    "maxDD": -170.3,
+    "netMinus2Pips": 23.97
+  }
+}

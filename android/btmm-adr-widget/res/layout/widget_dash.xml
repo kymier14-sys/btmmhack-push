@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2 Page Dashboard widget: the two BTMMHACK live pages in the Market Maker
+     Dashboard table style (MQL5 product 58535), same look as widget_adr.xml.
+     Top bar: arrow cell (previous page), pink SYNC, gold title with the company
+     logo, arrow cell (next page), state cell.
+     Page 1 HIGH LOW (/) = High Low Alerts: 3 switch cells (last week, last
+     month, Asia 15m; tap = alert switch on/off), a header row and one row per
+     pair with 6 state cells (ARMED / FIRED / BEYOND). Page 2 PEAKS
+     (/tracker) = Peak Formations tracker, same table as the 3x ADR widget.
+     Only one page box is visible at a time; the provider shows it with
+     setViewVisibility. The bottom row holds the footer text on the left and
+     the compact CLEAR chip (see-through state colours on/off) on the right;
+     the chip is hidden on page 2. Rows use weights and cells fill their row,
+     so the table fills any size. -->
+  <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent">
+
+  <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+      android:id="@+id/widget_root"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="@drawable/widget_bg"
+      android:orientation="vertical"
+      android:padding="5dp">
+
+      <!-- Row 1: previous page arrow, pink sync cell, gold title with logo, next page arrow, state cell -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_marginBottom="2dp"
+          android:layout_weight="1.6"
+          android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/w_prev"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="0.68"
+              android:background="#1F5AA8"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text="&#8249;"
+              android:textColor="#F4F8FC"
+              android:textSize="14sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/w_sync"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="0.9"
+              android:background="#E2549A"
+              android:ellipsize="end"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:paddingLeft="1dp"
+              android:paddingRight="1dp"
+              android:singleLine="true"
+              android:text="&#8635; SYNC"
+              android:textColor="#141018"
+              android:textSize="7.8sp"
+              android:textStyle="bold" />
+
+          <LinearLayout
+              android:id="@+id/w_title_box"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="3"
+              android:background="#CFA93C"
+              android:gravity="center_vertical"
+              android:orientation="horizontal"
+              android:paddingLeft="2dp"
+              android:paddingRight="2dp">
+
+              <ImageView
+                  android:id="@+id/w_logo"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_weight="0.45"
+                  android:importantForAccessibility="no"
+                  android:paddingTop="2dp"
+                  android:paddingBottom="2dp"
+                  android:scaleType="fitCenter"
+                  android:src="@drawable/ic_company_logo" />
+
+              <TextView
+                  android:id="@+id/w_title"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="3"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:paddingLeft="2dp"
+                  android:singleLine="true"
+                  android:text="BTMM &#183; HIGH LOW"
+                  android:textColor="#12161D"
+                  android:textSize="9.2sp"
+                  android:textStyle="bold" />
+          </LinearLayout>
+
+          <TextView
+              android:id="@+id/w_next"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:layout_weight="0.68"
+              android:background="#1F5AA8"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text="&#8250;"
+              android:textColor="#F4F8FC"
+              android:textSize="14sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/w_state"
+              android:layout_width="wrap_content"
+              android:layout_height="match_parent"
+              android:layout_marginRight="2dp"
+              android:background="#55677C"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:minWidth="46dp"
+              android:paddingLeft="4dp"
+              android:paddingRight="4dp"
+              android:singleLine="true"
+              android:text="NO DATA"
+              android:textColor="#F4F8FC"
+              android:textSize="8.5sp"
+              android:textStyle="bold" />
+      </LinearLayout>
+
+      <!-- PAGE 1: High Low Alerts (/) : switches + 3 level groups x HIGH / LOW state matrix -->
+      <LinearLayout
+          android:id="@+id/p_alerts"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="12"
+          android:orientation="vertical">
+
+          <!-- Switch row: the 3 alert switches (tap a cell = on/off on the server) -->
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="0dp"
+              android:layout_marginBottom="2dp"
+              android:layout_weight="1"
+              android:orientation="horizontal">
+
+              <TextView
+                  android:id="@+id/a_sw_week"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="1"
+                  android:background="#2E9E44"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:singleLine="true"
+                  android:text="LAST WEEK  ON"
+                  android:textColor="#F4F8FC"
+                  android:textSize="7.2sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/a_sw_month"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="1"
+                  android:background="#2E9E44"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:singleLine="true"
+                  android:text="LAST MONTH  ON"
+                  android:textColor="#F4F8FC"
+                  android:textSize="7.2sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/a_sw_asia"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_weight="1"
+                  android:background="#2E9E44"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:singleLine="true"
+                  android:text="ASIA 15M  ON"
+                  android:textColor="#F4F8FC"
+                  android:textSize="7.2sp"
+                  android:textStyle="bold" />
+          </LinearLayout>
+
+          <!-- Column headers: SYMBOL | LAST WEEK (HIGH LOW) | LAST MONTH (HIGH LOW) | ASIA 15M (HIGH LOW) -->
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="0dp"
+              android:layout_marginBottom="2dp"
+              android:layout_weight="1"
+              android:orientation="horizontal">
+
+              <TextView
+                  android:id="@+id/h_a_sym"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="1.25"
+                  android:background="#CFA93C"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:maxLines="2"
+                  android:text="SYMBOL"
+                  android:textColor="#12161D"
+                  android:textSize="6.5sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/h_a_week"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="2"
+                  android:background="#CFA93C"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:maxLines="2"
+                  android:text="LAST WEEK"
+                  android:textColor="#12161D"
+                  android:textSize="6.5sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/h_a_month"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="2"
+                  android:background="#CFA93C"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:maxLines="2"
+                  android:text="LAST MONTH"
+                  android:textColor="#12161D"
+                  android:textSize="6.5sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/h_a_asia"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_weight="2"
+                  android:background="#CFA93C"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:maxLines="2"
+                  android:text="ASIA 15M"
+                  android:textColor="#12161D"
+                  android:textSize="6.5sp"
+                  android:textStyle="bold" />
+          </LinearLayout>
+
+          <!-- Pair rows: one widget_dash_row_a.xml per pair is added at render time. -->
+          <LinearLayout
+              android:id="@+id/a_rows"
+              android:layout_width="match_parent"
+              android:layout_height="0dp"
+              android:layout_marginBottom="2dp"
+              android:layout_weight="11"
+              android:orientation="vertical"
+              android:visibility="gone" />
+
+          <TextView
+              android:id="@+id/a_msg"
+              android:layout_width="match_parent"
+              android:layout_height="0dp"
+              android:layout_marginBottom="2dp"
+              android:layout_weight="11"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:text="High Low Alerts&#10;&#8249; and &#8250; change the page&#10;Tap SYNC to refresh"
+              android:textColor="#9FB0C4"
+              android:textSize="9sp" />
+      </LinearLayout>
+
+      <!-- PAGE 2: Peak Formations tracker table (/tracker), same as the 3x ADR widget -->
+      <LinearLayout
+          android:id="@+id/p_tracker"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="12"
+          android:orientation="vertical"
+          android:visibility="gone">
+
+          <!-- Column headers: SYMBOL | PF H/L | STATUS | REAL TIME | ADR PIPS | DR | 3x ADR LADDER -->
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="0dp"
+              android:layout_marginBottom="2dp"
+              android:layout_weight="1"
+              android:orientation="horizontal">
+
+              <TextView
+                  android:id="@+id/h_t_sym"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="1.45"
+                  android:background="#CFA93C"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:maxLines="2"
+                  android:text="SYMBOL"
+                  android:textColor="#12161D"
+                  android:textSize="7sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/h_t_pf"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="1.4"
+                  android:background="#CFA93C"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:maxLines="2"
+                  android:text="PF H/L"
+                  android:textColor="#12161D"
+                  android:textSize="7sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/h_t_status"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="1.6"
+                  android:background="#CFA93C"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:maxLines="2"
+                  android:text="STATUS"
+                  android:textColor="#12161D"
+                  android:textSize="7sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/h_t_rt"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="1.7"
+                  android:background="#CFA93C"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:maxLines="2"
+                  android:text="REAL TIME"
+                  android:textColor="#12161D"
+                  android:textSize="7sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/h_t_adr"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="0.95"
+                  android:background="#CFA93C"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:maxLines="2"
+                  android:text="ADR&#10;PIPS"
+                  android:textColor="#12161D"
+                  android:textSize="7sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/h_t_dr"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="1.1"
+                  android:background="#CFA93C"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:maxLines="2"
+                  android:text="DR"
+                  android:textColor="#12161D"
+                  android:textSize="7sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/h_t_lad"
+                  android:layout_width="0dp"
+                  android:layout_height="match_parent"
+                  android:layout_marginRight="2dp"
+                  android:layout_weight="1.8"
+                  android:background="#CFA93C"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:maxLines="2"
+                  android:text="3x ADR&#10;LADDER"
+                  android:textColor="#12161D"
+                  android:textSize="7sp"
+                  android:textStyle="bold" />
+          </LinearLayout>
+
+          <!-- Pair rows: widget_adr_row.xml per pair, added at render time. -->
+          <LinearLayout
+              android:id="@+id/t_rows"
+              android:layout_width="match_parent"
+              android:layout_height="0dp"
+              android:layout_marginBottom="2dp"
+              android:layout_weight="12"
+              android:orientation="vertical"
+              android:visibility="gone" />
+
+          <TextView
+              android:id="@+id/t_msg"
+              android:layout_width="match_parent"
+              android:layout_height="0dp"
+              android:layout_marginBottom="2dp"
+              android:layout_weight="12"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:text="Live 3x ADR pairs table&#10;Tap SYNC to refresh"
+              android:textColor="#9FB0C4"
+              android:textSize="9sp" />
+      </LinearLayout>
+
+      <!-- Bottom row (layout C): footer text on the left, compact CLEAR chip on the right (page 1 only) -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:gravity="center_vertical"
+          android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/w_footer"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:ellipsize="end"
+              android:gravity="start|center_vertical"
+              android:includeFontPadding="false"
+              android:paddingTop="3dp"
+              android:singleLine="true"
+              android:text="Page 1/2 &#183; tap = /"
+              android:textColor="#9DB2CC"
+              android:textSize="8sp" />
+
+          <TextView
+              android:id="@+id/w_clear"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginLeft="2dp"
+              android:background="#55677C"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:paddingLeft="5dp"
+              android:paddingRight="5dp"
+              android:paddingTop="2dp"
+              android:paddingBottom="2dp"
+              android:singleLine="true"
+              android:text="CLEAR OFF"
+              android:textColor="#F4F8FC"
+              android:textSize="6.8sp"
+              android:textStyle="bold" />
+      </LinearLayout>
+  </LinearLayout>
+
+  </FrameLayout>
