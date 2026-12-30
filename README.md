@@ -1,14 +1,230 @@
 # BTMMHACK
 
 Tools for the BTMM 3x ADR market study. One Android app holds every widget.
-One small server on the phone serves every page and API. Research tools plus
-a manual Market / Limit / Stop trade ticket with working orders and positions
-on the E8 SIM account (AI Desk TRADE panel Build 2, v3.57). No live account
-orders. The NSDQ demo bot (strategy `247utc`) was stopped on 2026-12-28
-because its 6-month backtest lost money. The Asia range TYP demo bot
-(strategy `asiatyp`, step-2 Asia report box, TYP1/TYP2/TYP3 shorts) runs
-on the E8 SIM demo account only; its 6-month test shows a thin edge
-(TYP3 negative). Not financial advice.
+One small server runs on the same phone in Termux (a terminal app). Everything
+runs natively on your own phone: no computer, no cloud account and no rented
+server.
+
+**New here? Go to [Install on your phone](#install-on-your-phone).**
+
+Research tools plus a manual Market / Limit / Stop trade ticket with working
+orders and positions on an E8 SIM account (AI Desk TRADE panel Build 2, v3.57).
+No live account orders. The NSDQ demo bot (strategy `247utc`) was stopped on
+2026-12-28 because its 6-month backtest lost money. The Asia range TYP demo bot
+(strategy `asiatyp`, step-2 Asia report box, TYP1/TYP2/TYP3 shorts) runs on the
+E8 SIM demo account only; its 6-month test shows a thin edge (TYP3 negative).
+Not financial advice.
+
+## Install on your phone
+
+Everything runs on your own Android phone. You do not need a computer.
+
+You need:
+
+- An Android phone with Android 8.0 or newer.
+- **Termux**, **Termux:API** and **Termux:Boot** from F-Droid. Do not use the
+  Google Play copies: they are old and may not work. Install all three from the
+  same source.
+- An E8 Markets account and its API key. The server uses the key to read
+  candles, charts and your account data. The endpoint is
+  `https://trade.e8markets.com/api/mcp`.
+- Optional: a Google Gemini API key for the AI features.
+
+### Step 1: Install the helper apps
+
+1. Install **Termux**, **Termux:API** and **Termux:Boot** from F-Droid.
+2. Open each app one time.
+3. Allow notifications for Termux and Termux:API.
+4. Go to Android Settings -> Apps -> Termux -> Battery and select
+   **Unrestricted**. Do the same for Termux:API.
+
+Termux:Boot starts the server when the phone starts. You must open Termux:Boot
+one time after you install it.
+
+### Step 2: Install the tools in Termux
+
+Open Termux and type these lines one by one:
+
+```sh
+pkg update -y && pkg upgrade -y
+pkg install -y nodejs-lts git termux-api termux-services
+termux-wake-lock
+```
+
+Type `node -v` to check Node.js. It should print v20 or newer.
+
+### Step 3: Get the project
+
+```sh
+git clone https://github.com/kymier14-sys/btmmhack-push.git ~/btmmhack-push
+```
+
+### Step 4: Add your keys
+
+First, make a random UI key:
+
+```sh
+node -e "console.log(require('crypto').randomBytes(16).toString('hex'))"
+```
+
+Copy the line it prints. Then make the key file. Replace the values with your
+own keys:
+
+```sh
+mkdir -p ~/btmmhack-server
+cat > ~/btmmhack-server/env <<'EOF'
+E8_API_KEY=your_e8_key
+UI_KEY=your_ui_key
+GEMINI_API_KEY=your_gemini_key
+EOF
+chmod 600 ~/btmmhack-server/env
+```
+
+- `E8_API_KEY` (required): your E8 Markets API key (the E8 MCP key).
+- `UI_KEY`: the random key from above. It lets you use the edit buttons on the
+  web pages from another device. Pages opened on this phone work without it.
+- `GEMINI_API_KEY` (optional): remove this line if you do not have a key. All
+  widgets and alerts still work without it; only the AI features stay off.
+- Keep this file private. Never share it.
+
+### Step 5: Start the phone server
+
+```sh
+mkdir -p ~/btmmhack-server/scripts
+cp ~/btmmhack-push/alerts/*.mjs ~/btmmhack-server/scripts/
+sh ~/btmmhack-push/termux-link/phone/install-phone-server.sh
+```
+
+The installer checks the files, runs one E8 test call (up to 90 seconds),
+creates the service `btmmhack-server`, and starts it. You can run it again
+later.
+
+Check the server:
+
+```sh
+curl -s http://127.0.0.1:8787/health
+```
+
+Open `http://127.0.0.1:8787/` in the phone browser to see the pages. Your data
+is saved in `~/btmmhack-server/kv.json`. The server log is
+`~/btmmhack-server/server.log`.
+
+### Step 6: Turn on phone alerts
+
+```sh
+mkdir -p ~/btmmhack-alerts
+cp ~/btmmhack-push/alerts/termux-client.mjs ~/btmmhack-alerts/
+sh ~/btmmhack-push/termux-link/phone/install-alert-client.sh
+```
+
+The script creates the service `btmmhack-alertclient` and sends a test
+notification. If no notification shows, allow notifications for Termux:API,
+and set Termux:API battery to Unrestricted.
+
+### Step 7: Start the services after a reboot
+
+Termux:Boot runs the scripts in `~/.termux/boot/` when the phone starts. Make
+the boot script:
+
+```sh
+mkdir -p ~/.termux/boot
+cat > ~/.termux/boot/btmmhack.sh <<'EOF'
+#!/data/data/com.termux/files/usr/bin/sh
+export PATH="$PREFIX/bin:$PATH"
+export SVDIR="$PREFIX/var/service"
+export LOGDIR="$PREFIX/var/log"
+termux-wake-lock
+exec >> "$HOME/btmmhack-boot.log" 2>&1
+if ! pgrep -f runsvdir >/dev/null 2>&1; then
+  runsvdir -P "$SVDIR" &
+fi
+EOF
+chmod 700 ~/.termux/boot/btmmhack.sh
+```
+
+After a reboot, test the server again with
+`curl -s http://127.0.0.1:8787/health`.
+
+### Step 8: Install the app and add widgets
+
+1. On the phone, open the [latest release](https://github.com/kymier14-sys/btmmhack-push/releases/latest)
+   and download `BTMMAdrWidget-v3.82.apk`.
+   Direct link: [BTMMAdrWidget-v3.82.apk](https://github.com/kymier14-sys/btmmhack-push/releases/latest/download/BTMMAdrWidget-v3.82.apk).
+2. Open the file. If Android asks, allow your browser to install unknown apps.
+3. Open **BTMM 3x ADR**. Allow notifications. Tap **Start live updates**. This
+   keeps the widgets fresh every 30 seconds.
+4. For the floating AI Desk button and overlay cards: tap **Open overlay widget
+   dashboard** and allow **Display over other apps**.
+5. Touch and hold an empty spot on the home screen -> **Widgets** ->
+   **BTMM 3x ADR**. Drag the widgets you want. Pair Chart asks for a pair.
+6. You can resize widgets down to the mini card (2x2). The Pair Chart widgets
+   set the watch list for the dashboard, alerts, tracker and charts (up to 12
+   pairs).
+
+### Step 9: Link your E8 account
+
+Open `http://127.0.0.1:8787/trade-plan` in the phone browser. Pick your E8
+account from the list. The Trade Plan page and widget then follow that account.
+
+The manual TRADE panel (AI Desk button -> TRADE) places orders only on an E8
+SIM (demo) account whose name starts with `SIM-`. Live accounts are blocked.
+The trading switch is OFF by default: turn it on in the TRADE panel after you
+link a SIM account. Every order needs a confirm tap. The Kill Switch widget
+must be ON.
+
+### Optional extras
+
+- **Gemini AI features**: add `GEMINI_API_KEY` to `~/btmmhack-server/env`, then
+  restart the server: `export SVDIR="$PREFIX/var/service"; sv restart btmmhack-server`.
+- **Offline AI model**: `sh ~/btmmhack-push/termux-link/phone/local-ai-test.sh qwen3.5-0.8b`
+  installs llama.cpp, downloads the 0.53 GB Qwen3.5-0.8B model to
+  `~/local-ai/models`, and runs a test. The phone needs about 1.5 GB of free
+  memory.
+- **Research scripts and the Asia TYP demo bot**: separate Python tools in
+  `btmm_desk/scripts/`. You do not need them for the app, widgets or alerts.
+  See `btmm_desk/README.md`.
+
+### Update later
+
+```sh
+cd ~/btmmhack-push
+git pull
+cp ~/btmmhack-push/alerts/*.mjs ~/btmmhack-server/scripts/
+export SVDIR="$PREFIX/var/service"
+sv restart btmmhack-server
+```
+
+For a new app version, install the new APK from the Releases page. It updates
+over the old app.
+
+### If something does not work
+
+| Problem | What to do |
+| --- | --- |
+| Server does not answer | Run `curl -s http://127.0.0.1:8787/health`. Restart: `export SVDIR="$PREFIX/var/service"; sv restart btmmhack-server`. Read `~/btmmhack-server/server.log`. |
+| Widgets are empty or old | The server must run. Open the app and tap **Start live updates**. Tap SYNC on the widget. |
+| No phone alerts | Allow notifications for Termux:API. Set its battery to Unrestricted. Test: `node ~/btmmhack-alerts/termux-client.mjs --test`. |
+| Stops when the screen is off | Set battery to Unrestricted for Termux and Termux:API. Run `termux-wake-lock`. |
+| Services do not start after a reboot | Open Termux:Boot one time. Check that `~/.termux/boot/btmmhack.sh` exists and is executable. Check `~/btmmhack-boot.log`. |
+| E8 errors | Check `E8_API_KEY` in `~/btmmhack-server/env` and your internet connection. |
+
+### Keep your phone and data safe
+
+- Never share `~/btmmhack-server/env` or `kv.json`. They hold your API keys and
+  account data. They stay on your phone.
+- The server listens on port 8787 on all network interfaces by default. Other
+  devices on the same Wi-Fi can open the read-only pages (charts, balance,
+  positions). Do not use it on public Wi-Fi. Edit buttons from another device
+  need your UI key. The TRADE routes accept only the phone itself.
+- If you use only this phone, you can make the server local only: add
+  `export BTMM_HOST=127.0.0.1` before the `exec node` line in
+  `$PREFIX/var/service/btmmhack-server/run`, then restart the service.
+- All schedules and page times use Eastern Time (New York). The Termux
+  services set this time zone. The Android clock uses the phone time zone: set
+  it to Eastern in Android Settings -> Date & time -> Time zone if you want it
+  to match.
+- This is a research tool. It places no orders on live accounts. Not financial
+  advice.
 
 ## What is in this repository
 
@@ -64,9 +280,14 @@ on the E8 SIM demo account only; its 6-month test shows a thin edge
 
 ## Build the app
 
+Most users do not need this: install the signed APK from the
+[Releases page](https://github.com/kymier14-sys/btmmhack-push/releases/latest).
+
+To build the app yourself:
+
 ```sh
 bash android/btmm-adr-widget/build.sh
-# -> android/btmm-adr-widget/dist/BTMMAdrWidget.apk (signed, v3.54 / versionCode 76)
+# -> android/btmm-adr-widget/dist/BTMMAdrWidget.apk (signed, v3.82 / versionCode 104)
 ```
 
 Needs Java 17 and Android SDK platform 34 + build-tools 34.0.0 (default
@@ -80,7 +301,11 @@ private):
 | `android/btmm-adr-widget/btmm-adr-widget.jks` + `keystore.pass` | Signing key of the app. Keep it to ship updates; never share it. |
 | `alerts/ui-key.txt` | UI key for the edit / test-alert / run routes. Uploaded to the phone `env` (never committed). |
 
-## Run the phone server
+## Run the phone server (maintainer SSH upload)
+
+This section is for the maintainer link (work machine to phone over SSH). For
+a normal install on your own phone, use
+[Install on your phone](#install-on-your-phone).
 
 Files on the phone (uploaded by `termux-link/vm/upload-phone-server.sh`):
 
@@ -101,7 +326,7 @@ set it to Eastern in Android Settings > Date & time > Time zone (Termux
 cannot change it).
 
 Other phone services (same folder): `btmmhack-alertclient` (Termux alert
-client v1.3: shows the Pair Chart leg A / leg B notifications).
+client v1.4: shows the Pair Chart leg A / leg B notifications).
 
 ## Secrets: never committed
 
@@ -2380,8 +2605,7 @@ details in `TODO.md` item 20. Not financial advice.
 
 ## License and disclaimer
 
-No license file yet: all rights reserved by the owner until a license is
-chosen before a public release. This project is a research and logging tool
+No license file yet: all rights reserved by the owner. This project is a research and logging tool
 plus a manual market-order ticket on the E8 SIM account (AI Desk TRADE
 panel; orders only after the user taps confirm, trading switch ON and kill
 switch ON). It places no live account orders; the Asia range TYP demo bot
