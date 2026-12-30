@@ -1,6 +1,7 @@
 # Master Pattern + BOX chips on the Pair Chart widget (design) — 2026-12-25
 
-Status: approved by the user and built in app v3.29 (versionCode 51).
+Status: approved by the user and built in app v3.29 (versionCode 51);
+BOX double-tap rule built in app v3.33 (versionCode 55).
 User picks: Master Pattern **look B** ("Clean levels", picture
 `shots/preview_master_pattern_options.png`), chip layout **option 3**
 (both chips at the right end of the bottom panel, picture
@@ -23,20 +24,27 @@ so on Candles the chips stand alone at the right):
   all four time frames (H1, M15, H8, M1). Renko / Range / P&F do not draw
   it; the chip keeps its state for the widget.
 - **BOX** = the gold range boxes (M15 Asia, H1 last week, H8 last month,
-  M1 first 30 minutes). **One global switch** for all Pair Chart widgets
-  and all time frames (prefs `chart_boxes_on`, default on). One tap turns
-  the boxes off (or on) on every Pair Chart card on the home screen at
-  once; full and mini cards. Blue = on, grey = off.
-  When the boxes are off: no gold box fill, no dashed border, no tag
-  (ASIA / LAST WEEK / LAST MONTH / 30 MIN), no gold H / L axis values, no
-  box H / L plates and no dashed extension lines; the footer reads
-  `Boxes off · tap BOX on any card to show them`. The mini cards lose
-  their light gold band. High/Low Break and Pattern Agent cards have no
-  range boxes, so nothing changes there.
+  M1 first 30 minutes). Since v3.33: **1 tap** turns the boxes off (or on)
+  for **that card only** (prefs `chart_boxes_card_<id>`; no key = follow
+  the all-cards choice); **2 quick taps** on the same BOX chip turn them off
+  (or on) for **all Pair Chart cards** at once (prefs `chart_boxes_on`, the
+  all-cards choice): all off when every card already shows boxes, else all
+  on; the per-card settings are dropped. A single tap acts after 0.35 s
+  (`BoxRule.DOUBLE_TAP_MS`), to tell one tap from two. Blue = on, grey = off.
+  When the boxes of a card are off: no gold box fill, no dashed border, no
+  tag (ASIA / LAST WEEK / LAST MONTH / 30 MIN), no gold H / L axis values,
+  no box H / L plates and no dashed extension lines; the footer reads
+  `Boxes off · 1 tap BOX = this card · 2 taps = all cards`. The mini cards
+  lose their light gold band. High/Low Break and Pattern Agent cards have
+  no range boxes, so nothing changes there.
 - Mini cards (under 162 x 174 dp) have no chips and no Master Pattern
-  drawing (too small); they obey the global BOX pref for the gold band.
-- Both chips vibrate on tap (Haptic.tick). BOX redraws all Pair Chart
-  widgets at once (LAST_SIG cleared + `renderAll`).
+  drawing (too small); they follow the all-cards BOX choice for the gold
+  band. New cards start with boxes on (`setPair` saves their own pref
+  true); existing cards keep their look (no own pref = follow the all-cards
+  choice).
+- Both chips vibrate on tap (Haptic.tick). A single tap on BOX redraws that
+  card only (`renderOne`); a double tap redraws all Pair Chart widgets
+  (LAST_SIG cleared + `renderAll`).
 
 ## Master Pattern rules (fixed numbers for the widget)
 
@@ -107,6 +115,27 @@ From the TRADE ATS video "Defining Master Pattern Contraction Points"
   boxes).
 - APK deployed to the phone (versionCode 51); the chips and look B on
   the phone were not seen (no screenshots from Termux).
+
+## v3.33: BOX double-tap rule
+
+- `BoxRule.java` (pure Java): `DOUBLE_TAP_MS = 350`,
+  `isDoubleTap(firstMs, firstId, nowMs, secondId)`, `afterSingleTap`,
+  `allAfterDoubleTap`, `cardOn(allCardsOn, own)`.
+- `ChartWidgetProvider`: `chart_boxes_card_<id>` own card pref (removed in
+  `onDeleted`, set true by `setPair` for a new card); `chart_boxes_on` =
+  all-cards choice (double tap; followed by mini cards and by cards with no
+  own key). `boxesOn(context, id)`, `boxesAllOn`, `setBoxesCard`,
+  `setBoxesAll` (drops all `chart_boxes_card_*` keys), `everyCardOn`.
+  `ACTION_BOX` -> `boxTap(context, id)`: first tap held 350 ms on the
+  main-thread `Handler`; second tap on the same chip within 350 ms cancels
+  it and sets all cards; another card or a slow tap flushes the held single
+  tap first. `renderIds` gives mini cards the all-cards state.
+- Text: `FOOTER_BOXES_OFF`, `RULES`, `MainActivity` help, `strings.xml`.
+- `build.sh` 55 / 3.33, `Api.USER_AGENT` `btmm-adr-widget/3.33`.
+- Checks: build exit 0 (196,235 B, sha256
+  `8c725713f4d671eeeca82e9205818b17f890e895e294b77eeae0823f4de3b223`),
+  `BoxJvmTest`, `DashJvmTest`, `PatternJvmTest`, `TradePlanJvmTest` pass;
+  APK on the phone (install needs a tap). Not seen on the phone screen.
 
 ## Not in this build
 

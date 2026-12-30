@@ -15,7 +15,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1.45"
-        android:background="#2E7BD6"
+        android:background="@drawable/chip_blue_bg"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -23,7 +23,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="SYM"
-        android:textColor="#F4F8FC"
+        android:textColor="#F1EEFF"
         android:textSize="9sp"
         android:textStyle="bold" />
 
@@ -33,7 +33,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1.4"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -41,7 +41,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="8sp"
         android:textStyle="bold" />
 
@@ -51,7 +51,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1.6"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -59,7 +59,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="8sp"
         android:textStyle="bold" />
 
@@ -69,7 +69,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1.7"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -77,7 +77,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="8sp"
         android:textStyle="bold" />
 
@@ -87,7 +87,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="0.95"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -95,7 +95,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="8sp"
         android:textStyle="bold" />
 
@@ -105,7 +105,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1.1"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -113,7 +113,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="8sp"
         android:textStyle="bold" />
 
@@ -123,7 +123,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1.8"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -131,7 +131,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="8sp"
         android:textStyle="bold" />
 </LinearLayout>

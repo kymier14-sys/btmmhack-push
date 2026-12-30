@@ -17,8 +17,7 @@ import java.util.TimeZone;
 /**
  * Data for the Pair Chart widget. One widget has four time frames (tap the
  * blue time frame chip on the card to cycle H1 -> M15 -> H8 -> M1), all
- * served by GET /api/charts (v8; the High/Low Break widget reads the hl5 /
- * hlFrom fields of the same reply, see HlData):
+ * served by GET /api/charts (v8):
  *   - H1 last-week box card: hourly (H1) candles of last week and this week
  *     and the last-week box (high and low of last week's H1 candles). The
  *     week runs from Sunday 00:00 UTC to Sunday 00:00 UTC.
@@ -80,9 +79,9 @@ final class ChartData {
     static final String FOOTER_H8 = "Last month";
     static final String FOOTER_M15 = "Asia 19:00\u201302:00 ET";
     static final String FOOTER_M1 = "First 30 min";
-    /** Footer line of the Pair Chart card when the global BOX switch is off (v3.29). */
-    static final String FOOTER_BOXES_OFF = "Boxes off \u00b7 tap BOX on any card to show them";
-    static final String RULES = "Read only research chart. The Pair Chart widget has four time frames; tap the blue time frame chip (H1, M15, H8 or M1) on the card to change it. H1 card: hourly candles of last week and this week (UTC weeks: Sunday 00:00 UTC to Sunday 00:00 UTC) come from E8 through the phone server; the gold box is last week's range (high and low of last week's H1 candles). M15 card (Asia range): 15-minute candles of the last 48 hours (192 candles, ending at the newest candle); the gold boxes are the Asia ranges (19:00-02:00 ET, 00:00-07:00 UTC): today's box grows with the newest candle and its high and low run on the right axis with dashed lines, the day before shows in full with its H and L inside the box, an older box is clipped at the left edge. H8 card: 8-hour candles (00:00, 08:00, 16:00 UTC, built on the server from 1-hour candles) of last month and this month (UTC calendar months); the gold box is last month's range (high and low of last month's H8 candles). M1 card: 1-minute candles of the last 2 hours, ending at the newest candle; the gold box is the first half hour of each hour (HH:00-HH:30 UTC, up to 3 boxes in the window) with the same dashed high and low extension lines. The M15 and M1 cards are charts only: no alerts. Candle time labels on the chart are Eastern Time (ET). The bottom button panel changes the chart type: the blue button cycles Candles, Renko, Range and P&F (tap = next type); the arrows step the brick / range / box size in pips (hidden on Candles). Renko, Range and P&F are drawn from the candles of the card time frame (H1 = hourly, M15 = 15-minute, H8 = 8-hour, M1 = 1-minute) and have no time axis: the gold last-week / last-month band runs across the plot instead of the box, and the time labels and the boxes are left out. Two chips at the right end of the bottom panel (v3.29): MP = Master Pattern (look B) on / off for this widget; BOX = the gold range boxes on / off on every Pair Chart widget and every time frame (one global switch, full and mini cards; the footer then says Boxes off). Not financial advice.";
+    /** Footer line of the Pair Chart card when the boxes of this card are off (v3.29; tap hint updated in v3.33). */
+    static final String FOOTER_BOXES_OFF = "Boxes off \u00b7 1 tap BOX = this card \u00b7 2 taps = all cards";
+    static final String RULES = "Read only research chart. The Pair Chart widget has four time frames; tap the blue time frame chip (H1, M15, H8 or M1) on the card to change it. H1 card: hourly candles of last week and this week (UTC weeks: Sunday 00:00 UTC to Sunday 00:00 UTC) come from E8 through the phone server; the gold box is last week's range (high and low of last week's H1 candles). M15 card (Asia range): 15-minute candles of the last 48 hours (192 candles, ending at the newest candle); the gold boxes are the Asia ranges (19:00-02:00 ET, 00:00-07:00 UTC): today's box grows with the newest candle and its high and low run on the right axis with dashed lines, the day before shows in full with its H and L inside the box, an older box is clipped at the left edge. H8 card: 8-hour candles (00:00, 08:00, 16:00 UTC, built on the server from 1-hour candles) of last month and this month (UTC calendar months); the gold box is last month's range (high and low of last month's H8 candles). M1 card: 1-minute candles of the last 2 hours, ending at the newest candle; the gold box is the first half hour of each hour (HH:00-HH:30 UTC, up to 3 boxes in the window) with the same dashed high and low extension lines. The M15 and M1 cards are charts only: no alerts. Candle time labels on the chart are Eastern Time (ET). The bottom button panel changes the chart type: the blue button cycles Candles, Renko, Range and P&F (tap = next type); the arrows step the brick / range / box size in pips (hidden on Candles). Renko, Range and P&F are drawn from the candles of the card time frame (H1 = hourly, M15 = 15-minute, H8 = 8-hour, M1 = 1-minute) and have no time axis: the gold last-week / last-month band runs across the plot instead of the box, and the time labels and the boxes are left out. Two chips at the right end of the bottom panel (v3.29): MP = Master Pattern (look B) on / off; v3.49: ONE global switch for all Pair Chart cards (a tap on the MP chip of any Pair Chart full card turns the Master Pattern on or off for every Pair Chart full and mini card: the full cards show the grey box, the orange sensitive line and the orange price tag, and the mini cards show look M3, the grey contraction box and an orange dot on the right edge at the sensitive level, no line across the chart; the Pattern Agent card has an MP cell with the sensitive level of the newest confirmed box, a grey dash when there is none); BOX = the gold range boxes: 1 tap = on / off for this card only, 2 quick taps = on / off for all Pair Chart cards (off when every card already shows boxes, else on); blue = on, grey = off (default on); mini cards follow the all-cards choice; the footer says Boxes off when the boxes of this card are hidden. Mini cards (v3.50) draw real candles: the newest candle slots that fit (each at least 2.6 dp wide: about 25 on a 1x1 card, up to 48 on a 2x2 card), wick and body in the same blue / red as the full cards, instead of the old close line; the gold band and the Master Pattern box are clipped to the visible candles. Master Pattern box-count chip (v3.51): a chip right of MP on the Pair Chart full card reads MP 1 to MP 6 and sets how many Master Pattern boxes are drawn, from the OLDEST to the newest: MP 1 = the first (oldest) box only, MP 2 = the two oldest boxes, MP 3 = the three oldest, and so on to MP 6 = up to six boxes oldest to newest; the tap after MP 6 goes back to MP 1 (the oldest box, not the newest). When a chart has fewer boxes than the chip number, all boxes are drawn. ONE global setting for all Pair Chart cards (full + mini; blue when MP is on, grey when MP is off); mini cards draw the first boxes in the same order that touch their visible candle window. Master Pattern keeps the last 6 boxes (was 5). Not financial advice.";
 
     /** Watchlist used by the pair picker until the first /api/charts reply (same 12 pairs as the alerts page). */
     static final String[] FALLBACK_E8 = {
@@ -104,12 +103,27 @@ final class ChartData {
         return TF_LABEL_H1;
     }
 
-    /** Next time frame of the chip tap: H1 -> M15 -> H8 -> M1 -> H1. */
+    /** Next time frame of the tap / slide up: H1 -> M15 -> H8 -> M1 -> H1. */
     static int nextTf(int tf) {
         if (tf == TF_H1) return TF_M15;
         if (tf == TF_M15) return TF_H8;
         if (tf == TF_H8) return TF_M1;
         return TF_H1;
+    }
+
+    /** Previous time frame of a slide down: H1 -> M1 -> H8 -> M15 -> H1. */
+    static int prevTf(int tf) {
+        if (tf == TF_M15) return TF_H1;
+        if (tf == TF_H8) return TF_M15;
+        if (tf == TF_M1) return TF_H8;
+        return TF_M1;
+    }
+
+    /** Time frame after a vertical slide on a floating Pair Chart card: dir > 0 = next (slide up), dir < 0 = previous (slide down). */
+    static int stepTf(int tf, int dir) {
+        if (dir > 0) return nextTf(tf);
+        if (dir < 0) return prevTf(tf);
+        return tf;
     }
 
     /** Footer base text of the time frame: "Last week", "Asia 19:00-02:00 ET", "Last month" or "First 30 min". */
@@ -305,11 +319,6 @@ final class ChartData {
                 t.put("m1", m1 != null ? m1 : new JSONArray());
                 JSONArray m1b = s.optJSONArray("m1Boxes");
                 t.put("m1Boxes", m1b != null ? m1b : new JSONArray());
-                // High/Low Break widget (HlData): 5-minute chart from the previous 4h period start.
-                t.put("hlFrom", s.optLong("hlFrom", 0));
-                t.put("hl5UpdatedAt", s.optLong("hl5UpdatedAt", 0));
-                JSONArray hl5 = s.optJSONArray("hl5");
-                t.put("hl5", hl5 != null ? hl5 : new JSONArray());
                 out.put(t);
             }
         }

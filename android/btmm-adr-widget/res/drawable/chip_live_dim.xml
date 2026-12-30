@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- LIVE chip, dim phase of the breathing glow (Pair Chart full + mini card). -->
+<!-- LIVE chip, dim phase of the breathing glow (v3.66 webcard good green). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <corners android:radius="5dp" />
-            <solid android:color="#662E9E44" />
+            <corners android:radius="999dp" />
+            <solid android:color="#2634D399" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <corners android:radius="5dp" />
+            <corners android:radius="999dp" />
             <gradient
                 android:angle="270"
-                android:startColor="#3AA653"
-                android:endColor="#237A36" />
+                android:startColor="#10B981"
+                android:endColor="#059669" />
         </shape>
     </item>
 </layer-list>

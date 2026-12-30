@@ -36,6 +36,7 @@
 // The channel screenshots teach shapes only (no reliable dates or exit prices
 // in the archive). No custom training in this build. Not financial advice.
 
+import { execFile } from "node:child_process";
 import { H1_CHART_VERSION, H1_SEC, H8_CHART_VERSION, H8_SEC, M15_CHART_VERSION, M15_SEC, roundTo, ticksView } from "./pair_chart.mjs";
 import { buildTrackerStatus } from "./adr_tracker.mjs";
 import { GEMINI_URL, GEMINI_MODEL_DEFAULT, retryableGeminiError, parseGeminiJson } from "./asia_report.mjs";
@@ -48,9 +49,13 @@ import {
   writeAiState,
   geminiProbeDue,
   markGeminiProbe,
+  isGeminiQuotaError,
+  geminiDayCapped,
+  GEMINI_DAY_CAP,
   localModelLabel,
   aiStateView,
 } from "./local_ai.mjs";
+import { readKillSwitch, KILL_MSG, KILL_AI_ERR } from "./kill_switch.mjs";
 
 export const PATTERN_V = 1;
 export const PATTERN_SCANS_KEY = "pattern_scans";
@@ -92,11 +97,27 @@ export const PATTERN_RECORD_SETUPS_MAX = 12;
 export const PATTERN_REVIEW_DOW = 0; // Sunday
 export const PATTERN_REVIEW_MIN_UTC = 10 * 60; // 10:00 UTC
 export const PATTERN_REVIEW_MIN_NEW = 5;
+export const PATTERN_REVIEW_LOCAL_RETRY_SEC = 1800; // wait after a failed local review before the tick tries again
+export const PATTERN_AI_MODES = ["auto", "gemini", "local"]; // AI engine: auto = Gemini first + local backup, gemini = Gemini only, local = local model only
+export const PATTERN_AI_MODE_DEFAULT = "auto";
+export const PATTERN_LOCAL_AUTO_KEY = "pattern_local_auto"; // KV: slow local auto state (ET day, count, lastAt, lastKey)
+export const PATTERN_LOCAL_AUTO_TF = "M15"; // slow local auto scans M15 only
+export const PATTERN_LOCAL_AUTO_PAIRS = 2; // first 2 pairs of the widget list
+export const PATTERN_LOCAL_AUTO_GAP_SEC = 1200; // one slow local scan per 20 minutes
+export const PATTERN_LOCAL_AUTO_MAX_DAY = 18; // max slow local scans per ET day
+export const PATTERN_LOCAL_AUTO_START_ET = 22; // night window 22:00 ET ...
+export const PATTERN_LOCAL_AUTO_END_ET = 7; // ... to 07:00 ET
+export const PATTERN_QUOTA_ALERT_PREFIX = "ai-quota-"; // state.alerts id prefix of the Gemini quota alert
+export const QUOTA_ALERT_TYPE = "ai";
 export const PATTERN_LOG_MAX = 30; // scan history kept in the bot doc (newest first)
 export const PATTERN_HISTORY_MAX = 20; // scan history rows in the dashboard view
 export const PATTERN_REPLAY_OFFSETS = [8, 20, 32, 44, 56, 68]; // bars back of the replay cuts
 export const PATTERN_PROB_MIN = 50;
 export const PATTERN_PROB_MAX = 95;
+// Stop loss distance from live, in pips: aim 27-30, never under 27, hard max 40.
+export const PATTERN_SL_MIN_PIPS = 27;
+export const PATTERN_SL_BEST_MAX_PIPS = 30;
+export const PATTERN_SL_MAX_PIPS = 40;
 export const PATTERN_ET = "America/New_York";
 
 // ---------- small helpers ----------
@@ -122,6 +143,28 @@ function etHm(ts) {
 
 function utcDay(ts) {
   return new Date(ts * 1000).toISOString().slice(0, 10);
+}
+
+function etHour(ts) {
+  return Number(new Intl.DateTimeFormat("en-GB", { timeZone: PATTERN_ET, hour: "2-digit", hourCycle: "h23" }).format(new Date(ts * 1000)));
+}
+
+function etDay(ts) {
+  const p = {};
+  for (const x of new Intl.DateTimeFormat("en-US", { timeZone: PATTERN_ET, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(ts * 1000))) p[x.type] = x.value;
+  return p.year + "-" + p.month + "-" + p.day;
+}
+
+/** AI engine mode key: "auto", "gemini" or "local"; null for anything else. */
+export function patternAiMode(v) {
+  const m = String(v == null ? "" : v).trim().toLowerCase();
+  return PATTERN_AI_MODES.indexOf(m) >= 0 ? m : null;
+}
+
+/** True inside the slow local auto night window (22:00-07:00 ET; 07:00 itself is outside). */
+export function patternInLocalAutoWindow(now) {
+  const h = etHour(now);
+  return h >= PATTERN_LOCAL_AUTO_START_ET || h < PATTERN_LOCAL_AUTO_END_ET;
 }
 
 /** Setup name key for grouping: lower case, letters and digits only. */
@@ -360,7 +403,7 @@ export function patternLocalFilter(info, opts = {}) {
 
 export const PATTERN_SYSTEM_PROMPT = `You are the Pattern Agent of a one-person BTMM research desk. Research only, not financial advice. You never place orders and never give position sizes.
 You read the numbers of ONE chart of one time frame (the last 72 closed candles of that time frame: 15 minutes, 1 hour or 8 hours) and pick the single best BTMM-style setup at the right edge of that chart.
-The brief is JSON: sym, tf (M15, H1 or H8), tfSec (seconds of one candle: 900, 3600 or 28800), prec, pip, live (current price), bid, ask, side (BOTH, LONG = buy setups only, SHORT = sell setups only), horizonBars (candles used to grade TP / SL), candles (72 rows [t,o,h,l,c], oldest first), weekHigh / weekLow (last week box), monthHigh / monthLow (last month box or null), adrPips (ADR 14) and dayOpen, swingHigh / swingLow and the pips to them, setups (the desk's pattern library from 219 hand-marked @BTMMHACK screenshots: id, name, dir, rule), record (this agent's own graded results: tp = target hit first, sl = stop hit first, open = still running, none = neither within the horizon), recent (the last graded cases of this agent) and lessons (short notes from the weekly review, max 6).
+The brief is JSON: sym, tf (M15, H1 or H8), tfSec (seconds of one candle: 900, 3600 or 28800), prec, pip, slMinPips (27), slBestMaxPips (30), slMaxPips (40) (the stop loss rule), live (current price), bid, ask, side (BOTH, LONG = buy setups only, SHORT = sell setups only), horizonBars (candles used to grade TP / SL), candles (72 rows [t,o,h,l,c], oldest first), weekHigh / weekLow (last week box), monthHigh / monthLow (last month box or null), adrPips (ADR 14) and dayOpen, swingHigh / swingLow and the pips to them, setups (the desk's pattern library from 219 hand-marked @BTMMHACK screenshots: id, name, dir, rule), record (this agent's own graded results: tp = target hit first, sl = stop hit first, open = still running, none = neither within the horizon), recent (the last graded cases of this agent) and lessons (short notes from the weekly review, max 6).
 The author marks a range box, the 50 % mid, a trigger at the box edge and the other side of the box as the target. Use the rules in setups. On M15 the common shapes are the Asia range TYP1, TYP2 and TYP3 setups (the Asia range is the 00:00-07:00 UTC window of the day). Two common shapes on every time frame:
 - W second leg: a sweep to a low, a bounce, then a second leg that holds above the low -> LONG, stop under the W low.
 - M second leg: a sweep to a high, a pullback, then a second leg that fails under the high -> SHORT, stop above the M high.
@@ -368,7 +411,7 @@ Rules:
 - Use only the numbers in the brief. Do not invent prices or news. If there is no clean setup at the right edge, answer bias NONE.
 - Side filter: side LONG allows only LONG. side SHORT allows only SHORT. If the only clean setup is on the other side, answer bias NONE. side BOTH allows both.
 - live is the price NOW. candles end at the last CLOSED candle (lastClose) and can be far from live (the bar still forming is not in the list). Trade the right edge at live, not at lastClose.
-- LONG needs tp > live and sl < live. SHORT needs tp < live and sl > live. Put tp at the realistic next target (a level in the chart, the box edge, the box low / high or a swing) and sl just beyond the invalidation (the sweep extreme or the pattern low / high).
+- LONG needs tp > live and sl < live. SHORT needs tp < live and sl > live. Put tp at the realistic next target (a level in the chart, the box edge, the box low / high or a swing). Stop loss rule (hard): the stop distance from live must be 27 to 30 pips (slMinPips 27, slBestMaxPips 30). Never closer than 27 pips and never more than 40 pips (slMaxPips 40). If the pattern needs a stop wider than 40 pips, answer bias NONE. This rule overrides the stop words in the setup rules (for example stop under the W low).
 - If the target of the setup is already behind live (for example the tp of a LONG is below live), the move already happened: do not take it, answer bias NONE.
 - from = the level where the pattern started (the swing low of a W, the swing high of an M).
 - forecast = exactly 5 next candles of tf as [o,h,l,c] (no time), starting near the live price, following the expected path, and ending nearer to tp than to sl. Every candle needs h >= max(o,c), l <= min(o,c) and must not be flat.
@@ -377,7 +420,7 @@ Rules:
 - record and lessons: use the real graded record. When the setup's record is weak, lower prob; when it is strong, you may raise it. If the chosen setup has 6 or more graded scans and a hit rate of 50 % or less, answer bias NONE. Follow the lessons when they fit the numbers.
 - setup = one short name, max 24 characters (for example "W · second leg", "M · second leg", "TYP2 · 22").
 Answer with one JSON object only, no markdown:
-{"bias":"LONG","setup":"W · second leg","prob":72,"from":1.27296,"tp":1.28130,"sl":1.27420,"forecast":[[o,h,l,c],[o,h,l,c],[o,h,l,c],[o,h,l,c],[o,h,l,c]]}
+{"bias":"LONG","setup":"W · second leg","prob":72,"from":1.27400,"tp":1.28050,"sl":1.27320,"forecast":[[o,h,l,c],[o,h,l,c],[o,h,l,c],[o,h,l,c],[o,h,l,c]]}
 For no setup: {"bias":"NONE","note":"short reason, max 60 chars (for example: range not swept yet, no second leg, price in the middle of the box, target behind live)"}`;
 
 export const PATTERN_REVIEW_SYSTEM_PROMPT = `You are the weekly coach of the Pattern Agent of a one-person BTMM research desk. Research only, not financial advice. You never place orders and never give position sizes.
@@ -385,6 +428,25 @@ You get one JSON brief: the agent's own graded scan results (overall and per set
 Write at most 6 short lessons (each <= 100 characters) that the Pattern Agent must follow in its next scans. Every lesson must come from the numbers in the brief: a setup or pair that loses, a bias side that loses, a probability level that is too high or too low, a forecast path that is too long or too short. Use only numbers in the brief. Do not invent prices. If the record is too small to show a pattern, keep the current lessons or repeat the most useful ones.
 Lessons are text only: they cannot change the card, the checks or TP / SL.
 Answer with one JSON object only, no markdown: {"lessons":["one short lesson","another short lesson"]}`;
+
+// Local backup for the weekly review (Qwen3.5-0.8B, VM-tested 2026-12-25):
+// a short local coach prompt (the Gemini prompt made the 0.8B copy case rows
+// and, on the phone, run to the max token limit) and a grammar with a length
+// limit per lesson (maxLength 90, 1 to 4 lessons). The model then always
+// closes the JSON: 60-120 answer tokens at most.
+export const PATTERN_REVIEW_LOCAL_MAX_TOKENS = 350;
+export const PATTERN_REVIEW_SYSTEM_PROMPT_LOCAL = `You are the weekly coach of a BTMM research desk. Research only, not financial advice.
+You get one JSON brief: overall and per-setup record (scans, tp = target hit first, sl = stop hit first, none, open, graded, hit), the last graded cases (setup, pair, tf, bias, prob, res = TP / SL / NONE, bars, fcErrPips, fcDirOk) and the current lessons.
+Write 3 or 4 short lessons (20 to 90 characters each) for the Pattern Agent to follow in its next scans.
+Each lesson must name a setup or pair and one clear action, for example: "W second leg LONG lost 3 of 3: wait for the second leg to hold". Use only the numbers in the brief. Do not invent prices. Do not copy case rows. If the record is small, keep the old lessons.
+Answer with one JSON object only: {"lessons":["one short lesson","another short lesson","third lesson"]}`;
+export const PATTERN_REVIEW_LOCAL_SCHEMA = {
+  type: "object",
+  properties: {
+    lessons: { type: "array", minItems: 1, maxItems: 4, items: { type: "string", minLength: 12, maxLength: 90 } },
+  },
+  required: ["lessons"],
+};
 
 // ---------- local model prompt (Qwen3.5-0.8B backup; short brief) ----------
 
@@ -398,14 +460,14 @@ Answer with one JSON object only, no markdown: {"lessons":["one short lesson","a
 export const PATTERN_LOCAL_CANDLES = 40;
 export const PATTERN_LOCAL_MAX_TOKENS = 600;
 export const PATTERN_SYSTEM_PROMPT_LOCAL = `You are the Pattern Agent of a one-person BTMM research desk. Research only, not financial advice. You never place orders and never give position sizes.
-You read ONE chart of one time frame (M15, H1 or H8) from the JSON brief: candles are the last closed candles of that time frame, each row [open,high,low,close], oldest first; live = the price now; weekHigh / weekLow and monthHigh / monthLow are the boxes; on M15 the Asia range box is asiaHigh, asiaLow, asiaMid, asiaPips; swingHigh / swingLow; record (graded results: tp, sl, none, open); lessons (max 6 short notes).
+You read ONE chart of one time frame (M15, H1 or H8) from the JSON brief: candles are the last closed candles of that time frame, each row [open,high,low,close], oldest first; pip = the pip size; slMinPips 27, slBestMaxPips 30, slMaxPips 40; live = the price now; weekHigh / weekLow and monthHigh / monthLow are the boxes; on M15 the Asia range box is asiaHigh, asiaLow, asiaMid, asiaPips; swingHigh / swingLow; record (graded results: tp, sl, none, open); lessons (max 6 short notes).
 Pick the single best BTMM-style setup at the right edge of the chart, at live (the price now; the candles end at the last CLOSED candle, which can be far from live).
 Common shapes: Asia range TYP1, TYP2 and TYP3 on M15; W second leg (sweep to a low, bounce, second leg holds above the low -> LONG, stop under the W low); M second leg (sweep to a high, pullback, second leg fails under the high -> SHORT, stop above the M high).
 Rules:
 - Use only the numbers in the brief. All prices (from, tp, sl, forecast) must be on the brief's price scale, near live. Never copy numbers from this prompt.
 - No clean setup at the right edge: answer bias NONE with a short note (max 60 chars).
 - side LONG allows only LONG; side SHORT only SHORT; side BOTH allows both. If the clean setup is on the other side, answer bias NONE.
-- LONG needs tp > live and sl < live. SHORT needs tp < live and sl > live. tp = a realistic next target (box edge / box low / box high, swing level). sl = just beyond the invalidation (sweep extreme, pattern low / high). from = where the pattern started.
+- LONG needs tp > live and sl < live. SHORT needs tp < live and sl > live. tp = a realistic next target (box edge / box low / box high, swing level). sl = 27 to 30 pips from live (aim 27-30); never closer than 27 pips and never more than 40 pips; if a wider stop is needed, answer bias NONE. This overrides the stop words in the shape rules. from = where the pattern started.
 - If the target is already behind live, answer bias NONE.
 - forecast = exactly 5 next candles of the time frame, each [o,h,l,c] (no time), starting near live, following the expected path, ending nearer tp than sl. Every candle: h >= max(o,c), l <= min(o,c), h > l (not flat).
 - prob = whole number 50-95 that tp is reached before sl within horizonBars candles. Follow the lessons when they fit. Weak setup record: lower prob. A setup with 6 or more graded scans and a hit rate of 50 % or less: answer bias NONE.
@@ -696,6 +758,9 @@ export function validatePatternAnswer(ans, info) {
   if (tp === sl) return { ok: false, err: "tp equals sl" };
   if (bias === "LONG" && !(sl < live && live < tp)) return { ok: false, err: "LONG needs sl < live < tp" };
   if (bias === "SHORT" && !(tp < live && live < sl)) return { ok: false, err: "SHORT needs tp < live < sl" };
+  const slPips = round(Math.abs(live - sl) / pip, 1);
+  if (slPips < PATTERN_SL_MIN_PIPS) return { ok: false, err: "sl too close: " + slPips + " pips (need 27-30, max 40)" };
+  if (slPips > PATTERN_SL_MAX_PIPS) return { ok: false, err: "sl too wide: " + slPips + " pips (need 27-30, max 40)" };
   const range = Math.max(info.hi72 - info.lo72, pip);
   const minPx = info.lo72 - 3 * range;
   const maxPx = info.hi72 + 3 * range;
@@ -726,11 +791,12 @@ export function validatePatternAnswer(ans, info) {
 
 // ---------- Gemini call ----------
 
-export async function askGemini(key, model, brief, systemPrompt, fetchImpl = fetch, timeoutMs = 45000, retryMs = 1500) {
+export async function askGemini(key, model, brief, systemPrompt, fetchImpl = fetch, timeoutMs = 45000, retryMs = 1500, extraParts = null) {
   const url = GEMINI_URL + encodeURIComponent(model) + ":generateContent";
+  const parts = [{ text: brief }].concat(Array.isArray(extraParts) ? extraParts : []);
   const body = {
     system_instruction: { parts: [{ text: systemPrompt }] },
-    contents: [{ role: "user", parts: [{ text: brief }] }],
+    contents: [{ role: "user", parts }],
     generationConfig: { temperature: 0.2, maxOutputTokens: 1600, responseMimeType: "application/json" },
   };
   let lastErr = null;
@@ -778,6 +844,9 @@ export function buildPatternBriefPayload(info, record, recent, lessons, side) {
     tfSec: PATTERN_TF_SEC[tf],
     prec: info.prec,
     pip: info.pip,
+    slMinPips: PATTERN_SL_MIN_PIPS,
+    slBestMaxPips: PATTERN_SL_BEST_MAX_PIPS,
+    slMaxPips: PATTERN_SL_MAX_PIPS,
     live: info.live,
     bid: info.bid,
     ask: info.ask,
@@ -828,6 +897,7 @@ export async function runPatternAgent(env, now, e8, opts = {}) {
   if (!/^[A-Z0-9]{2,12}$/.test(sym)) return { ok: false, status: 400, error: "bad pair" };
   const tf = patternTf(opts.tf == null ? PATTERN_DEFAULT_TF : opts.tf);
   if (!tf) return { ok: false, status: 400, error: "bad time frame" };
+  if ((await readKillSwitch(env)).off) return { ok: false, status: 409, error: KILL_MSG };
   const side = patternSide(opts.side);
   let st = opts.state || null;
   if (!st) {
@@ -840,6 +910,8 @@ export async function runPatternAgent(env, now, e8, opts = {}) {
   const useLocal = opts.local === true;
   const key = String(opts.geminiKey != null ? opts.geminiKey : env.GEMINI_API_KEY || "").trim();
   if (!useLocal && !key) return { ok: false, status: 503, error: "AI key is not set" };
+  // Daily Gemini soft cap (GEMINI_DAY_CAP calls per UTC day): no Gemini call after the cap; Auto mode uses the local model.
+  if (!useLocal && geminiDayCapped(await readAiState(env), now)) return { ok: false, status: 429, error: "Daily AI cap reached (" + GEMINI_DAY_CAP + " calls today): no more model calls until 00:00 UTC." };
   const model = useLocal ? localModelLabel(env, opts.localOpts || {}) : opts.model || env.GEMINI_MODEL || GEMINI_MODEL_DEFAULT;
   let g = { scans: [] };
   try {
@@ -860,7 +932,7 @@ export async function runPatternAgent(env, now, e8, opts = {}) {
   for (let attempt = 0; attempt < 2; attempt++) {
     let text;
     const userTxt = attempt === 0 ? briefTxt : briefTxt + "\nYour last answer failed the checks: " + lastErr +
-      ". Answer again with one JSON object only. Rules: tp and sl are relative to live (the price now), not to the last closed candle close; LONG needs tp > live and sl < live; SHORT needs tp < live and sl > live; forecast starts near live; if the target is already behind live, answer bias NONE.";
+      ". Answer again with one JSON object only. Rules: tp and sl are relative to live (the price now), not to the last closed candle close; LONG needs tp > live and sl < live; SHORT needs tp < live and sl > live; the stop loss must be 27 to 30 pips from live (never more than 40 pips); if no valid stop fits, answer bias NONE; forecast starts near live; if the target is already behind live, answer bias NONE.";
     if (useLocal) {
       const lr = await runLocalJob(
         env,
@@ -1051,14 +1123,44 @@ export function countNewGraded(scans, lastAt) {
   return (Array.isArray(scans) ? scans : []).filter((s) => s && s.outcome && (s.outcome.res === "TP" || s.outcome.res === "SL" || s.outcome.res === "NONE") && (s.outcome.gradedAt || 0) > t).length;
 }
 
+// One local model review call (Qwen3.5-0.8B, memory guard, server start /
+// stop in runLocalJob). Same brief as Gemini, short local coach prompt, and
+// the grammar schema fixes the answer shape and lesson length. Returns
+// { ok: true, text, model } or { ok: false, error }.
+async function askReviewLocal(env, now, briefTxt, opts) {
+  const lr = await runLocalJob(
+    env,
+    now,
+    PATTERN_REVIEW_SYSTEM_PROMPT_LOCAL,
+    briefTxt,
+    Object.assign({ schema: PATTERN_REVIEW_LOCAL_SCHEMA, schemaName: "pattern_review", maxTokens: PATTERN_REVIEW_LOCAL_MAX_TOKENS, timeoutMs: 600000 }, opts.localOpts || {})
+  );
+  if (!lr || !lr.ok) return { ok: false, error: "local model failed: " + String((lr && lr.error) || "unknown error").slice(0, 160) };
+  return { ok: true, text: lr.text, model: localModelLabel(env, opts.localOpts || {}) };
+}
+
+// Last failed local review attempt (seconds). Stops the 2-minute tick from
+// starting a slow local review again and again when it fails.
+let reviewLocalTryAt = 0;
+
 /**
- * One Gemini "coach" call: reads the record, the last 20 graded cases and the
+ * One "coach" call: reads the record, the last 20 graded cases and the
  * current lessons, saves at most 6 short lessons in KV key pattern_lessons
- * (history: last 10 sets). Text only. Returns { ok, doc } or { ok: false, error }.
+ * (history: last 10 sets). Text only. The Gemini call runs first; a Gemini
+ * quota error (or opts.local: true, or quota already out in maybePatternReview)
+ * runs one local Qwen3.5-0.8B call with the same brief, the short local coach
+ * prompt and the PATTERN_REVIEW_LOCAL_SCHEMA grammar, unless opts.allowLocal
+ * is false (Gemini only mode). The saved doc records the model that wrote the
+ * lessons. Returns { ok, doc, model } or { ok: false, error }.
  */
 export async function runPatternReview(env, now, opts = {}) {
+  if ((await readKillSwitch(env)).off) return { ok: false, error: KILL_AI_ERR };
+  const useLocal = opts.local === true;
   const key = String(opts.geminiKey != null ? opts.geminiKey : env.GEMINI_API_KEY || "").trim();
-  if (!key) return { ok: false, error: "AI key is not set" };
+  if (!useLocal && !key) return { ok: false, error: "AI key is not set" };
+  if (!useLocal && geminiDayCapped(await readAiState(env), now)) {
+    return { ok: false, error: "Daily AI cap reached (" + GEMINI_DAY_CAP + " calls today): no more model calls until 00:00 UTC." + (opts.allowLocal === false ? " (local backup is off: AI engine is Gemini only)" : "") };
+  }
   const model = opts.model || env.GEMINI_MODEL || GEMINI_MODEL_DEFAULT;
   let scans = Array.isArray(opts.scans) ? opts.scans : null;
   if (!scans) {
@@ -1083,15 +1185,32 @@ export async function runPatternReview(env, now, opts = {}) {
     recent: graded.slice(0, 20).map(caseRow),
     currentLessons: cur,
   };
+  const briefTxt = JSON.stringify(payload);
   let ans = null;
-  try {
-    const text = await askGemini(key, model, JSON.stringify(payload), PATTERN_REVIEW_SYSTEM_PROMPT, opts.fetchImpl || fetch, opts.timeoutMs || 45000, opts.retryMs == null ? 1500 : opts.retryMs);
-    await noteGeminiOk(env, now);
-    ans = parseGeminiJson(text);
-  } catch (e) {
-    const em = String((e && e.message) || e).slice(0, 160);
-    await noteGeminiFail(env, now, em);
-    return { ok: false, error: "AI call failed: " + em };
+  let modelUsed = "";
+  if (useLocal) {
+    const lr = await askReviewLocal(env, now, briefTxt, opts);
+    if (!lr.ok) return lr;
+    ans = parseGeminiJson(lr.text);
+    modelUsed = lr.model;
+  } else {
+    try {
+      const text = await askGemini(key, model, briefTxt, PATTERN_REVIEW_SYSTEM_PROMPT, opts.fetchImpl || fetch, opts.timeoutMs || 45000, opts.retryMs == null ? 1500 : opts.retryMs);
+      await noteGeminiOk(env, now);
+      ans = parseGeminiJson(text);
+      modelUsed = model;
+    } catch (e) {
+      const em = String((e && e.message) || e).slice(0, 160);
+      await noteGeminiFail(env, now, em);
+      // Gemini quota out: one local backup call (not in Gemini only mode). Other errors keep the old lessons.
+      if (!isGeminiQuotaError(em) || opts.allowLocal === false) {
+        return { ok: false, error: "AI call failed: " + em + (isGeminiQuotaError(em) && opts.allowLocal === false ? " (local backup is off: AI engine is Gemini only)" : "") };
+      }
+      const lr = await askReviewLocal(env, now, briefTxt, opts);
+      if (!lr.ok) return { ok: false, error: (lr.error + " (Gemini: " + em + ")").slice(0, 300) };
+      ans = parseGeminiJson(lr.text);
+      modelUsed = lr.model;
+    }
   }
   const list = sanitizeLessons(ans && ans.lessons);
   if (!list.length) return { ok: false, error: "AI reply had no usable lessons" };
@@ -1099,40 +1218,64 @@ export async function runPatternReview(env, now, opts = {}) {
     const old = await readLessons(env);
     const hist = old && Array.isArray(old.history) ? old.history.slice() : [];
     if (old && Array.isArray(old.lessons) && old.at) hist.unshift({ at: old.at, basedOn: old.basedOn || 0, lessons: old.lessons });
-    const next = { v: 1, at: now, basedOn: record.overall.graded, lessons: list, history: hist.slice(0, PATTERN_LESSONS_HISTORY) };
+    const next = { v: 1, at: now, basedOn: record.overall.graded, model: modelUsed, lessons: list, history: hist.slice(0, PATTERN_LESSONS_HISTORY) };
     await env.ALERTS.put(PATTERN_LESSONS_KEY, JSON.stringify(next));
     return next;
   });
-  return { ok: true, doc };
+  return { ok: true, doc, model: modelUsed };
 }
 
-/** Tick helper: grade the scans and run the weekly review when due. */
+/** Tick helper: grade the scans and run the weekly review when due. The AI engine mode decides: local = local model; auto = Gemini, local backup while the Gemini quota is out; gemini = Gemini only (no local backup). */
 export async function maybePatternReview(env, now, opts = {}) {
+  // Kill switch OFF: no grading and no weekly review while OFF (they resume on ON).
+  if ((await readKillSwitch(env)).off) return { ok: true, skipped: true, reason: "kill switch OFF", changed: 0, graded: 0, newGraded: 0 };
   const g = await gradePatternScans(env, now, {});
   const scans = g.scans || [];
   const doc = await readLessons(env);
   const lastAt = doc && doc.at ? doc.at : 0;
   const newGraded = countNewGraded(scans, lastAt);
   const aiR = await readAiState(env);
-  if (aiR.quotaOut) return { ok: true, skipped: true, reason: "gemini quota out", changed: g.changed, graded: g.graded, newGraded };
-  if (!patternReviewDue(now, lastAt, newGraded)) return { ok: true, skipped: true, reason: "not due", changed: g.changed, graded: g.graded, newGraded };
-  const r = await runPatternReview(env, now, Object.assign({}, opts, { scans }));
-  return Object.assign({ changed: g.changed, graded: g.graded, newGraded }, r);
+  const botR = await readPatternBot(env);
+  const mode = botR.settings.aiMode;
+  const capped = geminiDayCapped(aiR, now);
+  const base = { changed: g.changed, graded: g.graded, newGraded };
+  if (!patternReviewDue(now, lastAt, newGraded)) return Object.assign({ ok: true, skipped: true, reason: "not due" }, base);
+  const wantLocalReview = mode === "local" || (mode === "auto" && (aiR.quotaOut || capped));
+  if (wantLocalReview) {
+    // Local review (one try). After a failed local try the 2-minute tick waits PATTERN_REVIEW_LOCAL_RETRY_SEC.
+    if (reviewLocalTryAt && now - reviewLocalTryAt < PATTERN_REVIEW_LOCAL_RETRY_SEC) {
+      return Object.assign({ ok: true, skipped: true, reason: "local review retry later" }, base);
+    }
+    reviewLocalTryAt = now;
+    const r = await runPatternReview(env, now, Object.assign({}, opts, { scans, local: true }));
+    if (r && r.ok) reviewLocalTryAt = 0;
+    return Object.assign(base, r);
+  }
+  // Gemini only mode: no local backup, and no Gemini call while the quota is out or the daily cap is reached.
+  if (mode === "gemini" && (aiR.quotaOut || capped)) return Object.assign({ ok: true, skipped: true, reason: capped && !aiR.quotaOut ? "gemini daily cap reached" : "gemini quota out" }, base);
+  const r = await runPatternReview(env, now, Object.assign({}, opts, { scans, allowLocal: mode !== "gemini" }));
+  return Object.assign(base, r);
 }
 
 // ---------- the bot: settings, pair list, latest signals, auto scan ----------
 
-/** Default bot settings: all three time frames on, both sides, local filter on. */
+/** Default bot settings: all three time frames on, both sides, local filter on, AI engine auto (Gemini first + local backup), slow local auto off. */
 export function defaultPatternSettings() {
-  return { tfs: { M15: true, H1: true, H8: true }, side: PATTERN_SIDE_DEFAULT, localFilter: true };
+  return { tfs: { M15: true, H1: true, H8: true }, side: PATTERN_SIDE_DEFAULT, localFilter: true, aiMode: PATTERN_AI_MODE_DEFAULT, localAuto: false };
 }
 
-/** Clean settings doc: time frames ON, side BOTH, local filter ON by default. */
+/** Clean settings doc: time frames ON, side BOTH, local filter ON, AI engine auto, slow local auto OFF by default. */
 export function normalizePatternSettings(raw) {
   const d = defaultPatternSettings();
   const s = raw && typeof raw === "object" ? raw : {};
   const tfs = s.tfs && typeof s.tfs === "object" ? s.tfs : {};
-  const out = { tfs: {}, side: patternSide(s.side), localFilter: typeof s.localFilter === "boolean" ? s.localFilter : d.localFilter };
+  const out = {
+    tfs: {},
+    side: patternSide(s.side),
+    localFilter: typeof s.localFilter === "boolean" ? s.localFilter : d.localFilter,
+    aiMode: patternAiMode(s.aiMode) || d.aiMode,
+    localAuto: typeof s.localAuto === "boolean" ? s.localAuto : d.localAuto,
+  };
   for (const tf of PATTERN_TFS) out.tfs[tf] = typeof tfs[tf] === "boolean" ? tfs[tf] : d.tfs[tf];
   return out;
 }
@@ -1185,13 +1328,14 @@ async function writePatternBot(env, bot, now) {
 
 /**
  * Save the settings (dashboard): { side: "BOTH"|"LONG"|"SHORT" }, { tfs:
- * { M15: true, H1: false, H8: true } } and / or { localFilter: true|false }.
+ * { M15: true, H1: false, H8: true } }, { localFilter: true|false }, { aiMode:
+ * "auto"|"gemini"|"local" } and / or { localAuto: true|false }.
  * Only the keys sent change. Returns { ok: true, bot } or { ok: false, error }.
  */
 export async function setPatternSettings(env, patch, now) {
   return withScanLock(async () => {
     const p = patch && typeof patch === "object" && !Array.isArray(patch) ? patch : null;
-    if (!p) return { ok: false, error: "Bad request: send { tfs }, { side } or { localFilter }." };
+    if (!p) return { ok: false, error: "Bad request: send { tfs }, { side }, { localFilter }, { aiMode } or { localAuto }." };
     const cur = await readPatternBot(env);
     const next = normalizePatternSettings(cur.settings);
     let touched = false;
@@ -1218,7 +1362,18 @@ export async function setPatternSettings(env, patch, now) {
       next.localFilter = p.localFilter;
       touched = true;
     }
-    if (!touched) return { ok: false, error: "Bad request: send { tfs }, { side } or { localFilter }." };
+    if ("aiMode" in p) {
+      const mode = patternAiMode(p.aiMode);
+      if (!mode) return { ok: false, error: "Bad AI mode: use auto, gemini or local." };
+      next.aiMode = mode;
+      touched = true;
+    }
+    if ("localAuto" in p) {
+      if (typeof p.localAuto !== "boolean") return { ok: false, error: "Bad slow local auto: send true or false." };
+      next.localAuto = p.localAuto;
+      touched = true;
+    }
+    if (!touched) return { ok: false, error: "Bad request: send { tfs }, { side }, { localFilter }, { aiMode } or { localAuto }." };
     cur.settings = next;
     await writePatternBot(env, cur, now);
     return { ok: true, bot: cur };
@@ -1251,11 +1406,217 @@ export async function setPatternPairs(env, pairs, now) {
   });
 }
 
+// ---------- slow local auto (local backup model: night + charging only) ----------
+
+let localAutoBusy = false; // one background slow local scan at a time
+
+/** Slow local auto doc (KV key pattern_local_auto): ET day, scans today, last scan time, last pair|tf. */
+export async function readPatternLocalAuto(env) {
+  let raw = null;
+  try {
+    raw = await env.ALERTS.get(PATTERN_LOCAL_AUTO_KEY, "json");
+  } catch (_) {}
+  const r = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const n = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+  return { v: 1, day: String(r.day || "").slice(0, 10), count: n(r.count), lastAt: n(r.lastAt), lastKey: String(r.lastKey || "").slice(0, 40) };
+}
+
+async function writePatternLocalAuto(env, st) {
+  await env.ALERTS.put(PATTERN_LOCAL_AUTO_KEY, JSON.stringify(st));
+  return st;
+}
+
+/** True when the text of termux-battery-status says the phone is charging (status CHARGING or FULL). */
+export function parseBatteryCharging(text) {
+  try {
+    const j = JSON.parse(String(text == null ? "" : text));
+    const st = String((j && j.status) || "").toUpperCase();
+    return st === "CHARGING" || st === "FULL";
+  } catch (_) {
+    return false;
+  }
+}
+
+let batteryCache = { at: 0, charging: false };
+
+/** Phone charging now (termux-battery-status, cached 60 s). Unknown / error -> false (no local scan). */
+export function phoneCharging() {
+  return new Promise((resolve) => {
+    const nowMs = Date.now();
+    if (batteryCache.at && nowMs - batteryCache.at < 60000) return resolve(batteryCache.charging);
+    execFile("termux-battery-status", { timeout: 8000, maxBuffer: 65536 }, (err, stdout) => {
+      const charging = !err && parseBatteryCharging(stdout);
+      batteryCache = { at: Date.now(), charging };
+      resolve(charging);
+    });
+  });
+}
+
+/**
+ * Slow local auto decision (pure, no side effects). The local model is the active
+ * engine when the AI engine is Local only, or Auto with the Gemini quota out. A slow
+ * local scan runs only when Slow local auto is on, no other local job is running, the
+ * time is 22:00-07:00 ET, the phone is charging, fewer than PATTERN_LOCAL_AUTO_MAX_DAY
+ * scans ran today (ET day), at least PATTERN_LOCAL_AUTO_GAP_SEC passed since the last
+ * slow scan, and one of the first PATTERN_LOCAL_AUTO_PAIRS pairs has a new closed M15
+ * bar (bar mark older than the last closed M15 bar). The next scan rotates between
+ * those pairs. Returns { due: true, pair, key, barTs, day } or { due: false, reason }.
+ */
+export function patternLocalAutoPlan(now, ctx = {}) {
+  const s = ctx.settings || {};
+  const ai = ctx.ai || {};
+  const mode = patternAiMode(s.aiMode) || PATTERN_AI_MODE_DEFAULT;
+  const engineLocal = mode === "local" || (mode === "auto" && (ai.quotaOut === true || ai.geminiCapped === true));
+  if (!engineLocal) return { due: false, reason: mode === "gemini" ? "Gemini only mode" : "Gemini is ok" };
+  if (s.localAuto !== true) return { due: false, reason: "Slow local auto is off" };
+  if (ctx.busy === true) return { due: false, reason: "a local job is running" };
+  if (!patternInLocalAutoWindow(now)) return { due: false, reason: "outside 22:00-07:00 ET" };
+  if (ctx.charging !== true) return { due: false, reason: "phone is not charging" };
+  const pairs = Array.isArray(ctx.pairs) ? ctx.pairs.slice(0, PATTERN_LOCAL_AUTO_PAIRS) : [];
+  if (!pairs.length) return { due: false, reason: "no pairs" };
+  const day = etDay(now);
+  const st = ctx.autoState || {};
+  const count = st.day === day ? Number(st.count) || 0 : 0;
+  if (count >= PATTERN_LOCAL_AUTO_MAX_DAY) return { due: false, reason: "daily limit reached (" + PATTERN_LOCAL_AUTO_MAX_DAY + ")" };
+  if (st.lastAt && now - st.lastAt < PATTERN_LOCAL_AUTO_GAP_SEC) return { due: false, reason: "wait " + Math.ceil((PATTERN_LOCAL_AUTO_GAP_SEC - (now - st.lastAt)) / 60) + " min" };
+  const tf = PATTERN_LOCAL_AUTO_TF;
+  const order = pairs.map((p) => p + "|" + tf);
+  const pend = [];
+  for (const pair of pairs) {
+    const info = patternChartInfo(ctx.state, pair, now, tf);
+    if (!info) continue;
+    const key = pair + "|" + tf;
+    if ((Number(ctx.bar && ctx.bar[key]) || 0) >= info.lastTs) continue;
+    pend.push({ pair, key, barTs: info.lastTs });
+  }
+  if (!pend.length) return { due: false, reason: "no new M15 bar" };
+  let pick = pend[0];
+  const lastKey = String(st.lastKey || "");
+  if (pend.length > 1 && lastKey) {
+    const li = order.indexOf(lastKey);
+    for (let k = 1; k <= order.length; k++) {
+      const key = order[(li + k + order.length) % order.length];
+      const found = pend.find((x) => x.key === key);
+      if (found) { pick = found; break; }
+    }
+  }
+  return { due: true, pair: pick.pair, key: pick.key, barTs: pick.barTs, day };
+}
+
+/** Run one slow local scan (M15, local model), log it and save an ERROR history row on failure. */
+async function runLocalAutoScan(env, now, plan, opts = {}) {
+  const t0 = Date.now();
+  let r;
+  try {
+    r = await runPatternScan(env, now, plan.pair, Object.assign({}, opts, { tf: PATTERN_LOCAL_AUTO_TF, local: true }));
+  } catch (e) {
+    r = { ok: false, error: String((e && e.message) || e) };
+  }
+  const pms = Math.max(1, Date.now() - t0);
+  if (r && r.ok) {
+    if (typeof opts.log === "function") {
+      try {
+        const pr = r.result || {};
+        opts.log("pattern " + plan.pair + " " + PATTERN_LOCAL_AUTO_TF + " ok " + pr.bias + (pr.prob != null ? " " + pr.prob + "% (AI " + pr.probAi + ")" : "") + " " + pms + " ms [local]");
+      } catch (_) {}
+    }
+  } else {
+    if (typeof opts.log === "function") {
+      try {
+        opts.log("pattern " + plan.pair + " " + PATTERN_LOCAL_AUTO_TF + " FAIL " + String((r && r.error) || "unknown").slice(0, 120) + " " + pms + " ms [local]");
+      } catch (_) {}
+    }
+    // One try per bar: mark the bar and keep an ERROR row in the scan history.
+    try {
+      await withScanLock(async () => {
+        const cur = await readPatternBot(env);
+        const key = plan.pair + "|" + PATTERN_LOCAL_AUTO_TF;
+        if ((cur.bar[key] || 0) < plan.barTs) cur.bar[key] = plan.barTs;
+        const lg = { at: now, e8: plan.pair, tf: PATTERN_LOCAL_AUTO_TF, bias: "ERROR", setup: "", prob: null, note: ("[local] " + String((r && r.error) || "scan failed")).slice(0, 80), ms: pms, ok: false };
+        cur.log = [lg].concat(Array.isArray(cur.log) ? cur.log : []).slice(0, PATTERN_LOG_MAX);
+        cur.updatedAt = now;
+        await env.ALERTS.put(PATTERN_BOT_KEY, JSON.stringify(cur));
+      });
+    } catch (_) {}
+  }
+  return r;
+}
+
+/** Mark the slow local scan in pattern_local_auto and start it in the background (never blocks the 2-min tick). */
+async function startSlowLocalScan(env, now, plan, opts = {}) {
+  const cur = await readPatternLocalAuto(env);
+  const day = plan.day || etDay(now);
+  const count = (cur.day === day ? cur.count : 0) + 1;
+  const next = { v: 1, day, count, lastAt: now, lastKey: plan.key || plan.pair + "|" + PATTERN_LOCAL_AUTO_TF };
+  await writePatternLocalAuto(env, next);
+  localAutoBusy = true;
+  const p = runLocalAutoScan(env, now, plan, opts);
+  Promise.resolve(p).catch(() => {}).then(() => { localAutoBusy = false; });
+  return next;
+}
+
+/**
+ * Automatic slow local pass (Local only mode, or Auto while the Gemini quota is out).
+ * The goal is decided by patternLocalAutoPlan; the battery check (termux-battery-status)
+ * runs only when every other gate passed. Returns the bot pass result shape; a started
+ * scan returns { ok: true, skipped: true, reason: "local auto started: <pair> M15", localAuto }.
+ */
+async function slowLocalPass(env, now, bot, ai, opts = {}) {
+  const resBase = { ok: true, scans: 0, skippedScans: 0, failed: 0, filtered: 0, due: 0 };
+  let st = opts.state || null;
+  if (!st) {
+    try {
+      st = await env.ALERTS.get("state", "json");
+    } catch (_) {}
+  }
+  const auto = await readPatternLocalAuto(env);
+  const ctx = { settings: bot.settings, ai, busy: localAutoBusy, pairs: bot.pairs, bar: bot.bar, state: st, autoState: auto };
+  // Cheap gates first (charging assumed true): no battery call unless all other gates pass.
+  const pre = patternLocalAutoPlan(now, Object.assign({}, ctx, { charging: true }));
+  if (!pre.due) return Object.assign({}, resBase, { skipped: true, reason: "local auto: " + pre.reason, localAuto: { due: false, reason: pre.reason } });
+  const charging = typeof opts.charging === "boolean" ? opts.charging : await phoneCharging();
+  const plan = patternLocalAutoPlan(now, Object.assign({}, ctx, { charging }));
+  if (!plan.due) return Object.assign({}, resBase, { skipped: true, reason: "local auto: " + plan.reason, localAuto: { due: false, reason: plan.reason } });
+  const nx = await startSlowLocalScan(env, now, plan, opts);
+  return Object.assign({}, resBase, { skipped: true, reason: "local auto started: " + plan.pair + " " + PATTERN_LOCAL_AUTO_TF, localAuto: { due: true, started: true, pair: plan.pair, tf: PATTERN_LOCAL_AUTO_TF, key: plan.key, count: nx.count } });
+}
+
+/** Pair + M15 bar for "Scan enabled now" in Local only mode: first pending bar of the first 2 pairs, else the first M15 chart. */
+function pickLocalForcePlan(bot, st, now) {
+  const pairs = Array.isArray(bot.pairs) ? bot.pairs.slice(0, PATTERN_LOCAL_AUTO_PAIRS) : [];
+  let first = null;
+  for (const pair of pairs) {
+    const info = patternChartInfo(st, pair, now, PATTERN_LOCAL_AUTO_TF);
+    if (!info) continue;
+    const key = pair + "|" + PATTERN_LOCAL_AUTO_TF;
+    const c = { pair, key, barTs: info.lastTs };
+    if ((bot.bar[key] || 0) < info.lastTs) return c;
+    if (!first) first = c;
+  }
+  return first;
+}
+
+/** "Scan enabled now" with the local model (Local only mode, or Auto mode once the daily Gemini cap is reached): start one slow local M15 scan in the background. */
+async function localForceScan(env, now, bot, opts, resBase) {
+  if (localAutoBusy) return Object.assign({}, resBase, { skipped: true, reason: "local auto busy", localAuto: { due: false, reason: "a local job is running" } });
+  let stF = opts.state || null;
+  if (!stF) {
+    try {
+      stF = await env.ALERTS.get("state", "json");
+    } catch (_) {}
+  }
+  const fp = pickLocalForcePlan(bot, stF, now);
+  if (!fp) return Object.assign({}, resBase, { skipped: true, reason: "local auto: no M15 chart", localAuto: { due: false, reason: "no M15 chart" } });
+  const nx = await startSlowLocalScan(env, now, Object.assign({}, fp, { day: etDay(now) }), opts);
+  return Object.assign({}, resBase, { skipped: true, reason: "local scan started: " + fp.pair + " " + PATTERN_LOCAL_AUTO_TF, localAuto: { started: true, pair: fp.pair, tf: PATTERN_LOCAL_AUTO_TF, key: fp.key, count: nx.count } });
+}
+
 /** One scan (manual tap or bot): run the agent, then save the result as the latest signal of that pair + time frame. */
 export async function runPatternScan(env, now, e8, opts = {}) {
   const sym = String(e8 == null ? "" : e8).trim().toUpperCase();
   const tf = patternTf(opts.tf == null ? PATTERN_DEFAULT_TF : opts.tf);
   if (!tf) return { ok: false, status: 400, error: "bad time frame" };
+  if ((await readKillSwitch(env)).off) return { ok: false, status: 409, error: KILL_MSG };
   const bot = await readPatternBot(env);
   const side = opts.side != null ? patternSide(opts.side) : bot.settings.side;
   const r = await runPatternAgent(env, now, sym, Object.assign({}, opts, { tf, side }));
@@ -1273,6 +1634,343 @@ export async function runPatternScan(env, now, e8, opts = {}) {
     });
   }
   return r;
+}
+
+// ---------- trade journal: real trades tied to scans (learning data) ----------
+
+export const PATTERN_TRADES_KEY = "pattern_trades";
+export const PATTERN_TRADES_MAX = 500; // trades kept (newest first)
+export const PATTERN_TRADE_SIDES = ["LONG", "SHORT"];
+export const PATTERN_TRADE_RESULTS = ["OPEN", "WIN", "LOSS", "BE", "CANCELLED"];
+export const PATTERN_TRADE_SETUP_CHARS = 80;
+export const PATTERN_TRADE_NOTES_CHARS = 400;
+export const PATTERN_TRADE_SCAN_CHOICES = 25; // recent directional scans offered in the journal view
+const PATTERN_TRADE_ID_RE = /^[A-Za-z0-9_-]{1,60}$/;
+
+function tradeNum(v) {
+  if (v === "" || v === null || v === undefined) return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+function tradeIsClosed(result) {
+  return result === "WIN" || result === "LOSS" || result === "BE";
+}
+
+/** Pips and R of a closed trade: (exit - entry) / pip for LONG, rounded 1; R = pips / stop distance. */
+function computeTradeOutcome(t) {
+  if (!tradeIsClosed(t.result) || t.exit == null || !(Number(t.pip) > 0)) return { pips: null, r: null };
+  const dir = t.side === "LONG" ? t.exit - t.entry : t.entry - t.exit;
+  const pips = round(dir / t.pip, 1);
+  const risk = Math.abs(t.entry - t.stop) / t.pip;
+  const r = risk > 0 ? round(pips / risk, 2) : null;
+  return { pips, r };
+}
+
+/** Clean one saved trade from KV (drops broken rows, never re-checks entry / exit levels). */
+function cleanSavedTrade(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const id = String(raw.id || "").trim();
+  if (!PATTERN_TRADE_ID_RE.test(id)) return null;
+  const e8 = String(raw.e8 || "").trim().toUpperCase();
+  const tf = patternTf(raw.tf);
+  const side = String(raw.side || "").trim().toUpperCase();
+  const result = String(raw.result || "").trim().toUpperCase();
+  if (!/^[A-Z0-9]{2,12}$/.test(e8) || !tf || PATTERN_TRADE_SIDES.indexOf(side) < 0 || PATTERN_TRADE_RESULTS.indexOf(result) < 0) return null;
+  const n = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+  const opt = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+  const closed = tradeIsClosed(result);
+  return {
+    id,
+    at: n(raw.at),
+    exitAt: n(raw.exitAt),
+    e8,
+    tf,
+    side,
+    setup: cleanText(raw.setup, PATTERN_TRADE_SETUP_CHARS),
+    entry: n(raw.entry),
+    stop: n(raw.stop),
+    target: n(raw.target),
+    size: opt(raw.size),
+    exit: closed ? opt(raw.exit) : null,
+    result,
+    notes: cleanText(raw.notes, PATTERN_TRADE_NOTES_CHARS),
+    scanId: String(raw.scanId || "").trim().slice(0, 60),
+    pip: opt(raw.pip),
+    pips: opt(raw.pips),
+    r: opt(raw.r),
+    updatedAt: n(raw.updatedAt),
+  };
+}
+
+/** Trade list from KV key pattern_trades (newest first, unique ids, max PATTERN_TRADES_MAX). */
+export async function readPatternTrades(env) {
+  let raw = null;
+  try {
+    raw = await env.ALERTS.get(PATTERN_TRADES_KEY, "json");
+  } catch (_) {}
+  const arr = Array.isArray(raw) ? raw : [];
+  const out = [];
+  const seen = new Set();
+  for (const x of arr) {
+    const t = cleanSavedTrade(x);
+    if (!t || seen.has(t.id)) continue;
+    seen.add(t.id);
+    out.push(t);
+    if (out.length >= PATTERN_TRADES_MAX) break;
+  }
+  return out;
+}
+
+/** Journal totals: counts per result, win rate WIN / (WIN + LOSS), total pips, average R. */
+export function patternTradeStats(trades) {
+  const st = { total: 0, open: 0, win: 0, loss: 0, be: 0, cancelled: 0, closed: 0, winRate: null, pips: 0, pipsCount: 0, avgR: null, rCount: 0 };
+  let pipsSum = 0;
+  let rSum = 0;
+  for (const t of Array.isArray(trades) ? trades : []) {
+    if (!t || typeof t !== "object") continue;
+    st.total++;
+    if (t.result === "OPEN") st.open++;
+    else if (t.result === "WIN") st.win++;
+    else if (t.result === "LOSS") st.loss++;
+    else if (t.result === "BE") st.be++;
+    else if (t.result === "CANCELLED") st.cancelled++;
+    if (tradeIsClosed(t.result)) {
+      st.closed++;
+      if (t.pips != null) {
+        pipsSum += Number(t.pips) || 0;
+        st.pipsCount++;
+      }
+      if (t.r != null) {
+        rSum += Number(t.r) || 0;
+        st.rCount++;
+      }
+    }
+  }
+  st.pips = round(pipsSum, 1);
+  st.winRate = st.win + st.loss > 0 ? round(st.win / (st.win + st.loss), 2) : null;
+  st.avgR = st.rCount > 0 ? round(rSum / st.rCount, 2) : null;
+  return st;
+}
+
+/**
+ * Validate a trade body (add or update): pair, time frame, side, entry, stop,
+ * target, size, result, exit, setup, notes, scan id. A LONG trade needs
+ * stop < entry < target, a SHORT trade target < entry < stop; WIN and LOSS
+ * need an exit on the correct side of entry; BE needs an exit; OPEN and
+ * CANCELLED drop the exit. Returns { ok: true, v } or { ok: false, error }.
+ */
+function parseTradeInput(body) {
+  const b = body && typeof body === "object" && !Array.isArray(body) ? body : {};
+  const e8 = String(b.e8 == null ? "" : b.e8).trim().toUpperCase();
+  if (!/^[A-Z0-9]{2,12}$/.test(e8)) return { ok: false, error: "Bad pair: send the pair symbol, for example GBPUSD." };
+  const tf = patternTf(b.tf);
+  if (!tf) return { ok: false, error: "Bad time frame: use M15, H1 or H8." };
+  const side = String(b.side == null ? "" : b.side).trim().toUpperCase();
+  if (PATTERN_TRADE_SIDES.indexOf(side) < 0) return { ok: false, error: "Bad side: use LONG or SHORT." };
+  const entry = tradeNum(b.entry);
+  const stop = tradeNum(b.stop);
+  const target = tradeNum(b.target);
+  if (entry == null || entry <= 0) return { ok: false, error: "Bad entry: send a positive number." };
+  if (stop == null || stop <= 0) return { ok: false, error: "Bad stop: send a positive number." };
+  if (target == null || target <= 0) return { ok: false, error: "Bad target: send a positive number." };
+  if (side === "LONG" && !(stop < entry && entry < target)) return { ok: false, error: "Bad levels: a LONG trade needs stop < entry < target." };
+  if (side === "SHORT" && !(target < entry && entry < stop)) return { ok: false, error: "Bad levels: a SHORT trade needs target < entry < stop." };
+  let size = null;
+  if (b.size !== "" && b.size !== null && b.size !== undefined) {
+    size = tradeNum(b.size);
+    if (size == null || size <= 0) return { ok: false, error: "Bad size: send a positive number or leave it empty." };
+  }
+  const result = String(b.result == null || b.result === "" ? "OPEN" : b.result).trim().toUpperCase();
+  if (PATTERN_TRADE_RESULTS.indexOf(result) < 0) return { ok: false, error: "Bad result: use OPEN, WIN, LOSS, BE or CANCELLED." };
+  const closed = tradeIsClosed(result);
+  let exit = null;
+  if (closed) {
+    exit = tradeNum(b.exit);
+    if (exit == null || exit <= 0) return { ok: false, error: "Bad exit: a positive exit price is needed for WIN, LOSS or BE." };
+    if (result === "WIN") {
+      if (side === "LONG" && !(exit > entry)) return { ok: false, error: "Bad exit: a WIN on a LONG trade needs exit > entry." };
+      if (side === "SHORT" && !(exit < entry)) return { ok: false, error: "Bad exit: a WIN on a SHORT trade needs exit < entry." };
+    }
+    if (result === "LOSS") {
+      if (side === "LONG" && !(exit < entry)) return { ok: false, error: "Bad exit: a LOSS on a LONG trade needs exit < entry." };
+      if (side === "SHORT" && !(exit > entry)) return { ok: false, error: "Bad exit: a LOSS on a SHORT trade needs exit > entry." };
+    }
+  }
+  const scanId = String(b.scanId == null ? "" : b.scanId).trim();
+  if (scanId && !PATTERN_TRADE_ID_RE.test(scanId)) return { ok: false, error: "Bad scan id." };
+  let at = tradeNum(b.at);
+  at = at != null && at > 0 ? Math.floor(at) : null; // null -> now (add) or the saved open time (update)
+  return {
+    ok: true,
+    v: {
+      e8,
+      tf,
+      side,
+      setup: cleanText(b.setup, PATTERN_TRADE_SETUP_CHARS),
+      entry,
+      stop,
+      target,
+      size,
+      exit,
+      result,
+      notes: cleanText(b.notes, PATTERN_TRADE_NOTES_CHARS),
+      scanId,
+      at,
+    },
+  };
+}
+
+/** Pip size of a trade: linked scan first, then the pair chart of its time frame, then the saved pip. */
+async function tradePipFor(env, now, trade, prevPip) {
+  let scans = [];
+  try {
+    scans = (await env.ALERTS.get(PATTERN_SCANS_KEY, "json")) || [];
+  } catch (_) {}
+  if (trade.scanId && Array.isArray(scans)) {
+    const s = scans.find((x) => x && x.id === trade.scanId);
+    if (s && Number(s.pip) > 0) return Number(s.pip);
+  }
+  let st = null;
+  try {
+    st = await env.ALERTS.get("state", "json");
+  } catch (_) {}
+  for (const tf of [trade.tf, "M15", "H1", "H8"]) {
+    const info = patternChartInfo(st, trade.e8, now, tf);
+    if (info && Number(info.pip) > 0) return Number(info.pip);
+  }
+  if (prevPip != null && Number(prevPip) > 0) return Number(prevPip);
+  return null;
+}
+
+/**
+ * Add a real trade to the journal (KV key pattern_trades, newest first).
+ * Fields: e8, tf, side, entry, stop, target, size, exit, result, setup,
+ * notes, scanId and optional at (open time, default now). Returns { ok: true, trade }.
+ */
+export async function addPatternTrade(env, now, body) {
+  return withScanLock(async () => {
+    const p = parseTradeInput(body);
+    if (!p.ok) return p;
+    const v = p.v;
+    const trades = await readPatternTrades(env);
+    let id = "tr-" + now;
+    for (let n = 2; trades.some((t) => t.id === id); n++) id = "tr-" + now + "-" + n;
+    const closed = tradeIsClosed(v.result);
+    const pip = await tradePipFor(env, now, v, null);
+    const base = {
+      id,
+      at: v.at || now,
+      exitAt: closed ? now : 0,
+      e8: v.e8,
+      tf: v.tf,
+      side: v.side,
+      setup: v.setup,
+      entry: v.entry,
+      stop: v.stop,
+      target: v.target,
+      size: v.size,
+      exit: closed ? v.exit : null,
+      result: v.result,
+      notes: v.notes,
+      scanId: v.scanId,
+      pip,
+    };
+    const rec = Object.assign({}, base, computeTradeOutcome(base), { updatedAt: now });
+    const next = [rec].concat(trades).slice(0, PATTERN_TRADES_MAX);
+    await env.ALERTS.put(PATTERN_TRADES_KEY, JSON.stringify(next));
+    return { ok: true, trade: rec };
+  });
+}
+
+/**
+ * Update a saved trade (body.id): closes an OPEN trade (exitAt = now),
+ * edits levels or notes, or reopens it (exit, exitAt, pips, r cleared).
+ * Returns { ok: true, trade } or { ok: false, error }.
+ */
+export async function updatePatternTrade(env, now, body) {
+  return withScanLock(async () => {
+    const id = String(body && body.id != null ? body.id : "").trim();
+    if (!PATTERN_TRADE_ID_RE.test(id)) return { ok: false, error: "Bad trade id." };
+    const trades = await readPatternTrades(env);
+    const i = trades.findIndex((t) => t.id === id);
+    if (i < 0) return { ok: false, error: "Trade not found." };
+    const old = trades[i];
+    const p = parseTradeInput(body);
+    if (!p.ok) return p;
+    const v = p.v;
+    const closed = tradeIsClosed(v.result);
+    const sameMarket = old.e8 === v.e8 && old.tf === v.tf && old.scanId === v.scanId;
+    const pip = await tradePipFor(env, now, v, sameMarket ? old.pip : null);
+    const wasClosed = tradeIsClosed(old.result);
+    const base = {
+      id,
+      at: v.at || old.at || now,
+      exitAt: closed ? (wasClosed && old.exitAt > 0 ? old.exitAt : now) : 0,
+      e8: v.e8,
+      tf: v.tf,
+      side: v.side,
+      setup: v.setup,
+      entry: v.entry,
+      stop: v.stop,
+      target: v.target,
+      size: v.size,
+      exit: closed ? v.exit : null,
+      result: v.result,
+      notes: v.notes,
+      scanId: v.scanId,
+      pip,
+    };
+    const rec = Object.assign({}, base, computeTradeOutcome(base), { updatedAt: now });
+    const next = trades.slice();
+    next[i] = rec;
+    await env.ALERTS.put(PATTERN_TRADES_KEY, JSON.stringify(next));
+    return { ok: true, trade: rec };
+  });
+}
+
+/** Delete one trade by id (body.id). Returns { ok: true, id } or { ok: false, error }. */
+export async function deletePatternTrade(env, now, body) {
+  return withScanLock(async () => {
+    const id = String(body && body.id != null ? body.id : "").trim();
+    if (!PATTERN_TRADE_ID_RE.test(id)) return { ok: false, error: "Bad trade id." };
+    const trades = await readPatternTrades(env);
+    const next = trades.filter((t) => t.id !== id);
+    if (next.length === trades.length) return { ok: false, error: "Trade not found." };
+    await env.ALERTS.put(PATTERN_TRADES_KEY, JSON.stringify(next));
+    return { ok: true, id };
+  });
+}
+
+/**
+ * Journal view for the dashboard and GET /api/pattern/trades: trades with the
+ * linked scan summary (from pattern_scans, null when the scan is gone),
+ * stats (counts, win rate, pips, avg R) and the recent directional scans that
+ * a new trade can link to (newest first).
+ */
+export async function patternTradesView(env, now, scansArg) {
+  const trades = await readPatternTrades(env);
+  let scans = Array.isArray(scansArg) ? scansArg : null;
+  if (!scans) {
+    try {
+      scans = (await env.ALERTS.get(PATTERN_SCANS_KEY, "json")) || [];
+    } catch (_) {
+      scans = [];
+    }
+  }
+  const byId = new Map();
+  for (const s of Array.isArray(scans) ? scans : []) {
+    if (s && s.id && !byId.has(s.id)) byId.set(s.id, s);
+  }
+  const light = (s) => ({ id: s.id, at: s.at || 0, e8: s.e8, tf: patternTf(s.tf) || "H1", bias: s.bias, prob: s.prob == null ? null : s.prob, setup: s.setup || "" });
+  const out = trades.map((t) => Object.assign({}, t, { scan: t.scanId && byId.has(t.scanId) ? light(byId.get(t.scanId)) : null }));
+  const choices = [];
+  for (const s of Array.isArray(scans) ? scans : []) {
+    if (!s || !s.id || (s.bias !== "LONG" && s.bias !== "SHORT")) continue;
+    choices.push(light(s));
+    if (choices.length >= PATTERN_TRADE_SCAN_CHOICES) break;
+  }
+  return { trades: out, stats: patternTradeStats(trades), scanChoices: choices };
 }
 
 /** Graded counts of the saved scans per time frame: [{ tf, scans, tp, sl, none, open, graded, hit }]. */
@@ -1385,6 +2083,11 @@ export function openScanRows(scans, st, now) {
   return out.slice(0, 12);
 }
 
+async function patternKillInfo(env) {
+  const k = await readKillSwitch(env);
+  return { off: k.off, at: k.at, onAt: k.onAt };
+}
+
 /** Dashboard view (GET /api/pattern/bot): settings, pairs, latest signals (no candle rows), record, lessons. */
 export async function patternBotState(env, now) {
   const bot = await readPatternBot(env);
@@ -1398,6 +2101,7 @@ export async function patternBotState(env, now) {
   } catch (_) {}
   const lessonsDoc = await readLessons(env);
   const nx = nextPatternRun(bot, now);
+  const tj = await patternTradesView(env, now, scans);
   const last = {};
   for (const k of Object.keys(bot.last)) {
     const r = bot.last[k];
@@ -1414,6 +2118,7 @@ export async function patternBotState(env, now) {
     tfs: PATTERN_TFS.slice(),
     defaultTf: PATTERN_DEFAULT_TF,
     sides: PATTERN_SIDES.slice(),
+    kill: await patternKillInfo(env),
     settings: bot.settings,
     pairs: bot.pairs.slice(),
     pairsAt: bot.pairsAt,
@@ -1423,7 +2128,7 @@ export async function patternBotState(env, now) {
     record: computeRecord(scans),
     byTf: recordByTf(scans),
     recent: recentGraded(scans, 15),
-    lessons: lessonsDoc ? { at: lessonsDoc.at || 0, basedOn: lessonsDoc.basedOn || 0, lessons: Array.isArray(lessonsDoc.lessons) ? lessonsDoc.lessons : [] } : null,
+    lessons: lessonsDoc ? { at: lessonsDoc.at || 0, basedOn: lessonsDoc.basedOn || 0, model: String(lessonsDoc.model || ""), lessons: Array.isArray(lessonsDoc.lessons) ? lessonsDoc.lessons : [] } : null,
     filter: bot.filter,
     open: openScanRows(scans, st, now),
     history: (bot.log || []).slice(0, PATTERN_HISTORY_MAX),
@@ -1431,6 +2136,10 @@ export async function patternBotState(env, now) {
     nextRunAt: nx.nextRunAt,
     nextRunTf: nx.nextRunTf,
     ai: aiStateView(await readAiState(env), env),
+    localAuto: await readPatternLocalAuto(env),
+    trades: tj.trades,
+    tradeStats: tj.stats,
+    scanChoices: tj.scanChoices,
   };
 }
 
@@ -1463,6 +2172,13 @@ export function patternSignalsView(bot, now) {
  * frame again and never uses the filter. The hourly AI budget (patternBudget)
  * caps the calls: when it is empty the bar is not marked, so a later tick
  * tries again. Returns { ok, scans, skippedScans, failed, filtered, due }.
+ * AI engine (settings.aiMode): auto = Gemini scans, local backup when the Gemini
+ * quota is out (manual ANALYZE and the weekly review use the local model; with
+ * settings.localAuto one slow background local M15 scan runs at night while the
+ * phone charges); gemini = Gemini only, no local backup, auto scans pause while
+ * the quota is out (probe still runs); local = no Gemini calls, auto scans off
+ * unless settings.localAuto is on (slow local pass), force starts one slow local
+ * M15 scan in the background.
  * One pass at a time: a concurrent call (2-min tick vs "Scan enabled now") is
  * skipped with reason "busy".
  */
@@ -1480,10 +2196,12 @@ export async function runPatternReplay(env, now, e8, opts = {}) {
   if (!/^[A-Z0-9]{2,12}$/.test(sym)) return { ok: false, status: 400, error: "bad pair" };
   const tf = patternTf(opts.tf == null ? PATTERN_DEFAULT_TF : opts.tf);
   if (!tf) return { ok: false, status: 400, error: "bad time frame" };
+  if ((await readKillSwitch(env)).off) return { ok: false, status: 409, error: KILL_MSG };
   if (botBusy) return { ok: false, status: 429, error: "busy: bot pass is running" };
   if (replayBusy) return { ok: false, status: 429, error: "busy: replay test is running" };
   const key = String(opts.geminiKey != null ? opts.geminiKey : env.GEMINI_API_KEY || "").trim();
   if (!key) return { ok: false, status: 503, error: "AI key is not set" };
+  if (geminiDayCapped(await readAiState(env), now)) return { ok: false, status: 429, error: "Daily AI cap reached (" + GEMINI_DAY_CAP + " calls today): no more model calls until 00:00 UTC." };
   let st = opts.state || null;
   if (!st) {
     try {
@@ -1578,19 +2296,40 @@ async function probeGemini(env, now, opts = {}) {
 }
 
 async function patternBotPass(env, now, opts = {}) {
+  // Kill switch OFF: no automatic scans, no slow local auto, no "Scan enabled now", no quota probe.
+  if ((await readKillSwitch(env)).off) return { ok: true, skipped: true, reason: "kill switch OFF", scans: 0, skippedScans: 0, failed: 0, filtered: 0, due: 0 };
   const force = !!opts.force;
   const bot = await readPatternBot(env);
   if (!bot.pairs.length) return { ok: true, skipped: true, reason: "no pairs", scans: 0, skippedScans: 0, failed: 0, filtered: 0, due: 0 };
-  // Gemini quota out: automatic scans pause (the 2-minute tick and the level
-  // alerts keep running). Every GEMINI_PROBE_GAP_SEC one tiny Gemini probe
-  // checks if the quota is back; "Scan enabled now" (force) always tries Gemini.
+  const mode = bot.settings.aiMode;
+  const resBase = { ok: true, scans: 0, skippedScans: 0, failed: 0, filtered: 0, due: 0 };
+  // Local only: no Gemini calls at all. Automatic scans run only as slow local auto
+  // (settings.localAuto); "Scan enabled now" (force) starts one slow local M15 scan.
+  if (mode === "local") {
+    if (force) return await localForceScan(env, now, bot, opts, resBase);
+    return await slowLocalPass(env, now, bot, { quotaOut: false }, opts);
+  }
+  // Gemini quota out or the daily soft cap of Gemini calls reached: automatic Gemini
+  // scans pause (the 2-minute tick and the level alerts keep running). Every
+  // GEMINI_PROBE_GAP_SEC one tiny Gemini probe checks if the quota is back (no probe
+  // once the daily cap is reached). "Scan enabled now" (force) always tries Gemini
+  // while the quota is out, but never goes over the daily cap: in Auto mode it starts
+  // one slow local M15 scan instead; Gemini only mode skips. In Auto mode with Slow
+  // local auto on, a slow local pass runs instead of the paused Gemini scan (Gemini
+  // only mode never uses the local model).
   const aiB = await readAiState(env);
-  if (aiB.quotaOut && !force) {
-    if (geminiProbeDue(aiB, now)) {
+  const capped = geminiDayCapped(aiB, now);
+  if ((aiB.quotaOut || capped) && !force) {
+    if (aiB.quotaOut && !capped && geminiProbeDue(aiB, now)) {
       const back = await probeGemini(env, now, opts);
       return { ok: true, skipped: true, reason: back ? "gemini back (probe ok)" : "gemini quota out (probe failed)", probed: 1, probeOk: back ? 1 : 0, scans: 0, skippedScans: 0, failed: 0, filtered: 0, due: 0 };
     }
-    return { ok: true, skipped: true, reason: "gemini quota out", scans: 0, skippedScans: 0, failed: 0, filtered: 0, due: 0 };
+    if (mode === "auto" && bot.settings.localAuto === true) return await slowLocalPass(env, now, bot, Object.assign({}, aiB, { geminiCapped: capped }), opts);
+    return { ok: true, skipped: true, reason: aiB.quotaOut ? "gemini quota out" : "gemini daily cap reached", scans: 0, skippedScans: 0, failed: 0, filtered: 0, due: 0 };
+  }
+  if (capped) {
+    if (mode === "auto") return await localForceScan(env, now, bot, opts, resBase);
+    return { ok: true, skipped: true, reason: "gemini daily cap reached", scans: 0, skippedScans: 0, failed: 0, filtered: 0, due: 0 };
   }
   let st = opts.state || null;
   if (!st) {
@@ -1619,8 +2358,16 @@ async function patternBotPass(env, now, opts = {}) {
   let fPassed = 0;
   const fBlocked = [];
   let aiQuota = false; // Gemini quota went out in this pass: pause the remaining scans
+  let aiCapped = false; // daily Gemini cap reached in this pass: stop, never call Gemini over the cap
+  const pauseCheck = async () => {
+    try {
+      const a = await readAiState(env);
+      if (a.quotaOut) aiQuota = true;
+      if (geminiDayCapped(a, now)) aiCapped = true;
+    } catch (_) {}
+  };
   for (const d of due) {
-    if (!force && aiQuota) break;
+    if (aiCapped || (!force && aiQuota)) break;
     if (useFilter) {
       const fr = patternLocalFilter(d.info, { last: bot.last[d.key] });
       if (!fr.pass) {
@@ -1660,6 +2407,7 @@ async function patternBotPass(env, now, opts = {}) {
           );
         } catch (_) {}
       }
+      await pauseCheck();
     } else {
       failed++;
       if (typeof opts.log === "function") {
@@ -1667,12 +2415,8 @@ async function patternBotPass(env, now, opts = {}) {
           opts.log("pattern " + d.pair + " " + d.tf + " FAIL " + String((r && r.error) || "unknown").slice(0, 120) + " " + pms + " ms");
         } catch (_) {}
       }
-      // Quota out: pause the rest of this pass (the next ticks skip and probe Gemini).
-      if (!force) {
-        try {
-          aiQuota = (await readAiState(env)).quotaOut;
-        } catch (_) {}
-      }
+      // Quota out or daily cap: pause the rest of this pass (the next ticks skip; the quota probe runs every 30 min).
+      await pauseCheck();
       // One try per bar: mark the bar so a failed scan is not retried every 2 minutes.
       await withScanLock(async () => {
         const cur = await readPatternBot(env);
@@ -1701,4 +2445,73 @@ async function patternBotPass(env, now, opts = {}) {
     await env.ALERTS.put(PATTERN_BOT_KEY, JSON.stringify(cur));
   });
   return { ok: true, scans: done, skippedScans: skipped, failed, filtered, due: due.length };
+}
+
+// ---------- phone alert: Gemini quota out (one per quota-out episode) ----------
+
+/** Alert text for the phone when the Gemini quota runs out (follows the AI engine and Slow local auto settings). */
+export function quotaAlertBody(settings, ai) {
+  const s = settings || {};
+  const mode = patternAiMode(s.aiMode) || PATTERN_AI_MODE_DEFAULT;
+  if (mode === "local") return "Gemini quota out. Local only mode: Pattern Agent scans use the local backup model only.";
+  if (mode === "gemini") return "Gemini quota out. Gemini only mode: automatic scans paused, no local backup. One tiny Gemini test runs every 30 minutes until Gemini answers.";
+  if (s.localAuto === true) return "Gemini quota out: Gemini auto scans paused. Slow local auto scans M15 on the first 2 pairs, one scan every 20 minutes at night while the phone charges. ANALYZE and the weekly review use the local backup model.";
+  return "Gemini quota out: automatic scans paused. ANALYZE and the weekly review use the local backup model. One tiny Gemini test runs every 30 minutes until Gemini answers.";
+}
+
+/** True when phone alerts are muted in the dashboard: all three switches off, or (without switches) the master switch off. */
+async function alertsMuted(env) {
+  try {
+    const v = await env.ALERTS.get("alerts_switches", "json");
+    if (v && typeof v === "object" && !Array.isArray(v)) {
+      const out = { week: true, month: true, asia: true };
+      for (const k of ["week", "month", "asia"]) if (typeof v[k] === "boolean") out[k] = v[k];
+      return !out.week && !out.month && !out.asia;
+    }
+  } catch (_) {}
+  try {
+    const off = await env.ALERTS.get("alerts_off", "json");
+    if (off && off.off === true) return true;
+  } catch (_) {}
+  return false;
+}
+
+/**
+ * Tick helper: when the Gemini quota runs out, put one alert (type "ai", id
+ * ai-quota-<quotaAt>) into state.alerts. The phone alert client (termux-client.mjs)
+ * polls /api/status and shows it as an Android notification. One alert per quota-out
+ * episode: ai_state.quotaAlertAt remembers the quotaAt it was already sent for.
+ * Muted (no notification) when phone alerts are off in the dashboard. Returns
+ * { ok, sent, muted?, reason? }.
+ */
+export async function maybeQuotaAlert(env, now, opts = {}) {
+  const ai = await readAiState(env);
+  if (!ai.quotaOut) return { ok: true, sent: false, reason: "quota ok" };
+  const quotaAt = ai.quotaAt || now;
+  if ((Number(ai.quotaAlertAt) || 0) >= quotaAt) return { ok: true, sent: false, reason: "already sent" };
+  let st = null;
+  try {
+    st = await env.ALERTS.get("state", "json");
+  } catch (_) {}
+  if (!st || typeof st !== "object" || Array.isArray(st)) return { ok: true, sent: false, reason: "no state" };
+  const bot = await readPatternBot(env);
+  const muted = await alertsMuted(env);
+  const alert = {
+    id: PATTERN_QUOTA_ALERT_PREFIX + quotaAt,
+    type: QUOTA_ALERT_TYPE,
+    t: quotaAt,
+    title: "BTMMHACK \u00b7 Gemini quota out",
+    body: quotaAlertBody(bot.settings, ai),
+  };
+  if (muted) alert.muted = true;
+  const list = Array.isArray(st.alerts) ? st.alerts : [];
+  if (!list.some((a) => a && a.id === alert.id)) st.alerts = [alert].concat(list).slice(0, 100);
+  await env.ALERTS.put("state", JSON.stringify(st));
+  await writeAiState(env, Object.assign({}, ai, { quotaAlertAt: quotaAt }));
+  if (typeof opts.log === "function") {
+    try {
+      opts.log("pattern alert: Gemini quota out -> phone alert queued" + (muted ? " (muted: alerts off)" : ""));
+    } catch (_) {}
+  }
+  return { ok: true, sent: true, muted };
 }

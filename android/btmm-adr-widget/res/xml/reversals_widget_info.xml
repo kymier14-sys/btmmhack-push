@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Market Reversals dashboard widget (v3.77). Default drop size 4x4
+     (270 x 250 dp); it can be resized down to a 2x2 square: minResize
+     40 x 40 dp lets every launcher pick any cell count. Below 220 x 230 dp
+     the provider shows the mini card (widget_reversals_mini.xml); at
+     220 x 230 dp and up it shows the full matrix (widget_reversals.xml). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/reversals_widget_desc"
+    android:initialLayout="@layout/widget_reversals"
+    android:minWidth="270dp"
+    android:minHeight="250dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewLayout="@layout/widget_reversals"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

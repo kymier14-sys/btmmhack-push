@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 2 Page Dashboard widget (page 1 HIGH LOW, page 2 PEAKS). Default drop size
+     4x5 (270 x 320 dp); it can be resized down to a 2x2 square (v3.46):
+     minResize 40 x 40 dp lets every launcher pick any cell count. Below
+     240 x 230 dp the provider shows the mini card (widget_dash_mini.xml);
+     at 240 x 230 dp and up it shows the full table (widget_dash.xml). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/dash_widget_desc"
     android:initialLayout="@layout/widget_dash"
     android:minWidth="270dp"
     android:minHeight="320dp"
-    android:minResizeWidth="240dp"
-    android:minResizeHeight="230dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
     android:previewLayout="@layout/widget_dash"
     android:resizeMode="horizontal|vertical"
     android:targetCellWidth="4"

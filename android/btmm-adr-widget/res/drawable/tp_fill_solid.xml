@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trade Plan closed-balance fill (v3.82): strong blue -> cyan gradient clipped by setImageLevel (0..10000). -->
+<clip xmlns:android="http://schemas.android.com/apk/res/android"
+    android:clipOrientation="horizontal"
+    android:gravity="left">
+    <shape android:shape="rectangle">
+        <gradient
+            android:angle="0"
+            android:startColor="#853B82F6"
+            android:endColor="#5C22D3EE" />
+        <size
+            android:width="200dp"
+            android:height="24dp" />
+    </shape>
+</clip>

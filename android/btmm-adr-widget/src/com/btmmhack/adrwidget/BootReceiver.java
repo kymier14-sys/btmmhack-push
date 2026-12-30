@@ -18,14 +18,18 @@ public class BootReceiver extends BroadcastReceiver {
         if (!boot && !replaced) return;
         Diag.log(context, "boot", String.valueOf(action));
         AdrStatusService.ensureRunning(context);
+        AiDeskService.ensureRunning(context);
+        WidgetOverlayService.ensureRunning(context);
         AdrWidgetProvider.renderAll(context);
         if (replaced) {
             // App updated: redraw all widgets now.
             DashWidgetProvider.renderAll(context);
             ChartWidgetProvider.renderAll(context);
-            HlWidgetProvider.renderAll(context);
             NewsWidgetProvider.renderAll(context);
             TradePlanWidgetProvider.renderAll(context);
+            KillSwitchWidgetProvider.renderAll(context);
+            MmPlaybookWidgetProvider.renderAll(context);
+            ReversalsWidgetProvider.renderAll(context);
         }
     }
 }

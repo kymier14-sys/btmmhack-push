@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "module": "BTMM Trading Desk Operations",
-  "role": "research, levels, code, risk math and journal; manual execution except the CEO-approved NSDQ E8 SIM demo bot (nsdq_demo_bot.py). No live account orders.",
-  "updatedAt": "2026-12-25T04:56:00Z",
+  "role": "research, levels, code, risk math and journal; manual execution except the Asia range TYP demo bot (asia_typ_demo_bot.py, 2026-12-28, strategy asiatyp) on the E8 SIM demo account only. The NSDQ demo bot (nsdq_demo_bot.py, strategy 247utc) was stopped 2026-12-28. No live account orders.",
+  "updatedAt": "2026-12-28T23:00:00Z",
   "settings": {
     "stopLossPips": 27,
     "takeProfitPips": [
@@ -5286,7 +5286,621 @@
         "battery use of the 8 fps glow"
       ],
       "notFinancialAdvice": "Research only, alert only, paper record only. Not financial advice."
-    }
+    },
+    "lastNsdqBot247": {
+      "date": "2026-12-28",
+      "request": "User: take away the timing window that's supposed to trade at 9:00 a.m. and take away the 100 level as well so I can trade 24/7 with less restrictions.",
+      "decision": "Old bot cancelled 2026-12-23 (code deleted). Four rules tested on 6 months (2026-06-22..2026-12-22, SL 80 / TP 20 / cost 2): old rule +458.6 (n=95, PF 1.49); near-100 24/7 +613.1 (n=294, PF 1.18); no filter NY session -2,707.4 (n=441); no filter 24/7 -4,532.3 (n=1,352, PF 0.79). User pick: 24/7, no 100 filter (as asked).",
+      "script": "btmm_desk/scripts/nsdq_demo_bot.py (rebuilt from scratch, 2026-12-28)",
+      "account": {
+        "broker": "E8 Markets",
+        "accountNumber": "SIM-MXVC10Y1F1FC",
+        "accountId": "2c8a3632-0d75-4c71-a952-797a3054561d",
+        "demo": true,
+        "hardCoded": true
+      },
+      "strategy": "247utc",
+      "rule": "90-min UTC boxes aligned to 00:00 UTC (16/day); prior clean box (18 aligned 5m bars, no gap) High/Low; next box first closed 5m close above High = BUY / below Low = SELL (slots 0..16, missing slot stops the scan); one trade per box; market order with attached SL 80 / TP 20; time exit at box close via e8_position_close; cost 2 pts in tests; no session window; no 100 filter",
+      "backtest": {
+        "window": "2026-06-22..2026-12-22 UTC",
+        "testedRule": {
+          "n": 1352,
+          "winPct": 70.7,
+          "avgPts": -3.35,
+          "netPts": -4532.3,
+          "pf": 0.79,
+          "tpSlTime": [
+            926,
+            192,
+            234
+          ],
+          "train": [
+            758,
+            -3.72,
+            0.77
+          ],
+          "test": [
+            594,
+            -2.89,
+            0.82
+          ],
+          "monthsNegative": "7/7"
+        },
+        "liveRule": {
+          "n": 1372,
+          "winPct": 70.2,
+          "avgPts": -3.65,
+          "netPts": -5006.7,
+          "pf": 0.77,
+          "tpSlTime": [
+            933,
+            198,
+            241
+          ],
+          "train": [
+            761,
+            -3.81,
+            0.76
+          ],
+          "test": [
+            611,
+            -3.44,
+            0.79
+          ],
+          "monthsNegative": "7/7",
+          "months": {
+            "2026-06": -180.9,
+            "2026-07": -964.5,
+            "2026-08": -1569.9,
+            "2026-09": -186.2,
+            "2026-10": -456.0,
+            "2026-11": -704.0,
+            "2026-12": -944.5
+          }
+        },
+        "warning": "Both versions lost money in the 6-month test; E8 SIM demo forward test only, at the user's direction."
+      },
+      "risk": {
+        "defaultRiskPct": 0.1,
+        "maxRiskPct": 0.25,
+        "maxRiskUsd": 500,
+        "maxLots": 1,
+        "contractSizeUsdPerPointPerLot": 5,
+        "riskPerLotAt80PtsUsd": 400,
+        "exampleAtCheck": {
+          "balance": 199408.412,
+          "lots": 0.49,
+          "riskUsd": 196
+        },
+        "maxTradesPerDay": 12,
+        "maxConsecutiveLosses": 3,
+        "dailyLossCapPct": 1,
+        "minDailyRoomPp": 2,
+        "minTotalRoomPp": 3,
+        "guards": [
+          "no entry if NSDQ position/order open",
+          "no entry if market closed",
+          "no entry if daily room < 2.0 pp / total room < 3.0 pp / custom daily loss <= -1.0%",
+          "no entry if account not ACTIVE or limits breached",
+          "trip wire disables bot after 3 consecutive losing trades until --reset-trip",
+          "limit breach or orphan NSDQ position/order disables bot",
+          "one instance lock; state saved before place; one E8 write; no blind retry; --arm required"
+        ]
+      },
+      "orders": {
+        "clientOrderId": "btmm-247utc-<box start epoch>",
+        "type": "market",
+        "bracket": "attached SL 80 pts and TP 20 pts",
+        "timeExit": "box close via e8_position_close",
+        "timeout": "one read-only lookup by clientOrderId; found -> adopt, not found -> disable"
+      },
+      "files": {
+        "state": "btmm_desk/trades/nsdq_bot_247utc_state.json (armed), _dryrun_state.json (dry)",
+        "trades": "btmm_desk/trades/nsdq_bot_247utc_trades.csv / _dryrun_trades.csv",
+        "log": "btmm_desk/out/nsdq_bot.log",
+        "spec": "docs/superpowers/specs/2026-12-28-nsdq-bot-247-design.md"
+      },
+      "checks": {
+        "selftest": "PASS 84 checks workspace + phone (Python 3.14.10); replay tested 1352 / -4532.3 / PF 0.79 and live 1372 / -5006.7 / PF 0.77 exact; fake-E8 order flow, guards, trip wire, dry run",
+        "phoneCheck": "2026-12-28 17:06:55 UTC CHECK OK ACTIVE balance $199,408.41 equity $199,115.84 daily room 4.00 pp total room 5.56 pp breached false 0 NSDQ positions 0 working orders market open",
+        "phoneCanary": "2026-12-28 17:07:10 UTC BUY 0.01 NSDQ market order 62d9ebdb FILLED 27816.24, closed flat, pnl -$0.0485, 0 protectives left",
+        "liveLoop": "2026-12-28 17:15:03 and 17:20:03 UTC: state lastBarT 17:10:00 then 17:15:00, lastScanBox 333051 (16:30-18:00 box), mode armed, flat, not disabled, no signal yet"
+      },
+      "phone": {
+        "service": "btmmhack-nsdqbot",
+        "run": "$PREFIX/var/service/btmmhack-nsdqbot/run -> python3 ~/btmmhack-bot/scripts/nsdq_demo_bot.py --strategy 247utc --arm",
+        "startedAt": "2026-12-28T17:07:49Z",
+        "scriptSha256": "12758d25b02b595e5b42abe6755a91ea69fa8eec7859c3094bd873ff85b9761c",
+        "data": "~/btmmhack-bot/data/nsdq_5m_6m.json",
+        "key": "~/btmmhack-server/env E8_API_KEY",
+        "log": "~/btmmhack-bot/out/nsdq_bot.log",
+        "firstLog": "BOT START strategy=247utc mode=ARMED DEMO account=SIM-MXVC10Y1F1FC (2c8a3632) risk=0.10% sl=80 tp=20 boxes=90m UTC no window no 100 filter",
+        "loopFix": "2026-12-28 17:14:56 UTC: first build slept to the next 5m boundary after the first pass and did not process the bar that had just closed; flat wait now processes the last closed bar 3 s after its close else sleeps to next close + 3 s; re-uploaded, phone compile ok, selftest 84 pass, sv restart pid 25151"
+      },
+      "notChecked": [
+        "no live 247utc signal and trade yet",
+        "no exchange holiday early-close calendar (time exit can fail; bot disables itself)",
+        "no slippage model beyond E8 fills, no news filter"
+      ],
+      "notFinancialAdvice": "E8 SIM demo forward test only. The rule lost money in the 6-month test. Not financial advice.",
+      "stopped": {
+        "at": "2026-12-28T18:35:00Z",
+        "reason": "user scrapped the 247utc bot as unprofitable and asked for a bot on the step-2 Asia report section",
+        "how": "sv down $PREFIX/var/service/btmmhack-nsdqbot on the phone",
+        "stateAtStop": "flat, tradesToday 0, open none, not disabled",
+        "files": "kept on the phone in ~/btmmhack-bot for history",
+        "replacement": "history.lastAsiaTypBot"
+      }
+    },
+    "lastAsiaTypBot": {
+      "date": "2026-12-28",
+      "request": "User: \"so didn't Liz just scrap this but if it's unprofitable and let's focus on building a bot on the Asia's report section that we have on step two because that's literally what I'm trying to focus on is capturing a type 1 type 2 type 3 setup\".",
+      "decision": "Stopped the NSDQ 247utc demo bot. Built the Asia range TYP demo bot on the step-2 Asia report box (Asia range 00:00-07:00 UTC). Watchlist = live watchlist in phone KV: DOW, NSDQ, SP, BTCUSD, XAUUSD. SHORT only, UTC weekdays, one trade per symbol per UTC day, first signal wins. TYP3 tested negative but stays in the bot because the user asked for TYP1+TYP2+TYP3. SIM demo forward test only; edge is thin.",
+      "script": "btmm_desk/scripts/asia_typ_demo_bot.py",
+      "study": "btmm_desk/scripts/asia_typ_study.py",
+      "strategy": "asiatyp",
+      "account": {
+        "broker": "E8 Markets",
+        "accountNumber": "SIM-MXVC10Y1F1FC",
+        "accountId": "2c8a3632-0d75-4c71-a952-797a3054561d",
+        "demo": true,
+        "hardCoded": true
+      },
+      "rule": {
+        "asiaBox": "closed 5m bars 00:00-07:00 UTC, >= 68 of 84 bars; Mid = (H+L)/2; R = H-L",
+        "watch": "closed 5m bars 07:00-20:00 UTC of the same UTC day, Monday-Friday, one trade per symbol, first signal wins",
+        "TYP1": "bar high >= H, first later bar close <= H (> L) within 8 bars with one touch; SL sweep high + 10% R; TP L",
+        "TYP2": ">= 2 bars high >= H within 12 bars of first touch, first close <= H (> L); SL cluster high + 10% R; TP L",
+        "TYP3": "high zone (top 10% R below H) -> low zone (bottom 10% R above L) -> high >= mid (high >= H cancels) -> close < L; SL bounce high + 10% R; TP L - 50% R; break at/below TP skipped",
+        "hFail": "close <= L before TYP1/TYP2 entry ends their scan for the day",
+        "entry": "market at the signal bar close (bot wakes 3 s after close; stale > 30 s skipped; earlier-bar signal marks symbol done)",
+        "exit": "SL/TP attached to the entry order; time exit min(entry + 48 bars, 20:00 UTC) via e8_position_close only when the symbol has exactly one position and it is the bot's short",
+        "side": "SELL only"
+      },
+      "backtest": {
+        "window": "2026-06-22..2026-12-22 UTC, E8 1m data walked minute by minute, spread cost once from entry (DOW 3, NSDQ 1.3, SP 1, BTCUSD 20, XAUUSD 0.5 pts)",
+        "all": {
+          "n": 401,
+          "winPct": 34.9,
+          "avgR": 0.062,
+          "sumR": 24.7,
+          "pf": 1.1,
+          "tpSlTime": [
+            61,
+            241,
+            99
+          ],
+          "maxLoseRun": 17
+        },
+        "train": {
+          "n": 223,
+          "avgR": -0.032,
+          "pf": 0.95
+        },
+        "test": {
+          "n": 178,
+          "avgR": 0.179,
+          "pf": 1.31
+        },
+        "types": {
+          "TYP1": {
+            "n": 235,
+            "avgR": 0.091,
+            "pf": 1.13
+          },
+          "TYP2": {
+            "n": 153,
+            "avgR": 0.034,
+            "pf": 1.06
+          },
+          "TYP3": {
+            "n": 13,
+            "avgR": -0.134,
+            "pf": 0.57
+          }
+        },
+        "symbols": {
+          "DOW": 0.034,
+          "NSDQ": 0.195,
+          "SP": -0.079,
+          "BTCUSD": 0.188,
+          "XAUUSD": 0.008
+        },
+        "months": {
+          "2026-06": -0.124,
+          "2026-07": -0.245,
+          "2026-08": -0.079,
+          "2026-09": 0.3,
+          "2026-10": 0.327,
+          "2026-11": 0.194,
+          "2026-12": -0.057
+        },
+        "costX2": {
+          "avgR": 0.025,
+          "pf": 1.04
+        },
+        "costX3": {
+          "avgR": -0.008,
+          "pf": 0.99
+        },
+        "replay5m": {
+          "n": 401,
+          "winPct": 34.2,
+          "avgR": 0.047,
+          "pf": 1.08
+        },
+        "fullData": {
+          "window": "2026-05-18..2026-12-28",
+          "n": 484,
+          "avgR": 0.104,
+          "pf": 1.17,
+          "TYP3": {
+            "n": 17,
+            "avgR": -0.099
+          }
+        },
+        "verdict": "thin edge; train half negative; TYP3 lost money; cost x3 removes the edge; SIM forward test only"
+      },
+      "risk": "0.10% of balance risk per trade; caps 0.25% / $500 / 1.00 lot; lot floor 0.01; USD per 1 pt per 1.00 lot DOW 5, NSDQ 5, SP 20, BTCUSD 1, XAUUSD 100; max 5 trades per UTC day (one per symbol); daily room >= 2.0 pp; total room >= 3.0 pp; daily loss <= -1.0%; ACTIVE and not breached; market open; no position and no working order on the symbol; trip wire 3 losses -> --reset-trip; lock; save before place; one E8 write; no retry; --arm required (default dry run)",
+      "safety": "The manual BTCUSD positions (2 shorts, 1 lot each) are never touched. Entry gate skips any symbol with a position or working order, so BTCUSD is skipped while they are open. Time exit closes only when the symbol has exactly one position and it is the bot's short; otherwise the bot disables. Startup reconcile handles only open trades of the state file.",
+      "orders": {
+        "clientOrderId": "btmm-asia-<sym lowercase>-<day start epoch>",
+        "type": "SELL market with stopLoss and takeProfit attached",
+        "state": "trades/asia_bot_state.json (armed), trades/asia_bot_dryrun_state.json (dry)",
+        "trades": "trades/asia_bot_trades.csv / _dryrun_trades.csv",
+        "log": "out/asia_bot.log"
+      },
+      "phone": {
+        "service": "btmmhack-asiabot",
+        "run": "$PREFIX/var/service/btmmhack-asiabot/run -> python3 ~/btmmhack-bot/scripts/asia_typ_demo_bot.py --arm",
+        "startedAt": "2026-12-28T18:42:53Z",
+        "pid": 27172,
+        "files": [
+          "~/btmmhack-bot/scripts/asia_typ_demo_bot.py (sha256 e3832ffa...5579 = workspace)",
+          "~/btmmhack-bot/data/asia_5m_6m.json (sha256 069bd920...a131 = workspace)"
+        ],
+        "log": "~/btmmhack-bot/out/asia_bot.log, $PREFIX/var/log/sv/btmmhack-asiabot/current"
+      },
+      "checks": {
+        "selftest": "PASS 85 checks workspace + phone (Python 3.14.10): 5m replay exact (401 / 34.2% / +0.047 / PF 1.08; TYP1 +0.066, TYP2 +0.032, TYP3 -0.127), TYP1/TYP2/TYP3 fixtures, sizing, fake-E8 order flow, guards, trip wire, time-exit safety, dry run, handle_bar, reconcile",
+        "phoneCheck": "2026-12-28 18:42:24 UTC CHECK OK ACTIVE balance $199,408.36 equity $199,239.05 daily room 4.00 pp total room 5.62 pp breached false; 2 positions + 2 working orders on BTCUSD only (manual); all 5 markets open; Asia boxes 84 bars each; DOW TYP1 signal at 16:50 UTC before start",
+        "canary": "2026-12-28 18:43:41 UTC CANARY OK: BUY 0.01 DOW market SL 50429.23 TP 50580.82, order 0164b18f FILLED 50532.13, closed flat, P&L -$0.0925, 0 protectives left; after: only the 2 manual BTCUSD positions",
+        "live": "18:45:05 UTC: mode armed, lastBarT 18:40:00 (18:45:03 wake), done DOW (16:50 setup was an earlier bar), tradesToday 0, open none, disabled none"
+      },
+      "notSeen": [
+        "a live asiatyp signal and order fill on the phone",
+        "exchange holiday early close handling"
+      ],
+      "notes": "No app change, no phone server change, no new route, no bot status widget / FLATTEN. Research only. Not financial advice.",
+      "files": {
+        "script": "btmm_desk/scripts/asia_typ_demo_bot.py",
+        "study": "btmm_desk/scripts/asia_typ_study.py",
+        "data": "btmm_desk/data/asia_5m_6m.json",
+        "report": "btmm_desk/out/asia_typ_report.md",
+        "summary": "btmm_desk/out/asia_typ_summary.json",
+        "spec": "docs/superpowers/specs/2026-12-28-asia-typ-bot-design.md"
+      }
+      },
+      "lastMmModelStudy": {
+        "date": "2026-12-28",
+        "request": "User sent 3 YouTube links (search \"Market maker type 1 model\": -H7kyB-X5HM Steel NQ, 323k5b7Ivas Traders Reality, B5B8I5HXQnY ETM FX): study the videos, back test on Bitcoin and NASDAQ with the desk mindset, compare notes with the PDF (Steve Mauro MMM) from chat history.",
+        "type": "research only; no bot, no orders, asiatyp bot and manual BTCUSD positions untouched",
+        "sources": {
+          "videos": [
+            {
+              "id": "-H7kyB-X5HM",
+              "title": "How Market Maker Models Actually Work (In Depth Look at MMXMs)",
+              "channel": "Steel NQ",
+              "transcript": "btmm_desk/out/mm_model/transcript_-H7kyB-X5HM.txt",
+              "chars": 48957
+            },
+            {
+              "id": "323k5b7Ivas",
+              "title": "A Citadel Market Maker Explains How Markets Really Work",
+              "channel": "Traders Reality",
+              "transcript": "btmm_desk/out/mm_model/transcript_323k5b7Ivas.txt",
+              "chars": 22986
+            },
+            {
+              "id": "B5B8I5HXQnY",
+              "title": "Beat The Smart Money Market Maker Model | BTMM + SMC",
+              "channel": "ETM FX",
+              "transcript": "btmm_desk/out/mm_model/transcript_B5B8I5HXQnY.txt",
+              "chars": 17353
+            }
+          ],
+          "transcriptNote": "YouTube blocks the VM IP (yt-dlp sign-in / RequestBlocked); fetched from the phone IP with youtube-transcript-api in ~/pytools, phone copies ~/yt_<id>.txt",
+          "pdfNotes": "btmm_desk/out/gemini_brief_adr_peaks.md section 1 (MMM -Steve mauro.pdf)"
+        },
+        "knowledge": {
+          "steelNQ": "MMXM cycle: original consolidation -> manipulation (liquidity raid) -> displacement leg -> low-risk -> first stage reaccumulation -> second stage (speed and distance) -> smart money reversal through AMD, flip of the curve (opposing AMD); targets = original consolidation / opposing liquidity and FVGs; no entry, stop, target distance or timeframe given",
+          "tradersReality": "market maker inventory view: stopping volume / vector candles, block trade principle, stop run BTC 66,427 -> 65,633/65,360, Asia liquidity raid; explains why sweeps happen, no rules",
+          "etmFx": "BTMM traps (wick = trap, body = expansion; week/day/session open-close; weekly MAAW/WVVM trap Sun-Tue); intraday: Asia accumulation (must consolidate) -> London purge -> break of structure (external-to-external CHoCH) -> RTO -> unmitigated OB / breaker / FVG entry -> exit at NY open; late London or NY entries fail; no stop/target",
+          "type1": "videos do not use the label 'type 1'; mapped to the basic SMR reversal: liquidity purge -> break of structure -> return to PD array (FVG/OB)"
+        },
+        "rules": {
+          "model1": "5m weekdays all day: wick sweep of latest intact swing high (pivot k=2) closing back below -> within 12 bars close below latest intact swing low (MSS); entry bos = MSS close, fvg = limit at nearest FVG edge of the leg, ob = limit at last opposite candle edge, limit valid 12 bars; SL = sweep extreme + 10% of sweep-to-structure leg (long mirror); TP 1R or 2R else time exit 24 bars; one trade at a time per symbol",
+          "model1Filters": "signal window London 07:00-12:30 UTC or NY AM 13:00-17:00 UTC; sweep takes previous day high/low; leg >= 1.0 or 2.0 x ATR(14); combinations",
+          "model2": "ETM London cycle: Asia box 00:00-07:00 UTC (>= 68 of 84 bars); purge above Asia high closing back below (or loose: any touch) 07:00-12:30 UTC -> close below Asia low; entry bos = that close, rto = limit at Asia low; SL = purge extreme + 10% of Asia range; exit 13:00 or 20:00 UTC, optional 2R; one trade per symbol per UTC day; long mirror",
+          "data": "btmm_desk/data/1m_6m_BTCUSD.json and 1m_6m_NSDQ.json (E8 1m, 2026-05-17..2026-12-23) rolled to 5m; main window 2026-06-22..2026-12-22; train < 2026-10-01, test >= 2026-10-01; spread once: BTCUSD 20 pts (sensitivity 66.9), NSDQ 1.3 pts; stop first if a bar touches both"
+        },
+        "results": {
+          "model1": {
+            "bos_tp1": {"BTCUSD": {"n": 976, "avgR": -0.082, "pf": 0.82}, "NSDQ": {"n": 666, "avgR": -0.06, "pf": 0.86}},
+            "bos_tp2": {"BTCUSD": {"n": 941, "avgR": -0.088, "pf": 0.83}, "NSDQ": {"n": 641, "avgR": -0.065, "pf": 0.87}},
+            "fvg_tp1": {"BTCUSD": {"n": 454, "avgR": -0.111, "pf": 0.78}, "NSDQ": {"n": 278, "avgR": 0.024, "pf": 1.05}},
+            "fvg_tp2": {"BTCUSD": {"n": 442, "avgR": -0.173, "pf": 0.73}, "NSDQ": {"n": 273, "avgR": -0.063, "pf": 0.89}},
+            "ob_tp1": {"BTCUSD": {"n": 599, "avgR": -0.09, "pf": 0.81}, "NSDQ": {"n": 437, "avgR": 0.015, "pf": 1.03}},
+            "ob_tp2": {"BTCUSD": {"n": 572, "avgR": -0.114, "pf": 0.81}, "NSDQ": {"n": 422, "avgR": -0.057, "pf": 0.9}},
+            "grossZeroSpreadTp1": {"BTCUSD": {"bos": 0.012, "fvg": 0.025, "ob": 0.057}, "NSDQ": {"bos": -0.04, "fvg": 0.053, "ob": 0.046}},
+            "grossZeroSpreadTp2": {"BTCUSD": {"bos": 0.007, "fvg": -0.037, "ob": 0.032}, "NSDQ": {"bos": -0.046, "fvg": -0.034, "ob": -0.026}},
+            "btcSpread66_9Tp2": {"bos": -0.311, "fvg": -0.491, "ob": -0.458},
+            "grid54Combos": {"BTCUSD": {"positive": 0, "min": -0.269, "max": -0.039}, "NSDQ": {"positive": 5, "min": -0.153, "max": 0.049}, "bothPositive": 0},
+            "filterRowsPositive": {"BTCUSD": 0, "NSDQ": 1, "rows": 24}
+          },
+          "model2": {
+            "note": "too rare on 5m BTCUSD and NSDQ: 3-5 trades per symbol in all 32 variants; BTCUSD 4-5 trades all in train half",
+            "exampleRtoNyOpenStrict": {"BTCUSD": {"n": 4, "avgR": 0.327}, "NSDQ": {"n": 3, "avgR": 0.097}}
+          },
+          "lead": {
+            "slice": "NSDQ shorts only, FVG entry, 1R (post-hoc)",
+            "n": 156,
+            "winPct": 55.1,
+            "avgR": 0.083,
+            "pf": 1.2,
+            "trainAvgR": 0.111,
+            "testAvgR": 0.049,
+            "fullDataAvgR": 0.067,
+            "costX2AvgR": 0.051,
+            "failsWith": {"pivotK3": 0.019, "tp1_5R": -0.039, "tp2R": -0.107},
+            "verdict": "weak post-hoc lead only; not a base for a bot"
+          }
+        },
+        "pdfComparison": "same AMD skeleton (intraday = 3-day cycle: accumulation -> manipulation -> distribution; peak formation, 3 swipes, stop hunt, ADR levels, Levels I-III, NYC reversal, best hours 1-5 and 8-11 AM ET); PDF uses indicators (TDI, EMA 50/200, reversal candles) and fixed ADR/level stops, videos use structure only (break of structure, OB/FVG, displacement); earlier PDF tests on clean data mostly negative (C3 -6.50 pips PF 0.64, P4 flat); not tested: ADR levels as sweep targets, TDI/EMA filters, weekly trap, 3-day cycle, OB/FVG quality grading",
+        "verdict": "no edge at desk costs on BTCUSD or NSDQ; London cycle too rare to test; one weak post-hoc slice; no bot built, no orders placed",
+        "notSeen": ["any bot or live signal (none requested)", "discretionary OB/FVG quality, HTF bias, premium/discount, weekly and 3-day cycles", "ADR / TDI / EMA filters on the sweep"],
+        "files": {
+          "script": "btmm_desk/scripts/mm_model_study.py",
+          "report": "btmm_desk/out/mm_model/report.md",
+          "tables": "btmm_desk/out/mm_model/results_tables.md",
+          "summary": "btmm_desk/out/mm_model/summary.json",
+          "transcripts": "btmm_desk/out/mm_model/transcript_*.txt"
+        },
+        "notFinancialAdvice": "Research only. Simulated past results do not promise future profit. Not financial advice."
+      },
+      "lastMmCycleGuide": {
+        "date": "2026-12-28",
+        "request": "User: \"okay so what if we come up with a bat that tries to project or predict the market maker cycle template with an overlay of a line schematic instead of creating a bot to trade we just create things that guide us to leading us to believable perceived market to trade\" (guide tool, not a bot).",
+        "type": "guide tool only; static self-contained web page; no bot, no orders; asiatyp bot and 2 manual BTCUSD positions untouched; not deployed to the phone",
+        "template": {
+          "asiaBox": "00:00-07:00 UTC, >= 68 of 84 five-minute bars, high/low/mid; small = <= 55% ADR(14)",
+          "raid": "07:00-12:30 UTC: edge breach + close back inside within 4 bars (strict 1 bar or multi <= 4)",
+          "shift": "5m close beyond the opposite box edge before 12:30 UTC; late shift after 12:30 = low quality",
+          "rto": "return to the broken edge (entry zone)",
+          "distribution": "13:00-16:00 UTC (8-11 AM ET); T1 = 1x box; T2 = nearest PDL/PDH or ADR band beyond T1; stop = raid extreme +/- 10% of box; trap failed = close back beyond the raided edge; time stop 16:00 UTC"
+        },
+        "data": {
+          "source": "E8 MCP read-only 1m, 40 days, fetched into btmm_desk/data/mm_guide_*.json",
+          "window": "2026-11-18 22:08..2026-12-28 22:07 UTC",
+          "cache": {
+            "BTCUSD": "btmm_desk/data/mm_guide_BTCUSD.json (57,581 bars)",
+            "NSDQ": "btmm_desk/data/mm_guide_NSDQ.json (36,700 bars)"
+          },
+          "shownPerSymbol": "last 20 valid sessions; stats use all 40 days (NSDQ 27 valid sessions; Sunday/holiday stubs skipped)",
+          "stats40d": {
+            "BTCUSD": {
+              "days": 40,
+              "windowFrom": "2026-11-19",
+              "windowTo": "2026-12-28",
+              "cycle": 1,
+              "cycleShort": 1,
+              "cycleLong": 0,
+              "cycleT1": 1,
+              "cycleStopped": 0,
+              "raidOnly": 4,
+              "trapFailed": 21,
+              "breakout": 7,
+              "noRaid": 7,
+              "raidDays": 26,
+              "smallBoxPct": 65,
+              "medianBoxPct": 0.381
+            },
+            "NSDQ": {
+              "days": 27,
+              "windowFrom": "2026-11-19",
+              "windowTo": "2026-12-28",
+              "cycle": 1,
+              "cycleShort": 1,
+              "cycleLong": 0,
+              "cycleT1": 0,
+              "cycleStopped": 1,
+              "raidOnly": 2,
+              "trapFailed": 10,
+              "breakout": 6,
+              "noRaid": 8,
+              "raidDays": 13,
+              "smallBoxPct": 70.4,
+              "medianBoxPct": 0.342
+            }
+          }
+        },
+        "latest": {
+          "BTCUSD": {
+            "date": "2026-12-28",
+            "boxL": 48044.3,
+            "boxH": 49387.9,
+            "boxPctAdr": 0.565,
+            "smallBox": false,
+            "pdh": 50371.2,
+            "pdl": 48857.1,
+            "adr": 2377.9,
+            "breach": {
+              "side": "down",
+              "t": 26100,
+              "px": 47816.03
+            },
+            "raid": {
+              "side": "down",
+              "startT": 26100,
+              "endT": 27300,
+              "extreme": 47689.3,
+              "kind": "multi"
+            },
+            "trapFailed": {
+              "t": 27600,
+              "px": 47901.91
+            },
+            "shift": null,
+            "result": "trap_failed",
+            "resultLabel": "Trap failed",
+            "latestState": {
+              "t": 79800,
+              "key": "trap_failed",
+              "bias": "short",
+              "mode": "breakout",
+              "plan": null,
+              "step": 2,
+              "tone": "bad",
+              "failed": true,
+              "status": "Close back beyond the raided edge 07:40 UTC — sweep failed"
+            }
+          },
+          "NSDQ": {
+            "date": "2026-12-28",
+            "boxL": 27729.7,
+            "boxH": 27941.1,
+            "boxPctAdr": 0.289,
+            "smallBox": true,
+            "pdh": 28112.0,
+            "pdl": 27778.7,
+            "adr": 731.1,
+            "breach": {
+              "side": "down",
+              "t": 26100,
+              "px": 27705.47
+            },
+            "raid": null,
+            "trapFailed": null,
+            "shift": null,
+            "result": "breakout",
+            "resultLabel": "Breakout, no trap",
+            "latestState": {
+              "t": 79500,
+              "key": "breakout",
+              "bias": "short",
+              "mode": "breakout",
+              "plan": null,
+              "step": 2,
+              "tone": "warn",
+              "failed": true,
+              "status": "Price accepted outside the box from 07:15 UTC"
+            }
+          }
+        },
+        "nextSession": {
+          "date": "2026-12-29",
+          "method": "projected box = last close +/- 0.225 x ADR(14); bear and bull scenario levels (not orders)",
+          "BTCUSD": {
+            "date": "2026-12-29",
+            "label": "Tue 29 Dec",
+            "lastClose": 48673.1,
+            "adr": 2377.9,
+            "boxR": 1070.1,
+            "boxH": 49208.2,
+            "boxL": 48138.1,
+            "boxM": 48673.1,
+            "adrUp": 51051,
+            "adrDn": 46295.2,
+            "pdh": 49387.9,
+            "pdl": 47620.6,
+            "bear": {
+              "raid": 49529.2,
+              "stop": 49636.2,
+              "shift": 48138.1,
+              "rto": 48138.1,
+              "t1": 47068,
+              "t2": 46295.2,
+              "t2Src": "ADR band"
+            },
+            "bull": {
+              "raid": 47817.1,
+              "stop": 47710.1,
+              "shift": 49208.2,
+              "rto": 49208.2,
+              "t1": 50278.3,
+              "t2": 51051,
+              "t2Src": "ADR band"
+            }
+          },
+          "NSDQ": {
+            "date": "2026-12-29",
+            "label": "Tue 29 Dec",
+            "lastClose": 27936,
+            "adr": 731.1,
+            "boxR": 329,
+            "boxH": 28100.5,
+            "boxL": 27771.5,
+            "boxM": 27936,
+            "adrUp": 28667.1,
+            "adrDn": 27204.9,
+            "pdh": 27951.3,
+            "pdl": 27596.1,
+            "bear": {
+              "raid": 28199.2,
+              "stop": 28232.1,
+              "shift": 27771.5,
+              "rto": 27771.5,
+              "t1": 27442.5,
+              "t2": 27204.9,
+              "t2Src": "ADR band"
+            },
+            "bull": {
+              "raid": 27672.8,
+              "stop": 27639.9,
+              "shift": 28100.5,
+              "rto": 28100.5,
+              "t1": 28429.5,
+              "t2": 28667.1,
+              "t2Src": "ADR band"
+            }
+          }
+        },
+        "page": {
+          "parts": [
+            "5m candles + Asia box + PDH/PDL & ADR(14) +/-1x rails",
+            "numbered line-schematic overlay (accumulation, raid, shift, RTO, distribution, T1/T2; dashed = projected)",
+            "replay slider + play button",
+            "guide panel (state, crowd believes vs MM intends, checklist, levels)",
+            "next-session playbook schematic + bear/bull cards",
+            "Template 101 schematic + phase table + PDF/video notes",
+            "footer: rules, rare-cycle warning, no-edge warning"
+          ],
+          "warningShown": "full raid -> shift cycle is rare; 6-month mechanical test had no edge at desk costs"
+        },
+        "files": {
+          "script": "btmm_desk/scripts/mm_cycle_guide.mjs",
+          "pageTemplate": "btmm_desk/scripts/mm_cycle_guide_page.html",
+          "page": "btmm_desk/out/mm_cycle_guide/index.html",
+          "data": "btmm_desk/out/mm_cycle_guide/data.json",
+          "report": "btmm_desk/out/mm_cycle_guide/guide_report.md",
+          "sourceData": [
+            "btmm_desk/data/mm_guide_BTCUSD.json",
+            "btmm_desk/data/mm_guide_NSDQ.json"
+          ]
+        },
+        "checks": {
+          "selftest": "node btmm_desk/scripts/mm_cycle_guide.mjs --selftest -> 26 pass, 0 fail",
+          "generator": "wrote data.json (576 KB), index.html (644 KB), guide_report.md",
+          "inlineScript": "node --check OK",
+          "preview": "served on port 3000; cloud browser at 500 px width: no JS errors (only favicon 404), document width 485 <= 500; checked NSDQ tab, day select (14 Dec cycle day), replay states accumulation -> raid set -> stopped, prev/next, overlay/levels toggles, play/pause"
+        },
+        "notSeen": [
+          "desktop-width rendering (only 500 px tested)",
+          "visual review of the charts (no screenshot or click-through)",
+          "phone deploy (not requested)"
+        ],
+        "notFinancialAdvice": "Guide only, no orders. The 6-month mechanical test had no edge at desk costs. Not financial advice."
+      }
   },
   "notes": [
     "2026-12-22: LWH/LWL 4-month backtest done (5 models, 18 weeks, 9 pairs); Gemini review CAUTION; see out/backtest_report.md",
@@ -5391,7 +6005,11 @@
     "2026-12-25 04:02 UTC: Master Pattern contraction indicator - preview of 3 look options (pick pending). User request 03:58 UTC: \"can you replicate this into a indicator?\" with the TRADE ATS video \"The Best Way to Call Tops and Bottoms - Defining Master Pattern Contraction Points\" (https://youtu.be/Au8S-npP0Dk, 2020). Video method (manual drawing, no fixed numbers): contraction (lower highs + higher lows), expansion (sweeps box high and low), trend; box = high and low of the tightening zone; box centre = sensitive price level; confirmed when the first two expansion legs sweep the box low and box high; price later returns to the centre line. New btmm_desk/tools/mock_master_pattern.py (sha256 2c4adac22c695c4fb238ef75f656cbd0f7e1e6c0b83dd906dfb04142814409b9) -> shots/preview_master_pattern_options.png (1536 x 802, 84,904 B, sha256 722f1ef2b9b9c1faf09316390c8a447913f192bb258beb3ef1bda4657135834e; drawing, not a TradingView screenshot; viewed): dark TradingView-style chart, EUR/USD 15m, 90 sample candles, contraction box high 1.08544 low 1.08505 centre 1.08525, expand low (1), expand high (2), confirmation, trend down, return to centre line. Looks: A ATS style (blue box with fill, CONTRACTION tag, gold sensitive line + axis price tag, amber 1/2 circles, green CONFIRMED tag); B Clean levels (no fill, thin grey box, orange sensitive line + axis price tag + label, small grey 1/2 circles); C Phase colors (background bands + legend contraction / expansion / trend, plain box, white dotted line, amber dots). Proposed Pine rules: swing high/low 3 left + 3 right; contraction = 2 lower swing highs + 2 higher swing lows in a row; box = highest high and lowest low of that zone; dashed waiting box, solid when price trades below box low and above box high within 20 bars; phase label; last 5 boxes; alerts box confirmed, price at centre line, box high/low break. Waiting for user: pick A/B/C; map + alerts only or also buy/sell arrows. No app, server or phone change. Docs updated: alerts/README.md, btmm_desk/README.md, termux-link/README.md, README.md, termux-link/STATUS.txt, this note. Not financial advice.",
     "2026-12-25 04:18 UTC: Master Pattern widget indicator - look B picked, chip placement preview (pick pending). User: \"let's go for a look b. this is actually going to be an indicator for our widgets. this will be controlled by a chip button on the widgets so the indicator will be on and off\". Look B = clean levels: no fill, thin grey box, orange sensitive-price line + orange price tag on the right axis + small orange \"sensitive level\" label, small grey 1 / 2 circles on the two expansion legs. New drawing btmm_desk/tools/mock_master_pattern_widget.py (sha256 a6214c692909819b0e3090702dc5991325a2ad48dcfaaac03be86dd2b803f253) -> shots/preview_master_pattern_widget.png (1348x727, 91626 B, sha256 7b23d506ac0a8f74f8d23cbef3c08eae0bf436d85ef1e0a002bd469c9d876578, viewed; drawing, not a phone screenshot): Pair Chart card 252x233 dp, Option A chips, Roboto FS 1.5, GBP/USD M15 sample candles 90 bars (base 1.26500; box high 1.27044 low 1.27005 centre 1.27025; leg 1 low bar 37; leg 2 high bar 44; last close 1.26807, blue live dot only), indicator on, chip \"MP\" grey = off / blue = on. 3 chip places: option 1 bottom panel next to the \"Candles\" type chip; option 2 small MP badge inside the chart top-left corner (a tall candle can pass under it); option 3 bottom panel right end (in Renko / Range / P&F the stepper sits to its left). Header chip not offered: the 252 dp card leaves 46.6 px for the title, GBP/USD needs 90.0 px. Waiting for user pick 1 / 2 / 3. No app, server or phone change. Docs updated: alerts/README.md, btmm_desk/README.md, termux-link/README.md, README.md, termux-link/STATUS.txt, this note. Not financial advice.",
     "2026-12-25 04:28 UTC: Range-box chip request - preview of 3 two-chip layouts (pick pending). User: \"also there should be a chip to control the boxes of the ranges for all time frames. and at the same time that would affect other widgets as well so the user doesn't have to individually click chips off\". Design shown: two chips on the Pair Chart cards. MP = Master Pattern look B, on/off for THIS widget only. BOX = range boxes (M15 Asia, H1 last week, H8 last month, M1 first 30 min), ONE global switch: one tap changes every Pair Chart widget and every time frame (full and mini cards). High/Low Break and Pattern cards have no range boxes, so nothing changes there. New drawing btmm_desk/tools/mock_widget_boxes_chip.py (sha256 18daf05df2c77c769386ec3e52aad0c48e7e6bc891bc81df539b8e75ef173a40) -> shots/preview_widget_boxes_chip.png (1624x1258, 171616 B, sha256 ca666b0d639c7fff6e89d0266d0c21a6f663bd8bef4b8a74bccae0361c9047b2, viewed; drawing, not a phone screenshot): 3 layouts on the M15 card with the two Asia boxes (BOX blue = on, MP grey = off so the boxes stay clear): option 1 both chips in the bottom panel after Candles; option 2 MP badge in the chart top-left + BOX at the panel right end; option 3 both at the panel right end. Row 2: after one tap on BOX, 4 other Pair Chart widgets (H1 GBP/USD 2 weeks, M15 EUR/USD 48 hours, H8 Gold 2 months, M1 USD/JPY 2 hours) show no gold box, tag, gold H / L values or box numbers; BOX grey everywhere; footer \"Boxes off - tap BOX on any card to show them\". Legend: MP grey off / blue on, BOX grey off / blue on. Header chip not offered (cuts the pair name on the 252 dp card). Waiting for user pick 1 / 2 / 3 and the BOX chip text. No app, server or phone change. Docs updated: alerts/README.md, btmm_desk/README.md, termux-link/README.md, README.md, termux-link/STATUS.txt, this note. Not financial advice.",
-    "2026-12-25 04:56 UTC: Master Pattern + BOX chips built and installed - user picked option 3 (both chips at the right end of the Pair Chart bottom panel). Widget v3.29 (versionCode 51, 192,139 B, sha256 a9f48a0d51d7514cd593ac4bc71df832bff0bec1d0a4d87d27b14863504512d6). New MasterPattern.java (pure Java): swing highs / lows 3 bars left + 3 right, zigzag, contraction = 2 lower swing highs + 2 higher swing lows in a row, box = highest high and lowest low of the tightening zone, centre = sensitive price level, leg 1 = lowest low below the box low in the next 20 bars, leg 2 = high above the box high after leg 1, confirmed when both legs exist else waiting, last 5 boxes. ChartDraw.drawMasterPattern look B: thin grey box solid / dashed, orange line to the right edge, orange price tag on the right axis + small orange 'sensitive level' label (white halo), grey circles 1 / 2 on the legs; drawn on the H1 / M15 / H8 / M1 Candles cards when the per-widget MP chip is on (prefs chart_mp_<id>, default off). BOX chip = global pref chart_boxes_on (default on): hides / shows the gold range boxes (Asia, last week, last month, first 30 min), the alt-chart gold band and the mini card light gold band on every Pair Chart widget and time frame; footer 'Boxes off . tap BOX on any card to show them'. Chips w_mp / w_box at the right end of w_panel (grey #55677C off, blue #2F7FE0 on); actions CHART_MP (btmmchart://mp/<id>, code id*10+8) and CHART_BOX (btmmchart://box/<id>, id*10+9); MP / BOX in the render signature. High/Low Break and Pattern cards have no range boxes. build.sh 51 / 3.29, Api UA btmm-adr-widget/3.29, MainActivity help, strings.xml, spec docs/superpowers/specs/2026-12-25-master-pattern-widget-design.md. Checks: build exit 0; desktop JVM MpTest ALL PASS; PatternJvmTest pass; TradePlanJvmTest pass; widget-layout-test 13 files 0 bad; APK ids w_mp / w_box and dex strings CHART_MP / CHART_BOX / chart_boxes_on / Boxes off / sensitive level / 3.29 present. Phone: backup BTMMAdrWidget-v3.28-code50.bak in both dirs; APK copied to ~/storage/downloads and ~/btmmhack-adr-widget (sha256 matches), termux-open 04:53 UTC; installed versionCode 51 at 04:53 UTC; chart widgets redrew 04:53:39 UTC (6 full cards chart.ok). Not seen on the phone: the new chips, MP chip tap, BOX tap, look B drawing, Boxes off footer (no screenshots from Termux). No server change. Not financial advice."
+    "2026-12-25 04:56 UTC: Master Pattern + BOX chips built and installed - user picked option 3 (both chips at the right end of the Pair Chart bottom panel). Widget v3.29 (versionCode 51, 192,139 B, sha256 a9f48a0d51d7514cd593ac4bc71df832bff0bec1d0a4d87d27b14863504512d6). New MasterPattern.java (pure Java): swing highs / lows 3 bars left + 3 right, zigzag, contraction = 2 lower swing highs + 2 higher swing lows in a row, box = highest high and lowest low of the tightening zone, centre = sensitive price level, leg 1 = lowest low below the box low in the next 20 bars, leg 2 = high above the box high after leg 1, confirmed when both legs exist else waiting, last 5 boxes. ChartDraw.drawMasterPattern look B: thin grey box solid / dashed, orange line to the right edge, orange price tag on the right axis + small orange 'sensitive level' label (white halo), grey circles 1 / 2 on the legs; drawn on the H1 / M15 / H8 / M1 Candles cards when the per-widget MP chip is on (prefs chart_mp_<id>, default off). BOX chip = global pref chart_boxes_on (default on): hides / shows the gold range boxes (Asia, last week, last month, first 30 min), the alt-chart gold band and the mini card light gold band on every Pair Chart widget and time frame; footer 'Boxes off . tap BOX on any card to show them'. Chips w_mp / w_box at the right end of w_panel (grey #55677C off, blue #2F7FE0 on); actions CHART_MP (btmmchart://mp/<id>, code id*10+8) and CHART_BOX (btmmchart://box/<id>, id*10+9); MP / BOX in the render signature. High/Low Break and Pattern cards have no range boxes. build.sh 51 / 3.29, Api UA btmm-adr-widget/3.29, MainActivity help, strings.xml, spec docs/superpowers/specs/2026-12-25-master-pattern-widget-design.md. Checks: build exit 0; desktop JVM MpTest ALL PASS; PatternJvmTest pass; TradePlanJvmTest pass; widget-layout-test 13 files 0 bad; APK ids w_mp / w_box and dex strings CHART_MP / CHART_BOX / chart_boxes_on / Boxes off / sensitive level / 3.29 present. Phone: backup BTMMAdrWidget-v3.28-code50.bak in both dirs; APK copied to ~/storage/downloads and ~/btmmhack-adr-widget (sha256 matches), termux-open 04:53 UTC; installed versionCode 51 at 04:53 UTC; chart widgets redrew 04:53:39 UTC (6 full cards chart.ok). Not seen on the phone: the new chips, MP chip tap, BOX tap, look B drawing, Boxes off footer (no screenshots from Termux). No server change. Not financial advice.",
+    "2026-12-28 17:07 UTC: NSDQ demo bot rebuilt (strategy 247utc: 90-min UTC boxes, 24/7, no 100 filter; user pick). Old bot was cancelled 2026-12-23. Warning: live rule 1,372 trades -3.65 pts/trade -5,006.7 pts PF 0.77, tested 1,352 -4,532.3 PF 0.79, all 7 months negative. E8 SIM demo SIM-MXVC10Y1F1FC only; selftest 84 checks pass (workspace + phone); phone --check OK; canary BUY 0.01 order 62d9ebdb FILLED 27816.24 closed flat -$0.0485; service btmmhack-nsdqbot started 17:07:49 UTC ARMED DEMO; loop fix 17:14:56 UTC (flat wait timing), script sha256 12758d25...761c, sv restart pid 25151, live state lastBarT 17:15:00 at 17:20:03 UTC, flat, not disabled, no signal yet. Not financial advice.",
+    "2026-12-28 18:50 UTC: NSDQ 247utc demo bot stopped (unprofitable; sv down btmmhack-nsdqbot, flat, 0 trades today). New Asia range TYP demo bot (asiatyp, step-2 Asia box 00:00-07:00 UTC, TYP1/TYP2/TYP3 shorts on DOW NSDQ SP BTCUSD XAUUSD, one trade per symbol per UTC day, E8 SIM demo SIM-MXVC10Y1F1FC only) live on phone service btmmhack-asiabot from 18:42:53 UTC. 6m test (1m walk, spread cost) 401 trades 34.9% win +0.062R PF 1.10 (train -0.032, test +0.179; TYP1 +0.091, TYP2 +0.034, TYP3 -0.134; cost x3 -0.008) = thin edge, TYP3 negative, SIM forward test only. Selftest 85 checks pass (workspace + phone), --check OK, --canary --arm OK (BUY 0.01 DOW, -$0.0925). Manual BTCUSD positions untouched. Spec docs/superpowers/specs/2026-12-28-asia-typ-bot-design.md.",
+    "2026-12-28 19:36 UTC: Market maker model (MMXM type 1) video study done on BTCUSD + NSDQ (research only, no bot, no orders): 3 transcripts (Steel NQ MMXM cycle, Traders Reality inventory/stopping volume, ETM FX BTMM traps + SMC London cycle) + Steve Mauro PDF comparison. Mechanical sweep -> break of structure -> FVG/OB entry on 5m: no edge at desk costs (BTCUSD -0.08..-0.17R, NSDQ -0.07..+0.02R; gross about flat at 1R; 0/54 grid combos positive on both; 1/48 filter rows positive). ETM London Asia-range cycle too rare (3-5 trades per symbol in 6 months). One weak post-hoc slice: NSDQ shorts FVG 1R +0.083R n=156 (test +0.049) but fails with k=3 or 1.5R/2R. Same AMD story as the PDF; PDF tests already negative on clean data. Report out/mm_model/report.md; script scripts/mm_model_study.py. Not financial advice.",
+    "2026-12-28 23:00 UTC: MM Cycle Guide built (guide tool only, no bot, no orders): self-contained page btmm_desk/out/mm_cycle_guide/index.html + guide_report.md from scripts/mm_cycle_guide.mjs + mm_cycle_guide_page.html; 5m candles + Asia box + PDF rails + line schematic overlay + replay + guide panel (crowd belief vs MM intent) + next-session playbook schematic + Template 101. 40-day E8 1m data read-only (BTCUSD 40 valid sessions, NSDQ 27). Latest read: BTCUSD TRAP FAILED (box 48044.3-49387.9 wide, raid 07:35, fail 07:40); NSDQ BREAKOUT NO TRAP (box 27729.7-27941.1 small). Next session (Tue 29 Dec) levels in report. Selftest 26 pass; loaded in cloud browser at 500 px width without JS errors. Not seen: desktop-width rendering, visual review. Not financial advice."
   ],
   "team": {
     "gemini": {

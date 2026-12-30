@@ -451,3 +451,225 @@ screenshot). Source of truth: `alerts/pattern_library.mjs` +
   research only, not financial advice.
 - **Checked:** viewed the PNG (text fits, both columns end level, no clipped
   cells). No server, app or test change. Not financial advice.
+
+## 2026-12-25 16:45 UTC — Weekly coach review: local fallback
+
+Missing-list item 8 (local AI scope): the weekly review was skipped while
+Gemini quota was out. Now:
+
+- `runPatternReview(env, now, opts)`: `opts.local: true` runs the local
+  0.8B; a Gemini quota error (HTTP 429 with quota text) also runs one local
+  call; other Gemini errors keep the old lessons and never start the model.
+- Local call: same review brief (record, setups, last 20 graded cases,
+  current lessons), `PATTERN_REVIEW_SYSTEM_PROMPT_LOCAL` (3-4 lessons of
+  20-90 chars, one setup or pair + one action), `PATTERN_REVIEW_LOCAL_SCHEMA`
+  (lessons: 1-4 strings, 12-90 chars -> llama-server grammar), maxTokens
+  350, `runLocalJob` memory guard and start-stop. `sanitizeLessons` still
+  caps 6 lessons / 100 chars and dedupes.
+- `pattern_lessons` doc adds `model` (`gemini-...` or
+  `local:qwen3.5-0.8b`); the `patternBotState` lessons view and the
+  `/pattern` "Last review" line show it; the `phone_server` review log line
+  ends with ` [local]` for a local review.
+- `maybePatternReview`: when `ai_state.quotaOut` is true and the review is
+  due, the tick runs the local review (Gemini is not called). A failed
+  local review waits `PATTERN_REVIEW_LOCAL_RETRY_SEC` (1,800 s) before
+  another try (`local review retry later`).
+- Tests: `pattern-test.mjs` 286 checks (16 new), `local-ai-test.mjs` 61,
+  `phone-server-test.mjs` 86 pass.
+- Phone: scripts deployed 16:39-16:45 UTC (backup
+  `~/local-ai/backup-before-review/`), `sv restart btmmhack-server` pid
+  22712. Live test `termux-link/phone/local-ai-review-test.mjs` on a kv copy
+  (fake Gemini 429): 48.45 s, 4 usable lessons, model stopped after.
+  Not seen live: a real quota-out Sunday tick; the dashboard model tag on
+  screen. Not financial advice.
+
+## 2026-12-25 17:40 UTC — AI engine modes, slow local auto, Gemini quota phone alert
+
+Missing-list items 9 and 10.
+
+- Settings (`pattern_bot.settings`): `aiMode` in `auto` (default) | `gemini`
+  | `local` (`patternAiMode`, valid from `setPatternSettings`), `localAuto`
+  boolean (default false). `normalizePatternSettings` defaults both.
+- Engine behaviour:
+  - `auto`: Gemini scans; on quota out, automatic Gemini scans pause, the
+    30-min probe runs, manual ANALYZE and the weekly review use the local
+    model; slow local auto may run instead of the paused Gemini scan.
+  - `gemini`: Gemini only. No local fallback for ANALYZE or the review
+    (Gemini 429 on the review returns an error saying the local backup is
+    off; the tick skips the review while `quotaOut`). Slow local auto never
+    runs. The probe still runs, force ("Scan enabled now") tries Gemini.
+  - `local`: no Gemini calls for Pattern Agent. ANALYZE and weekly review
+    use the local model (review with no Gemini key), no probe. Force starts
+    one background local M15 scan (`pickLocalForcePlan`) and `/api/pattern/run`
+    returns `scan.localAuto` + logs `pattern scan now: local scan started`.
+    Replay is disabled on `/pattern`.
+  - `/api/pattern/analyze`: `wantLocal = local:true || aiMode === "local" ||
+    (aiMode === "auto" && ai_state.quotaOut)`.
+- Slow local auto (`patternLocalAutoPlan`, `slowLocalPass`,
+  `startSlowLocalScan`, `runLocalAutoScan`): M15 only; first 2 pairs of the
+  widget list; one local job at a time (`localAutoBusy`), background, the
+  tick returns at once; gap `PATTERN_LOCAL_AUTO_GAP_SEC` 1,200 s; night
+  window 22:00-07:00 ET (`patternInLocalAutoWindow`); charging only
+  (`phoneCharging` -> `termux-battery-status` JSON status CHARGING / FULL,
+  cached 60 s, error = not charging); at most `PATTERN_LOCAL_AUTO_MAX_DAY`
+  18 per ET day; scan bar marks make the next pick rotate between the 2
+  pairs. KV `pattern_local_auto` `{day,count,lastAt,lastKey}`; logs
+  `pattern <pair> M15 ok|FAIL ... [local]`; failed local scan marks the bar
+  and adds an ERROR row; `patternBotState.localAuto` in `/api/pattern/bot`.
+- Quota alert (`maybeQuotaAlert`, `quotaAlertBody`, called from
+  `phone_server.mjs` `maybePattern`): one `state.alerts` record per
+  quota-out episode `{ id: "ai-quota-<quotaAt>", type: "ai", t, title:
+  "BTMMHACK · Gemini quota out", body }`; body per AI engine / slow local
+  auto; once per episode via new `ai_state.quotaAlertAt`; `noteGeminiFail`
+  keeps `quotaAt` while already out; muted (no notification) when all three
+  alert switches are off or (without switches) legacy `alerts_off` is off;
+  skipped when there is no `state`. `termux-client.mjs` v1.4 accepts
+  `type === "ai"` in `alertTitle` / `alertBody`.
+- `/pattern`: AI engine buttons, Slow local auto switch, PAUSED pill,
+  banners for Local only / quota out with and without slow local auto /
+  Gemini only, run note and Scan now message for Local only.
+- Tests: `pattern-test.mjs` 341, `local-ai-test.mjs` 64,
+  `phone-server-test.mjs` 86, `box-test.mjs`, `tracker-test.mjs`,
+  `asia-report-test.mjs` pass. Phone 17:22-17:24 UTC: deployed
+  (backups `~/local-ai/backup-before-ai-modes/`), server pid 15186, alert
+  client v1.4 pid 15194; alert-client test with fake notify ok; real local
+  slow auto scan on a KV copy 182.8 s, BTCUSD M15 NONE, model stopped.
+  Memory guard seen on the first try (1,237 MB < 1,500 MB). Not seen live:
+  a real quota-out tick / notification, a charging slow local auto tick.
+  Not financial advice.
+
+## Trade journal tied to scans (2026-12-25)
+
+- KV `pattern_trades`: array newest first, max `PATTERN_TRADES_MAX` 500.
+  `readPatternTrades` drops broken rows, fixes case, hides the exit of a
+  non-closed trade and keeps unique ids.
+- One trade: `{id, at, exitAt, e8, tf, side, setup, entry, stop, target,
+  size, exit, result, notes, scanId, pip, pips, r, updatedAt}`. `id`
+  `tr-<now>` (or `tr-<now>-<n>` on a same-second add). `at` = open time
+  (log time or optional `at`), `exitAt` = close time (now when the trade
+  closes, kept on later edits, cleared back to OPEN), `pip` snapshot at
+  save time (linked scan pip, else the pair chart info pip of the time
+  frame, else the saved pip), `pips` and `r` for WIN / LOSS / BE only
+  (`pips = (exit - entry) / pip` signed by side, 1 dp; `r = pips / stop
+  distance`, 2 dp).
+- Validation (`parseTradeInput`): pair `A-Z0-9` 2-12, time frame M15 /
+  H1 / H8, side LONG / SHORT, entry / stop / target > 0, LONG stop <
+  entry < target, SHORT target < entry < stop, size empty or > 0,
+  result OPEN (default) / WIN / LOSS / BE / CANCELLED, WIN / LOSS / BE
+  need a positive exit (WIN on the right side of entry, LOSS on the
+  wrong side), OPEN / CANCELLED store no exit, setup max 80 chars, notes
+  max 400 chars, scan id optional and `[A-Za-z0-9_-]{1,60}`.
+- `patternTradeStats`: total, open, win, loss, be, cancelled, closed,
+  winRate = WIN / (WIN + LOSS) (null when none), pips (sum over closed
+  trades with pips), avgR (closed trades with R).
+- `patternTradesView(env, now, scansArg)`: `{trades, stats, scanChoices}`;
+  each trade gets `scan`: light summary `{id, at, e8, tf, bias, prob,
+  setup}` of the linked scan or null; `scanChoices` = newest 25 scans
+  with bias LONG or SHORT. `patternBotState` now carries `trades`,
+  `tradeStats`, `scanChoices`.
+- Routes (`phone_server.mjs`): GET `/api/pattern/trades` -> `{ok, trades,
+  stats, scanChoices}` (the GET pattern-bot block takes only non-POST
+  `/api/pattern/trades`; POST falls through); POST `/api/pattern/trades`
+  (no id = add, id = update) and POST `/api/pattern/trades/delete` ->
+  200 `{trade, ...patternBotState}` or 400 `{error}`; log `pattern trade
+  added|updated|deleted <id>: <pair> <tf> <side> <result>`.
+- `/pattern` (`pattern_page.mjs`): "Trade journal: real trades" section
+  after Open scans: form (pair + datalist, time frame, side, result,
+  entry, stop, target, size, exit enabled only for WIN / LOSS / BE,
+  setup + datalist, scan picker filling pair / time frame / side /
+  setup, notes, Save / Cancel), tiles (total, open, closed, win rate,
+  pips, avg R), table TIME ET | PAIR | TF | SIDE | SETUP | ENTRY | STOP
+  | TARGET | SIZE | EXIT | RESULT | PIPS | R | SCAN | NOTES | EDIT with
+  Edit (fills the form) and Delete (one confirm); pips and R cells are
+  green / red by sign; the linked scan cell shows pair, TF and bias.
+- Tests: `pattern-test.mjs` 374 (33 new), `local-ai-test.mjs` 64,
+  `phone-server-test.mjs` 86, `box-test.mjs`, `tracker-test.mjs`,
+  `asia-report-test.mjs`; inline page script `node --check`.
+- Phone 2026-12-25 17:58-17:59 UTC: deployed (backups
+  `~/local-ai/backup-before-trade-journal/`), sha256 `pattern_agent.mjs`
+  4c7b58d5..., `pattern_page.mjs` 9e1c5614..., `phone_server.mjs`
+  027bda07..., `node --check` ok, server pid 3137, `/health` ok;
+  `~/local-ai/trade-journal-test.mjs` (sha256 a4a87d4c...) USABLE true
+  on a KV copy (linked live scan `SP-1798133402` SP M15 LONG 72%: add
+  open, close WIN at target +40 pips R 2, view + linked scan + stats,
+  bot state, delete); live GET `/api/pattern/trades` 200 (0 trades, 8
+  scan choices), live `/pattern` 200 bytes 54,955 with the journal form,
+  live `pattern_trades` untouched (0 trades).
+- Not seen live: the journal page in a browser (page JS syntax-checked
+  only; the local capture page was blocked in the cloud browser), a
+  trade added / edited / deleted from the real `/pattern` form against
+  the live server, a real trade row on the phone screen. Not financial
+  advice.
+
+## Daily Gemini call soft cap (2026-12-25)
+
+Missing-list item 11 (the AI must not burn the Gemini quota in one day).
+Server only; no new setting, no APK change.
+
+- `local_ai.mjs`: `GEMINI_DAY_CAP = 400`; `geminiDayCalls(ai, now)` = 0
+  unless `ai.day` is the UTC day of `now`, else `ai.geminiCalls`;
+  `geminiDayCapped(ai, now, cap = GEMINI_DAY_CAP)` = calls >= cap. The
+  count is the existing `ai_state.geminiCalls` / `ai_state.day` counter
+  (`noteGeminiOk`, one per successful Gemini call, resets on the first
+  call of a new UTC day). At the cap the code does not call
+  `noteGeminiFail`, so `quotaOut` stays false and no `ai` alert is sent.
+  `aiStateView` adds `geminiCap: 400` and `geminiCapped`; it keeps
+  `geminiCallsToday` (now from `geminiDayCalls`).
+- `pattern_agent.mjs`:
+  - `runPatternAgent`: if Gemini would be used and `geminiDayCapped` ->
+    `{ok: false, status: 429, error: "Daily AI cap reached (400 calls
+    today): no more model calls until 00:00 UTC."}` before any fetch
+    (also when `quotaOut` is true). `local: true` is not affected. The
+    message has no "gemini" / "busy" word, so the widget error line
+    shows its default text.
+  - `runPatternReview`: same 429 error before any Gemini or local call
+    when `local` is not true.
+  - `runPatternReplay`: same 429 error before any Gemini call.
+  - `maybePatternReview`: when due and capped: Auto -> run the local
+    review (`local: true`); Gemini only -> `{ok: true, skipped: true,
+    reason: "gemini daily cap reached"}`.
+  - `patternLocalAutoPlan`: `ai.geminiCapped === true` makes Gemini
+    unusable for the slow local plan (like quota out).
+  - `maybePatternBot`: capped (and not `quotaOut`) -> Auto scans pause
+    with `reason: "gemini daily cap reached"`, no bar marked, no history
+    row, no probe; `quotaOut` still gives `gemini quota out`. Force:
+    Auto -> one slow local M15 scan in the background via new helper
+    `localForceScan` (also used by Local only force), `reason: "local
+    scan started: <pair> M15"`; Gemini only -> skipped `gemini daily cap
+    reached`. In the Auto pass loop, `aiCapped` + `pauseCheck()` stop the
+    pass at the cap after a successful or failed scan without marking
+    the bars ERROR.
+  - `patternBotState.ai` carries `geminiCap` and `geminiCapped`.
+- `phone_server.mjs`: POST `/api/pattern/analyze`: Auto +
+  `geminiDayCapped` -> `wantLocal = true` (local scan); Gemini only ->
+  the 429 error from `runPatternAgent`; the FAIL log line carries the
+  cap message.
+- `asia_report.mjs`: when `geminiDayCapped` at report time: no Gemini
+  call, no `noteGeminiFail`, `gemErr = "Daily AI cap reached (400 calls
+  today): no Gemini call"`, one local backup call (rule values kept if
+  the local model fails).
+- `pattern_page.mjs`: AI engine note "daily soft cap of 400 Gemini calls
+  per UTC day", replay note "daily Gemini cap is reached", info line
+  `Gemini calls today N/400` and `daily cap reached`, banners for Auto
+  (slow local model) and Gemini only (paused until 00:00 UTC), run note
+  for Auto + capped, replay button disabled when capped.
+- Tests: `pattern-test.mjs` 394 (20 new), `local-ai-test.mjs` 72 (8
+  new), `asia-report-test.mjs` 115 (2 new), `phone-server-test.mjs`
+  86, `box-test.mjs`, `tracker-test.mjs`; inline page script
+  `node --check`.
+- Phone 2026-12-25 18:55-18:56 UTC: deployed (backups
+  `~/local-ai/backup-before-gemini-cap/`), sha256 `local_ai.mjs`
+  4e264ac9..., `pattern_agent.mjs` c6163db1..., `phone_server.mjs`
+  42a5f2d9..., `asia_report.mjs` ce1d9c7e..., `pattern_page.mjs`
+  1614695a..., `node --check` ok, server pid 28488, `/health` ok;
+  `~/local-ai/gemini-cap-test.mjs` (sha256 fbb6bee7...) USABLE true on
+  a KV copy at 400 calls: `runPatternAgent` 429 (0 Gemini calls),
+  `maybePatternBot` skipped `gemini daily cap reached` (0 calls),
+  `runPatternReplay` 429 (0 calls), `quotaOut` false, `failStreak` 0,
+  day and count kept; live GET `/api/pattern/bot` `ai.geminiCap` 400,
+  `geminiCapped` false, `geminiCallsToday` 19, live `/pattern` 200 bytes
+  56,966 with the cap notes, live `ai_state` untouched.
+- Not seen live: the cap reached on the phone, the real 00:00 UTC
+  reset, a real local scan from the Auto + capped "Scan enabled now"
+  path, the new `/pattern` banners and counter in a browser (page JS
+  syntax-checked only). Not financial advice.

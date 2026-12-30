@@ -513,6 +513,23 @@ const localAsiaAnswer = {
   const r5 = await runAsiaReport({ ALERTS: kvL5, NTFY_TOPIC: "t", GEMINI_API_KEY: "test-key" }, NOW, { fetchImpl: makeFetch("ok"), retryMs: 0, localOpts: { base: "http://127.0.0.1:8089", fetchImpl: makeLocalFetch(localAsiaAnswer), memAvailable: () => 2000, startServer: async () => { started5++; }, stopServer: async () => {} }, sendPush: async () => ({ ok: true }) });
   const ai5 = JSON.parse(kvL5._data.ai_state);
   eq("no fallback: Gemini ok -> model Gemini, ai_state ok, no local call", [r5.ok, r5.report.ai.ok, r5.report.model, started5, ai5.quotaOut, ai5.lastGeminiOkAt, ai5.geminiCalls], [true, true, "gemini-3.5-flash-lite", 0, false, NOW, 1]);
+
+  // 6) daily Gemini soft cap reached -> no Gemini call, local backup writes the AI rows, not marked quota out
+  const dayC = new Date(NOW * 1000).toISOString().slice(0, 10);
+  const kvL6 = memKV({ state: JSON.stringify(state), ai_state: JSON.stringify({ day: dayC, geminiCalls: 400, quotaOut: false }) });
+  const qf6 = makeQuotaFetch();
+  let started6 = 0;
+  const lf6 = makeLocalFetch(localAsiaAnswer);
+  const r6 = await runAsiaReport({ ALERTS: kvL6, NTFY_TOPIC: "t", GEMINI_API_KEY: "test-key" }, NOW, { tz: "America/New_York", at: "03:30", fetchImpl: qf6, retryMs: 0, localOpts: { base: "http://127.0.0.1:8089", fetchImpl: lf6, memAvailable: () => 2000, startServer: async () => { started6++; }, stopServer: async () => {} }, sendPush: async () => ({ ok: true }) });
+  const row6 = r6.report.rows.find((x) => x.sym === "GBPUSD");
+  const ai6 = JSON.parse(kvL6._data.ai_state);
+  eq("daily cap: Gemini cap reached -> no Gemini call, local model used", [r6.ok, qf6.calls.length, lf6.calls.filter((c) => c.method === "POST").length, r6.report.ai.ok, r6.report.ai.model, r6.report.model], [true, 0, 1, true, "local:qwen3.5-0.8b", "local:qwen3.5-0.8b"]);
+  ok("daily cap: AI values applied, error says the cap, ai_state not marked quota out and counter kept", row6.source === "ai" && row6.bias === "SELL" && /Daily AI cap reached \(400 calls today\)/.test(r6.report.ai.geminiErr || "") && ai6.quotaOut === false && ai6.failStreak === 0 && ai6.geminiCalls === 400 && ai6.day === dayC && ai6.lastLocalOk === true);
+  // next UTC day: Gemini is called again
+  const kvL7 = memKV({ state: JSON.stringify(state), ai_state: JSON.stringify({ day: "2026-12-22", geminiCalls: 400, quotaOut: false }) });
+  let started7 = 0;
+  const r7 = await runAsiaReport({ ALERTS: kvL7, NTFY_TOPIC: "t", GEMINI_API_KEY: "test-key" }, NOW, { tz: "America/New_York", at: "03:30", fetchImpl: makeFetch("ok"), retryMs: 0, localOpts: { base: "http://127.0.0.1:8089", fetchImpl: makeLocalFetch(localAsiaAnswer), memAvailable: () => 2000, startServer: async () => { started7++; }, stopServer: async () => {} }, sendPush: async () => ({ ok: true }) });
+  eq("daily cap: old day count does not block Gemini the next UTC day", [r7.ok, r7.report.ai.ok, r7.report.model, started7, JSON.parse(kvL7._data.ai_state).geminiCalls], [true, true, "gemini-3.5-flash-lite", 0, 1]);
 }
 
 // ---------- /asia page ----------
@@ -520,9 +537,12 @@ const localAsiaAnswer = {
   ok("page: title + report API + template legend", ASIA_PAGE_HTML.includes("Asia bias report") && ASIA_PAGE_HTML.includes("/api/asia-report") && ASIA_PAGE_HTML.includes("Score 0&ndash;10"));
   ok("page: partial chip, scaled anomaly note, grade legend, push mode note", ASIA_PAGE_HTML.includes("PARTIAL") && ASIA_PAGE_HTML.includes("25% of the Asia range") && ASIA_PAGE_HTML.includes("graded at 15:00") && ASIA_PAGE_HTML.includes("BTMM_ASIA_PUSH=always"));
   ok("page: button press + dust fx markup, no glowing outline", ASIA_PAGE_HTML.includes('data-fx="recent"') && !ASIA_PAGE_HTML.includes("fx-beam") && !ASIA_PAGE_HTML.includes("fx-frame") && !ASIA_PAGE_HTML.includes("fx-laser"));
+  ok("page: theme shell + tiles + what card", ASIA_PAGE_HTML.includes('data-page="asia"') && ASIA_PAGE_HTML.includes('id="sidenav"') && ASIA_PAGE_HTML.includes('id="atiles"') && ASIA_PAGE_HTML.includes("What this means"));
   let jsErr = "";
+  const jsBlocks = ASIA_PAGE_HTML.split("<script>").slice(1).map((s) => s.split("</script>")[0]);
   try {
-    new Function(ASIA_PAGE_HTML.split("<script>")[1].split("</script>")[0]);
+    eq("page: 3 script blocks (shell, page, ui fx)", jsBlocks.length, 3);
+    for (const b of jsBlocks) new Function(b);
   } catch (e) {
     jsErr = String((e && e.message) || e);
   }

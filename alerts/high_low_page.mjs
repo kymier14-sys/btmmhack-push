@@ -3,123 +3,124 @@
 // week / month / asia with ARMED / FIRED / BEYOND states). Buttons:
 //   POST /api/alert-switches { week|month|asia: true|false } (x-ui-key: UI_KEY)
 //   POST /api/selection      { symbols: [...] }                (x-ui-key: UI_KEY)
-// Layout = web Option 3: compact 3-switch strip + a HIGH / LOW matrix per pair
-// (last week, last month, Asia 15m 00:00-07:00 UTC). Research only, no orders.
-// Not financial advice.
+// Layout (2026-12-26 web redesign): shared theme + app shell (ui_theme.mjs),
+// stat tiles, 3-switch strip, a HIGH / LOW matrix per pair (last week, last
+// month, Asia 15m 00:00-07:00 UTC), recent alerts.
+// 2026-12-26 later: step 3 of 6 (step chip, next-step card), "What this
+// means" and section notes behind info icons.
+// 2026-12-27 later: top "Find a trade setup in 6 steps" link block removed
+// (no links to other pages here; the Menu / sidebar and the app Pages
+// screen select pages).
+// Research only, no orders. Not financial advice.
 
 import { UI_FX_CSS, UI_FX_JS } from "./ui_fx.mjs";
+import { THEME_CSS, shellTop, SHELL_JS, infoBtn, helpBtn, infoPanel, stepChip, stepNextCard } from "./ui_theme.mjs";
 
 export const HIGH_LOW_PAGE_HTML = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0D0B18">
 <title>BTMMHACK - High Low Alerts</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #0b1220; color: #e6edf6; font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-  header { padding: 13px 14px 10px; border-bottom: 1px solid #1d2b44; position: sticky; top: 0; background: #0b1220ee; backdrop-filter: blur(6px); z-index: 5; }
-  h1 { margin: 0; font-size: 18px; letter-spacing: .3px; }
-  h1 span { color: #4da3ff; }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand .logo { flex: none; width: 40px; height: 35px; border-radius: 8px; overflow: hidden; display: inline-flex; background: #fff; }
-  .brand .logo svg { width: 100%; height: 100%; display: block; }
-  .sub { color: #8aa0bd; font-size: 12px; margin-top: 3px; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-  a.btn, button { background: #17325a; color: #e6edf6; border: 1px solid #2b4e82; border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; text-decoration: none; font-family: inherit; }
-  button:disabled { opacity: .5; cursor: default; }
-  button.small { padding: 4px 8px; font-size: 11px; }
-  button.primary { background: #1f5aa8; border-color: #4da3ff; color: #fff; font-weight: 700; }
-  main { padding: 10px 10px 40px; max-width: 440px; margin: 0 auto; }
-  h2 { font-size: 14px; margin: 16px 0 6px; color: #b8d4f5; }
-  .sechead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .sechead h2 { margin-bottom: 6px; }
-  .cap { color: #8aa0bd; font-size: 11px; }
-  .panel { background: #0f1827; border: 1px solid #1d2b44; border-radius: 12px; padding: 9px 11px; margin-top: 8px; }
-  .note { color: #7f95b3; font-size: 11px; margin-top: 6px; line-height: 1.5; }
-  .note.err { color: #ffb3bd; }
-  .swrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
-  .swcard { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 10px; background: #101a2d; border: 1px solid #1d2b44; text-align: center; color: #e6edf6; cursor: pointer; }
-  .swcard.on { background: #0f2a1c; border-color: #2e9e57; }
-  .swcard .pill { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .4px; padding: 2px 8px; border-radius: 999px; }
-  .swcard.on .pill { background: #2e9e44; color: #f4f8fc; }
-  .swcard.off .pill { background: #55677c; color: #f4f8fc; }
-  .swcard .nm { font-size: 11px; font-weight: 700; line-height: 1.25; }
-  .swcard .sb { font-size: 9.5px; color: #8aa0bd; line-height: 1.25; }
-  .card { background: #0f1827; border: 1px solid #1d2b44; border-radius: 12px; padding: 9px 10px; margin-top: 8px; }
-  .cardhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-  .cardhead b { font-size: 15px; }
-  .cardhead .px { font-variant-numeric: tabular-nums; color: #e6edf6; font-size: 14px; font-weight: 600; }
-  .matrix { display: flex; flex-direction: column; gap: 4px; }
-  .mhead { display: grid; grid-template-columns: 74px 1fr 1fr; gap: 4px; }
-  .mhead div { text-align: center; color: #8aa0bd; font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
-  .mrow { display: grid; grid-template-columns: 74px 1fr 1fr; gap: 4px; align-items: center; }
-  .mrow .ml { color: #8aa0bd; font-size: 10px; font-weight: 700; letter-spacing: .3px; }
+  .swrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .swcard { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); text-align: center; color: var(--txt); cursor: pointer; }
+  .swcard.on { border-color: var(--a2); background: linear-gradient(160deg, rgba(139,92,246,.22), rgba(236,72,153,.10)); }
+  .swcard .pill { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .4px; padding: 2px 9px; border-radius: 999px; }
+  .swcard.on .pill { background: var(--good); color: #052E1C; }
+  .swcard.off .pill { background: #3B3358; color: var(--dim); }
+  .swcard .nm { font-size: 11.5px; font-weight: 800; line-height: 1.25; }
+  .swcard .sb { font-size: 10px; color: var(--dim); line-height: 1.25; }
+  .cardhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .cardhead b { font-size: 16px; }
+  .cardhead .px { font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 800; color: var(--a2); }
+  .matrix { display: flex; flex-direction: column; gap: 5px; }
+  .mhead, .mrow { display: grid; grid-template-columns: 78px 1fr 1fr; gap: 6px; align-items: center; }
+  .mhead div { text-align: center; color: var(--dim); font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+  .mrow .ml { color: var(--dim); font-size: 10px; font-weight: 800; letter-spacing: .3px; }
   .mrow.dim { opacity: .45; }
-  .cell { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: #0b1220; border: 1px solid #1d2b44; border-radius: 7px; padding: 4px 6px; min-height: 26px; }
-  .cell .lvl { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .chip { display: inline-block; font-size: 9.5px; font-weight: 800; letter-spacing: .3px; padding: 2px 5px; border-radius: 5px; white-space: nowrap; }
-  .chip.armed { background: #3d4b5c; color: #e6edf5; }
-  .chip.fired-hi { background: #c0392b; color: #ffffff; }
-  .chip.fired-lo { background: #1e86e0; color: #ffffff; }
-  .chip.beyond { background: #f2c94c; color: #12161d; }
-  .chip.none { background: #18232f; color: #7c8b9e; }
-  .mrow.dim .chip { background: #55677c; color: #c7d2df; }
-  .more { display: block; width: 100%; margin-top: 8px; background: #101a2d; }
-  .al { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-left: 3px solid #cfa93c; background: #0b1220; border-radius: 6px; margin-top: 5px; font-size: 12px; }
-  .al.high { border-left-color: #c0392b; }
-  .al.low { border-left-color: #1e86e0; }
-  .al.muted { border-left-color: #55677c; color: #8aa0bd; }
-  .al .t { color: #8aa0bd; font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .grp { margin-top: 6px; }
-  .grp b { display: block; font-size: 12px; color: #b8d4f5; margin-bottom: 3px; }
-  .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
-  .chk { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 0; }
-  .chk input { accent-color: #2e9e44; }
-  .legend { color: #7f95b3; font-size: 11px; margin-top: 12px; line-height: 1.6; }
-  .legend b { color: #b8d4f5; }
-  @media (max-width: 360px) { .mrow, .mhead { grid-template-columns: 64px 1fr 1fr; } }
+  .cell { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: var(--card2); border: 1px solid var(--line2); border-radius: 10px; padding: 5px 8px; min-height: 30px; }
+  .cell .lvl { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .chip.armed { background: #3B3358; color: var(--txt); }
+  .chip.fired-hi { background: var(--bad); color: #fff; }
+  .chip.fired-lo { background: #3B82F6; color: #fff; }
+  .chip.beyond { background: var(--warn); color: #1A1305; }
+  .chip.none { background: #221C3A; color: var(--dim); }
+  .mrow.dim .chip { background: #3A3357; color: var(--dim); }
+  .more { display: block; width: 100%; margin-top: 10px; }
+  .al { display: flex; gap: 8px; align-items: baseline; padding: 7px 10px; border-left: 3px solid var(--a2); background: var(--card2); border-radius: 8px; margin-top: 6px; font-size: 12.5px; }
+  .al.high { border-left-color: var(--bad); }
+  .al.low { border-left-color: #3B82F6; }
+  .al.muted { border-left-color: #5A537A; color: var(--dim); }
+  .al .t { color: var(--dim); font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .grp { margin-top: 8px; }
+  .grp b { display: block; font-size: 12px; color: var(--txt); margin-bottom: 4px; }
+  .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+  .chk { display: flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 4px 0; }
+  .chk input { accent-color: var(--a2); width: 16px; height: 16px; }
+  .cards-grid { margin-top: 10px; }
+  .cards-grid .card, .cards-grid .panel { margin-top: 0; }
+  .cards-grid .more { margin-top: 0; }
+  @media (min-width: 640px) {
+    .pgrid { grid-template-columns: repeat(3, 1fr); }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .cards-grid .more { grid-column: 1 / -1; }
+  }
+${THEME_CSS}
 ${UI_FX_CSS}
 </style>
 </head>
-<body>
-<header>
-  <div class="brand"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 68"><rect width="78" height="68" rx="11" fill="#fff"/><g transform="translate(2,1)"><path d="M25.5,33.5L47.5,11L54,30L65,10.5" fill="none" stroke="#F15A24" stroke-width="6.2"/><path d="M68.5,4.2L68.7,12.6L61.3,8.4Z" fill="#F15A24"/><path d="M19.5,57.5L44.5,27.5L54,51L67,26.5" fill="none" stroke="#2BA9E0" stroke-width="5.4"/><path d="M70.5,20L70.5,28.4L63.5,24.6Z" fill="#2BA9E0"/><path d="M3.8,34H11.8L10.2,49.3H2.2Z" fill="#0E2C5E"/><path d="M12.4,21.9H16.8L16.6,29.2H12.1Z" fill="#F15A24"/><path d="M15.8,30.4H20.4L19.4,39.3H14.8Z" fill="#2BA9E0"/><path d="M23.5,23.5H32.5L31,38H22Z" fill="#F15A24"/><path d="M16,43.5H27L23.8,63H13.2Z" fill="#0E2C5E"/></g></svg></span><h1><span>BTMMHACK</span> &middot; High Low Alerts</h1></div>
-  <div class="sub" id="sub">E8 Markets candles &middot; checked every 2 min</div>
-  <div class="sub">ARMED = waiting &middot; FIRED = touched &middot; BEYOND = 25+ pips past</div>
-  <div class="row">
-    <button type="button" id="soundBtn">Enable sound + browser alerts</button>
-    <a class="btn" href="/tracker">Peak Formations &rarr;</a>
-  </div>
-  <div class="sub" id="lastCheck">last check -</div>
-  <div class="note" id="msg"></div>
-</header>
+<body data-page="home">
+<div class="shell">
+${shellTop("home")}
 <main>
-  <div class="sechead"><h2>Alerts to receive</h2><span class="cap">tap to switch</span></div>
+  <div class="pagehead">
+    <div>
+      ${stepChip("home")}
+      <h1>High Low Alerts</h1>
+      <div class="sub" id="sub">Live prices. Checked every 2 minutes.</div>
+      ${helpBtn("what")}
+    </div>
+    <div class="actions">
+      <span class="live" id="lastCheck">last check -</span>
+      <button type="button" id="soundBtn">Turn on sound + alerts</button>
+    </div>
+  </div>
+  <div class="note" id="msg"></div>
+
+  <div class="tiles" id="htiles"></div>
+
+  <div class="sechead"><h2>Alerts you get ${infoBtn("alerts", "Alerts you get")}</h2><span class="cap" id="swCap">tap to switch on or off</span></div>
   <div class="swrow" id="switches">
-    <button type="button" class="swcard on" id="sw_week" data-sw="week" aria-pressed="true"><span class="pill" id="sw_week_pill">ON</span><span class="nm">Last week high &amp; low</span><span class="sb">H1 box &middot; high and low touches</span></button>
-    <button type="button" class="swcard on" id="sw_month" data-sw="month" aria-pressed="true"><span class="pill" id="sw_month_pill">ON</span><span class="nm">Last month high &amp; low</span><span class="sb">H8 box &middot; high and low touches</span></button>
-    <button type="button" class="swcard on" id="sw_asia" data-sw="asia" aria-pressed="true"><span class="pill" id="sw_asia_pill">ON</span><span class="nm">Asian range 15m high &amp; low</span><span class="sb">M15 &middot; 00:00&ndash;07:00 UTC</span></button>
+    <button type="button" class="swcard on" id="sw_week" data-sw="week" aria-pressed="true"><span class="pill" id="sw_week_pill">ON</span><span class="nm">Last week high &amp; low</span><span class="sb">H1 box</span></button>
+    <button type="button" class="swcard on" id="sw_month" data-sw="month" aria-pressed="true"><span class="pill" id="sw_month_pill">ON</span><span class="nm">Last month high &amp; low</span><span class="sb">H8 box</span></button>
+    <button type="button" class="swcard on" id="sw_asia" data-sw="asia" aria-pressed="true"><span class="pill" id="sw_asia_pill">ON</span><span class="nm">Asia range high &amp; low</span><span class="sb">M15 &middot; 00:00&ndash;07:00 UTC</span></button>
   </div>
 
-  <div class="sechead"><h2>Status</h2><button type="button" class="small" id="pairsBtn">Pairs (0) &rsaquo;</button></div>
+  <div class="sechead"><h2>Pairs and levels ${infoBtn("levels", "Pairs and levels")}</h2><button type="button" class="small" id="pairsBtn">Pairs (0) &rsaquo;</button></div>
   <div class="panel" id="pairsPanel" style="display:none">
-    <div class="note" style="margin-top:0">Tap the pairs to follow. Only the selected pairs are checked; maximum 12 at the same time.</div>
+    <div class="note" style="margin-top:0">Tap the pairs to follow. Only the selected pairs are checked. You can pick up to 12 pairs.</div>
     <div id="pairGroups"></div>
-    <div class="row"><button type="button" class="primary" id="saveBtn">Save pairs</button><span class="note" id="saveMsg"></span></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="primary" id="saveBtn">Save pairs</button><span class="note" id="saveMsg"></span></div>
     <div class="note" id="saveNote"></div>
   </div>
+  <div id="cards" class="cards-grid"></div>
 
-  <div id="cards"></div>
-
-  <h2>Recent alerts</h2>
+  <h2>Recent alerts ${infoBtn("recent", "Recent alerts")}</h2>
   <div class="panel" id="recent"><div class="note">No alerts yet.</div></div>
 
-  <div class="legend">
-    <b>How it works:</b> three alert levels: last week high and low (H1 box), last month high and low (H8 box) and the Asia range 15m high and low (00:00&ndash;07:00 UTC, M15). <b>ARMED</b> = price waits for the level. <b>FIRED</b> = price touched the level. <b>BEYOND</b> = price went 25 pips or more past the level. When price comes back to the level after a sweep, a second alert (leg B, potential second leg) is sent. The three switches only stop phone alerts for that level; the states keep updating. This page asks the phone server once every 30 s; the phone server checks the market every 2 minutes. Research only, no orders. Not financial advice.
-  </div>
+  ${stepNextCard("home")}
+  ${infoPanel("what", "What this means", "<ul><li><b>ARMED</b> (Waiting): price is near the level and has not touched it yet.</li><li><b>FIRED</b> (Touched): price touched the level.</li><li><b>BEYOND</b>: price went 25 pips or more past the level.</li><li><b>Three levels:</b> last week high and low (H1), last month high and low (H8), and the Asia range high and low (M15, 00:00&ndash;07:00 UTC).</li><li><b>Leg A</b> is the first touch. <b>Leg B</b> is a second alert when price comes back to the same level after a sweep.</li></ul>")}
+  ${infoPanel("alerts", "Alerts you get", "<p>The 3 switches only stop phone alerts. The page still updates. It asks the phone server every 30 seconds. The server checks the market every 2 minutes.</p>")}
+  ${infoPanel("levels", "Pairs and levels", "<p>Each card shows the High and the Low for last week, last month and Asia 15m. The word next to a level is its state: ARMED = waiting, FIRED = touched, BEYOND = 25 or more pips past.</p><p>Tap <b>Pairs</b> to pick the pairs to follow. Up to 12 pairs.</p>")}
+  ${infoPanel("recent", "Recent alerts", "<p><b>Leg A</b> is the first touch. <b>Leg B</b> is a second alert when price comes back to the same level after a sweep (a quick move past it). Grey text means phone alerts were off.</p>")}
+  <div class="foot">Research only. No orders. Not financial advice.</div>
 </main>
+</div>
+<script>
+${SHELL_JS}
+</script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -174,7 +175,7 @@ ${UI_FX_CSS}
   }
   function chip(side, state) {
     var st = String(state === null || state === undefined ? "" : state).toUpperCase();
-    var cls = "none", tx = "-";
+    var cls = "", tx = "-";
     if (st === "ARMED" || st === "FIRED" || st === "BEYOND") {
       tx = st;
       cls = st === "FIRED" ? (side === "LOW" ? "fired-lo" : "fired-hi") : st.toLowerCase();
@@ -193,17 +194,18 @@ ${UI_FX_CSS}
     var lv = s.levels || {};
     var prec = s.prec;
     return '<div class="card"><div class="cardhead"><b>' + esc(s.name || s.e8) + '</b><span class="px">' + fmt(s.price, prec) + '</span></div>' +
-      '<div class="matrix"><div class="mhead"><div></div><div>HIGH</div><div>LOW</div></div>' +
-      mrow("LAST WEEK", lv.week, sw.week !== false, prec) +
-      mrow("LAST MONTH", lv.month, sw.month !== false, prec) +
-      mrow("ASIA 15M", lv.asia, sw.asia !== false, prec) +
+      '<div class="matrix"><div class="mhead"><div></div><div>High</div><div>Low</div></div>' +
+      mrow("Last week", lv.week, sw.week !== false, prec) +
+      mrow("Last month", lv.month, sw.month !== false, prec) +
+      mrow("Asia 15m", lv.asia, sw.asia !== false, prec) +
       '</div></div>';
   }
   function alertText(a) {
+    if (a.type === "rev" || a.type === "mp" || a.type === "tm") return (a.name || a.sym || "?") + " " + (a.body || a.title || "");
     var name = a.name || a.sym || "?";
     var lvl = fmt(a.level, a.prec);
     var edge = a.edge || ((a.tf || "") + " " + String(a.side || "").toLowerCase());
-    if (a.leg === "B") return name + " back at " + edge + " " + lvl + " after a " + (a.sweepPips || 0) + "-pip sweep";
+    if (a.leg === "B") return name + " came back to " + edge + " " + lvl + " after a sweep of " + (a.sweepPips || 0) + " pips";
     return name + " touched " + edge + " " + lvl;
   }
 
@@ -211,13 +213,38 @@ ${UI_FX_CSS}
     return (V && V.switches) || { week: true, month: true, asia: true };
   }
 
+  function countStates(syms) {
+    var n = { armed: 0, fired: 0, beyond: 0 };
+    for (var i = 0; i < syms.length; i++) {
+      var lv = (syms[i] && syms[i].levels) || {};
+      var rows = [lv.week, lv.month, lv.asia];
+      for (var r = 0; r < rows.length; r++) {
+        var g = rows[r] || {};
+        var sts = [g.hiState, g.loState];
+        for (var k = 0; k < 2; k++) {
+          var u = String(sts[k] || "").toUpperCase();
+          if (u === "ARMED") n.armed++;
+          else if (u === "FIRED") n.fired++;
+          else if (u === "BEYOND") n.beyond++;
+        }
+      }
+    }
+    return n;
+  }
+
   function render() {
     if (!V) return;
-    if (!V.ok) { msg("Status error: " + (V.error || "bad reply"), true); return; }
+    if (!V.ok) { msg("Price feed error: " + (V.error || "bad reply"), true); return; }
     var syms = V.symbols || [];
     var sw = swOf();
-    $("sub").textContent = "E8 Markets candles \\u00b7 checked every 2 min \\u00b7 " + syms.length + " pair" + (syms.length === 1 ? "" : "s");
+    var killOff = V.killOff === true;
+    $("sub").textContent = "Live prices. Checked every 2 minutes. " + syms.length + " pair" + (syms.length === 1 ? "" : "s") + ".";
     $("lastCheck").textContent = "last check " + hms(V.lastRun || V.now);
+    var n = countStates(syms);
+    $("htiles").innerHTML = window.uiTile({ label: "Pairs watched", value: syms.length, sub: "of 12 max" }) +
+      window.uiTile({ label: "Waiting", value: n.armed, sub: "ARMED" }) +
+      window.uiTile({ label: "Touched", value: n.fired, sub: "FIRED" }) +
+      window.uiTile({ label: "25+ pips past", value: n.beyond, sub: "BEYOND" });
     var keys = ["week", "month", "asia"];
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
@@ -226,17 +253,19 @@ ${UI_FX_CSS}
       if (!el) continue;
       el.className = "swcard " + (on ? "on" : "off");
       el.setAttribute("aria-pressed", on ? "true" : "false");
-      el.disabled = swBusy;
+      el.disabled = swBusy || killOff;
       var pl = $("sw_" + k + "_pill");
       if (pl) pl.textContent = on ? "ON" : "OFF";
     }
+    var swCapEl = $("swCap");
+    if (swCapEl) swCapEl.textContent = killOff ? "Kill switch is OFF (home screen widget)" : "tap to switch on or off";
     $("pairsBtn").textContent = "Pairs (" + syms.length + ") \\u203a";
     var html = "";
     if (syms.length) {
       var lim = showAll ? syms.length : Math.min(2, syms.length);
       for (var j = 0; j < lim; j++) html += card(syms[j], sw);
       if (syms.length > 2) {
-        html += '<button type="button" class="more" id="moreBtn">' + (showAll ? "Show fewer pairs" : "\\u2026 " + (syms.length - 2) + " more pairs") + '</button>';
+        html += '<button type="button" class="more" id="moreBtn">' + (showAll ? "Show fewer pairs" : "Show " + (syms.length - 2) + " more pairs") + '</button>';
       }
     } else {
       html = '<div class="panel"><div class="note">No pairs selected. Tap Pairs to pick the pairs.</div></div>';
@@ -249,7 +278,7 @@ ${UI_FX_CSS}
       var a = al[m] || {};
       var cls = a.side === "HIGH" ? "high" : a.side === "LOW" ? "low" : "";
       if (a.muted) cls += " muted";
-      ah += '<div class="al ' + cls + '"><span class="t">' + hm(a.t) + ' ET</span><span>' + esc(alertText(a)) + (a.muted ? " (alerts off)" : "") + '</span></div>';
+      ah += '<div class="al ' + cls + '"><span class="t">' + hm(a.t) + ' ET</span><span>' + esc(alertText(a)) + (a.muted ? " (phone alerts off)" : "") + '</span></div>';
     }
     $("recent").innerHTML = ah || '<div class="note">No alerts yet.</div>';
   }
@@ -282,7 +311,7 @@ ${UI_FX_CSS}
   }
   function soundBtnText() {
     var b = $("soundBtn");
-    if (b) b.textContent = soundOn ? "Sound + browser alerts ON (tap to stop)" : "Enable sound + browser alerts";
+    if (b) b.textContent = soundOn ? "Sound + alerts ON (tap to stop)" : "Turn on sound + alerts";
   }
   function checkNew() {
     var al = (V && V.alerts) || [];
@@ -306,9 +335,9 @@ ${UI_FX_CSS}
         render();
         if (V.fatal) msg("Feed error: " + V.fatal, true); else if (!swBusy) msg("");
       } else {
-        msg("Status error: " + ((V && V.error) || "bad reply"), true);
+        msg("Price feed error: " + ((V && V.error) || "bad reply"), true);
       }
-    }).catch(function (e) { msg("Status failed: " + e, true); });
+    }).catch(function (e) { msg("Could not load the status: " + e, true); });
   }
 
   // ---- three alert switches ----
@@ -386,7 +415,7 @@ ${UI_FX_CSS}
     var mx = (cat && cat.maxSelected) || 12;
     if (t.checked && n > mx) {
       t.checked = false;
-      $("saveMsg").textContent = "Maximum " + mx + " pairs.";
+      $("saveMsg").textContent = "You can pick up to " + mx + " pairs.";
     } else {
       $("saveMsg").textContent = "";
     }
@@ -396,7 +425,7 @@ ${UI_FX_CSS}
     var want = [];
     var boxes = $("pairGroups").querySelectorAll("input.pchk:checked");
     for (var i = 0; i < boxes.length; i++) want.push(boxes[i].value);
-    if (!want.length) { $("saveMsg").textContent = "Select at least one pair."; return; }
+    if (!want.length) { $("saveMsg").textContent = "Pick at least one pair."; return; }
     $("saveBtn").disabled = true;
     $("saveMsg").textContent = "Saving...";
     post("/api/selection", { symbols: want }).then(function (r) {

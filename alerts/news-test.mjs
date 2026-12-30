@@ -304,22 +304,32 @@ ok("page: window buttons", NEWS_PAGE_HTML.includes('id="win0">TODAY<') && NEWS_P
 ok("page: columns", ["<th>ET</th>", "<th>CCY</th>", "<th>Impact</th>", "<th>Event</th>", "<th>Forecast</th>", "<th>Previous</th>", "<th>Actual</th>", "<th>Status</th>"].every((x) => NEWS_PAGE_HTML.includes(x)));
 ok("page: attribution link", NEWS_PAGE_HTML.includes("Economic calendar by ShowMyTrades"));
 ok("page: disclaimer", NEWS_PAGE_HTML.includes("Not financial advice"));
-ok("page: links", NEWS_PAGE_HTML.includes('href="/tracker"') && NEWS_PAGE_HTML.includes('href="/bot"') && NEWS_PAGE_HTML.includes('href="/api/news"') && NEWS_PAGE_HTML.includes('href="/"'));
+ok("page: links (app shell + JSON)", NEWS_PAGE_HTML.includes('href="/tracker"') && NEWS_PAGE_HTML.includes('href="/api/news"') && NEWS_PAGE_HTML.includes('href="/"') && !NEWS_PAGE_HTML.includes('href="/bot"'));
+ok("page: new theme + app shell", NEWS_PAGE_HTML.includes('data-page="news"') && NEWS_PAGE_HTML.includes('class="sidenav"') && NEWS_PAGE_HTML.includes('id="navBtn"') && NEWS_PAGE_HTML.includes("--bg:#0D0B18"));
+ok("page: tiles + what this means", NEWS_PAGE_HTML.includes('id="ntiles"') && NEWS_PAGE_HTML.includes("uiTile(") && NEWS_PAGE_HTML.includes("What this means"));
 ok("page: no nested template literal", !NEWS_PAGE_HTML.includes("${"));
 ok("page: JS escapes HTML", NEWS_PAGE_HTML.includes("function esc(s)"));
 ok("page: default filter HIGH + 24H", NEWS_PAGE_HTML.includes("var st = { imp: 0, win: 1, data: null };"));
 {
-  const si = NEWS_PAGE_HTML.indexOf("<script>") + 8;
-  const sj = NEWS_PAGE_HTML.indexOf("</script>", si);
   let parses = true;
   let perr = "";
-  try {
-    new Function(NEWS_PAGE_HTML.slice(si, sj));
-  } catch (e) {
-    parses = false;
-    perr = String(e);
+  let blocks = 0;
+  let from = 0;
+  for (;;) {
+    const si = NEWS_PAGE_HTML.indexOf("<script>", from);
+    if (si < 0) break;
+    const sj = NEWS_PAGE_HTML.indexOf("</script>", si);
+    if (sj < 0) { parses = false; perr = "unclosed script"; break; }
+    blocks++;
+    try {
+      new Function(NEWS_PAGE_HTML.slice(si + 8, sj));
+    } catch (e) {
+      parses = false;
+      perr = String(e);
+    }
+    from = sj + 9;
   }
-  ok("page: inline script parses" + (parses ? "" : " (" + perr + ")"), parses);
+  ok("page: all inline scripts parse (" + blocks + " blocks)" + (parses ? "" : " (" + perr + ")"), parses && blocks >= 2);
 }
 
 console.log(pass + "/" + (pass + fail) + " pass");

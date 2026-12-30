@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2 Page Dashboard widget mini card (v3.46): shown when the widget is
+     smaller than the full table minimum (Dash.isMini: width < 240 dp or height
+     < 230 dp), so the widget goes down to a 2x2 square (110 x 110 dp) like the
+     other widgets. Top bar: previous page arrow, gold title with the company
+     logo, next page arrow, state cell. Page 1 HIGH LOW: header SYMBOL | WK |
+     MO | ASIA and up to 3 pair rows (widget_dash_mini_row.xml, the strongest
+     state of the HIGH and LOW levels of each group). Page 2 PEAKS: header
+     SYMBOL | PF | DR and up to 3 tracker rows (widget_adr_mini_row.xml).
+     Bottom: footer text and the CLEAR chip (page 1 only). Tap the card = open
+     the page of the current page. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+  <LinearLayout
+      android:id="@+id/widget_root"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="@drawable/widget_bg"
+      android:orientation="vertical"
+      android:padding="3dp">
+
+      <!-- Top bar: prev arrow, gold title with logo, next arrow, state cell. -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginBottom="1.5dp"
+          android:gravity="center_vertical"
+          android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/w_prev"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:background="@drawable/chip_blue_bg"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:paddingLeft="3.5dp"
+              android:paddingTop="1dp"
+              android:paddingRight="3.5dp"
+              android:paddingBottom="1dp"
+              android:singleLine="true"
+              android:text="&#8249;"
+              android:textColor="#F1EEFF"
+              android:textSize="9.5sp"
+              android:textStyle="bold" />
+
+          <LinearLayout
+              android:id="@+id/w_title_box"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_marginLeft="1.5dp"
+              android:layout_marginRight="1.5dp"
+              android:layout_weight="1"
+              android:background="@drawable/chip_amber_bg"
+              android:gravity="center_vertical"
+              android:orientation="horizontal"
+              android:paddingLeft="1.5dp"
+              android:paddingTop="2dp"
+              android:paddingRight="1.5dp"
+              android:paddingBottom="2dp">
+
+              <ImageView
+                  android:id="@+id/w_logo"
+                  android:layout_width="10dp"
+                  android:layout_height="10dp"
+                  android:importantForAccessibility="no"
+                  android:scaleType="fitCenter"
+                  android:src="@drawable/ic_company_logo" />
+
+              <TextView
+                  android:id="@+id/w_title"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:paddingLeft="1.5dp"
+                  android:singleLine="true"
+                  android:text="BTMM &#183; PEAKS"
+                  android:textColor="#0D0B18"
+                  android:textSize="7.2sp"
+                  android:textStyle="bold" />
+          </LinearLayout>
+
+          <TextView
+              android:id="@+id/w_next"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:background="@drawable/chip_blue_bg"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:paddingLeft="3.5dp"
+              android:paddingTop="1dp"
+              android:paddingRight="3.5dp"
+              android:paddingBottom="1dp"
+              android:singleLine="true"
+              android:text="&#8250;"
+              android:textColor="#F1EEFF"
+              android:textSize="9.5sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/w_state"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginLeft="1.5dp"
+              android:background="@drawable/chip_off_bg"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:paddingLeft="3dp"
+              android:paddingTop="1.5dp"
+              android:paddingRight="3dp"
+              android:paddingBottom="1.5dp"
+              android:singleLine="true"
+              android:text="NO DATA"
+              android:textColor="#F1EEFF"
+              android:textSize="6.4sp"
+              android:textStyle="bold" />
+      </LinearLayout>
+
+      <!-- Page 1 HIGH LOW header: SYMBOL | WK | MO | ASIA. -->
+      <LinearLayout
+          android:id="@+id/a_head"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginBottom="1dp"
+          android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/h_a_sym"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_marginRight="1.5dp"
+              android:layout_weight="1.1"
+              android:background="@drawable/chip_amber_bg"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text="SYMBOL"
+              android:textColor="#0D0B18"
+              android:textSize="5.6sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/h_a_w"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_marginRight="1.5dp"
+              android:layout_weight="1"
+              android:background="@drawable/chip_amber_bg"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text="WK"
+              android:textColor="#0D0B18"
+              android:textSize="5.6sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/h_a_m"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_marginRight="1.5dp"
+              android:layout_weight="1"
+              android:background="@drawable/chip_amber_bg"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text="MO"
+              android:textColor="#0D0B18"
+              android:textSize="5.6sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/h_a_a"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:background="@drawable/chip_amber_bg"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text="ASIA"
+              android:textColor="#0D0B18"
+              android:textSize="5.6sp"
+              android:textStyle="bold" />
+      </LinearLayout>
+
+      <!-- Page 2 PEAKS header: SYMBOL | PF | DR. -->
+      <LinearLayout
+          android:id="@+id/t_head"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginBottom="1dp"
+          android:orientation="horizontal"
+          android:visibility="gone">
+
+          <TextView
+              android:id="@+id/h_t_sym"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_marginRight="1.5dp"
+              android:layout_weight="1.2"
+              android:background="@drawable/chip_amber_bg"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text="SYMBOL"
+              android:textColor="#0D0B18"
+              android:textSize="5.6sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/h_t_pf"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_marginRight="1.5dp"
+              android:layout_weight="1"
+              android:background="@drawable/chip_amber_bg"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text="PF"
+              android:textColor="#0D0B18"
+              android:textSize="5.6sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/h_t_dr"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1.1"
+              android:background="@drawable/chip_amber_bg"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text="DR"
+              android:textColor="#0D0B18"
+              android:textSize="5.6sp"
+              android:textStyle="bold" />
+      </LinearLayout>
+
+      <!-- Page 1 rows (widget_dash_mini_row.xml) and message. -->
+      <LinearLayout
+          android:id="@+id/a_rows"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="1"
+          android:orientation="vertical" />
+
+      <TextView
+          android:id="@+id/a_msg"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="1"
+          android:gravity="center"
+          android:includeFontPadding="false"
+          android:text="Waiting for first update"
+          android:textColor="#A79FC8"
+          android:textSize="6.8sp"
+          android:visibility="gone" />
+
+      <!-- Page 2 rows (widget_adr_mini_row.xml) and message. -->
+      <LinearLayout
+          android:id="@+id/t_rows"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="1"
+          android:orientation="vertical"
+          android:visibility="gone" />
+
+      <TextView
+          android:id="@+id/t_msg"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="1"
+          android:gravity="center"
+          android:includeFontPadding="false"
+          android:text="Waiting for first build"
+          android:textColor="#A79FC8"
+          android:textSize="6.8sp"
+          android:visibility="gone" />
+
+      <!-- Footer text + CLEAR chip (page 1 only). -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="1dp"
+          android:gravity="center_vertical"
+          android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/w_footer"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:ellipsize="end"
+              android:includeFontPadding="false"
+              android:singleLine="true"
+              android:text=""
+              android:textColor="#A79FC8"
+              android:textSize="6sp" />
+
+          <TextView
+              android:id="@+id/w_clear"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginLeft="1.5dp"
+              android:background="@drawable/chip_good_bg"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:paddingLeft="3dp"
+              android:paddingTop="1dp"
+              android:paddingRight="3dp"
+              android:paddingBottom="1dp"
+              android:singleLine="true"
+              android:text="CLEAR ON"
+              android:textColor="#F1EEFF"
+              android:textSize="5.6sp"
+              android:textStyle="bold" />
+      </LinearLayout>
+  </LinearLayout>
+</FrameLayout>

@@ -13,6 +13,7 @@ import {
   buildTrackerStatus,
   replayCycle,
   makeTrackerAlert,
+  TRACKER_PAGE_HTML,
 } from "./adr_tracker.mjs";
 import { alertTitle, alertBody } from "./termux-client.mjs";
 
@@ -325,6 +326,80 @@ function mkFlatDay(dayTs) {
   eq("alert: cycle level I title", a.title, "BTMMHACK: X Level I reached");
   eq("alert: cycle level id deterministic", a.id, "al-trk-X-2026-01-01-cycle_level-lvl1-DOWN-100");
   eq("alert: unknown event type returns null", makeTrackerAlert({ type: "nope" }, 1), null);
+}
+
+// ---------- page markup + page script (Option B: scoreboard + day log) ----------
+{
+  const pg = TRACKER_PAGE_HTML;
+  const blocks = pg.split("<script>").slice(1).map((s) => s.split("</script>")[0]);
+  let jsErr = null;
+  for (const b of blocks) { try { new Function(b); } catch (e) { jsErr = String((e && e.message) || e); } }
+  ok("page: all inline scripts parse", jsErr === null);
+  ok("page: no template leaks", !pg.includes("${") && !/>undefined</.test(pg));
+  ok("page: Option B parts present (tiles, bars, paper rows, chips, day log)", pg.includes("wk-tiles") && pg.includes("bbar") && pg.includes("details class=\"pr\"") && pg.includes('id="evChips"') && pg.includes("class=\"eday\"") && pg.includes('id="events"'));
+  ok("page: old cut week tables are gone", !pg.includes('table class="wk"') && !pg.includes('<ul class="events"'));
+
+  const T26 = (h, m) => Date.UTC(2026, 11, 26, h, m) / 1000;
+  const events = [
+    { id: "e1", sym: "TEST", name: "TEST", prec: 2, type: "cycle_level", level: 1, ts: T26(13, 15), entryTs: T26(13, 30), weekday: "Sat", session: "New York", price: 49512, levelPrice: 49500, cycleDir: "DOWN", peakLabel: "PFH", peakPrice: 50612.04, dir: 1, adrPips: 2371, done1h: true, mfe1hR: 0.06, mae1hR: 0.14, mfe2hR: 0.18, mae2hR: 0.14, done2h: true, mfeEodR: 0.18, maeEodR: 0.3, doneEod: true, boot: false, backfill: false },
+    { id: "e2", sym: "TEST", name: "TEST", prec: 2, type: "adr_touch", mult: 0.5, side: "UP", ts: T26(9, 41), entryTs: T26(9, 42), weekday: "Sat", session: "London", band: 50337.81, price: 50197.63, dir: -1, adrPips: 2371, done1h: true, mfe1hR: 0.03, mae1hR: 0.18, done2h: true, mfe2hR: 0.07, mae2hR: 0.18, doneEod: true, mfeEodR: 0.47, maeEodR: 0.18, backToOpen: true, nextLevelMult: 1, nextLevelTs: T26(10, 5), boot: false, backfill: false },
+    { id: "e3", sym: "TEST", name: "TEST", prec: 2, type: "adr_touch", mult: 1, side: "DOWN", ts: Date.UTC(2026, 11, 24, 15, 30) / 1000, entryTs: Date.UTC(2026, 11, 24, 15, 31) / 1000, weekday: "Thu", session: "New York", band: 900, price: 910, dir: 1, adrPips: 100, boot: true, backfill: true, done1h: false, done2h: false, doneEod: false, doneD1: false, doneD3: false },
+  ];
+  const z = { mfe2hR: null, mae2hR: null, mfeEodR: null, maeEodR: null, mfe1dR: null, mae1dR: null, mfe3dR: null, mae3dR: null, backToOpenPct: null, nBackToOpen: 0 };
+  const row = (k, v, o) => Object.assign({ [k]: v }, z, o || {});
+  const status = {
+    ok: true, version: 3, now: T26(21, 0), day: "2026-12-26", weekStart: T26(0, 0), lastRun: T26(20, 55),
+    symbols: [], events, summary: {}, errors: [], fatal: null, rules: {},
+    week: {
+      start: Date.UTC(2026, 11, 20) / 1000,
+      bandTouches: [
+        { m: 3, up: 0, down: 0, total: 0, allTime: 0 }, { m: 2.5, up: 0, down: 0, total: 0, allTime: 0 }, { m: 2, up: 0, down: 0, total: 0, allTime: 0 },
+        { m: 1.5, up: 1, down: 0, total: 1, allTime: 1 }, { m: 1, up: 3, down: 1, total: 4, allTime: 4 }, { m: 0.5, up: 7, down: 8, total: 15, allTime: 15 },
+      ],
+      cycleEvents: { newPeak: 2, cycleLevel: 9, confluence: 1 },
+    },
+    forward: {
+      byBand: [row("m", 3, { n: 0 }), row("m", 2.5, { n: 0 }), row("m", 2, { n: 0 }), row("m", 1.5, { n: 0 }),
+        row("m", 1, { n: 1, mfe2hR: 0.35, mae2hR: 0.42, mfeEodR: 1.05, maeEodR: 0.42, backToOpenPct: 100, nBackToOpen: 1 }),
+        row("m", 0.5, { n: 15, mfe2hR: 0.11, mae2hR: 0.22, mfeEodR: 0.28, maeEodR: 0.41, mfe1dR: 0.77, mae1dR: 1.08, backToOpenPct: 86.7, nBackToOpen: 15 })],
+      byType: [row("type", "adr_touch", { n: 16, mfe2hR: 0.13, mae2hR: 0.25, mfeEodR: 0.4, maeEodR: 0.47, backToOpenPct: 87.5, nBackToOpen: 16 }), row("type", "new_peak", { n: 0 }),
+        row("type", "cycle_level", { n: 1, mfe2hR: 0.06, mae2hR: 0.14, mfeEodR: 0.18, maeEodR: 0.3 }), row("type", "level3_confluence", { n: 0 })],
+    },
+  };
+
+  const mkEl = () => ({ innerHTML: "", textContent: "", style: {}, handlers: {}, addEventListener(t, fn) { this.handlers[t] = fn; } });
+  const els = {};
+  for (const id of ["tiles", "moreStats", "mmBody", "cards", "weekPanel", "events", "evChips", "info-rules", "checkInfo", "fatalBanner", "okBanner"]) els[id] = mkEl();
+  const doc = { getElementById: (id) => els[id] || null, querySelectorAll: () => [] };
+  const timers = [];
+  const tick = async () => { await new Promise((r) => setImmediate(r)); await new Promise((r) => setImmediate(r)); };
+  globalThis.document = doc;
+  globalThis.uiTile = () => "";
+  globalThis.fetch = () => Promise.resolve({ json: () => Promise.resolve(status) });
+  globalThis.setInterval = (fn) => { timers.push(fn); return 0; };
+  new Function(blocks[1])();
+  await tick();
+
+  const wp = els.weekPanel.innerHTML, evh = els.events.innerHTML, chh = els.evChips.innerHTML;
+  ok("page: 3 cycle tiles this week", (wp.match(/class="wk-tile"/g) || []).length === 3 && wp.includes("<b>2</b><span>Peaks</span>") && wp.includes("<b>9</b><span>Level reaches</span>") && wp.includes("<b>1</b><span>Level III + ADR</span>"));
+  ok("page: band bars for touched bands + one dim line for empty bands", (wp.match(/class="brow"/g) || []).length === 3 && wp.includes("2x, 2.5x and 3x ADR: none this week.") && wp.includes("7 up &middot; 8 down") && wp.includes('style="width:100%"'));
+  ok("page: paper rows hide empty groups", (wp.match(/details class="pr"/g) || []).length === 4 && !wp.includes('data-g="band:3"') && !wp.includes('data-g="band:1.5"') && !wp.includes('data-g="type:new_peak"') && !wp.includes('data-g="type:level3_confluence"') && wp.includes("By band") && wp.includes("By event type"));
+  ok("page: paper row has 2H best/worst, hint and tap-for-more values", wp.includes("best +0.11") && wp.includes("worst -0.22") && wp.includes("EOD &middot; 1D &middot; 3D") && wp.includes("best +0.77") && wp.includes("worst -1.08") && wp.includes("Back to open</span><b>86.7%</b>") && wp.includes("n 15"));
+  ok("page: filter chips count the log rows (boot row included)", chh.includes('data-f="all">All 3<') && chh.includes('data-f="adr_touch">ADR touch 2<') && chh.includes('data-f="cycle_level">Cycle level 1<') && !chh.includes('data-f="new_peak"') && !chh.includes('data-f="level3_confluence"'));
+  ok("page: ET day headers with counts, newest day first", evh.includes("<b>SAT DEC 26</b>") && evh.includes("<span>2 events</span>") && evh.includes("<b>THU DEC 24</b>") && evh.includes("<span>1 event</span>") && evh.indexOf("SAT DEC 26") < evh.indexOf("THU DEC 24"));
+  ok("page: compact event rows (time, symbol once, type badge, one paper line)", evh.includes('<span class="ev-t">08:15</span>') && evh.includes('badge bsym">TEST<') && evh.includes('badge blevel">CYCLE LEVEL I<') && evh.includes('badge badr">0.5x ADR UP<') && evh.includes('Paper R: <span class="nw">1h +0.03/+0.18</span> &middot; <span class="nw">2h +0.07/+0.18</span> &middot; <span class="nw">EOD +0.47/+0.18</span>') && !evh.split("</summary>")[0].includes("TEST (TEST)"));
+  ok("page: tap-for-more full text keeps R marks, next hit and boot note", evh.includes('Paper: <span class="nw">1h +0.03/+0.18 R</span> &middot; <span class="nw">2h +0.07/+0.18 R</span> &middot; <span class="nw">EOD +0.47/+0.18 R</span>') && evh.includes("next 1x hit 05:05 ET") && evh.includes("boot (no push)") && evh.includes("Paper: results pending"));
+
+  els.evChips.handlers.click({ target: { closest: () => ({ getAttribute: () => "adr_touch" }) } });
+  const evF = els.events.innerHTML;
+  ok("page: filter chip narrows the log to one type", evF.includes("badge badr") && !evF.includes("badge blevel") && evF.includes("<span>1 event</span>") && evF.includes("<span>1 event</span>") && els.evChips.innerHTML.includes('class="echip on" data-f="adr_touch"'));
+  els.evChips.handlers.click({ target: { closest: () => ({ getAttribute: () => "all" }) } });
+  ok("page: All chip brings every row back", els.events.innerHTML.includes("badge blevel") && els.events.innerHTML.includes("badge badr") && els.events.innerHTML.includes("<span>2 events</span>"));
+
+  doc.querySelectorAll = (sel) => sel.indexOf("details.ev[open]") >= 0 ? [{ getAttribute: () => "e2" }] : sel.indexOf("details.pr[open]") >= 0 ? [{ getAttribute: () => "band:0.5" }] : [];
+  timers[0]();
+  await tick();
+  ok("page: 20 s refresh keeps open paper row and open event row", els.weekPanel.innerHTML.includes('data-g="band:0.5" open') && els.events.innerHTML.includes('data-id="e2" open') && !els.events.innerHTML.includes('data-id="e1" open'));
 }
 
 console.log(failed ? "\n" + failed + " test(s) FAILED" : "\nall tracker tests passed");

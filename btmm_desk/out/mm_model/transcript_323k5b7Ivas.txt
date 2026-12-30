@@ -1,0 +1,505 @@
+[    0.0] What what is the role of a market maker
+[    1.8] in finance? Why is this important?
+[    3.7] >> So, a market maker
+[    6.7] is a firm that provides liquidity
+[   11.2] to buyers and sellers who are not
+[   13.2] contemporaneously contemporaneously
+[   15.5] meeting each other in marketplace. Which
+[   17.6] means that when you go to sell $50
+[   20.0] million of a stock
+[   22.5] if there's not a buyer in the market at
+[   24.3] the exact same instant you're not
+[   27.4] pushing that stock price unduly. The
+[   29.6] market maker will use their capital to
+[   32.0] facilitate your trade
+[   34.7] and then we'll hope to find
+[   37.4] the eventual buyer of your stock at some
+[   40.1] point in the future.
+[   42.6] And we do this in a in a massive scale
+[   45.1] around the world in fixed income and
+[   47.4] equity products.
+[   48.4] >> How massive?
+[   49.4] >> How massive? In the United States, we
+[   51.0] trade almost 25%
+[   53.9] of all the equities that trades every
+[   55.5] day.
+[   56.2] >> Big numbers, huh?
+[   57.0] >> $400 billion of daily turnover across
+[   60.2] all asset classes here at Citadel
+[   62.0] Securities.
+[   62.8] >> $400 billion
+[   64.5] daily turnover and that's just one
+[   66.7] market maker.
+[   68.3] In tonight's video, I'm going to explain
+[   69.8] to you why I believe
+[   71.9] that today's current price action
+[   74.2] or what's happened in the marketplace is
+[   76.6] being primed for a very interesting
+[   79.6] surprise from the Federal Reserve.
+[   82.4] Let's make sense of it, gang. Now, over
+[   83.6] the last 2 weeks, we've been solely
+[   84.9] focused on the idea of war oil
+[   88.6] inflation, Fed cuts, Fed increases on
+[   91.7] the interest rates.
+[   93.4] What I'm going to dive into right now is
+[   95.4] help you understand what you need to
+[   96.9] look for when certain events start to
+[   99.5] unfold in the marketplace. Remember, the
+[  102.6] market has to price everything now.
+[  106.0] Doesn't have time to wait.
+[  108.3] Allow me to explain. In front of you,
+[  109.8] you've got the Nasdaq and it's actually
+[  111.6] pulled back only to come back into
+[  113.9] Monday's opening range for the better
+[  116.3] word and you can appreciate that it's
+[  118.3] nothing to be too concerned about. Now,
+[  121.0] let me explain to you what we need to be
+[  122.6] paying attention to.
+[  124.2] In front of you is the Nasdaq Composite
+[  126.2] Index. This is everything in the tech
+[  128.1] market.
+[  129.4] Now, if we just go over to here, this is
+[  130.6] what you want to draw your attention to.
+[  132.6] When Nasdaq was making the move to the
+[  134.4] upside before it was actually claiming
+[  136.7] its all-time high over here, you can see
+[  139.2] that on the pullback right here, people
+[  141.3] were thinking that the market top was
+[  143.0] in.
+[  144.6] When you look down below, you can see
+[  145.8] that the volume wasn't really
+[  147.3] representing that there were many
+[  149.0] institutional sellers.
+[  151.5] Notice how this candlestick right here
+[  153.7] ended with candle volume, should I say,
+[  156.2] below average, which is this red line.
+[  159.4] You can see that volume was below
+[  160.6] average. Now, let's just take the
+[  162.4] current price action. As it stands, the
+[  164.5] Nasdaq is trading minus 0.58%.
+[  168.7] Looking at the volume, you can see that
+[  170.4] we do have volume below average.
+[  173.8] Now, when you look at that, you can say
+[  175.6] to yourself, "Hold on a second. What are
+[  177.4] you saying? Are you saying that we could
+[  179.0] be getting ready for a move to the
+[  180.2] upside?" More than likely, ladies and
+[  182.4] gentlemen. Can we back that? Of course,
+[  184.6] we can. Go over to the calendar. We know
+[  186.4] that tomorrow is the FOMC. However, from
+[  189.2] now going into the FOMC, we do have
+[  192.4] quite a bit of range that the Nasdaq
+[  194.7] could effectively take in the Asian
+[  196.2] session this evening. You see,
+[  197.9] everyone's now concerned about what's
+[  199.5] going on with regards to the war. There
+[  201.8] is no clarity. Is this deal going to
+[  203.5] happen or not? The mentality has
+[  205.8] shifted.
+[  207.8] Because now investors are like, "Okay,
+[  210.4] keep going on about your your story with
+[  212.5] the war. Oil's price is going down." Go
+[  214.7] over to oil, and you can see on Brent
+[  216.3] crude, the futures are trading negative.
+[  219.0] And since this gap, it hasn't looked
+[  221.0] away, which is a positive sign. Equally,
+[  223.9] dollar dominance is still holding onto
+[  226.1] its gains because tomorrow there is an
+[  228.3] interest rate decision based on whether
+[  230.1] the yield on the dollar is going to be
+[  231.6] higher for longer or not. I'm going back
+[  234.9] to the start of the video where we're
+[  236.6] talking about how the market maker
+[  238.9] facilitates participants transactions.
+[  241.8] And I'm going to break it down so you
+[  243.1] understand exactly what's going on.
+[  245.4] Let me draw your attention over to
+[  246.7] Nasdaq. Nasdaq is a notorious asset for
+[  250.1] respecting the idea of the bids and the
+[  252.5] offers. That means when you see price
+[  254.7] coming down, you know that participants
+[  256.7] are preparing themselves to buy at lower
+[  259.0] prices. Now, when you look at the hybrid
+[  261.2] system, it's effectively telling you
+[  262.9] that this is one of the key ranges for
+[  264.9] the Nasdaq, where we know that
+[  266.5] participants have transacted on bid side
+[  269.0] to buy contracts as prices were going
+[  271.5] down.
+[  272.6] Now, this is where it gets interesting.
+[  275.4] The day's events tomorrow are going to
+[  277.7] reveal where we are with the interest
+[  279.4] rates. We know that we're going to see
+[  281.3] that they're going to keep interest
+[  282.4] rates on hold.
+[  284.4] That means the yield on the dollar is
+[  286.2] going to be higher for longer.
+[  288.4] However,
+[  289.8] will that be enough to kill the
+[  291.4] sentiment of the investor? Because as it
+[  293.5] stands right now, even though volume is
+[  296.2] up
+[  297.2] at 68%,
+[  299.3] the price action is showing a negative
+[  301.4] day, but it's only negative by a margin.
+[  304.3] It's not above what minus 1%. If the
+[  307.3] market trades minus 1%, it means that
+[  310.2] institutional investors are actively
+[  312.6] selling. But this is just a pullback.
+[  315.6] Market maker is stepping in and picking
+[  317.8] up all the contracts from the
+[  319.4] participants that may be selling at
+[  321.5] these levels.
+[  323.6] Tomorrow's price action is going to
+[  325.6] prove the worth of whether or not market
+[  327.9] maker has been buying bid side to
+[  330.3] effectively offer out on what could be
+[  333.0] optimistic news from the Federal
+[  335.1] Reserve. Here is an example of market
+[  337.3] making in action. You can see that the
+[  340.0] market maker in principle started to
+[  342.0] build his longs from this area here, and
+[  344.6] he went here, and he equally then
+[  346.5] started over here, and he did a little
+[  348.8] bit more all the way down here. Now,
+[  350.9] look at what price had done. Price had
+[  352.8] made the move to the upside, and he had
+[  354.8] offered price. That means any longs that
+[  357.0] he had built on the move down, he
+[  358.9] effectively sold them into the demand
+[  361.6] during the Asian session, and came back
+[  363.7] and recovered the majority of the vector
+[  365.7] candle. He has left something behind
+[  367.8] over here, but that'll be a spot that
+[  369.2] they're going to go and visit at a later
+[  370.7] point. But fundamentally, market maker
+[  373.4] facilitated the transactions by people
+[  375.5] selling, he started to buy, and then
+[  377.6] price made the reversal back up. Now,
+[  379.8] let's look at what happened over here.
+[  381.9] If he was previously building his longs
+[  383.6] here, and actively selling them as price
+[  386.0] is rising up, that means that if he
+[  388.8] wants to buy again, he's going to mark
+[  390.6] prices lower. Now, look at this
+[  392.9] candlestick right here. This is what you
+[  394.8] call a stopping volume candle. Now, this
+[  397.6] candlestick right here was something
+[  399.0] that I was anticipating that was going
+[  401.1] to happen in the setup that I put out
+[  403.6] earlier on to the platinum members. Look
+[  406.0] at this. This was the play. We wanted to
+[  409.0] see Bitcoin make a move up. This is the
+[  411.2] structure, but I wanted to see from the
+[  413.2] entry point Bitcoin to trigger the
+[  414.8] 66,427,
+[  417.6] make a move to then try and make the
+[  419.8] route drop to the downside. What we
+[  422.1] effectively got was Bitcoin making the
+[  424.2] stop run up to then see the price
+[  427.2] breaking down. Now, we didn't quite hit
+[  429.4] the target that I wanted, but we
+[  431.1] initially got ourselves target one,
+[  433.5] which was, in principle, 65,633.
+[  437.4] We go over and we can see that Bitcoin
+[  439.0] came to 65,363.
+[  443.3] We wanted 65,633,
+[  447.6] so we ended up with 65,360.
+[  452.0] So, we caught ourselves a lovely drop to
+[  454.4] the downside. But why was I anticipating
+[  457.6] that this was going to happen? The stock
+[  460.3] market was making a nice move in the
+[  462.4] previous session. Optimism was very
+[  464.4] high. Why was cryptocurrency doing this?
+[  467.7] Well, it's quite simple. If you look
+[  469.5] left, you break it down into smaller
+[  471.4] time frames, you then start to get a
+[  473.0] little bit of a view on why they had
+[  474.6] marked the prices lower. Go to the
+[  476.4] 5-minute chart and then clear this and
+[  478.8] you can see that you have got a couple
+[  480.9] of vector candles inside of this range
+[  482.6] over here, but then you also have this
+[  484.3] vector candle block right here where the
+[  486.9] original behavior had started and price
+[  489.4] had made the reversal to the upside. So,
+[  491.8] the logic for me was that this was an
+[  494.0] area that the market makers in principle
+[  496.3] started to offer prices higher.
+[  499.2] So, logic says that you want to send it
+[  501.2] back down to that area to try and make
+[  503.0] it go back up again.
+[  504.7] And you can see that they're respecting
+[  506.1] that range and irony has it that you've
+[  508.5] got a vector candle right here, which
+[  510.2] happens to be in exactly the same spot.
+[  512.2] And this is the block trade principle
+[  514.8] where historically price is going to
+[  516.5] come back to a point where it previously
+[  518.5] had made a move and if the market's
+[  520.2] memory is going to get triggered, it
+[  521.8] means it's going to continue in that
+[  523.1] direction. In other words, you see the
+[  525.0] green vector candle block, they came in,
+[  526.9] tested the low once, tested it twice,
+[  528.8] and then they broke through and
+[  529.7] continued to the upside. The logic says
+[  532.0] that we could be anticipating the same
+[  533.4] behavior from this level. Solana did
+[  535.8] exactly the same thing. We wanted to try
+[  538.1] and take an entry at 7445 to favor the
+[  541.2] move to the downside towards $71.14.
+[  544.9] We go over to Solana, you can see from
+[  546.7] the entry range up here, it came all the
+[  548.8] way down to $72.29.
+[  551.7] Not quite the target that I wanted, but
+[  554.1] the fact that the entry was 7445,
+[  557.0] that would be inside this range right
+[  558.8] here and they dropped all the way down
+[  561.2] to 7230,
+[  563.2] you can't complain, but that was a nice
+[  565.0] drop on Solana. Especially if you guys
+[  567.2] are using leverage, you would have
+[  569.0] caught yourself a nice drop. But why did
+[  571.8] it drop? Exactly the same reason for
+[  573.6] Bitcoin. Market makers had originally
+[  576.2] offered price higher. This is where they
+[  578.1] were able to transact and grab interest.
+[  580.4] So, they're naturally going to go back
+[  581.5] down, take out the liquidity of Asia,
+[  583.7] grab the interest, and that's
+[  585.1] effectively what has created the
+[  586.7] reversal back into where? The same red
+[  589.2] vector candle. No different to what they
+[  591.4] did over here where they marked it down,
+[  593.6] back into the red vector candle, back
+[  595.4] into the red vector candle, back into
+[  597.3] this vector, back into this vector, and
+[  599.4] even all the way up towards this vector
+[  601.0] candle. As you can see, it just claimed
+[  603.2] it and then made the reversal.
+[  605.9] The vector candles are a representation
+[  607.9] of market maker behavior. Now, you can
+[  610.3] look at these vectors in the charts and
+[  612.2] assume that maybe yeah, price can go
+[  614.3] back to them. They don't always go back
+[  616.3] to the ones that you see in all of the
+[  618.0] chart. For example, you can look at this
+[  620.2] on the 5-minute time frame or even on
+[  621.8] the 1-hour time frame and say to
+[  623.3] yourself, "Ultino, are they going to
+[  624.8] come back to this red vector candle over
+[  626.2] here?"
+[  627.2] Which is in this zone.
+[  629.7] Well, let's be realistic. They have a
+[  631.2] strong chance of going back up towards
+[  632.8] that vector candle right there. There is
+[  634.7] a strong chance of it going towards
+[  636.1] that. What do you need to see happening?
+[  637.8] What you need to see price stabilizing
+[  639.4] at this moving average to assume the
+[  641.3] logic that it is going to try and go up
+[  642.7] towards that point. But, there's no
+[  644.0] point in picking a vector candle that is
+[  645.7] all the way up here and saying to
+[  647.4] yourself that in a couple of weeks'
+[  648.7] time, we want to see it come back to
+[  650.3] that. Granted, Solana will return back
+[  652.8] to this vector zone, but you need to
+[  654.4] wait for price to get to it. In other
+[  656.0] words, market makers won't always go
+[  657.9] back to a vector candle that's so far
+[  659.9] away because the principle says that
+[  661.6] they come back to the imbalances in the
+[  663.4] chart. It might sound confusing, but
+[  665.9] fundamentally, you've got to understand
+[  667.6] that market makers will transact at
+[  669.7] areas they know that they can
+[  671.1] facilitate, okay? And create a lot of
+[  675.0] transactions and transact where the
+[  677.6] masses trade. That's why you're probably
+[  679.8] wondering every time you take a trade,
+[  681.1] you always get stopped out and then it
+[  682.4] always works in your favor because you
+[  684.2] are participating in the areas that the
+[  686.2] masses participate. So, naturally,
+[  688.5] you're always going to get shaken out.
+[  690.4] Always do the opposite of what you're
+[  692.3] seeing. The hybrid system gives you
+[  694.2] that. For example, we go back to where
+[  696.1] price is right now. Anyone in the hybrid
+[  698.2] system will know that these red vector
+[  699.9] candles means that they are buying,
+[  701.7] which means that once you know that they
+[  703.2] finalize with the vector candles, then
+[  705.1] you're looking for reversals back up.
+[  706.9] But in the whole of the space of
+[  708.3] trading, they will view these as
+[  710.1] different candlesticks. Look, if I
+[  711.9] remove the candlesticks and paint the
+[  713.8] picture for you, you see that as red
+[  715.9] candlesticks. That means those are
+[  717.7] bearish candles. It means we're going
+[  719.6] lower. So, you're probably thinking it's
+[  721.4] time to go down to come back into these
+[  723.4] areas. But when you look at the hybrid
+[  725.2] system, you then start to see things a
+[  727.1] little bit differently. You see the blue
+[  729.0] vector candle. It looks like it's going
+[  730.5] to come back into that point.
+[  731.9] Historically, go back in the charts and
+[  733.8] look at these blue vector candles. The
+[  735.6] end of moves to the upside usually start
+[  737.9] with a climatic blue vector candle. And
+[  740.3] you can see it's right there. They've
+[  741.6] come back down again. Don't believe me?
+[  743.6] Just go back in the charts and look up
+[  745.0] for every time they made a move to the
+[  746.4] upside, there's one right there. Starts
+[  748.5] with a blue vector. It rolls over. Keep
+[  750.7] on going in the chart. Finishes with a
+[  752.3] blue vector candle right there. Comes
+[  753.8] back down again. Blue vector candle at
+[  755.6] the highs, it comes back down again. And
+[  757.7] we keep on going and looking. Is there
+[  759.0] anywhere else? Blue vector candle comes
+[  760.7] back down again. Another one. Nothing up
+[  762.7] there. Nothing up here. There was a
+[  764.4] little one right there, but they pulled
+[  766.0] back ever so slightly. And we keep on
+[  767.8] going and you'll find that with every
+[  769.4] time blue vector candle comes back down
+[  771.2] again. So, what I'm trying to say to you
+[  772.7] is market makers activity can be
+[  774.8] identified when you understand the
+[  776.9] concept of what they're trying to do at
+[  778.6] these levels. Remember, a big explosive
+[  781.2] move to the upside doesn't always mean
+[  783.4] that it's time to buy. It means that
+[  785.1] there has been an aggressive amount of
+[  786.6] participants selling in that range. And
+[  789.6] they are selling into someone who's
+[  792.1] buying from them.
+[  793.8] That's effectively what the hybrid
+[  795.1] system shows you. And before we call it
+[  797.3] to an end, we've got to have a look at
+[  798.9] what SpaceX is doing. Check this out.
+[  801.4] Going into SpaceX, you can see some
+[  803.4] absolute madness that's unfolding.
+[  805.7] SpaceX is currently trading at $212.52.
+[  810.0] Volume is up by 1.44%
+[  812.9] and the average daily volume is roughly
+[  814.5] around 242,950,337
+[  818.9] shares. This is not stopping, but wait
+[  822.4] there.
+[  824.2] This company has 898% debt.
+[  827.1] If the Federal Reserve tomorrow turns
+[  828.4] around and says that we are going to
+[  830.1] increase our interest rates,
+[  832.3] um SpaceX's fundamentals is not really
+[  836.0] showing a support for it. Doesn't make
+[  838.8] actually any money, um given that you've
+[  841.8] got the world's richest man who pretty
+[  843.5] much owns 46% of the shares.
+[  846.4] Don't really have a problem with
+[  847.5] liquidity. Now, let's be honest. Now, is
+[  849.4] it really good for him to do that? Maybe
+[  851.3] inject a bit of liquidity for SpaceX
+[  853.4] just so that they can turn over a
+[  854.6] profit? No, not at all. That's the whole
+[  856.4] point of listing yourself on the stock
+[  859.0] market. Let the fundamentals do the
+[  861.0] talking. As it stands right now, the
+[  863.1] fundamentals aren't great, but
+[  864.5] everybody's giving it the benefit of the
+[  866.0] doubt. Watch out with tomorrow because
+[  868.3] we're going to know tomorrow if the
+[  869.5] interest rates are going to be high or
+[  871.6] are they going to be increased or are
+[  873.1] they even going to get cut? Um if they
+[  875.8] are not going to get cut and we are
+[  877.6] going to have high interest rates, there
+[  879.4] is going to be a point when SpaceX
+[  881.2] investors are going to want to try and
+[  883.2] take a little bit of a profit because
+[  885.0] this is actually performing unbelievably
+[  887.7] well.
+[  889.4] The euphoria is hitting the marketplace.
+[  892.8] If the NASDAQ has pulled back, yet
+[  894.6] SpaceX is trading positive
+[  897.0] 32%
+[  899.2] It's up 32.63%.
+[  903.0] Ladies and gentlemen,
+[  904.7] where do you hear about that?
+[  907.0] Maybe meme coins, but not a stock with a
+[  910.4] true with a $2.5 trillion market cap is
+[  914.4] doing fantastic, but just remember,
+[  916.9] tomorrow is going to be a day where a
+[  919.7] discount could be sought for
+[  921.9] or the market hears what it wants.
+[  925.1] SpaceX will shoot to anywhere
+[  928.6] between 260,
+[  930.8] possibly $300.
+[  934.4] Do I believe that SpaceX can actually go
+[  936.7] higher? Most definitely. Do I think
+[  939.7] they're going to do a stock split? Most
+[  941.8] definitely. Maybe not so soon. I mean,
+[  944.3] price would have to shoot up so
+[  945.8] aggressively, get to about $2,000 a
+[  948.4] share for them to be like, "Okay, we
+[  949.9] might need to do a stock split here."
+[  951.4] But
+[  952.4] you know what?
+[  953.6] The only thing that is going against
+[  955.9] SpaceX is the fact that its debt is
+[  958.5] huge. We need to have a positive FOMC
+[  961.6] tomorrow. Otherwise,
+[  964.1] people that are buying SpaceX at $200 a
+[  966.2] share,
+[  967.9] it might come in at a discount. I
+[  969.4] haven't bought any yet. Nope, not yet.
+[  971.5] I'm waiting because I know this stock is
+[  973.5] going to take It's just going to take
+[  975.4] off. All right? And if it takes off from
+[  978.0] here, cool. If I then find that the
+[  980.0] median price or the happy value of price
+[  983.2] is around the 150 to $190
+[  986.9] mark, then so be it. I will buy it once
+[  989.0] I see the bottom here showing the number
+[  991.5] of fund owners. Once we see that their
+[  993.8] debt does actually come down. Once we
+[  995.7] see the pre-tax margin coming in a
+[  997.6] little bit higher, okay? So, we want to
+[  999.9] see that figure starting to reduce and
+[ 1002.8] get to around 10% and then return on
+[ 1004.9] equity to start coming in higher as
+[ 1006.8] well. I'm coming in at 7%. You know, we
+[ 1009.1] need to see the fundamentals to come
+[ 1010.9] into play because if the fundamentals
+[ 1012.4] come into play with SpaceX, it doesn't
+[ 1014.6] matter what the price is. Real real
+[ 1016.8] truth here. It does not matter what the
+[ 1019.1] price of a stock is. Beg to differ,
+[ 1021.6] argue with it, whatever, but the price
+[ 1023.9] of a stock is irrelevant if the
+[ 1025.6] fundamentals are there. That's why
+[ 1027.4] you'll never be able to buy
+[ 1030.2] It's not that you'll never be able to
+[ 1031.2] buy, but you can never go wrong buying
+[ 1033.4] Nvidia, in my opinion.
+[ 1035.8] You can never go wrong because it's the
+[ 1037.6] pioneer. It's the one that's leading the
+[ 1039.4] show, okay? And it's got the
+[ 1040.9] fundamentals to back it. Why? Because
+[ 1042.9] the sales are there to back their
+[ 1046.0] fundamentals. So, like I said, if market
+[ 1048.4] maker is really getting prices ready for
+[ 1050.8] a rally, potentially to the upside based
+[ 1053.3] on them pulling it back on light volume
+[ 1055.0] today in the Nasdaq, then tomorrow's
+[ 1057.2] FOMC might be a good thing for the
+[ 1059.7] marketplace. Yet, we don't know what the
+[ 1062.4] story is until that point. With that
+[ 1065.6] guys, mad love and respect, and I'll be
+[ 1067.4] tuning in to you all tomorrow.
+[ 1069.1] Peace.

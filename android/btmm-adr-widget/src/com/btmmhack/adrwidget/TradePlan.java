@@ -34,8 +34,9 @@ final class TradePlan {
     // Design size of the widget in dp: the 4x6 default (scale 1.0).
     static final float BASE_W_DP = 270f;
     static final float BASE_H_DP = 420f;
-    // Fixed parts of the card (header, cells, TP row, buttons) and one table row, in scale-1 dp.
-    static final float FIXED_DP = 86f;
+    // Fixed parts of the card (header, cells, TP row, live strip, bar, buttons) and one table row, in scale-1 dp.
+    // v3.82: the live strip (BAL / EQ / P&L, STEP and LIVE chips) and the two-layer bar add 15 dp.
+    static final float FIXED_DP = 101f;
     static final float ROW_DP = 18f;
 
     private TradePlan() {}
@@ -72,6 +73,14 @@ final class TradePlan {
         double change = 0.005; // plan.stepPct: the sheet CHANGE value
         double base = Double.NaN;
         double balance = Double.NaN;
+        double equity = Double.NaN; // v3.82 live equity (balance + open P&L)
+        double livePnl = Double.NaN; // v3.82 live open P&L = equity - balance
+        int liveStep = 0; // v3.82 first target above the equity (0 = not sent)
+        boolean liveComplete = false;
+        double liveFrac = Double.NaN; // fill of the live step, 0..1
+        int livePct = 0;
+        long eqAt = 0; // v3.82 last live equity refresh (unix seconds)
+        long liveEverySec = 30;
         String currency = "USD";
         int step = 1;
         int steps = 17;
@@ -140,6 +149,13 @@ final class TradePlan {
         c.put("aid", s(d, "activeAccountId", ""));
         c.put("linked", d.optBoolean("linked", false));
         c.put("bal", num(d, "balance"));
+        c.put("eq", num(d, "equity"));
+        c.put("lp", num(d, "livePnl"));
+        c.put("bse", num(d, "base"));
+        c.put("lst", d.optInt("liveStep", 0));
+        c.put("lcp", d.optBoolean("liveComplete", false));
+        c.put("lfr", num(d, "liveFrac"));
+        c.put("lpc", d.optInt("livePct", 0));
         c.put("cur", s(d, "currency", "USD"));
         c.put("step", d.optInt("step", 1));
         c.put("steps", d.optInt("steps", 17));
@@ -201,6 +217,8 @@ final class TradePlan {
         a.put(s(au, "lastErr", ""));
         a.put(au != null ? au.optLong("everySec", 600) : 600);
         a.put(au != null ? au.optLong("syncAt", 0) : 0);
+        a.put(au != null ? au.optLong("eqAt", 0) : 0);
+        a.put(au != null ? au.optLong("liveEverySec", 30) : 30);
         c.put("au", a);
         return c;
     }
@@ -254,6 +272,17 @@ final class TradePlan {
         m.linked = d.optBoolean("linked", false);
         m.activeAccountId = clean(d.optString("aid", ""));
         m.balance = d.optDouble("bal", Double.NaN);
+        m.equity = d.optDouble("eq", Double.NaN);
+        m.livePnl = d.optDouble("lp", Double.NaN);
+        double bse = d.optDouble("bse", Double.NaN);
+        if (!Double.isNaN(bse) && bse > 0) m.base = bse;
+        m.liveStep = d.optInt("lst", 0);
+        m.liveComplete = d.optBoolean("lcp", false);
+        m.liveFrac = d.optDouble("lfr", Double.NaN);
+        m.livePct = d.optInt("lpc", 0);
+        if (m.liveStep < 0) m.liveStep = 0;
+        if (m.livePct < 0) m.livePct = 0;
+        if (m.livePct > 100) m.livePct = 100;
         String cur = clean(d.optString("cur", "USD"));
         m.currency = cur.length() > 0 ? cur : "USD";
         m.step = d.optInt("step", 1);
@@ -261,6 +290,7 @@ final class TradePlan {
         if (m.steps < 1) m.steps = 17;
         if (m.step < 1) m.step = 1;
         if (m.step > m.steps) m.step = m.steps;
+        if (m.liveStep > m.steps) m.liveStep = m.steps;
         m.complete = d.optBoolean("done", false);
         JSONArray tps = d.optJSONArray("tps");
         for (int i = 0; i < 3; i++) {
@@ -321,6 +351,9 @@ final class TradePlan {
             m.lastErr = e.length() > 0 ? e : null;
             m.everySec = au.optLong(3, 600);
             m.syncAt = au.optLong(4, 0);
+            m.eqAt = au.optLong(5, 0);
+            m.liveEverySec = au.optLong(6, 30);
+            if (m.liveEverySec < 1) m.liveEverySec = 30;
         }
 
         boolean fetchFresh = lastOk > 0 && lastErr == null && (nowMs - lastOk) <= 600000L;
@@ -355,6 +388,13 @@ final class TradePlan {
         b.append(" \u00b7 step ").append(m.step).append(" / ").append(m.steps);
         b.append(m.complete ? " (complete)" : "");
         b.append("\nLadder: ").append(m.ladder.size()).append(" rows \u00b7 TP ").append(tpsPipe(m.tps));
+        double eqv = equityOf(m);
+        if (!Double.isNaN(eqv)) {
+            b.append("\nEquity: ").append(money(eqv, m.currency));
+            if (!Double.isNaN(m.balance)) b.append(" (open P&L ").append(signedMoney(eqv - m.balance, m.currency)).append(")");
+            String lpill = livePill(m);
+            if (lpill.length() > 0) b.append(" \u00b7 ").append(lpill);
+        }
         b.append("\nLast sync: ").append(m.lastAt > 0 ? etHM(m.lastAt) : "not yet");
         b.append("\nLast fetch: ").append(lastErr == null ? "ok " + etHM(lastOk / 1000L) : "error: " + lastErr);
         b.append("\n").append(RULES);
@@ -389,6 +429,38 @@ final class TradePlan {
         if (start < 1) start = 1;
         if (start > total - n + 1) start = total - n + 1;
         return start;
+    }
+
+    // ---------- mini card (v3.46: 2x2 square and other small sizes) ----------
+
+    /** Mini card: below the full card minimum (200 x 160 dp). */
+    static final float MINI_UNDER_W_DP = 200f;
+    static final float MINI_UNDER_H_DP = 160f;
+    /** 2x2 reference size (dp) and scale limits of the mini card. */
+    static final float MINI_BASE_DP = 110f;
+    static final float MINI_SC_MIN = 0.75f;
+    static final float MINI_SC_MAX = 1.4f;
+    /** Ladder rows shown around the current step in the mini card. */
+    static final int MINI_ROWS = 2;
+
+    static boolean isMini(int wDp, int hDp) {
+        return wDp < MINI_UNDER_W_DP || hDp < MINI_UNDER_H_DP;
+    }
+
+    /** Scale of the mini card: 1.0 at 2x2 (110 x 110 dp), clamp 0.75 - 1.4. */
+    static float miniScale(int wDp, int hDp) {
+        int w = wDp > 0 ? wDp : 110;
+        int h = hDp > 0 ? hDp : 110;
+        float sc = Math.min(w / MINI_BASE_DP, h / MINI_BASE_DP);
+        if (sc < MINI_SC_MIN) sc = MINI_SC_MIN;
+        if (sc > MINI_SC_MAX) sc = MINI_SC_MAX;
+        return sc;
+    }
+
+    /** How many ladder rows the mini card shows (1..total). */
+    static int miniRows(int total) {
+        if (total < 1) return 0;
+        return Math.min(MINI_ROWS, total);
     }
 
     // ---------- text helpers ----------
@@ -511,5 +583,151 @@ final class TradePlan {
 
     static String rowLot(Row r, int i) {
         return sheetNum(r.lots[i], 2);
+    }
+
+    // ---------- v3.82 live progress helpers ----------
+
+    static final String ST_DONE = "done";
+    static final String ST_FLOAT = "floating";
+    static final String ST_CURRENT = "current";
+    static final String ST_FUTURE = "future";
+
+    /** Live equity of the plan, or the balance when the payload has no equity. */
+    static double equityOf(Model m) {
+        if (m == null) return Double.NaN;
+        if (!Double.isNaN(m.equity) && !Double.isInfinite(m.equity)) return m.equity;
+        return m.balance;
+    }
+
+    /** Ladder base: the stored base, else the step-1 back-calculation (target1 / (1 + change)). */
+    static double baseOf(Model m) {
+        if (m == null) return Double.NaN;
+        if (!Double.isNaN(m.base) && m.base > 0) return m.base;
+        if (!m.ladder.isEmpty()) {
+            double t1 = m.ladder.get(0).target;
+            if (!Double.isNaN(t1) && t1 > 0) return t1 / (1 + m.change);
+        }
+        return Double.NaN;
+    }
+
+    /** Step the cards focus on: the live (equity) step when sent, else the closed balance step. */
+    static int focusStep(Model m) {
+        if (m == null) return 1;
+        if (m.linked && m.liveStep > 0) return m.liveStep;
+        return m.step;
+    }
+
+    /** Row state: done (closed balance at or above the target), floating (live equity only), current (live step row), future. */
+    static String rowState(Model m, Row r) {
+        if (m == null || r == null) return ST_FUTURE;
+        double bal = m.balance;
+        double eq = equityOf(m);
+        if (!Double.isNaN(bal) && bal >= r.target - 1e-4) return ST_DONE;
+        if (!Double.isNaN(eq) && eq >= r.target - 1e-4) return ST_FLOAT;
+        if (m.linked && focusStep(m) == r.n && !m.liveComplete) return ST_CURRENT;
+        return ST_FUTURE;
+    }
+
+    /** Start value of ladder row idx (0-based): the ladder base for step 1, the previous target after that. */
+    static double rowStart(Model m, int idx) {
+        if (m == null || idx < 0 || idx >= m.ladder.size()) return Double.NaN;
+        if (idx == 0) return baseOf(m);
+        return m.ladder.get(idx - 1).target;
+    }
+
+    /** Closed balance fill of row idx in percent 0..100 (100 on a done row). */
+    static int rowClosedPct(Model m, int idx) {
+        if (m == null || idx < 0 || idx >= m.ladder.size()) return 0;
+        Row r = m.ladder.get(idx);
+        if (ST_DONE.equals(rowState(m, r))) return 100;
+        double start = rowStart(m, idx);
+        double span = r.target - start;
+        if (Double.isNaN(m.balance) || !(span > 0)) return 0;
+        double f = (m.balance - start) / span;
+        if (f < 0) f = 0;
+        if (f > 1) f = 1;
+        return (int) Math.round(f * 100);
+    }
+
+    /** Live equity wave fill of row idx in percent 0..100 (0 on a done row). */
+    static int rowLivePct(Model m, int idx) {
+        if (m == null || idx < 0 || idx >= m.ladder.size()) return 0;
+        Row r = m.ladder.get(idx);
+        if (ST_DONE.equals(rowState(m, r))) return 0;
+        double start = rowStart(m, idx);
+        double span = r.target - start;
+        double eq = equityOf(m);
+        if (Double.isNaN(eq) || !(span > 0)) return 0;
+        double f = (eq - start) / span;
+        if (f < 0) f = 0;
+        if (f > 1) f = 1;
+        return (int) Math.round(f * 100);
+    }
+
+    /** Whole-ladder closed balance progress 0..1 (solid part of the bar). */
+    static double barClosed(Model m) {
+        if (m == null || m.steps < 1) return 0;
+        if (m.complete) return 1;
+        double f = 0;
+        int idx = m.step - 1;
+        if (idx >= 0 && idx < m.ladder.size() && !Double.isNaN(m.balance)) {
+            double start = rowStart(m, idx);
+            double span = m.ladder.get(idx).target - start;
+            if (span > 0) {
+                f = (m.balance - start) / span;
+                if (f < 0) f = 0;
+                if (f > 1) f = 1;
+            }
+        }
+        double v = ((m.step - 1) + f) / m.steps;
+        return Math.max(0, Math.min(1, v));
+    }
+
+    /** Whole-ladder live equity progress 0..1 (wave part of the bar). */
+    static double barLive(Model m) {
+        if (m == null || m.steps < 1) return 0;
+        if (m.liveComplete) return 1;
+        if (m.liveStep <= 0) return barClosed(m);
+        double f = Double.isNaN(m.liveFrac) ? 0 : m.liveFrac;
+        if (f < 0) f = 0;
+        if (f > 1) f = 1;
+        double v = ((m.liveStep - 1) + f) / m.steps;
+        return Math.max(0, Math.min(1, v));
+    }
+
+    /** Money with an explicit + sign for gains: "+$5,750", "-$996", "$0". */
+    static String signedMoney(double v, String currency) {
+        if (Double.isNaN(v) || Double.isInfinite(v)) return "\u2014";
+        long n = Math.round(v);
+        return (n > 0 ? "+" : "") + money(v, currency);
+    }
+
+    /** Live strip: "BAL $507,900 \u00b7 EQ $513,650 +$5,750". */
+    static String liveLine(Model m) {
+        if (m == null) return "BAL \u2014";
+        String s = "BAL " + money(m.balance, m.currency);
+        double eq = equityOf(m);
+        if (!Double.isNaN(eq)) {
+            double p = !Double.isNaN(m.livePnl) ? m.livePnl : (eq - m.balance);
+            s += " \u00b7 EQ " + money(eq, m.currency);
+            if (!Double.isNaN(p)) s += " " + signedMoney(p, m.currency);
+        }
+        return s;
+    }
+
+    /** Amber chip: the closed balance step ("STEP 4 / 17", "DONE / 17"). */
+    static String stepPill(Model m) {
+        if (m == null || m.steps < 1) return "";
+        if (m.complete) return "DONE / " + m.steps;
+        return "STEP " + m.step + " / " + m.steps;
+    }
+
+    /** Blue chip: the live equity step and its fill ("LIVE 6 \u00b7 40%", "LIVE DONE"); "" when not linked. */
+    static String livePill(Model m) {
+        if (m == null || !m.linked || m.liveStep <= 0) return "";
+        if (m.liveComplete) return "LIVE DONE";
+        double f = Double.isNaN(m.liveFrac) ? 0 : m.liveFrac;
+        int pct = Math.max(0, Math.min(100, (int) Math.round(f * 100)));
+        return "LIVE " + m.liveStep + " \u00b7 " + pct + "%";
     }
 }

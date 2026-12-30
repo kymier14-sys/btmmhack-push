@@ -1,4 +1,7 @@
 # Secrets - never commit
+# backup/ holds the full phone backup zip with the private keys (folder 06): never commit it
+backup/
+*.zip
 alerts/ui-key.txt
 alerts/*-key.txt
 alerts/*.txt

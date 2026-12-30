@@ -436,4 +436,30 @@ final class Tracker {
         t.summaryLong = b.toString();
         return t;
     }
+
+    // ---------- widget mini card (v3.46: 2x2 square and other small sizes) ----------
+
+    /** Mini card: below the full table minimum (220 x 230 dp). */
+    static final float WIDGET_MINI_UNDER_W_DP = 220f;
+    static final float WIDGET_MINI_UNDER_H_DP = 230f;
+    /** 2x2 reference size (dp) and scale limits of the mini card. */
+    static final float WIDGET_MINI_BASE_DP = 110f;
+    static final float WIDGET_MINI_SC_MIN = 0.75f;
+    static final float WIDGET_MINI_SC_MAX = 1.4f;
+    /** Pair rows shown in the mini card (SYMBOL | PF H/L | DR). */
+    static final int WIDGET_MINI_ROWS = 3;
+
+    static boolean widgetIsMini(int wDp, int hDp) {
+        return wDp < WIDGET_MINI_UNDER_W_DP || hDp < WIDGET_MINI_UNDER_H_DP;
+    }
+
+    /** Scale of the mini card: 1.0 at 2x2 (110 x 110 dp), clamp 0.75 - 1.4. */
+    static float widgetMiniScale(int wDp, int hDp) {
+        int w = wDp > 0 ? wDp : 110;
+        int h = hDp > 0 ? hDp : 110;
+        float sc = Math.min(w / WIDGET_MINI_BASE_DP, h / WIDGET_MINI_BASE_DP);
+        if (sc < WIDGET_MINI_SC_MIN) sc = WIDGET_MINI_SC_MIN;
+        if (sc > WIDGET_MINI_SC_MAX) sc = WIDGET_MINI_SC_MAX;
+        return sc;
+    }
 }

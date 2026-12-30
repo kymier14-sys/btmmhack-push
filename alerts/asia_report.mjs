@@ -24,8 +24,10 @@
 // local_ai.mjs; memory guard). If it fails too, the rule values stay.
 
 import { UI_FX_CSS, UI_FX_JS } from "./ui_fx.mjs";
+import { THEME_CSS, shellTop, SHELL_JS, helpBtn, infoPanel, stepChip, stepNextCard } from "./ui_theme.mjs";
 import { buildTrackerStatus } from "./adr_tracker.mjs";
-import { runLocalJob, noteGeminiOk, noteGeminiFail, isGeminiQuotaError, localModelLabel } from "./local_ai.mjs";
+import { runLocalJob, noteGeminiOk, noteGeminiFail, isGeminiQuotaError, geminiDayCapped, readAiState, GEMINI_DAY_CAP, localModelLabel } from "./local_ai.mjs";
+import { readKillSwitch, KILL_AI_ERR } from "./kill_switch.mjs";
 
 export const ASIA_V = 1;
 export const ASIA_REPORT_KEY = "asia_report";
@@ -715,6 +717,8 @@ export function sortRows(rows) {
 // ---------- run + save + push ----------
 
 export async function runAsiaReport(env, now, opts = {}) {
+  // Kill switch OFF: no AI report run (the rule grade keeps running in phone_server).
+  if ((await readKillSwitch(env)).off) return { ok: false, err: KILL_AI_ERR };
   const tz = opts.tz || ASIA_DEFAULT_TZ;
   const at = opts.at || ASIA_DEFAULT_TIME;
   const fetchImpl = opts.fetchImpl || fetch;
@@ -744,24 +748,31 @@ export async function runAsiaReport(env, now, opts = {}) {
     report.ai = { ok: false, model, err: "no complete Asia data (all pairs partial)" };
   } else if (key) {
     let gemErr = "";
-    try {
-      const text = await askGemini(key, model, buildAsiaBrief(report), fetchImpl, opts.timeoutMs || 45000, opts.retryMs == null ? 1500 : opts.retryMs);
-      const parsed = parseGeminiJson(text);
-      if (parsed && mergeAi(report, parsed) > 0) {
-        report.ai = { ok: true, model };
-        await noteGeminiOk(env, now);
-      } else {
-        report.ai = { ok: false, model, err: "Gemini reply was not usable JSON" };
-        await noteGeminiFail(env, now, "Gemini reply was not usable JSON");
-      }
-    } catch (e) {
-      gemErr = String((e && e.message) || e).slice(0, 200);
-      await noteGeminiFail(env, now, gemErr);
+    // Daily Gemini soft cap reached (ai_state, GEMINI_DAY_CAP calls per UTC day): no Gemini call today; the local backup writes the AI rows.
+    const cappedNow = geminiDayCapped(await readAiState(env), now);
+    if (cappedNow) {
+      gemErr = "Daily AI cap reached (" + GEMINI_DAY_CAP + " calls today): no Gemini call";
       report.ai = { ok: false, model, err: gemErr };
+    } else {
+      try {
+        const text = await askGemini(key, model, buildAsiaBrief(report), fetchImpl, opts.timeoutMs || 45000, opts.retryMs == null ? 1500 : opts.retryMs);
+        const parsed = parseGeminiJson(text);
+        if (parsed && mergeAi(report, parsed) > 0) {
+          report.ai = { ok: true, model };
+          await noteGeminiOk(env, now);
+        } else {
+          report.ai = { ok: false, model, err: "Gemini reply was not usable JSON" };
+          await noteGeminiFail(env, now, "Gemini reply was not usable JSON");
+        }
+      } catch (e) {
+        gemErr = String((e && e.message) || e).slice(0, 200);
+        await noteGeminiFail(env, now, gemErr);
+        report.ai = { ok: false, model, err: gemErr };
+      }
     }
-    // Gemini quota out: one local backup call (Qwen3.5-0.8B, memory guard).
+    // Gemini quota out (or the daily Gemini cap reached): one local backup call (Qwen3.5-0.8B, memory guard).
     // Other Gemini errors (short outage, 5xx, bad reply) keep the rule values.
-    if (gemErr && isGeminiQuotaError(gemErr)) {
+    if (gemErr && (isGeminiQuotaError(gemErr) || cappedNow)) {
       const localLabel = localModelLabel(env, opts.localOpts || {});
       const lr = await runLocalJob(
         env,
@@ -1070,75 +1081,69 @@ export const ASIA_PAGE_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0D0B18">
 <title>BTMMHACK - Asia bias report</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #0b1220; color: #e6edf6; font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-  header { padding: 14px 16px 10px; border-bottom: 1px solid #1d2b44; position: sticky; top: 0; background: #0b1220ee; backdrop-filter: blur(6px); z-index: 5; }
-  h1 { margin: 0; font-size: 18px; letter-spacing: .3px; }
-  h1 span { color: #4da3ff; }
-  .sub { color: #8aa0bd; font-size: 12px; margin-top: 3px; }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
-  .lnk { color: #4da3ff; font-size: 12px; text-decoration: none; }
-  main { padding: 12px 12px 40px; max-width: 980px; margin: 0 auto; }
-  .panel { background: #101a2d; border: 1px solid #1d2b44; border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
-  .panel b { font-size: 14px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin-top: 10px; }
-  .card { background: #101a2d; border: 1px solid #1d2b44; border-left: 3px solid #4b5d78; border-radius: 12px; padding: 11px 12px; }
-  .card.sell { border-left-color: #ff5d73; }
-  .card.watch { border-left-color: #e0a100; }
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .sym { font-weight: 700; font-size: 16px; }
-  .score { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .score small { font-size: 11px; color: #8aa0bd; font-weight: 500; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; margin-top: 12px; }
+  .rcard { background: var(--card); border: 1px solid var(--line); border-left: 4px solid #3B3358; border-radius: 16px; padding: 12px 13px; min-width: 0; }
+  .rcard.sell { border-left-color: var(--bad); }
+  .rcard.watch { border-left-color: var(--warn); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sym { font-weight: 800; font-size: 16px; }
+  .score { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .score small { font-size: 11px; color: var(--dim); font-weight: 600; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .chip { font-size: 10px; font-weight: 700; letter-spacing: .4px; padding: 2px 7px; border-radius: 999px; background: #17325a; color: #b8d4f5; }
-  .chip.sell { background: #4a1520; color: #ffb3be; }
-  .chip.watch { background: #4a3410; color: #ffcf70; }
-  .chip.neutral { background: #1a2b44; color: #9fb6d4; }
-  .chip.st { background: #17325a; color: #8cc4ff; }
-  .chip.ai { background: #14532d; color: #d9ffe6; }
-  .chip.rule { background: #2a2f45; color: #b8c4dc; }
-  .setup { margin-top: 7px; font-size: 13px; font-weight: 600; }
-  .note { margin-top: 4px; font-size: 12px; color: #b8c7dd; }
-  .nums { margin-top: 6px; font-size: 11px; color: #7f95b3; font-variant-numeric: tabular-nums; }
-  .bar { height: 5px; background: #0b1526; border-radius: 99px; margin-top: 8px; overflow: hidden; }
-  .bar span { display: block; height: 100%; background: linear-gradient(90deg, #2b6fd6, #4da3ff); border-radius: 99px; }
-  .card.sell .bar span { background: linear-gradient(90deg, #b33a4d, #ff5d73); }
-  .card.watch .bar span { background: linear-gradient(90deg, #a97f12, #ffd84d); }
-  h2 { font-size: 14px; margin: 18px 0 6px; color: #b8d4f5; }
+  .chip.sell { background: var(--bad); color: #fff; }
+  .chip.watch { background: var(--warn); color: #1A1305; }
+  .chip.neutral, .chip.rule { background: #2A2440; color: var(--dim); }
+  .chip.st { background: #1D3A55; color: #8CD3FF; }
+  .chip.ai { background: var(--good); color: #052E1C; }
+  .setup { margin-top: 7px; font-size: 13px; font-weight: 700; }
+  .nums { margin-top: 6px; font-size: 11px; color: var(--dim2); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .bar { height: 5px; background: #0D0B18; border-radius: 99px; margin-top: 8px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--a1), var(--a2)); border-radius: 99px; }
+  .rcard.sell .bar span { background: linear-gradient(90deg, #F43F5E, #FB7185); }
+  .rcard.watch .bar span { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
   .hist { list-style: none; margin: 0; padding: 0; }
-  .hist li { background: #101a2d; border: 1px solid #1d2b44; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: 12px; color: #b8c7dd; }
-  .hist b { color: #e6edf6; }
-  .legend { color: #7f95b3; font-size: 11px; margin-top: 12px; line-height: 1.6; }
+  .hist li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; margin-bottom: 8px; font-size: 12px; color: var(--dim); }
+  .hist b { color: var(--txt); }
+${THEME_CSS}
 ${UI_FX_CSS}
 </style>
 </head>
-<body>
-<header>
-  <h1><span>BTMMHACK</span> &middot; Asia bias report</h1>
-  <div class="sub">Daily at 03:30 ET (after the Asia range closes) &middot; rates each selected pair against the sell-bias template from the screenshots &middot; graded at 15:00 ET against the real day &middot; alert only, no orders</div>
-  <div class="row">
-    <span class="sub" id="state">loading...</span>
-    <a class="lnk" href="/">Alerts &rarr;</a>
-    <a class="lnk" href="/tracker">Tracker &rarr;</a>
-    <a class="lnk" href="/bot">Bot &rarr;</a>
-    <a class="lnk" href="/news">News &rarr;</a>
-  </div>
-</header>
+<body data-page="asia">
+<div class="shell">${shellTop("asia")}
 <main>
-  <section class="panel">
+  <div class="pagehead">
+    <div>
+      ${stepChip("asia")}
+      <h1>Asia bias report</h1>
+      <div class="sub">Daily at 03:30 ET, after the Asia range closes. How each pair behaved in the Asia session (00:00&ndash;07:00 UTC).</div>
+      ${helpBtn("what")}
+    </div>
+    <div class="actions">
+      <span class="live" id="state">Loading...</span>
+    </div>
+  </div>
+  <div class="tiles" id="atiles">
+    <div class="tile"><div class="tl"><div class="tlab">Pairs rated</div><div class="tval">-</div></div></div>
+    <div class="tile"><div class="tl"><div class="tlab">Sell setups</div><div class="tval">-</div></div></div>
+    <div class="tile"><div class="tl"><div class="tlab">Average score</div><div class="tval">-</div></div></div>
+    <div class="tile"><div class="tl"><div class="tlab">Reports saved</div><div class="tval">-</div></div></div>
+  </div>
+  <div class="card">
     <b id="summary">Loading the report...</b>
-    <div class="sub" id="meta" style="margin-top:4px"></div>
-  </section>
+    <div class="note" id="meta" style="margin-top:4px"></div>
+  </div>
   <div class="grid" id="rows"></div>
   <h2>Past reports</h2>
   <ul class="hist" id="history"><li>No reports yet.</li></ul>
-  <div class="legend">
-    <b>Score 0&ndash;10</b> = how strongly the Asia 5-minute range matches the selling-bias template: box high sweep (+2), anomaly above the high then back to the level (+3), quick return within 40 min (+1), close back inside (+1), below the 50% mid (+1), below the high (+1), above the low (+1). The anomaly threshold is 25 pips for FX pairs; for indices, WTI and BTCUSD it is 25% of the Asia range. <b>SELL</b> = full template, <b>WATCH</b> = partial, <b>NEUTRAL</b> = no sell template. <b>PARTIAL</b> = Asia bars are missing, not scored. <b>Grade</b> (15:00 ET) = what price did after the report: did the sell-side calls reach the Asia low before the Asia high, and which structure appeared (breakout, breakdown, reversal_down = ran above the high then closed back inside, reversal_up, range). A push goes out only on a SELL or WATCH day; set <code>BTMM_ASIA_PUSH=always</code> in the phone env to push every day. The brief also gives the AI the 1h/2h change, last week levels, the ADR(14) and the 3-day cycle. Structure names come from the @BTMMHACK screenshots (TYP1, TYP2, TYP3, 22, trap, range, breakout, breakdown). <b>AI</b> = reviewed by Gemini, <b>RULE</b> = rule score only (AI not available). Research only, not financial advice.
-  </div>
+  ${stepNextCard("asia")}
+  ${infoPanel("what", "What this means", "<ul><li><b>Asia range</b>: the high and the low from 00:00 to 07:00 UTC.</li><li><b>Score 0&ndash;10</b>: how strongly the Asia 5-minute range matches the sell-bias template: box high sweep (+2), anomaly above the high then back to the level (+3), quick return within 40 min (+1), close back inside (+1), below the 50% mid (+1), below the high (+1), above the low (+1).</li><li><b>Anomaly limit</b>: 25 pips on FX pairs. On indices, WTI and BTCUSD it is 25% of the Asia range.</li><li><b>SELL</b> = full template. <b>WATCH</b> = part of the template. <b>NEUTRAL</b> = no sell template. <b>PARTIAL</b> = Asia bars are missing, so the pair is not scored.</li><li><b>Grade</b>: the report is graded at 15:00 ET. It checks what price did after the report. Did the sell calls reach the Asia low before the Asia high? Which structure came: breakout, breakdown, reversal_down (price ran above the high, then closed back inside), reversal_up, or range.</li><li>A push goes out only on a SELL or WATCH day. Set <code>BTMM_ASIA_PUSH=always</code> in the phone env to push every day.</li><li><b>AI</b> = checked by Gemini. <b>RULE</b> = rule score only (AI not available).</li></ul>")}
+  <div class="foot">Research only. No orders. Not financial advice.</div>
 </main>
+</div>
+<script>${SHELL_JS}</script>
 <script>
 (function () {
   'use strict';
@@ -1154,23 +1159,51 @@ ${UI_FX_CSS}
   function etHM(ts) {
     return new Intl.DateTimeFormat('en-GB', { timeZone: ET, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ts * 1000));
   }
+  function tiles(rep) {
+    var el = $('atiles');
+    if (!rep) {
+      el.innerHTML = uiTile({ label: 'Pairs rated', value: '-' }) + uiTile({ label: 'Sell setups', value: '-' }) + uiTile({ label: 'Average score', value: '-' }) + uiTile({ label: 'Reports saved', value: '-' });
+      return;
+    }
+    var rows = rep.rows || [];
+    var rated = 0, sell = 0, watch = 0, sum = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (r.partial) continue;
+      rated++;
+      var sc = Number(r.score); if (!isFinite(sc)) sc = 0;
+      sum += sc;
+      if (r.bias === 'SELL') sell++; else if (r.bias === 'WATCH') watch++;
+    }
+    var total = rows.length;
+    var avg = rated ? sum / rated : null;
+    var hist = rep.history || [];
+    var pctRated = total ? Math.round(rated / total * 100) : 0;
+    el.innerHTML =
+      uiTile({ label: 'Pairs rated', value: rated + (total ? ' / ' + total : ''), sub: (total - rated) + ' partial, not scored', pct: pctRated, pctLabel: total ? pctRated + '%' : '-' }) +
+      uiTile({ label: 'Sell setups', value: sell, sub: watch + ' on watch' }) +
+      (avg === null
+        ? uiTile({ label: 'Average score', value: '-', sub: 'out of 10' })
+        : uiTile({ label: 'Average score', value: avg.toFixed(1), sub: 'out of 10', pct: Math.round(avg * 10), pctLabel: avg.toFixed(1) })) +
+      uiTile({ label: 'Reports saved', value: hist.length + 1, sub: 'with this one' });
+  }
   function card(r, g) {
     var cls = r.partial ? 'neutral' : r.bias === 'SELL' ? 'sell' : r.bias === 'WATCH' ? 'watch' : 'neutral';
-    var h = '<div class="card ' + cls + '">';
+    var h = '<div class="rcard ' + cls + '">';
     h += '<div class="top"><span class="sym">' + esc(r.sym) + '</span><span class="score">' + (r.partial ? '-' : esc(r.score)) + '<small>/10</small></span></div>';
     h += '<div class="chips"><span class="chip ' + (r.partial ? 'rule' : cls) + '">' + esc(r.partial ? 'PARTIAL' : r.bias) + '</span><span class="chip st">' + esc(r.structure) + '</span>';
     h += r.partial ? '' : r.source === 'ai' ? '<span class="chip ai">AI</span>' : '<span class="chip rule">RULE</span>';
     h += '</div>';
     h += '<div class="setup">' + esc(r.setup || '') + '</div>';
     if (r.note) h += '<div class="note">' + esc(r.note) + '</div>';
-    h += '<div class="nums">Asia H ' + fmt(r.asiaHigh, r.prec) + ' &middot; L ' + fmt(r.asiaLow, r.prec) + ' &middot; ' + esc(r.rangePips) + ' pips &middot; last ' + fmt(r.last, r.prec) + ' (' + esc(r.lastEt) + ' ET)</div>';
-    h += '<div class="nums">swept +' + esc(r.sweepHighPips) + ' pips above high / -' + esc(r.sweepLowPips) + ' below low &middot; anomaly (needs ' + esc(r.anomMinPips) + ' pips): ' + (r.anomaly25High ? 'YES' : 'no') + (r.returnBars !== null && r.returnBars !== undefined ? ' (' + esc(r.returnBars) + ' bars)' : '') + ' &middot; rule ' + esc(r.ruleScore) + '/10' + (r.partial ? ' &middot; ' + esc(r.asiaBars) + '/' + esc(r.expectedBars) + ' bars' : '') + '</div>';
+    h += '<div class="nums">Asia high ' + fmt(r.asiaHigh, r.prec) + ' &middot; low ' + fmt(r.asiaLow, r.prec) + ' &middot; ' + esc(r.rangePips) + ' pips &middot; last ' + fmt(r.last, r.prec) + ' (' + esc(r.lastEt) + ' ET)</div>';
+    h += '<div class="nums">Went +' + esc(r.sweepHighPips) + ' pips above the high / -' + esc(r.sweepLowPips) + ' below the low &middot; anomaly (needs ' + esc(r.anomMinPips) + ' pips): ' + (r.anomaly25High ? 'YES' : 'no') + (r.returnBars !== null && r.returnBars !== undefined ? ' (' + esc(r.returnBars) + ' bars)' : '') + ' &middot; rule score ' + esc(r.ruleScore) + '/10' + (r.partial ? ' &middot; ' + esc(r.asiaBars) + '/' + esc(r.expectedBars) + ' bars' : '') + '</div>';
     if (r.ctx && (r.ctx.cycleDir || r.ctx.adrPips !== null || r.ctx.weekPos)) {
       h += '<div class="nums">' + (r.ctx.cycleDir ? 'cycle ' + esc(r.ctx.cycleDir) + ' ' + esc(r.ctx.cycleLabel || '') + ' ' + esc(r.ctx.cyclePhase || '') + ' &middot; ' : '') + (r.ctx.adrPips !== null ? 'ADR ' + esc(r.ctx.adrPips) + ' pips (' + esc(r.ctx.adrUsedPct === null ? '-' : r.ctx.adrUsedPct) + '% used)' : '') + (r.ctx.weekPos ? ' &middot; week: ' + esc(r.ctx.weekPos) : '') + (r.ctx.trend ? ' &middot; trend ' + esc(r.ctx.trend) : '') + '</div>';
     }
     if (g) {
       var res = g.worked === true ? 'target (Asia low) first' : g.worked === false ? 'no: ' + esc(g.firstTouch === 'high' ? 'Asia high first' : g.firstTouch === 'none' ? 'neither level touched' : g.firstTouch) : 'seen as ' + esc(g.structureSeen);
-      h += '<div class="nums">grade ' + esc(g.dayLastEt) + ' ET: ' + res + ' &middot; day range ' + fmt(g.dayLow, r.prec) + ' - ' + fmt(g.dayHigh, r.prec) + ' &middot; ' + esc(g.structureSeen) + '</div>';
+      h += '<div class="nums">Graded ' + esc(g.dayLastEt) + ' ET: ' + res + ' &middot; day range ' + fmt(g.dayLow, r.prec) + ' - ' + fmt(g.dayHigh, r.prec) + ' &middot; ' + esc(g.structureSeen) + '</div>';
     }
     h += '<div class="bar"><span style="width:' + (r.partial ? 0 : Math.max(0, Math.min(100, Number(r.score) * 10))) + '%"></span></div>';
     h += '</div>';
@@ -1179,30 +1212,32 @@ ${UI_FX_CSS}
   function render(d) {
     var rep = d && d.report;
     if (!rep) {
-      $('state').textContent = 'no report yet';
-      $('summary').textContent = 'No report has been built yet. The first report is made at 03:30 ET, after the Asia range closes.';
+      $('state').textContent = 'No report yet';
+      $('summary').textContent = 'No report yet. The first report is made at 03:30 ET, after the Asia range closes.';
       $('meta').textContent = '';
       $('rows').innerHTML = '';
       $('history').innerHTML = '<li>No reports yet.</li>';
+      tiles(null);
       return;
     }
-    $('state').textContent = 'report ' + rep.day + ' ' + (rep.ai && rep.ai.ok ? 'AI ' + rep.ai.model : 'rule fallback') + ' built ' + etHM(rep.builtAt) + ' ET';
+    tiles(rep);
+    $('state').textContent = 'Report ' + rep.day + ' · ' + (rep.ai && rep.ai.ok ? 'AI ' + rep.ai.model : 'rule only') + ' · built ' + etHM(rep.builtAt) + ' ET';
     $('summary').textContent = rep.summary || '';
     var extra = '';
-    if (rep.partialCount) extra += ' &middot; ' + esc(rep.partialCount) + ' partial left out';
+    if (rep.partialCount) extra += ' &middot; ' + esc(rep.partialCount) + ' partial pairs left out';
     if (rep.grade) extra += ' &middot; graded ' + esc(rep.grade.localTime) + ' ET: ' + esc(rep.grade.worked) + '/' + esc(rep.grade.calls) + ' sell calls reached the Asia low first';
-    else if (rep.pushMode === 'signal' && rep.signal === false) extra += ' &middot; push skipped (no SELL/WATCH)';
+    else if (rep.pushMode === 'signal' && rep.signal === false) extra += ' &middot; push skipped (no SELL or WATCH call)';
     else if (rep.pushMode === 'always') extra += ' &middot; push mode: always';
     if (rep.pushed === false && rep.pushError) extra += ' &middot; push failed: ' + esc(rep.pushError);
     var d0 = Date.parse(rep.dayUtc + 'T00:00:00Z') / 1000;
-    $('meta').innerHTML = 'day ' + esc(rep.dayUtc) + ' &middot; Asia range ' + etHM(d0) + '&ndash;' + etHM(d0 + 7 * 3600) + ' ET &middot; ' + esc((rep.rows || []).length) + ' pairs' + extra;
+    $('meta').innerHTML = 'Day ' + esc(rep.dayUtc) + ' &middot; Asia range ' + etHM(d0) + '&ndash;' + etHM(d0 + 7 * 3600) + ' ET &middot; ' + esc((rep.rows || []).length) + ' pairs' + extra;
     var rows = rep.rows || [];
     var grows = (rep.grade && rep.grade.rows) || [];
     var gmap = {};
     for (var gi = 0; gi < grows.length; gi++) gmap[grows[gi].sym] = grows[gi];
     var html = '';
     for (var i = 0; i < rows.length; i++) html += card(rows[i], gmap[rows[i].sym] || null);
-    $('rows').innerHTML = html || '<div class="panel">No pairs with today\\'s Asia range.</div>';
+    $('rows').innerHTML = html || '<div class="panel">No pairs with an Asia range today.</div>';
     var hist = rep.history || [];
     var hh = '';
     for (var j = 0; j < hist.length; j++) {
@@ -1217,7 +1252,7 @@ ${UI_FX_CSS}
     fetch('/api/asia-report', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(render)
-      .catch(function (e) { $('state').textContent = 'cannot reach the server: ' + e; });
+      .catch(function (e) { $('state').textContent = 'Cannot reach the server'; $('meta').textContent = 'Cannot reach the server: ' + e; });
   }
   load();
   setInterval(load, 60000);

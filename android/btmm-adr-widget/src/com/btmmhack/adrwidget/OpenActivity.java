@@ -13,18 +13,18 @@ import android.os.Bundle;
  * can't run our code directly when the click opens a web page (a PendingIntent
  * starts the browser without telling the app), so the tap starts this
  * translucent activity instead: it gives the short click vibration, opens the
- * page in the browser, and closes itself at once. Back returns to the home
- * screen as before.
+ * page in the app's private tabs folder (v3.47: PrivateTabsActivity, not
+ * Chrome, so no Chrome tab is added), and closes itself at once. Back returns
+ * to the home screen as before.
  */
 public class OpenActivity extends Activity {
     static final String EXTRA_URL = "com.btmmhack.adrwidget.URL";
 
-    /** PendingIntent for a widget table tap: vibrate, then open url. */
+    /** PendingIntent for a widget table tap: vibrate, then open url in the private folder. */
     static PendingIntent pending(Context context, int requestCode, String url) {
         Intent i = new Intent(context, OpenActivity.class);
         i.putExtra(EXTRA_URL, url);
-        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK
-                | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         return PendingIntent.getActivity(context, requestCode, i, flags);
     }
@@ -36,9 +36,14 @@ public class OpenActivity extends Activity {
             Haptic.tick(this);
             String url = getIntent() != null ? getIntent().getStringExtra(EXTRA_URL) : null;
             if (url != null && url.length() > 0) {
-                Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(open);
+                try {
+                    PrivateTabsActivity.open(this, url);
+                } catch (Exception e) {
+                    // Private tabs screen failed: fall back to the browser.
+                    Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(open);
+                }
             }
         } catch (ActivityNotFoundException ignored) {
             // No browser on the phone: close quietly.

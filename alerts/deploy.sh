@@ -44,7 +44,10 @@ curl -s --max-time 60 -X PUT "$API/workers/scripts/$SCRIPT" \
   -F "news_calendar.mjs=@$DIR/news_calendar.mjs;type=application/javascript+module" \
   -F "ui_fx.mjs=@$DIR/ui_fx.mjs;type=application/javascript+module" \
   -F "box_alert.mjs=@$DIR/box_alert.mjs;type=application/javascript+module" \
-  -F "asia_report.mjs=@$DIR/asia_report.mjs;type=application/javascript+module" | show
+  -F "asia_report.mjs=@$DIR/asia_report.mjs;type=application/javascript+module" \
+  -F "mm_backtest.mjs=@$DIR/mm_backtest.mjs;type=application/javascript+module" \
+  -F "mm_guide_page.mjs=@$DIR/mm_guide_page.mjs;type=application/javascript+module" \
+  -F "mm_playbook_data.mjs=@$DIR/mm_playbook_data.mjs;type=application/javascript+module" | show
 
 echo "== 2. secrets (E8 key, UI key)"
 for pair in "E8_API_KEY=$E8_API_KEY" "UI_KEY=$UI_KEY"; do

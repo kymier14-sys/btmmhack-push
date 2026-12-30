@@ -1,0 +1,1056 @@
+[    0.0] How's it going guys? Today, we're going
+[    1.6] to be taking a look at market maker
+[    3.8] models, and in specific, we're actually
+[    6.1] going to be taking a look at the market
+[    7.8] maker model that actually played out
+[    9.2] coming from Wednesday all the way
+[   11.2] through to our PPI delivery and then up
+[   13.7] until our Friday or pretty much until
+[   16.4] Thursday's closure rather which is
+[   18.5] around this high here. So, we're going
+[   20.4] to do a relatively in-depth look at this
+[   22.3] portion of price. We're going to take a
+[   24.2] look at some different variations to
+[   26.1] which market maker models can play out,
+[   28.2] and we're going to discuss
+[   30.6] yeah how delivery occurs in relation to
+[   32.9] how they form, what they do, their
+[   35.1] purpose, all these sorts of things. And
+[   36.7] I'm going to try to do all of that in
+[   38.0] under 30 minutes. So, yeah, stay tuned.
+[   40.2] It's going to be very, very educational
+[   42.1] in terms of the the value of market
+[   44.7] structure and the delivery in relation
+[   46.5] to, and then all you've got to do is
+[   48.7] apply this to your entry model,
+[   50.9] or rather apply this to your pre-market,
+[   52.6] and then apply your entry model to the
+[   54.3] specific stages of each of the delivery,
+[   56.7] which we will get into. So, yeah, let's
+[   58.9] take a look. Starting off, how does a
+[   61.2] market maker model form? How does a
+[   62.8] market maker model start? The first
+[   64.8] thing we need to do is have some form of
+[   67.2] swing point. How do we usually confirm
+[   69.2] swing points? Well, that's usually going
+[   71.1] to be through some form of
+[   73.3] delivery that kind of looks like this in
+[   74.8] a way whereby we will have some form of
+[   76.7] AMD that starts our delivery and which
+[   79.7] we can see here. This is the AMD, the
+[   81.4] accumulation, the manipulation, the
+[   83.0] distribution. This starts our delivery
+[   85.0] and then our swing point that closes the
+[   86.8] delivery is usually going to be some
+[   88.2] form of opposing AMD. So, we can see the
+[   90.8] only time we will have an opposing AMD
+[   92.9] is when the side of the curve that we're
+[   95.2] looking at actually flips, right? So,
+[   97.3] usually if we have a market maker sell
+[  100.0] model for example, if I just zoom out
+[  102.8] and say we have
+[  105.4] a large consolidation area where we have
+[  108.5] for example relatively equal lows over
+[  110.5] here to the to the left. Again, this is
+[  113.4] just going to be an example for us to
+[  115.6] take a quick look at. So, we can see
+[  117.2] relatively equal lows down here. We
+[  119.1] could then say we have this being maybe
+[  121.8] clean original consolidation like that.
+[  123.4] So, a larger accumulation range this to
+[  125.6] be displaced and this to be a low risk.
+[  127.3] This to be a first stage, maybe some
+[  128.8] first stage reaccumulation. A second
+[  131.1] stage speed and distance all the way up
+[  133.0] here and then leaving this is like
+[  134.5] inefficiencies for value gaps, different
+[  136.4] things, inefficiencies for value gaps,
+[  137.9] things like that down there.
+[  139.6] And that's what's going to usually start
+[  141.2] our market maker model. This is what
+[  143.5] we're looking at here would be a pretty
+[  144.8] prime example of a market maker sell
+[  146.4] model with clean distribution that also
+[  148.2] then sets up a market maker buy model to
+[  150.2] deliver through. But, how can we look at
+[  152.4] these things? How can we understand
+[  153.7] them? The main thing I want you to
+[  155.3] understand or take away from this graph
+[  157.4] or our image right here is the whole
+[  159.4] idea that this would have had to have
+[  161.6] been some form of price action that
+[  163.1] looks like that whereby we have
+[  164.5] accumulation, we have manipulation. That
+[  166.8] confirms a swing low. We then have a
+[  168.8] displacement leg, a low risk, and then
+[  171.0] we have some form of
+[  173.2] again, a a first stage in here, the
+[  175.8] first stage reaccumulation, the second
+[  177.6] stage, the speed and distance stage, and
+[  179.8] then our smart money reversal sequence
+[  181.4] through an AMD. So, this is what's going
+[  183.3] to confirm swing points and that's how
+[  184.7] we need to identify where our market
+[  186.3] maker models are in relation to. And
+[  188.7] like I'm showing here, what what should
+[  190.7] price be doing, right? If we're on the
+[  192.4] buy side of the curve, so when we are
+[  194.0] trading towards buy side liquidity, for
+[  196.0] example, buy side's resting up here,
+[  197.9] what are we going to have? Well, we are
+[  199.4] usually going to be having accumulation.
+[  201.2] We are going to be manipulating lower
+[  202.7] being a raid of the sell side liquidity
+[  204.6] pools from these accumulation ranges,
+[  206.6] which is also our manipulation. That is
+[  208.7] then going to be followed by some form
+[  210.0] of distribution, then followed by again,
+[  212.3] distribution is usually going to be a
+[  213.7] large one directional run. The large one
+[  215.8] directional run cannot go on forever, so
+[  217.7] what's going to happen? It's either
+[  218.9] going to retrace or it's going to
+[  220.4] accumulate, retrace, and then
+[  221.6] distribute. So, in this instance that
+[  223.3] I've drawn up, we retrace, we then
+[  224.7] accumulate, we manipulate, and then we
+[  226.0] distribute. We then have a much larger
+[  228.0] one directional run. So, what do we
+[  229.4] have? A a larger consolidation range.
+[  231.6] Again, this could be reaccumulation
+[  233.6] whereby it's downwards consolidation
+[  235.4] generating LRL for higher. This could be
+[  237.4] upwards consolidation generating again
+[  239.6] LRL for lower. This also could be
+[  241.7] sideways consolidation which is going to
+[  243.9] usually
+[  244.9] create some form of clean AMD, whether
+[  246.7] it be bullish or bearish. That's how we
+[  248.3] are able to I guess
+[  249.7] identify if price is continuing. But,
+[  252.1] how do we know when price is flipped?
+[  253.4] Well, if we are going to be bullish and
+[  255.0] continue to deliver to other buy side
+[  256.6] objectives higher, we are going to have
+[  258.5] accumulation manipulation lower and then
+[  260.5] distribution higher. However, when we
+[  262.4] flip sides of the curve, what do we
+[  263.9] have? What am I explaining? Well, we
+[  265.8] have a opposing AMD. So, we can see we
+[  268.4] have this old bullish AMD here. Not the
+[  270.8] cleanest profile, but then we have an
+[  272.4] opposing AMD. And then, we have a sell
+[  275.2] model deliver. Why? Because we then have
+[  277.0] relative equal lows down here. For
+[  278.1] example, we had relative equal highs
+[  279.8] with an original consolidation. That's
+[  281.7] going to be our potential then market
+[  283.2] maker buy model back up to these highs.
+[  285.0] This down here being our smart money
+[  286.2] reversal and then the delivery through.
+[  288.3] So, usually what we're going to get is
+[  290.4] we're going to get some form of
+[  291.5] displacement leg. We are then going to
+[  293.8] get some form of low risk. So, if I kind
+[  295.6] of just outline it,
+[  297.5] we have a displacement leg.
+[  299.8] And we are not going to have that being
+[  301.6] that big. Let's put that here. We have
+[  303.2] the displacement leg,
+[  305.0] which I'll also make cleanly as again,
+[  307.8] that's the one that flips sides of the
+[  309.9] curve. It cleanly identifies that we are
+[  312.2] no longer trapping
+[  314.6] for example, in the in the sell model,
+[  316.6] we should be trapping longs. Should be
+[  318.6] trapping longs. Again, should be
+[  320.7] trapping longs and distributing lower,
+[  323.3] not giving those longs an opportunity to
+[  325.0] get out of that position. And it's the
+[  326.6] same thing while we're delivering the
+[  327.7] buy side, we should be doing what?
+[  329.8] Trapping shorts and rating liquidity.
+[  331.8] Same thing, trapping shorts. In here, do
+[  334.5] we trap shorts? No, we have a flip of
+[  335.9] the curve. Again, that's a
+[  337.9] something to be looking at. So, we can
+[  339.4] see
+[  340.5] here we have that displacement leg.
+[  341.9] That's usually fulfilling in AMD. We
+[  344.3] then have a low risk.
+[  347.4] The low risk then has its delivery. So,
+[  350.1] I'll cleanly write it out. I usually
+[  351.7] don't for low risks, but we could say
+[  354.5] low risk delivery.
+[  358.9] Low risk delivery through here. Then
+[  360.9] what do we have uh following it? Well,
+[  363.5] we then have
+[  365.7] Drew that up the wrong way.
+[  367.4] We then have low risk reaccumulation.
+[  375.6] And not all market maker models are
+[  376.9] going to be as clean as the ones that
+[  378.3] I'm showing you, but
+[  380.4] they all follow a relatively similar
+[  381.7] profile of displacement low risk, low
+[  384.5] risk delivery, low risk reaccumulation.
+[  387.1] Then we have our first stage.
+[  389.8] Drew that out pretty badly. Oh,
+[  392.1] which we can see here.
+[  393.7] First stage distribution.
+[  396.8] And what you're going to be noticing is
+[  398.9] that all forms of distribution follow
+[  402.3] an accumulation, right? Pretty much
+[  404.5] every large leg you see is going to be
+[  407.2] following some form of accumulation. And
+[  409.8] if it's not, then it's usually going to
+[  411.6] be a manipulation leg. There's just a
+[  414.2] simple bit of value for you guys.
+[  417.5] So, you can see here
+[  419.1] first stage delivery.
+[  423.1] We then have similar profile
+[  425.9] of first stage reaccumulation.
+[  430.5] Right here.
+[  435.9] First stage reaccumulation right there.
+[  438.6] We then have our second stage.
+[  443.4] Right in here.
+[  447.6] Second stage, I'm not going to write
+[  448.7] that out, but it's our second stage
+[  449.8] distribution. We then have our
+[  453.0] second stage delivery.
+[  457.8] Which is going to again be similar
+[  460.1] profile throughout this area here.
+[  462.9] Make it clean. And then we're going to
+[  464.7] have the same thing, a smart money
+[  466.1] reversal sequence off of the lows,
+[  468.1] right? So, this is our smart money
+[  470.0] reversal off of the lows, and that's
+[  471.9] usually going to be some form of AMD,
+[  473.8] whether or not it be accumulating up
+[  475.4] like this and then something like that.
+[  477.5] That's also a possibility, downwards
+[  479.1] consolidation, large leg into a pool of
+[  481.4] liquidity or inefficiency. Also
+[  483.6] possible, also possible to be sideways
+[  485.7] and then have that manipulation. But,
+[  487.3] that is then going to be a reversal
+[  489.2] sequence, right? It doesn't also have to
+[  491.2] only be an AMD. It could be a three
+[  493.4] drive. So, for example, we have one low
+[  494.9] put in, we have another low, and then a
+[  496.1] third low. This is also a smart money
+[  498.2] reversal sequence being a three drive
+[  500.0] pattern. That's going to be a potential
+[  502.3] for you to again identify that price has
+[  504.5] now flipped sides of the curve, and then
+[  506.1] we're usually going to have some form of
+[  507.4] inverse three drive pattern occur.
+[  509.3] That's a very common thing, whether it
+[  510.8] be low down here and then going, or
+[  513.3] whether that be extended in that way.
+[  515.1] It's usually going to create some form
+[  516.4] of inverse three drive that also
+[  518.1] represents a flip of the curve. So, in
+[  520.4] here we have that relatively clean
+[  521.5] market maker model. We see the start, a
+[  524.6] usual original consolidation, or sorry,
+[  526.4] rather the start down here, an original
+[  528.2] consolidation.
+[  530.2] We then have the low risk, which is this
+[  532.4] leg here. We then have our first stage,
+[  534.7] which is this leg here. And we can see
+[  536.0] how these liquidity pools are usually
+[  537.5] going to be reacted off of for the
+[  539.4] opposing side's delivery, right? Uh
+[  541.9] we'll take a look on this here, but what
+[  544.0] we can see, or what can we note like
+[  545.7] this to be internal range liquidity,
+[  547.3] this to be our primary, secondary, and
+[  549.6] another form of internal range. So, this
+[  551.4] price gets reacted off here, usually
+[  552.8] we'll get some form of reaccumulation.
+[  554.8] Again, similar profiles, which we will
+[  556.3] now take a look at. Yeah, you guys can
+[  557.9] be using this for reference as a as a
+[  560.4] form of what a graph should look like in
+[  561.9] relation to. And yeah, we'll now take a
+[  564.0] look at what we actually ended up
+[  565.5] getting in relation to that. So, again,
+[  567.9] if you guys need it, it's here. Just
+[  569.9] play back the video a moment. And yeah,
+[  571.9] we'll take a look at what actually
+[  573.4] happened throughout this range. So,
+[  574.5] again, our market maker buy model is set
+[  576.9] up through here.
+[  578.4] It's delivered through here. And the
+[  580.7] first thing I want you guys to note is
+[  582.9] what happens at each side of our highest
+[  585.4] or each side of our range. So,
+[  587.8] very first thing I want to look at. And
+[  589.8] we will take a look in more depth at the
+[  592.0] actual candlesticks themselves.
+[  594.3] But the primary thing I want you to note
+[  595.7] is that sequence, right? Why I'm so
+[  597.7] zoomed out is because you can clearly
+[  599.3] see where these things occurred
+[  602.0] without having the noise of the
+[  603.4] candlesticks what they're individually
+[  605.5] saying, right? So, we can visually see
+[  607.6] right here we have What did I say?
+[  609.8] Following a large range expansion,
+[  612.6] large range expansion or even still this
+[  614.7] to be a large range expansion, we're
+[  616.2] going to have some form of accumulation.
+[  618.3] This in my opinion is accumulation
+[  619.9] manipulation distribution reaccumulation
+[  622.0] continuation, right? So, we are
+[  623.8] reaccumulating, but then what do we
+[  625.9] have? A large one directional run
+[  627.3] through here met by a minor retracement,
+[  629.5] large one directional run through here
+[  631.2] met by reaccumulation. We generate low
+[  633.7] resistance liquidity. We then manipulate
+[  635.8] that high. Again, what are we doing?
+[  637.3] We're trapping longs this whole time.
+[  639.5] Everything trapped longs, trapped longs.
+[  642.1] Then we distribute lower. This creating
+[  644.2] our what? This start of a market maker
+[  646.1] buy model. And how do we confirm that
+[  647.6] that market maker buy model's actually
+[  649.7] going to be in play or or be referred to
+[  652.0] now? So, the start
+[  655.9] and this here. This is what shows us
+[  657.9] that we are now going to have the buy
+[  659.5] side deliver. So, we use this left side
+[  662.4] here, the sell side of the curve, to
+[  664.7] then identify how the buy side of the
+[  666.3] curve is going to deliver. Then we can
+[  668.3] look at our targets in relation to the
+[  670.1] left side and identify how we are going
+[  672.4] to deliver on the right side, okay? It's
+[  675.0] very, very simple. We are usually going
+[  677.2] to undo or overlap our delivery.
+[  680.8] Undoing our delivery means where we have
+[  683.6] inefficiencies, so we can see large
+[  685.6] range inefficiency within here or rather
+[  688.0] even like off of this high to around
+[  690.1] this area. This is the area that is most
+[  692.2] likely to be rebalanced where we have
+[  694.4] low resistance liquidity. We are going
+[  695.9] to rate that as low resistance liquidity
+[  698.4] and where we have again inefficiencies,
+[  700.5] we are going to rebalance the
+[  701.6] inefficiencies within that portion of
+[  703.4] price. So, like we can see here, the
+[  705.2] damage has already been done in the
+[  706.5] bottom half of this market maker model.
+[  708.3] So, where does the damage need to be
+[  709.6] done in the uh
+[  711.2] top half, right? Again, we can see it
+[  713.3] here. Damage in the bottom half, damage
+[  714.8] in the top half of our swing points that
+[  716.8] we've put in. Now, these things are
+[  718.4] going to indicate if we're undoing or
+[  721.3] overlapping. If we are overlapping, we
+[  723.1] will do what? We will come here,
+[  725.2] overlap, and then overlap our delivery
+[  727.5] through here, and then do a similar
+[  729.0] thing. Well, actually, if we do just
+[  730.7] take a look how we would overlap, again,
+[  732.7] this is usually going to identify a
+[  734.1] higher time frame flip of the curve. We
+[  736.4] will then do something like that because
+[  738.0] this is going to be meaning that the
+[  739.8] range in between here is going to be
+[  741.5] balanced price and the reaccumulation of
+[  743.5] the damage is going to be done in the
+[  745.0] same areas because that's where
+[  746.2] liquidity is resting. But, for the
+[  747.9] moment, we are just going to be taking a
+[  749.3] look at today's example with it's being
+[  751.8] an undoing rather than an overlap. So,
+[  754.1] you can see here again, the damage has
+[  756.6] been done in the bottom half.
+[  759.0] So, if we take a look, just like
+[  760.6] measuring out our range,
+[  762.3] damage has been done in the bottom half
+[  764.0] of this range.
+[  765.8] Again, that range high that creates the
+[  767.2] swing in the range low here. Damage has
+[  769.1] been done in the bottom half, and then
+[  770.7] when does it get done or where does it
+[  772.2] get done rather? In the top half. So,
+[  774.2] we're undoing
+[  776.0] the old relative smooth areas that we've
+[  779.4] left over to the left and we are
+[  782.1] accumulating, which is usually just in
+[  784.4] uh in my opinion, in this range here,
+[  786.7] some form of rebalancing of the
+[  788.2] inefficiencies created on the leg down,
+[  790.0] which also would make sense in relation
+[  791.4] to our higher time frame narrative.
+[  793.4] And on top of that, that undoing is our
+[  795.8] identification that when price does
+[  797.6] potentially reach for these lows, will
+[  799.8] we necessarily need to stop at these
+[  801.8] lows here and deliver higher,
+[  804.5] or will we need to deliver through,
+[  806.1] right? And in this instance, we'd
+[  807.6] obviously deliver through, but let's
+[  809.0] take a look at some reasons why. So, we
+[  810.6] understand market maker models. Now, in
+[  813.0] relation to this portion of price, we do
+[  814.9] need to reference our higher time frame
+[  816.5] just slightly for a little bit more
+[  817.9] information to identify what's real,
+[  821.1] what's fake, and where the true draws
+[  822.8] are resting to Again, to identify
+[  824.6] everything to be at the highest
+[  826.0] probability, right? So, we can see the
+[  828.0] first thing we need to note is where are
+[  829.7] we resting in relation to premium and
+[  831.9] discount. So, if we look at our range
+[  833.8] again, how do we confirm ranges? We
+[  835.8] confirm them through manipulations.
+[  837.4] Again, what do we have here?
+[  838.4] Accumulation. We have manipulation below
+[  840.5] that sweeps a form of liquidity. On top
+[  842.0] of that, sweeps this low here. So, we've
+[  843.8] swept two forms of sell-side. We've had
+[  845.3] accumulation, manipulation, and
+[  846.6] distribution. And then what have we had
+[  848.1] on our opposing side? Accumulation,
+[  849.4] manipulation, distribution. So, we now
+[  851.2] have two confirmed ranges being our our
+[  854.0] new range high. Again, you can also find
+[  856.3] ranges by having uh two sides that have
+[  858.6] taken liquidity, which is why I
+[  859.9] previously had that marked here. So,
+[  861.6] that's shown us our range high, our
+[  862.8] range low. Hence, we can identify this
+[  864.4] to be premium and discount. Then we can
+[  866.0] look for where our discount arrays if we
+[  867.6] want to be looking for longs out of
+[  868.8] them. Well, if we just take a real quick
+[  870.8] look here, we can see this to be an
+[  871.9] extreme discount array, previously an
+[  873.5] unfilled daily fair value gap or daily
+[  875.8] busy, uh just a buy-side imbalance,
+[  877.4] sell-side inefficiency.
+[  879.3] But with this in mind, right? We have
+[  880.4] this area in which price could react off
+[  882.4] of. And on top of that, if we combine
+[  884.4] that with maybe a low time frame market
+[  885.8] maker buy model, we could say that,
+[  887.2] "Okay, if we end up having a smart money
+[  888.7] reversal in here, then we could then be
+[  890.5] looking for that market maker buy model
+[  892.1] to play out into our next sell-side
+[  894.6] inefficiency, right?" And again, I
+[  896.2] honestly think uh
+[  898.0] I'm not going to give too much bias
+[  899.4] today. I'll give that in the video
+[  900.4] tomorrow, which I would recommend
+[  901.9] subscribing, turning on the noties, and
+[  904.6] commenting if you want to see videos
+[  906.0] specifically cuz I'm more than happy to
+[  907.8] be doing them at the moment. Um but
+[  909.6] tomorrow's video will be a market
+[  911.4] analysis and what I believe the rest of
+[  913.1] the not the rest of the week, next week
+[  915.5] to actually be doing. So, if you're keen
+[  917.0] and interested for that, hit the
+[  918.1] subscribe button, hit the noties, and
+[  919.7] comment that you're keen. Um but yeah,
+[  921.5] taking a look at our higher-time frame
+[  922.9] context to reference then our lower-time
+[  924.6] frame market maker model, we can see
+[  926.1] we're trading inside of where? One, if
+[  928.0] you just combine these two bullish gaps,
+[  929.8] but realistically we're trading inside
+[  931.4] of these areas here. And what I'm
+[  933.3] looking at is usually going to be the
+[  934.9] lower one because again, it's unfilled.
+[  937.4] We also had a an old new day opening gap
+[  940.1] here which needed to have a body laid
+[  941.8] over the top of it which it now does.
+[  944.1] And what I honestly thought was based on
+[  945.7] our manipulation, or rather based on our
+[  948.5] like
+[  949.4] profile with the ES, we have SMTs off
+[  952.6] the highs here. We have all sorts of
+[  954.3] other SMTs. The The idea and theory that
+[  957.0] this is or rather that this here is
+[  959.4] still our primary draw on liquidity, I
+[  961.4] think that's I think that's very
+[  962.6] probable. So,
+[  964.5] again, I was looking at that in this
+[  966.1] range here which you guys can look at
+[  967.1] the old videos for, but this most
+[  968.5] definitely relative equal lows here,
+[  970.5] relative equal lows here. The bodies are
+[  972.1] relatively smooth. We've then had and
+[  974.2] done the damage top side. It's just
+[  975.4] whether or not we go put in a high and
+[  977.0] then deliver out deliver through or we
+[  978.9] do the inverse and accumulate,
+[  980.6] manipulate lower, distribute through
+[  982.0] that area, or maybe even come retest
+[  983.5] these areas because on ES, it looks
+[  985.4] something more so like this where we
+[  986.7] have LRL all the way down to these lows.
+[  989.2] So, for me, that's going to be a primed
+[  991.0] entry.
+[  992.2] Um,
+[  992.8] but yeah, we'll get we'll get back into
+[  994.6] market maker models and what we're
+[  995.9] actually referring to in today's video.
+[  998.8] I just thought I'd give you guys a
+[  999.7] little bit of overall market context and
+[ 1001.3] my my thoughts a little bit ahead of
+[ 1003.0] tomorrow. So, get you interested in
+[ 1004.7] wanting to watch it, right? But yeah, so
+[ 1006.4] we can see we're looking at this daily
+[ 1007.9] gap and we just dropped down our time
+[ 1009.9] frames and identify what's happened. So,
+[ 1011.8] what have I said before? I've said when
+[ 1013.3] we have a large one-directional run,
+[ 1015.0] what do we need after it? We need
+[ 1016.0] accumulation. That can be accumulation
+[ 1017.7] like that. That can be downwards
+[ 1019.0] accumulation. That could be upwards
+[ 1020.2] accumulation. Usually within there, we
+[ 1022.4] are going to have no fair value gaps.
+[ 1024.5] So, when we gap, that's either a sign
+[ 1026.3] that it's manipulation or distribution.
+[ 1029.4] So, let's take a look, right? Let's take
+[ 1030.6] a look at what we get. So, we end up
+[ 1032.3] having a large one-directional run
+[ 1035.2] met by what? Reaccumulation. No gaps.
+[ 1037.6] When do we gap? Distribution gap because
+[ 1039.6] it's in direction of the draw. The draw
+[ 1041.3] being down here in direction of our our
+[ 1044.1] discount level or rather we're in
+[ 1045.5] premium so we're seeking out discount
+[ 1047.2] liquidity pools, right? So this is a
+[ 1048.8] distribution gap. We can see we end up
+[ 1051.0] continuing our delivery lower and then
+[ 1052.9] what happens, right? We have a large
+[ 1054.8] overextension of price. So we've had a
+[ 1056.8] large one directional run met by
+[ 1060.1] obviously some form of reaccumulation
+[ 1062.6] but if we do just even now take a look
+[ 1064.3] on the hourly very cleanly to see what?
+[ 1067.0] Large one directional run,
+[ 1069.0] reaccumulation, manipulation with what?
+[ 1073.2] Reaccumulation here and then
+[ 1074.7] distribution low which is our market
+[ 1076.2] maker buy model. So we can identify
+[ 1078.0] we've had a large one directional run.
+[ 1079.4] We can identify we've had accumulation
+[ 1081.4] and manipulation. Now this is when we
+[ 1083.4] can understand that we've now tapped our
+[ 1085.2] PD array. We've taken a form of sell
+[ 1087.6] side liquidity. We've tapped into the PD
+[ 1089.3] array
+[ 1090.2] and we now have an inefficiency higher
+[ 1092.6] to rebalance here
+[ 1094.2] and we have old highs resting. So our
+[ 1096.8] market structure is saying that we are
+[ 1099.0] now in discount of that higher time
+[ 1100.6] frame swing. We've taken a form of
+[ 1102.5] liquidity being these two relatively
+[ 1103.8] equal lows resting right here and
+[ 1106.0] everything below is LRL but only once we
+[ 1108.2] rebalance this area which is exactly
+[ 1110.0] what we do by trading into it. So we end
+[ 1112.2] up generating more LRL but for the
+[ 1113.8] moment we just need to identify that
+[ 1115.0] we've taken a prominent form of sell
+[ 1116.5] side in discount of that swing. Now in
+[ 1118.8] relation to what I was saying with our
+[ 1119.8] higher time frame model, that swing
+[ 1121.8] itself did not put in a
+[ 1124.6] it did not trade into the true discount
+[ 1126.4] of the range that we've been trading
+[ 1127.6] inside of in my opinion. This is our
+[ 1129.0] true
+[ 1130.1] like our true range here. So we are
+[ 1132.6] still or now have sought out that
+[ 1134.2] discount level with today or sorry with
+[ 1136.2] Friday but
+[ 1137.8] we can see that Thursday didn't do it,
+[ 1139.5] right? So where did it stop? It stopped
+[ 1141.0] at that consequent encroachment of that
+[ 1142.6] daily discount extreme discount in my
+[ 1144.6] opinion inefficiency
+[ 1146.5] and we need to note that we've created
+[ 1149.0] an inefficiency throughout this range
+[ 1150.8] which is exactly what I was referencing
+[ 1152.3] when it came to that lower time frame
+[ 1154.1] with
+[ 1155.3] these market maker models will create
+[ 1158.1] inefficiencies,
+[ 1160.0] create liquidity pools in order for it
+[ 1162.2] to then undo or overlap, right? So, then
+[ 1164.9] we can see, if I just show you that
+[ 1166.4] here, I'm just going to take a little
+[ 1167.6] bit to the left.
+[ 1169.8] We can then see what happens. We end up
+[ 1171.6] undoing here by having that again
+[ 1173.7] overlap of what's happened. We have the
+[ 1175.6] overlap.
+[ 1177.2] We then have our one directional run,
+[ 1179.2] and then where do we start to rebalance?
+[ 1180.8] Well, we're clearly rebalancing the
+[ 1182.7] inefficiency that we created. Again,
+[ 1184.8] what did I say? We have our range
+[ 1186.8] equilibrium. We've done the damage in
+[ 1188.2] the bottom half. We have an inefficiency
+[ 1189.7] in the top half, and this is where we
+[ 1191.3] are rebalancing the resting orders. So,
+[ 1193.5] relatively clean for the overlap theory,
+[ 1196.2] but even cleaner when we now take a look
+[ 1198.0] at
+[ 1199.2] this exact model, right? So, if you
+[ 1201.3] can't remember, go take a look back at
+[ 1203.8] that prior model I drew up here, but we
+[ 1205.7] can now understand our reference of
+[ 1207.6] we've now had a overextension of price
+[ 1209.5] to the downside, met by a large
+[ 1211.8] reaccumulation. Again, that
+[ 1213.2] overextension being this here, met by a
+[ 1215.6] large reaccumulation. When are market
+[ 1218.4] maker models the cleanest? They are the
+[ 1220.1] cleanest in consolidation. So, that is
+[ 1223.5] then our indication that what? We are
+[ 1225.6] going to have some form of market maker
+[ 1226.8] model play out. Again, the other way to
+[ 1228.8] identify it is also by seeing this.
+[ 1232.2] Large range expansion on the day that
+[ 1234.4] closes over its prior day's candle wick
+[ 1237.0] and body. So, we have a large range
+[ 1238.3] expansion. So, we're likely to have the
+[ 1240.6] next day be a expansion or a
+[ 1242.7] consolidation day. In this instance, we
+[ 1245.0] expand, create a market maker model,
+[ 1246.8] which shows us that we're going to close
+[ 1248.4] as our consolidation day.
+[ 1250.6] So, let's now take a look at the profile
+[ 1252.0] that we get. Again, I've just put these
+[ 1254.2] uh these gaps and things up for
+[ 1256.0] reference in relation to our model.
+[ 1258.5] So, we can see here we have
+[ 1260.3] accumulation, we have manipulation, we
+[ 1262.4] have displacement here, and then we have
+[ 1264.4] a new original consolidation uh be
+[ 1266.9] created within this area. The new
+[ 1268.9] original consolidation is just price
+[ 1270.8] going sideways off of the highest point
+[ 1272.9] within our market maker model or within
+[ 1274.4] our flip of the curve. So, we have that
+[ 1276.1] sell side delivery here. We then have in
+[ 1278.0] my opinion a smaller secondary market
+[ 1280.1] maker model uh secondary original
+[ 1281.8] consolidation get created. So, just
+[ 1284.0] within this range we have accumulation,
+[ 1285.8] manipulation, displacement. We then have
+[ 1288.6] our low risk, which is that first
+[ 1290.5] original consolidation high. We then
+[ 1293.1] have the low risk delivery.
+[ 1296.2] We then have the low risk reaccumulation
+[ 1298.4] met through an AMD, which is also our
+[ 1301.3] secondary out Oh, sorry, our other high
+[ 1303.7] that we'd be looking at uh for
+[ 1305.1] prominence.
+[ 1306.4] If I just actually get rid of this to
+[ 1308.4] show you cleanly,
+[ 1310.6] we can then also see again these are our
+[ 1312.0] two original consolidation highs or the
+[ 1314.2] start of our market maker model. So,
+[ 1315.7] these are where our true liquidity pools
+[ 1317.3] are resting. We can then see we have the
+[ 1320.0] first stage delivery all the way through
+[ 1322.2] this portion of price here.
+[ 1324.3] That large one-directional run is that
+[ 1325.9] first stage delivery. We then have our
+[ 1327.9] reaccumulation in my opinion. Again, it
+[ 1330.1] could be sideways, it could be upwards.
+[ 1332.5] In this instance, what do we get?
+[ 1333.7] Retracement then reaccumulation. We then
+[ 1336.3] have our reaccumulation AMD. So, we're
+[ 1339.2] still reaccumulating within this area.
+[ 1340.9] We then have that AMD for now our second
+[ 1343.3] stage delivery. So, we have our low risk
+[ 1346.2] delivery, our first stage delivery, our
+[ 1348.7] second stage delivery.
+[ 1350.7] Then we have our second stage
+[ 1351.8] reaccumulation with then our smart money
+[ 1354.3] reversal with that AMD. So, we can see
+[ 1357.1] very clearly how these market maker
+[ 1358.4] models play out. But, very much so this
+[ 1361.0] one played out in an extended period
+[ 1362.8] where that first stage distribution was
+[ 1364.5] the larger one. That ends up creating an
+[ 1366.5] inefficiency, and then these other highs
+[ 1368.9] and things within here are used to
+[ 1370.6] generate liquidity, right? It's used to
+[ 1372.6] generate low resistance liquidity run
+[ 1374.9] conditions into where? Into our
+[ 1377.8] inefficiency that we can see resting
+[ 1379.5] here, right? So, relatively clean, we
+[ 1381.8] can see all these things and we can now
+[ 1384.8] see that we've ended up having the flip
+[ 1386.7] of the curve with the bullish AMD. So,
+[ 1389.2] now what do we do? We undo or we
+[ 1391.0] overlap. So, all we're looking for
+[ 1393.4] is some form of undoing or overlapping.
+[ 1396.0] So, we end up having a displacement leg
+[ 1398.1] here. We then have the undoing with
+[ 1400.8] similar thing, the displacement leg and
+[ 1402.3] then the undoing. So, we have a
+[ 1404.3] displacement leg and then a low-risk
+[ 1406.9] low-risk fulfillment low-risk
+[ 1409.2] reaccumulation. In my opinion,
+[ 1412.0] uh this all was a potential
+[ 1414.0] reaccumulation here.
+[ 1417.2] Um or sorry, not that. This this portion
+[ 1419.4] here. And then we have our second-stage
+[ 1421.4] distribution. So, our low-risk
+[ 1425.3] low-risk sorry through that low-risk
+[ 1426.8] reaccumulation. We have our first-stage
+[ 1428.8] distribution, first-stage
+[ 1430.5] reaccumulation, and then we have our
+[ 1432.2] second-stage distribution through here.
+[ 1434.5] And then we have our smart-money
+[ 1436.1] reversal off of the high here. So, we
+[ 1438.6] can see we've had the flip of the curve
+[ 1441.1] here where we've delivered sell-side.
+[ 1443.2] We've had the flip of the curve here
+[ 1444.7] where we've delivered buy-side. And we
+[ 1447.2] can then see we've had the smart-money
+[ 1448.4] reversal off of our original
+[ 1450.0] consolidation highs resting over to the
+[ 1452.4] left and off of the newly generated high
+[ 1454.8] that we put in here being relatively
+[ 1456.9] equal highs, right? So, we can see
+[ 1458.6] relatively equal highs all resting here.
+[ 1460.9] We can see generate a new relatively
+[ 1462.4] equal high with our original
+[ 1463.6] consolidation highs. And that's our
+[ 1465.0] target, right? This is how we can
+[ 1466.4] relatively cleanly identify these uh
+[ 1468.8] these portions of delivery. But now
+[ 1470.5] let's take a look at how we've set it
+[ 1471.9] up. So, we've set it up with this to be
+[ 1473.5] our low-risk this to be our original
+[ 1475.8] consolidation high, this to be
+[ 1477.5] manipulated longs, anything above this
+[ 1480.4] red level here. I'm going to make it red
+[ 1482.1] so that you can clearly see what is
+[ 1484.0] manipulated, what is versus what is
+[ 1486.1] real. So, anything above that red level
+[ 1488.3] and in between this high here is
+[ 1490.0] manipulated longs. So, a gray pool,
+[ 1492.7] which ICT references, is drawing the
+[ 1494.6] equilibrium of those two levels and
+[ 1496.0] that's going to give you your precise
+[ 1497.9] area for where price is going to
+[ 1499.2] reverse. You can see the smart money
+[ 1500.4] reversal occurs exactly off of that. But
+[ 1502.8] even still, let's take a look.
+[ 1504.6] We have this accumulation manipulation
+[ 1506.0] distribution. We have the overlap or
+[ 1507.6] undoing whereby we put in the low risk
+[ 1509.8] and then where do we deliver through?
+[ 1511.0] Well, we've deliberately set up all of
+[ 1512.6] these low resistance liquidity pools, so
+[ 1514.1] that's where we deliver through and then
+[ 1515.6] we hit high resistance liquidity being
+[ 1517.2] that inefficiency which we need to
+[ 1518.6] rebalance. Not only do we need to
+[ 1520.4] rebalance this inefficiency, we need to
+[ 1521.9] rebalance any inefficiencies we've
+[ 1523.5] created on the way up to ensure that we
+[ 1525.4] have had true fair delivery of both
+[ 1527.9] sides of the curve.
+[ 1530.7] So, we can now see that the low risk has
+[ 1533.4] delivered through the liquidity pools
+[ 1535.5] that were generated within that first
+[ 1537.1] area. Now, where were the next liquidity
+[ 1539.4] pools generated? Well, it was this high
+[ 1541.3] off of here. And what actually was this
+[ 1543.0] high? Well, it was an accumulation prior
+[ 1544.8] to a new day open. We then have that
+[ 1546.8] 1800 manipulate the highs here. Again,
+[ 1549.4] old trapped longs within that area, old
+[ 1551.5] trapped longs here. Old trapped longs
+[ 1553.4] just again within this upper portion of
+[ 1555.4] the accumulation manipulation
+[ 1557.2] distribution.
+[ 1558.4] So, what was previously trapped
+[ 1560.0] liquidity is going to act as newly
+[ 1561.5] generated liquidity for our market maker
+[ 1563.2] model to be fulfilled. So, we can see we
+[ 1565.6] deliver on the low risk throughout this
+[ 1567.8] whole entire first portion of liquidity.
+[ 1570.7] So, then we need to do what? We need to
+[ 1572.1] generate new liquidity pools that are
+[ 1573.7] going to be referenced for later periods
+[ 1576.5] of delivery which is how we can get on
+[ 1578.0] side with longs throughout these areas
+[ 1580.2] here which is exactly what I ended up
+[ 1581.5] taking just because I was in transit
+[ 1583.8] throughout this whole period of
+[ 1585.2] delivery. But, with a clear
+[ 1587.4] identification of the draw which I ended
+[ 1589.0] up longing to this high here off of
+[ 1592.7] Was it that high? It may have been to
+[ 1594.2] this high here. I'll put the video at
+[ 1595.8] the end in uh
+[ 1597.4] like pretty much like 20 times speed so
+[ 1599.2] that you can see what trade I ended up
+[ 1600.6] taking. But, it was all within the
+[ 1602.1] narrative of this, right? And exactly
+[ 1604.5] what I'm showing you where our low risk
+[ 1606.1] delivers the first portion of the
+[ 1607.8] liquidity. We then reaccumulate our sec
+[ 1610.6] our first stage then delivers to the
+[ 1612.2] next portion of liquidity, generates new
+[ 1615.1] highs or new liquidity. We then
+[ 1617.1] reaccumulate and whereas the second
+[ 1618.8] stage speed and distance delivered to to
+[ 1620.7] our original consolidation or rather
+[ 1622.8] right next to putting in new relative
+[ 1625.3] equal highs and then smart money
+[ 1627.0] reversing off of those highs, right?
+[ 1629.8] Whereas when we are buy modeling, what
+[ 1631.4] are we doing? Right? If we take a look
+[ 1633.2] again, when we're on the sell side
+[ 1634.7] delivery, what do we do? We accumulate,
+[ 1636.1] we manipulate high and then we come
+[ 1637.2] lower. We accumulate, we manipulate high
+[ 1639.0] and then come lower. Accumulate
+[ 1640.1] manipulate high and then come lower.
+[ 1641.1] Accumulate manipulate high and then come
+[ 1642.4] lower, right? Whereas when we're on the
+[ 1644.4] buy side of the curve, we are going to
+[ 1645.8] accumulate, manipulate lower and
+[ 1647.9] distribute higher. Accumulate,
+[ 1649.1] manipulate lower, distribute higher.
+[ 1650.6] Retrace more liquidity, accumulate,
+[ 1652.8] manipulate,
+[ 1654.3] distribute higher, right? Until the
+[ 1656.5] opposing. So,
+[ 1658.8] with all of that in mind, you need to
+[ 1660.5] now understand you can find where we are
+[ 1662.6] delivering from and where we are
+[ 1664.3] delivering to.
+[ 1665.7] You can then identify when we are
+[ 1667.0] delivering from buy side to sell side,
+[ 1670.2] we should be doing something like this
+[ 1672.8] and continuing that delivery, right?
+[ 1675.5] Continuing that delivery. When we are on
+[ 1677.5] the buy side of the curve, so we're
+[ 1679.3] delivering from sell side towards buy
+[ 1681.1] side, we should be doing something like
+[ 1683.4] this. And then up until we have the
+[ 1685.6] opposing, that is when we can identify
+[ 1687.9] the flip of the curve and that is how
+[ 1690.0] we're going to effectively be trading
+[ 1692.0] utilizing market maker models. And what
+[ 1693.6] I've shown you here is an example of one
+[ 1695.0] market maker model. Let's now take a
+[ 1696.9] zoom out and take a look at another
+[ 1698.4] example, a really really quick example
+[ 1701.2] and I'm going to cleanly identify the or
+[ 1703.2] paint the picture for you.
+[ 1704.9] Let's take a look, right? The 15-minute
+[ 1706.8] one is the cleanest through here. What
+[ 1708.4] do we have? The sell side of the curve
+[ 1712.4] and the eventual buy side of the curve
+[ 1715.4] throughout these areas, right? Again,
+[ 1717.3] it's a lot cleaner as we identify Again,
+[ 1720.2] sorry. The sell side through here, the
+[ 1721.8] buy side through here. So, a lot cleaner
+[ 1724.2] to see this to be a larger higher time
+[ 1726.2] frame reaccumulation, but it's the same
+[ 1727.8] thing. We accumulate, we manipulate
+[ 1729.1] highs, distribute lower, create an
+[ 1730.7] original consolidation off of this high
+[ 1732.5] here. And again, this is old trap longs
+[ 1734.7] there. So, this is going to be our
+[ 1735.8] eventual final target. We can see we
+[ 1737.5] have this other high resting there. So,
+[ 1739.0] primary, secondary, and then internal
+[ 1740.6] range. But, we can see we have that low
+[ 1742.5] risk
+[ 1743.7] the low risk delivery, the
+[ 1744.9] reaccumulation with manipulation again
+[ 1748.1] being our first stage, first stage
+[ 1750.0] reaccumulation, second stage speed and
+[ 1752.8] distance, much larger reaccumulation.
+[ 1755.9] Again, all of this in my opinion time
+[ 1757.4] distortion because we're in a higher
+[ 1758.7] timeframe reaccumulation. But, then we
+[ 1760.6] finally end up getting our smart money
+[ 1762.3] reversal where we flip sides of the
+[ 1764.1] curve, and then we start AMDing higher,
+[ 1766.8] and then we have our displacement at low
+[ 1769.1] risk, the first stage, or sorry, the low
+[ 1771.2] risk. Um
+[ 1773.2] the low risk fulfillment through here,
+[ 1774.6] the reaccumulation, the first stage
+[ 1778.5] the first stage reaccumulation, the
+[ 1779.8] second stage, and then we end up
+[ 1782.5] actually having a lower timeframe smart
+[ 1784.0] money reversal off of that, and then we
+[ 1785.4] end up creating a new lower timeframe
+[ 1787.0] model within here. But, all I'm trying
+[ 1788.6] to show you is the sell side of the
+[ 1790.0] curve, the buy side of the curve, and
+[ 1791.7] then even still in like as we drop down
+[ 1794.0] time frames it gets like low-key even
+[ 1795.6] cleaner with how we're creating them.
+[ 1797.5] But, I'm also now going to take a look
+[ 1799.2] at an hourly market maker model, which
+[ 1801.1] is slightly different, but it's a market
+[ 1803.6] maker sell model off of those areas. So,
+[ 1805.6] we can see primary
+[ 1808.0] Let me just take this TV here. Again,
+[ 1810.9] the main value is from what was provided
+[ 1812.6] previously. This is just now looking at
+[ 1814.0] a couple examples. We can see here the
+[ 1816.0] AMD. We then have our low risk,
+[ 1818.8] reaccumulation, delivery.
+[ 1822.0] All this is setting up here is failure
+[ 1824.8] swing, failure swing, failure swings
+[ 1826.5] throughout that range.
+[ 1828.6] Inefficiencies within here
+[ 1831.0] failure swings, LRL, inefficiencies
+[ 1833.2] within here.
+[ 1837.1] So, usually what's going to happen is
+[ 1838.3] price is going to tap the inefficiency,
+[ 1840.5] generate low resistance liquidity to the
+[ 1842.4] next portion, and then rate it the way
+[ 1843.8] it should. So, like we can see here,
+[ 1845.8] price taps into the inefficiency,
+[ 1847.3] generates a new low resistance low, and
+[ 1849.6] then we end up rating it, right? Rate
+[ 1851.6] all of the LRL. Then we generate new low
+[ 1854.0] resistance liquidity, rebalancing the
+[ 1855.6] inefficiencies being created on the sell
+[ 1857.8] side of of the curve or that delivery,
+[ 1860.5] and then we end up rating all of that
+[ 1862.4] LRL into our next inefficiency, where
+[ 1864.5] then we generate LRL into where? Where's
+[ 1867.2] this LRL being generated into all the
+[ 1869.1] way down to our next form of lows. So,
+[ 1871.1] we can see that when we do trade through
+[ 1872.6] here, we're going to target where?
+[ 1874.1] Again, that old Where's our next like
+[ 1876.0] portion of liquidity resting down here?
+[ 1877.5] We end up taking that all the way down.
+[ 1879.4] But, we can see how is this market maker
+[ 1881.0] model formed? Relatively different,
+[ 1882.6] little original consolidation, but the
+[ 1884.3] way I'd be looking at this is the whole
+[ 1886.1] idea that we're looking at these lows
+[ 1888.4] down here to be sell model lows,
+[ 1890.2] relatively equal lows, these down here
+[ 1891.8] to be a potential original
+[ 1893.0] consolidation.
+[ 1894.5] That portion of price there, and that's
+[ 1896.0] what we can then reference for again a
+[ 1898.3] new potential model to be created off of
+[ 1900.1] then us to deliver through and then
+[ 1902.2] create a new model after that. But, we
+[ 1904.2] can now identify that everything I've
+[ 1906.3] shown you, we are going to be following
+[ 1908.0] a very similar profile of
+[ 1911.5] Yeah, let me draw it out. Accumulation,
+[ 1913.9] manipulation, distribution. Let me draw
+[ 1915.5] up a buy model this time.
+[ 1918.3] Whereby we have an accumulation or
+[ 1920.4] sorry, a sell model.
+[ 1922.9] We then have the displacement.
+[ 1925.6] We then have the fulfillment this way,
+[ 1927.7] whereby we generate relatively equal
+[ 1929.2] lows.
+[ 1930.4] Maybe even leave like say an LRL low
+[ 1933.0] there for later. We then have again our
+[ 1935.4] displacement, a low risk reaccumulation
+[ 1937.6] first stage, first stage reaccumulation,
+[ 1940.6] second stage, second stage
+[ 1942.4] reaccumulation, and then our smart money
+[ 1944.4] reversal.
+[ 1945.8] Usually not going to be something like
+[ 1947.2] that, it's usually going to be something
+[ 1948.4] like that. Where then we may even
+[ 1950.1] re-sweep the high over here and then
+[ 1951.9] come lower, and then we are going to
+[ 1953.5] undo. We take this pool of liquidity, we
+[ 1955.2] then generate more liquidity for the
+[ 1956.8] next one, and then raid that. We come
+[ 1959.0] down to the next pool of liquidity, and
+[ 1960.8] then we maybe have our true smart money
+[ 1962.8] reversal off of the low.
+[ 1965.0] Something like that, and then we flip
+[ 1966.2] sides of the curve. This being usually a
+[ 1967.7] higher time frame accumulation, or even
+[ 1969.5] a higher time frame expansion into a
+[ 1971.5] continuation. And that's exactly what we
+[ 1973.4] actually ended up getting within uh that
+[ 1975.7] portion of price that I showed you down
+[ 1977.1] there. But yeah, if you're
+[ 1980.2] I guess super interested in market maker
+[ 1981.8] models, comment down below if you have
+[ 1983.9] some things you've identified yourself
+[ 1985.6] or some epiphanies, different things,
+[ 1987.4] comment them below. If you're curious or
+[ 1989.2] have questions, also comment them below.
+[ 1990.7] I'll be getting to all of those before
+[ 1992.0] tomorrow's video. And yeah, if you're
+[ 1993.8] also keen to be watching tomorrow's
+[ 1995.8] video for the post uh post week
+[ 1998.9] analysis, but also pre-week analysis for
+[ 2001.2] next week, then go ahead and hit that
+[ 2003.5] subscribe and follow button.
+[ 2005.8] And yeah, leave a comment if you
+[ 2007.8] appreciate the content. I'm going to be
+[ 2009.0] pumping out as much content as possible
+[ 2011.6] over the next little bit, trading and
+[ 2013.2] lifestyle related. So yeah, like I said,
+[ 2015.4] if you appreciate it,
+[ 2017.2] hit that follow. If you want to learn
+[ 2018.3] from me, it's in the comment section uh
+[ 2020.7] or in the caption of the video. You can
+[ 2022.2] go check it out there.
+[ 2024.1] But yeah, regardless, I'll be dropping a
+[ 2025.2] lot of free value. You will just find
+[ 2027.0] specified value in relation to my
+[ 2029.4] Artemis system inside of that. But
+[ 2031.4] regardless, it it's up to you.
+[ 2033.4] Um yeah, I appreciate your time. I
+[ 2034.9] appreciate you watching the whole way
+[ 2035.9] through. And yeah, like I said, leave a
+[ 2037.6] comment. Turn those notice on for
+[ 2039.0] tomorrow's video, and tomorrow's going
+[ 2040.2] to be an absolute banger. Relatively
+[ 2042.0] good week to be looking at. We've had a
+[ 2043.5] clean AMD. We've now had a large
+[ 2045.6] one-directional run. Depending on the
+[ 2047.3] news delivery, we may have something
+[ 2048.7] like that. Again, I'm just going to give
+[ 2050.0] you guys some examples. Leave relatively
+[ 2052.0] equal lows to come raid, or we will now
+[ 2054.0] maybe have something like that. It does
+[ 2055.4] look like a market maker buy model. It's
+[ 2056.8] just for when and where are we going to
+[ 2058.6] smart money reversal off of? Like we can
+[ 2060.5] see up here, we've had that AMD. We now
+[ 2062.6] just need some form of AMD, right?
+[ 2065.8] So yeah, that's about it for today.
+[ 2067.6] Appreciate you guys'time, and I hope you
+[ 2069.3] have a good rest of your night or day,
+[ 2071.8] wherever you are. Peace out, guys.
+[ 2073.7] Cheers.

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kill-switch widget (v3.44, TODO item 14): white status card, default
+     4x2 cells (250 x 132 dp), resizable, no pair picker (no configure).
+     v3.46: it can be resized down to a 2x2 square: minResize 40 x 40 dp lets
+     every launcher pick any cell count; below 200 x 110 dp the provider shows
+     the mini card (widget_kill_switch_mini.xml). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/kill_widget_desc"
+    android:initialLayout="@layout/widget_kill_switch"
+    android:minWidth="250dp"
+    android:minHeight="132dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewLayout="@layout/widget_kill_switch"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

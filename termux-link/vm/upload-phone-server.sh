@@ -23,8 +23,8 @@ put() { # put <local file> <phone path>
 echo "== 1. folders"
 $PHONE 'mkdir -p "$HOME/btmmhack-server/scripts" && chmod 700 "$HOME/btmmhack-server"'
 
-echo "== 2. code (9 modules: worker code + shared page UI fx + Pair Chart alerts + box alerts + Asia report)"
-for f in phone_server.mjs worker.mjs adr_tracker.mjs pair_alerts.mjs pair_chart.mjs news_calendar.mjs ui_fx.mjs box_alert.mjs asia_report.mjs; do
+echo "== 2. code (worker code + shared page UI fx + Pair Chart alerts + box alerts + Asia report + MM Cycle Guide / Backtest)"
+for f in phone_server.mjs worker.mjs adr_tracker.mjs pair_alerts.mjs pair_chart.mjs news_calendar.mjs ui_fx.mjs box_alert.mjs asia_report.mjs mm_backtest.mjs mm_guide_page.mjs mm_playbook_data.mjs; do
   put "$DIR/alerts/$f" "\$HOME/btmmhack-server/scripts/$f"
   echo "  $f"
 done

@@ -26,6 +26,7 @@
 // Research only. Not financial advice.
 
 import { UI_FX_CSS, UI_FX_JS } from "./ui_fx.mjs";
+import { THEME_CSS, shellTop, SHELL_JS, infoBtn, helpBtn, infoPanel, stepChip, stepNextCard } from "./ui_theme.mjs";
 
 export const BOX_VERSION = 1;
 export const BOX_TF_MIN = 5;
@@ -354,64 +355,45 @@ export const BOX_PAGE_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0D0B18">
 <title>BTMMHACK - Box sweeps 5m</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #0b1220; color: #e6edf6; font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-  header { padding: 14px 16px 10px; border-bottom: 1px solid #1d2b44; position: sticky; top: 0; background: #0b1220ee; backdrop-filter: blur(6px); z-index: 5; }
-  h1 { margin: 0; font-size: 18px; letter-spacing: .3px; }
-  h1 span { color: #4da3ff; }
-  .sub { color: #8aa0bd; font-size: 12px; margin-top: 3px; }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
-  .lnk { color: #4da3ff; font-size: 12px; text-decoration: none; }
-  main { padding: 12px 12px 40px; max-width: 980px; margin: 0 auto; }
-  .panel { background: #101a2d; border: 1px solid #1d2b44; border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
-  .panel b { font-size: 14px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-top: 8px; }
-  .stat { background: #0b1526; border: 1px solid #1d2b44; border-radius: 10px; padding: 8px 10px; }
-  .stat i { display: block; font-style: normal; font-size: 10px; letter-spacing: .4px; color: #8aa0bd; text-transform: uppercase; }
-  .stat b { font-size: 18px; font-variant-numeric: tabular-nums; }
-  h2 { font-size: 14px; margin: 18px 0 6px; color: #b8d4f5; }
-  .wrap { overflow-x: auto; }
-  .tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .tbl th { text-align: left; color: #8aa0bd; font-weight: 600; padding: 4px 6px; border-bottom: 1px solid #1d2b44; white-space: nowrap; }
-  .tbl td { padding: 5px 6px; border-bottom: 1px solid #16233a; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .pill { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .4px; padding: 2px 7px; border-radius: 999px; background: #1a2b44; color: #9fb6d4; }
-  .pill.t { background: #14532d; color: #d9ffe6; }
-  .pill.s { background: #4a1520; color: #ffb3be; }
-  .pill.o { background: #17325a; color: #b8d4f5; }
-  .legend { color: #7f95b3; font-size: 11px; margin-top: 12px; line-height: 1.6; }
+  table.tbl td.none { white-space: normal; color: var(--dim); padding: 8px 4px; }
+${THEME_CSS}
 ${UI_FX_CSS}
 </style>
 </head>
-<body>
-<header>
-  <h1><span>BTMMHACK</span> &middot; Box sweeps 5m</h1>
-  <div class="sub">Alert only &middot; box = high/low of the previous ${BOX_BARS} closed 5-minute bars &middot; sweep above the box high + close back inside &middot; push text = symbol + timeframe only</div>
-  <div class="row">
-    <span class="sub" id="state">loading...</span>
-    <a class="lnk" href="/">Alerts &rarr;</a>
-    <a class="lnk" href="/tracker">Tracker &rarr;</a>
-    <a class="lnk" href="/asia">Asia bias report &rarr;</a>
-    <a class="lnk" href="/news">News &rarr;</a>
-  </div>
-</header>
+<body data-page="box">
+<div class="shell">${shellTop("box")}
 <main>
-  <section class="panel">
-    <b>Live paper record</b>
-    <div class="sub">Paper only: entry = close of the swept bar, target = box low, stop = sweep bar high, timeout = ${BOX_EVAL_BARS} bars (85 min). No order, no cost.</div>
-    <div class="stats" id="stats"></div>
-  </section>
-  <h2>Today's sweeps</h2>
-  <div class="wrap"><table class="tbl"><thead><tr><th>ET</th><th>SYM</th><th>TF</th><th>BOX HIGH</th><th>BOX LOW</th><th>SWEEP HIGH</th><th>ENTRY</th><th>FAV / ADV PIPS</th><th>BARS</th><th>RESULT</th></tr></thead><tbody id="today"></tbody></table></div>
-  <h2>Earlier alerts</h2>
-  <div class="wrap"><table class="tbl"><thead><tr><th>ET</th><th>SYM</th><th>BOX HIGH</th><th>BOX LOW</th><th>ENTRY</th><th>FAV / ADV PIPS</th><th>RET PIPS</th><th>RESULT</th></tr></thead><tbody id="recs"></tbody></table></div>
-  <div class="legend">
-    <b>Box</b> = high and low of the previous ${BOX_BARS} closed 5m bars (5m chart data, no extra E8 call). <b>Alert</b> = a closed 5m bar with high above the box high and close back inside the box (short trap from the YouTube study; box backtest: in-sample only, thin edge; walk-forward: positive out-of-sample, thin, most of it on NSDQ, BTCUSD, DAX and GBPUSD-class pairs). One alert per pair per bar; cooldown ${BOX_COOLDOWN_BARS} bars; sweeps older than 30 min are skipped. <b>Fav / Adv</b> = best move for a short in pips / worst move against it, inside the ${BOX_EVAL_BARS} bars. <b>Target first</b> = box low touched before the sweep high; <b>Stop first</b> = sweep high touched before the box low; <b>No level</b> = neither level inside ${BOX_EVAL_BARS} bars. <b>Ret pips</b> = (entry - last close) in pips (positive = price fell). <b>Push text stays "SYM 5m" only.</b> Research only, alert only, not financial advice.
+  <div class="pagehead">
+    <div>
+      ${stepChip("box")}
+      <h1>Box Sweeps 5m</h1>
+      <div class="sub">Paper test of the 5-minute box sweep. Alerts only, no orders.</div>
+      ${helpBtn("what")}
+    </div>
+    <div class="actions"><span class="live" id="state">Loading...</span></div>
   </div>
+  <div class="tiles" id="btiles"></div>
+  <h2>Today's sweeps</h2>
+  <div class="card scroll"><table class="tbl"><thead><tr><th>Time ET</th><th>Pair</th><th>TF</th><th>Box high</th><th>Box low</th><th>Sweep high</th><th>Entry</th><th>Fav / Adv pips</th><th>Bars</th><th>Result</th></tr></thead><tbody id="today"></tbody></table></div>
+  <h2>Earlier alerts</h2>
+  <div class="card scroll"><table class="tbl"><thead><tr><th>Time ET</th><th>Pair</th><th>Box high</th><th>Box low</th><th>Entry</th><th>Fav / Adv pips</th><th>Ret pips</th><th>Result</th></tr></thead><tbody id="recs"></tbody></table></div>
+
+  <h2>Live paper record ${infoBtn("paper", "Live paper record")}</h2>
+  <div class="card">
+    <div class="tiles" id="rtiles"></div>
+  </div>
+
+  ${stepNextCard("box")}
+  ${infoPanel("what", "What this means", "<ul><li><b>Box</b>: the high and low of the last " + BOX_BARS + " closed 5-minute bars.</li><li><b>Sweep</b>: a 5-minute bar goes above the box high, then closes back inside the box.</li><li><b>Target first</b>: price touched the box low before the sweep high.</li><li><b>Stop first</b>: price touched the sweep high before the box low.</li><li><b>No level</b>: price touched neither level in " + BOX_EVAL_BARS + " bars.</li><li><b>Fav / Adv pips</b>: best move for a short / worst move against it.</li><li><b>Ret pips</b>: entry minus the last close. A plus number means price fell.</li><li>One alert per pair per bar. The pair then waits " + BOX_COOLDOWN_BARS + " bars. This is not financial advice.</li></ul>")}
+  ${infoPanel("paper", "Live paper record", "<p>Paper only. Entry = the close of the swept bar. Target = the box low. Stop = the sweep bar high. Time out = " + BOX_EVAL_BARS + " bars (85 min). No order, no cost.</p>")}
+  <div class="foot">Research only. No orders. Not financial advice.</div>
 </main>
+</div>
 <script>
+${SHELL_JS}
 (function () {
   'use strict';
   function $(id) { return document.getElementById(id); }
@@ -430,20 +412,27 @@ ${UI_FX_CSS}
     return new Intl.DateTimeFormat('en-CA', { timeZone: ET, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ts * 1000));
   }
   function result(r) {
-    if (r.status === 'open') return '<span class="pill o">OPEN ' + esc(r.n) + '/' + ${BOX_EVAL_BARS} + '</span>';
-    if (r.first === 'target') return '<span class="pill t">TARGET FIRST</span>';
-    if (r.first === 'stop') return '<span class="pill s">STOP FIRST</span>';
-    if (r.first === 'both') return '<span class="pill">BOTH 1 BAR</span>';
-    return '<span class="pill">NO LEVEL</span>';
-  }
-  function stat(l, v) {
-    return '<div class="stat"><i>' + esc(l) + '</i><b>' + (v === null || v === undefined ? '-' : esc(v)) + '</b></div>';
+    if (r.status === 'open') return '<span class="chip blue">OPEN ' + esc(r.n) + '/' + ${BOX_EVAL_BARS} + '</span>';
+    if (r.first === 'target') return '<span class="chip green">TARGET FIRST</span>';
+    if (r.first === 'stop') return '<span class="chip red">STOP FIRST</span>';
+    if (r.first === 'both') return '<span class="chip amber">BOTH 1 BAR</span>';
+    return '<span class="chip gray">NO LEVEL</span>';
   }
   function render(d) {
-    if (!d || !d.ok) { $('state').textContent = 'cannot read the box record'; return; }
+    if (!d || !d.ok) { $('state').textContent = 'No box record yet'; return; }
     var s = d.stats || {};
-    $('state').textContent = 'box ' + d.bars + ' bars ' + d.tf + ' \u00b7 cooldown ' + d.cooldownBars + ' bars \u00b7 ' + d.seen + ' pairs watched';
-    $('stats').innerHTML = stat('alerts', s.total) + stat('open', s.open) + stat('target first', s.target) + stat('stop first', s.stop) + stat('no level', s.neither) + stat('target %', s.targetPct === null || s.targetPct === undefined ? null : s.targetPct + '%') + stat('avg fav pips', s.avgFavPips) + stat('avg adv pips', s.avgAdvPips) + stat('avg ret pips', s.avgRetPips);
+    $('state').textContent = 'Box ' + d.bars + ' bars ' + d.tf + ' \u00b7 wait ' + d.cooldownBars + ' bars \u00b7 watching ' + d.seen + ' pairs';
+    var pct = (typeof s.targetPct === 'number' && isFinite(s.targetPct)) ? s.targetPct : null;
+    $('btiles').innerHTML =
+      uiTile({ label: 'Alerts', value: s.total, sub: (s.open == null ? 0 : s.open) + ' open' }) +
+      uiTile({ label: 'Target %', value: pct === null ? '-' : pct + '%', pct: pct, sub: 'Target first ' + (s.target == null ? '-' : s.target) }) +
+      uiTile({ label: 'Stop first', value: s.stop }) +
+      uiTile({ label: 'No level', value: s.neither });
+    $('rtiles').innerHTML =
+      uiTile({ label: 'Avg fav pips', value: s.avgFavPips }) +
+      uiTile({ label: 'Avg adv pips', value: s.avgAdvPips }) +
+      uiTile({ label: 'Avg ret pips', value: s.avgRetPips }) +
+      uiTile({ label: 'Open now', value: s.open });
     var t = d.today || [];
     var th = '';
     for (var i = 0; i < t.length; i++) {
@@ -451,7 +440,7 @@ ${UI_FX_CSS}
       var p = Number.isInteger(r.prec) ? r.prec : 2;
       th += '<tr><td>' + esc(hhmm(r.t)) + '</td><td>' + esc(r.sym) + '</td><td>' + esc(r.tf) + '</td><td>' + fmt(r.boxHigh, p) + '</td><td>' + fmt(r.boxLow, p) + '</td><td>' + fmt(r.sweepHigh, p) + '</td><td>' + fmt(r.entry, p) + '</td><td>' + esc(r.favPips) + ' / ' + esc(r.advPips) + '</td><td>' + esc(r.n) + '</td><td>' + result(r) + '</td></tr>';
     }
-    $('today').innerHTML = th || '<tr><td colspan="10" style="color:#8aa0bd">No box sweep alert today yet. The alert is live and waits for a 5m bar that sweeps the box high and closes back inside.</td></tr>';
+    $('today').innerHTML = th || '<tr><td colspan="10" class="none">No sweep alert today yet. The page is live. It waits for a 5-minute bar that sweeps the box high and closes back inside.</td></tr>';
     var list = d.recs || [];
     var rh = '';
     for (var j = 0; j < list.length; j++) {
@@ -459,13 +448,13 @@ ${UI_FX_CSS}
       var p2 = Number.isInteger(x.prec) ? x.prec : 2;
       rh += '<tr><td>' + esc(etDay(x.t)) + ' ' + esc(hhmm(x.t)) + '</td><td>' + esc(x.sym) + '</td><td>' + fmt(x.boxHigh, p2) + '</td><td>' + fmt(x.boxLow, p2) + '</td><td>' + fmt(x.entry, p2) + '</td><td>' + esc(x.favPips) + ' / ' + esc(x.advPips) + '</td><td>' + (x.retPips === null || x.retPips === undefined ? '-' : esc(x.retPips)) + '</td><td>' + result(x) + '</td></tr>';
     }
-    $('recs').innerHTML = rh || '<tr><td colspan="8" style="color:#8aa0bd">No alerts recorded yet.</td></tr>';
+    $('recs').innerHTML = rh || '<tr><td colspan="8" class="none">No alerts recorded yet.</td></tr>';
   }
   function load() {
     fetch('/api/box', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(render)
-      .catch(function (e) { $('state').textContent = 'cannot reach the server: ' + e; });
+      .catch(function (e) { $('state').textContent = 'Cannot reach the server: ' + e; });
   }
   load();
   setInterval(load, 60000);

@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Trade Plan widget: a mirror of the PROP FUNDING TRADE PLAN block from
      TradePlan.xlsx (17 rows). Default drop size 4x6 (270 x 420 dp) so the
-     whole block shows at once. Resizable down to 200 x 160 dp; at smaller
-     sizes the widget shows the rows around the current step. -->
+     whole block shows at once. It can be resized down to a 2x2 square
+     (v3.46): minResize 40 x 40 dp lets every launcher pick any cell count.
+     At 200 x 160 dp and up the rows around the current step show
+     (widget_trade_plan.xml); below that the mini card shows
+     (widget_trade_plan_mini.xml). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/trade_plan_widget_desc"
     android:initialLayout="@layout/widget_trade_plan"
     android:minWidth="270dp"
     android:minHeight="420dp"
-    android:minResizeWidth="200dp"
-    android:minResizeHeight="160dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
     android:previewLayout="@layout/widget_trade_plan"
     android:resizeMode="horizontal|vertical"
     android:targetCellWidth="4"

@@ -20,7 +20,7 @@ import java.util.List;
  *     the box low, leg 2 = first high above the box high after leg 1 (circle
  *     2 on the highest high up to that bar); the box is confirmed when both
  *     legs exist, else waiting;
- *   - the last 5 boxes are kept.
+ *   - the last 6 boxes are kept (v3.51; was 5).
  * Pure Java (no Android imports): checked on a desktop JVM.
  */
 final class MasterPattern {
@@ -29,8 +29,8 @@ final class MasterPattern {
     static final int RIGHT = 3;
     /** Bars after the zone in which the two expansion legs must print. */
     static final int CONFIRM_BARS = 20;
-    /** Boxes kept (newest last). */
-    static final int MAX_BOXES = 5;
+    /** Boxes kept (newest last). v3.51: 6 (was 5), so the box-count chip can show up to 6 boxes. */
+    static final int MAX_BOXES = 6;
 
     /** One contraction box. Bar indexes are indexes in the candle list passed to detect(). */
     static final class Box {
@@ -44,7 +44,7 @@ final class MasterPattern {
 
     private MasterPattern() {}
 
-    /** Detects the contraction boxes of one candle list (oldest first, at most the last 5). */
+    /** Detects the contraction boxes of one candle list (oldest first, at most the last 6). */
     static List<Box> detect(List<ChartData.Candle> cs) {
         List<Box> out = new ArrayList<Box>();
         if (cs == null || cs.size() < 2 * LEFT + 2) return out;
@@ -136,6 +136,51 @@ final class MasterPattern {
 
         while (out.size() > MAX_BOXES) out.remove(0);
         return out;
+    }
+
+    /**
+     * Box-count chip (v3.51): the next box count after a tap on the MP n chip:
+     * 1 -> 2 -> ... -> MAX_BOXES -> 1 (the tap after 6 goes back to 1 = the
+     * oldest box). Bad values go to 1.
+     */
+    static int nextBoxCount(int cur) {
+        return cur >= 1 && cur < MAX_BOXES ? cur + 1 : 1;
+    }
+
+    /** Box count kept in 1..MAX_BOXES (below 1 -> 1, above -> MAX_BOXES). */
+    static int boxCount(int v) {
+        if (v < 1) return 1;
+        return v > MAX_BOXES ? MAX_BOXES : v;
+    }
+
+    /**
+     * Boxes drawn by the box-count chip (v3.51): the first count boxes from
+     * the OLDEST up to the newest (1 = the oldest box only, 2 = the two oldest
+     * boxes, ..., MAX_BOXES = all kept boxes, oldest to newest). count is
+     * clamped to 1..MAX_BOXES; when there are fewer boxes than count, all
+     * boxes are returned. Never null, never the input list.
+     */
+    static List<Box> firstBoxes(List<Box> boxes, int count) {
+        List<Box> out = new ArrayList<Box>();
+        if (boxes == null || boxes.isEmpty()) return out;
+        int n = Math.min(boxCount(count), boxes.size());
+        for (int i = 0; i < n; i++) out.add(boxes.get(i));
+        return out;
+    }
+
+    /**
+     * Sensitive level (centre) of the newest confirmed contraction box in the
+     * candle list, or NaN when there is no confirmed box yet (v3.49: the MP
+     * cell of the Pattern Agent card; the caller passes the last 72 closed
+     * candles of the card time frame, oldest first). Waiting boxes are skipped.
+     */
+    static double mpLevel(List<ChartData.Candle> cs) {
+        List<Box> boxes = detect(cs);
+        for (int q = boxes.size() - 1; q >= 0; q--) {
+            Box b = boxes.get(q);
+            if (b.confirmed) return b.centre;
+        }
+        return Double.NaN;
     }
 
     /** Highest high and lowest low of the bars [start, end] plus the centre price. */

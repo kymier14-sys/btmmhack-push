@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trade Plan done step badge (v3.82): filled blue -> cyan circle with a white check. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <gradient
+        android:angle="315"
+        android:startColor="#3B82F6"
+        android:endColor="#22D3EE" />
+    <size
+        android:width="11dp"
+        android:height="11dp" />
+</shape>

@@ -24,6 +24,12 @@ final class Haptic {
 
     static void tick(Context context) {
         if (context == null) return;
+        // Settings > Tap vibration (v3.55): Off = no vibration anywhere in the app.
+        try {
+            String hap = Api.prefs(context).getString(DeskSettings.K_HAPTIC, "on");
+            if (!DeskSettings.haptic(hap)) return;
+        } catch (Exception ignored) {
+        }
         try {
             Vibrator v = null;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

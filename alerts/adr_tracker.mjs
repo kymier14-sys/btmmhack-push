@@ -25,6 +25,7 @@
 //   the fade/cycle direction. No stops, no costs, no orders.
 
 import { UI_FX_CSS, UI_FX_JS } from "./ui_fx.mjs";
+import { THEME_CSS, shellTop, SHELL_JS, infoBtn, helpBtn, infoPanel, stepChip, stepNextCard } from "./ui_theme.mjs";
 
 export const TRACKER_VERSION = 3;
 export const TRACKER_MULTS = [0.5, 1, 1.5, 2, 2.5, 3];
@@ -1326,201 +1327,249 @@ export const TRACKER_PAGE_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0D0B18">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 78 68'%3E%3Crect width='78' height='68' rx='11' fill='%23fff'/%3E%3Cpath d='M27.5 34.5L49.5 12 56 31 67 11.5' fill='none' stroke='%23f15a24' stroke-width='6.2'/%3E%3Cpath d='M70.5 5.2 70.7 13.6 63.3 9.4z' fill='%23f15a24'/%3E%3Cpath d='M21.5 58.5 46.5 28.5 56 52 69 27.5' fill='none' stroke='%232ba9e0' stroke-width='5.4'/%3E%3Cpath d='M72.5 21 72.5 29.4 65.5 25.6z' fill='%232ba9e0'/%3E%3Cpath d='M5.8 35h8l-1.6 15.3h-8z' fill='%230e2c5e'/%3E%3Cpath d='M14.4 22.9h4.4l-.2 7.3h-4.5z' fill='%23f15a24'/%3E%3Cpath d='M17.8 31.4h4.6l-1 8.9h-4.6z' fill='%232ba9e0'/%3E%3Cpath d='M25.5 24.5h9L33 39h-9z' fill='%23f15a24'/%3E%3Cpath d='M18 44.5h11l-3.2 19.5h-10.6z' fill='%230e2c5e'/%3E%3C/svg%3E">
 <title>BTMMHACK - Peak Formations</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #0b1220; color: #e6edf6; font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-  header { padding: 13px 14px 10px; border-bottom: 1px solid #1d2b44; position: sticky; top: 0; background: #0b1220ee; backdrop-filter: blur(6px); z-index: 5; }
-  h1 { margin: 0; font-size: 18px; letter-spacing: .3px; }
-  h1 span { color: #4da3ff; }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand .logo { flex: none; width: 40px; height: 35px; border-radius: 8px; overflow: hidden; display: inline-flex; background: #fff; }
-  .brand .logo svg { width: 100%; height: 100%; display: block; }
-  .sub { color: #8aa0bd; font-size: 12px; margin-top: 3px; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-  a.btn, button { background: #17325a; color: #e6edf6; border: 1px solid #2b4e82; border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; text-decoration: none; }
-  main { padding: 10px 10px 40px; max-width: 1080px; margin: 0 auto; }
-  .banner { border-radius: 10px; padding: 9px 11px; margin: 8px 0; font-size: 13px; }
-  .banner.err { background: #3b1219; border: 1px solid #7f1d2d; color: #ffc9d2; }
-  .banner.ok { background: #10233d; border: 1px solid #1e3a61; color: #b8d4f5; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 10px 0; }
-  .tile { background: #101a2d; border: 1px solid #1d2b44; border-radius: 10px; padding: 8px 10px; }
-  .tile b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
-  .tile span { color: #8aa0bd; font-size: 11px; }
-  .tile.hot { border-color: #a97f12; }
-  .tile.hot b { color: #ffd84d; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; margin-top: 10px; }
-  .card { background: #101a2d; border: 1px solid #1d2b44; border-radius: 12px; padding: 10px 11px; }
-  .card.warn { border-color: #a97f12; }
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .sym { font-weight: 700; font-size: 16px; }
-  .sym small { color: #7f95b3; font-weight: 500; font-size: 11px; margin-left: 4px; }
-  .px { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .meta { margin-top: 5px; color: #8aa0bd; font-size: 11px; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-  .meta b { color: #c7d8ee; font-weight: 600; }
-  table { width: 100%; border-collapse: collapse; margin-top: 7px; font-size: 12px; font-variant-numeric: tabular-nums; }
-  th { text-align: right; color: #7f95b3; font-weight: 500; font-size: 10px; text-transform: uppercase; letter-spacing: .3px; padding: 2px 3px; }
-  th:first-child, td:first-child { text-align: left; }
-  td { padding: 2px 3px; border-top: 1px dashed #1b2a42; text-align: right; white-space: nowrap; }
-  tr.m3 td { background: #2a2108; color: #ffe9a3; font-weight: 600; }
-  tr.mhit td { color: #b8d4f5; }
-  .hit { color: #7ee2a8; font-weight: 600; }
-  .muted { color: #7f95b3; }
-  .cyc { margin-top: 8px; padding: 7px 8px; background: #0c1627; border: 1px solid #1d2b44; border-radius: 9px; font-size: 12px; }
-  .cyc .head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .badge { font-size: 10px; font-weight: 700; letter-spacing: .3px; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
-  .DOWN, .PFH { background: #3b1620; color: #ffb1bf; }
-  .UP, .PFL { background: #103a29; color: #8ff0bd; }
-  .ok { background: #13335c; color: #8cc4ff; }
-  .chop { background: #5a4708; color: #ffe066; }
-  .peak { background: #2a2148; color: #d6c6ff; }
-  .lvl { display: inline-block; margin-right: 4px; padding: 1px 5px; border-radius: 4px; background: #0c1627; border: 1px solid #1d2b44; }
-  .lvl.on { color: #7ee2a8; font-weight: 700; border-color: #1d5a3a; }
-  .err { color: #ff9db0; }
-  .path { margin-top: 5px; color: #9fb4d0; font-size: 11px; }
-  h2 { font-size: 14px; margin: 18px 0 6px; color: #b8d4f5; }
-  .panel { background: #101a2d; border: 1px solid #1d2b44; border-radius: 12px; padding: 9px 11px; margin-top: 8px; overflow-x: auto; }
-  .events { list-style: none; margin: 0; padding: 0; }
-  .events li { background: #101a2d; border: 1px solid #1d2b44; border-radius: 10px; padding: 7px 9px; margin-bottom: 6px; font-size: 12px; }
-  .events li.adr { border-left: 3px solid #4da3ff; }
-  .events li.peak { border-left: 3px solid #b28dff; }
-  .events li.level { border-left: 3px solid #ffb648; }
-  .events li.conf { border-left: 3px solid #ff5d73; }
-  .events .when { color: #7f95b3; font-size: 11px; margin-top: 2px; }
-  .events .out { color: #9fb4d0; font-size: 11px; margin-top: 2px; }
-  .legend { color: #7f95b3; font-size: 11px; margin-top: 12px; line-height: 1.6; }
-  .wk { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .wk th, .wk td { padding: 4px 5px; border-top: 1px solid #1d2b44; text-align: right; font-variant-numeric: tabular-nums; }
-  .wk th:first-child, .wk td:first-child { text-align: left; }
-  .mmwrap { overflow-x: auto; border-radius: 6px; }
-  table.mm { border-collapse: separate; border-spacing: 2px; background: #16202c; width: 100%; min-width: 660px; font-size: 12px; font-variant-numeric: tabular-nums; }
-  table.mm th { background: #cfa93c; color: #12161d; font-weight: 800; font-size: 11px; padding: 4px 5px; text-align: center; white-space: nowrap; }
-  table.mm td { background: #3d4b5c; color: #f2f6fb; font-weight: 700; padding: 4px 5px; text-align: center; white-space: nowrap; }
-  table.mm td.sym { background: #2e7bd6; font-weight: 800; text-align: left; }
-  table.mm td.pfl { background: #2e9e44; }
-  table.mm td.pfh { background: #c0392b; }
-  table.mm td.off { background: #3d4b5c; color: #9fb0c4; }
-  table.mm td.rt { background: #3f6f9f; }
-  table.mm td.rt.hot { background: #1e86e0; }
-  table.mm td.over { background: #c0392b; }
-  table.mm td.lad { background: #3d4b5c; }
-  table.mm td.lad.on { background: #1f5aa8; }
-  table.mm td.lad.x3 { background: #cfa93c; color: #12161d; font-weight: 800; }
-  .pcard { background: #0e1726; border: 1px solid #1f2f49; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; color: #e6edf6; }
-  .pcard.warn { border-color: #a97f12; }
-  .pc-head { background: #16243a; border: 1px solid #263a59; border-radius: 14px; padding: 13px 14px; }
-  .pc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .pc-sym { font-size: 25px; font-weight: 800; letter-spacing: .4px; line-height: 1.1; }
-  .pc-sym small { display: block; font-size: 11px; color: #7f95b3; font-weight: 600; letter-spacing: .3px; margin-top: 3px; }
-  .pc-px { text-align: right; }
-  .pc-px b { display: block; font-size: 25px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .pc-chg { font-size: 13px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
-  .pc-chg.up { color: #5fe39a; }
-  .pc-chg.dn { color: #ff8fa3; }
-  .pc-chg.flat { color: #8aa0bd; }
-  .pc-div { border-top: 1px solid #2a3f60; margin: 11px 0 8px; }
-  .pc-kv { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin-top: 3px; flex-wrap: wrap; color: #9fb4d0; }
-  .pc-kv b { color: #f2f6fb; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .pc-cycle { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-radius: 14px; padding: 9px 11px; background: #102c22; border: 1px solid #1f6b4a; }
-  .pc-cycle.down { background: #2c141c; border-color: #7a2c3c; }
-  .pc-cycle.none { background: #141f31; border-color: #263a59; }
-  .pc-pill { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; letter-spacing: .4px; color: #7ff0b0; background: #0d3a28; border: 1px solid #2fbf7a; box-shadow: 0 0 12px rgba(47,191,122,.35); }
-  .pc-cycle.down .pc-pill { color: #ffb1bf; background: #3b1620; border-color: #d1495b; box-shadow: 0 0 12px rgba(209,73,91,.35); }
-  .pc-cycle.none .pc-pill { color: #9fb4d0; background: #16243a; border-color: #2b4663; box-shadow: none; }
-  .pc-dot { width: 8px; height: 8px; border-radius: 50%; background: #4fe08f; box-shadow: 0 0 7px #4fe08f; display: inline-block; flex: none; }
-  .pc-cycle.down .pc-dot { background: #ff6b81; box-shadow: 0 0 7px #ff6b81; }
-  .pc-cycle.none .pc-dot { background: #5b7392; box-shadow: none; }
-  .pc-bias { border-radius: 999px; padding: 4px 10px; font-size: 10px; font-weight: 700; letter-spacing: .5px; color: #9fb4d0; background: #16283b; border: 1px solid #2b4663; white-space: nowrap; }
-  .pc-warn { margin: -4px 2px 0; font-size: 11px; color: #ffe066; }
-  .pc-card { background: #142033; border: 1px solid #263a59; border-radius: 14px; padding: 12px 13px; }
-  .pc-title { font-size: 12px; font-weight: 800; letter-spacing: .7px; margin-bottom: 8px; }
-  .pc-hl { display: flex; justify-content: space-between; gap: 8px; }
-  .pc-hl div { flex: 1 1 0; min-width: 0; }
-  .pc-hl div:nth-child(2) { text-align: center; }
-  .pc-hl div:nth-child(3) { text-align: right; }
-  .pc-hl span { display: block; font-size: 11px; color: #8aa0bd; }
-  .pc-hl b { display: block; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; }
-  .pc-bar { position: relative; height: 8px; border-radius: 999px; background: #22344c; margin: 18px 0 0; }
-  .pc-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #2f9bf0, #45d68c); }
-  .pc-tick { position: absolute; top: -5px; width: 2px; height: 9px; margin-left: -1px; background: #7f95b3; border-radius: 1px; }
-  .pc-mark { position: absolute; top: -6px; bottom: -6px; border-left: 1px dashed #8aa0bd; opacity: .85; }
-  .pc-knob { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #0e1726; border: 3px solid #4fe08f; box-shadow: 0 0 9px rgba(79,224,143,.7); }
-  .pc-marks { position: relative; height: 14px; margin-top: 4px; }
-  .pc-marks span { position: absolute; top: 0; font-size: 10px; color: #9fb4d0; white-space: nowrap; }
-  .pc-used { text-align: center; margin-top: 6px; }
-  .pc-used b { display: block; font-size: 14px; font-weight: 800; color: #5fe39a; }
-  .pc-used.over b { color: #ffd84d; }
-  .pc-used span { display: block; font-size: 12px; color: #9fb4d0; margin-top: 1px; font-variant-numeric: tabular-nums; }
-  .pc-peak { text-align: center; font-size: 12px; color: #b8c9de; margin-top: 9px; }
-  table.pc-tbl { width: 100%; border-collapse: separate; border-spacing: 0 4px; margin-top: 0; font-size: 13px; }
-  table.pc-tbl th { text-align: right; background: #101b2d; color: #8aa0bd; font-weight: 600; font-size: 10px; letter-spacing: .3px; padding: 6px 8px; text-transform: none; }
-  table.pc-tbl th:first-child { text-align: left; border-radius: 8px 0 0 8px; }
-  table.pc-tbl th:last-child { border-radius: 0 8px 8px 0; }
-  table.pc-tbl td { background: #18273c; padding: 9px 8px; text-align: right; white-space: nowrap; color: #eef4fc; font-weight: 700; font-variant-numeric: tabular-nums; border-top: 0; }
-  table.pc-tbl td:first-child { text-align: left; border-radius: 8px 0 0 8px; }
-  table.pc-tbl td:last-child { border-radius: 0 8px 8px 0; }
-  table.pc-tbl td.band { font-weight: 800; }
-  table.pc-tbl .tp { color: #b8c9de; font-weight: 500; }
-  table.pc-tbl td.hit { color: #7ee2a8; }
-  table.pc-tbl tr.m3 td { background: #3a3117; color: #ffd84d; }
-  table.pc-tbl tr.m3 .tp { color: #ffd84d; }
-  .pc-next { margin-top: 8px; background: #0f2433; border: 1px solid #1f4a66; border-radius: 10px; padding: 10px 11px; }
-  .pc-next-row { display: flex; gap: 8px; align-items: flex-start; }
-  .pc-ico { flex: none; margin-top: 2px; }
-  .pc-next-row b { font-weight: 800; }
-  .pc-next .away { color: #b8c9de; font-weight: 500; }
-  .pc-next .pc-lvls { font-size: 12px; color: #9fb4d0; margin-top: 3px; }
-  .pc-err { color: #ff9db0; font-size: 11px; }
+  .banner { border-radius:12px; padding:9px 11px; margin:8px 0; font-size:12.5px; }
+  .banner.err { background:rgba(244,63,94,.14); border:1px solid rgba(244,63,94,.5); color:#FFC9D2; }
+  .banner.ok { background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.45); color:#C6F6E2; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; margin-top:10px; }
+  @media (max-width: 430px) { .grid { grid-template-columns:1fr; } }
+  .note { margin-top:6px; }
+  .panel .sub { color:var(--dim); font-size:12px; }
+  .meta { margin-top:5px; color:var(--dim); font-size:11.5px; display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+  .muted { color:var(--dim); }
+  .hit { color:var(--good); font-weight:700; }
+  .err { color:#FF9DB0; }
+  /* This week: scoreboard (3 cycle tiles, band-touch bars, tap-for-more paper rows) */
+  .wk-tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:12px 0 2px; }
+  .wk-tile { background:var(--card2); border:1px solid var(--line2); border-radius:12px; padding:9px 6px 8px; text-align:center; min-width:0; }
+  .wk-tile b { display:block; font-size:21px; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums; }
+  .wk-tile span { display:block; margin-top:4px; font-size:8.8px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; color:var(--dim); line-height:1.25; }
+  .wk-sub { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; font-size:9.3px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--dim); }
+  .wk-leg { display:inline-flex; align-items:center; gap:5px; font-size:9.5px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--dim); }
+  .wk-leg i { display:inline-block; width:8px; height:6px; border-radius:2px; }
+  .wk-leg .up { background:var(--a2); }
+  .wk-leg .dn { background:var(--a1); }
+  .wk-bands { margin-top:2px; }
+  .brow { display:grid; grid-template-columns:66px minmax(44px,128px) auto 1fr; column-gap:8px; align-items:center; padding:6px 0; border-top:1px solid var(--line2); font-size:12px; }
+  .brow .blab { white-space:nowrap; }
+  .brow .btrack { display:block; width:100%; min-width:44px; }
+  .brow .bbar { display:flex; height:8px; border-radius:999px; background:var(--line2); overflow:hidden; min-width:4px; }
+  .brow .bbar i { display:block; height:100%; }
+  .brow .bbar .up { background:var(--a2); }
+  .brow .bbar .dn { background:var(--a1); }
+  .brow .bupdn { font-size:10.5px; color:var(--dim); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .brow .btot { font-size:13px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; }
+  .wk-none { margin-top:8px; font-size:10.8px; color:var(--dim); }
+  .wk-prhead { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:16px; }
+  .wk-prhead b { font-size:13px; font-weight:800; }
+  .wk-prhead span { font-size:10.5px; color:var(--dim); }
+  .wk-prnote { margin:8px 0 6px; font-size:10.5px; color:var(--dim); }
+  .prs { display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+  .wk-grp { margin-top:6px; font-size:9.3px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--dim); }
+  .prs .wk-grp:first-child { margin-top:0; }
+  details.pr { background:var(--card2); border:1px solid var(--line2); border-radius:12px; padding:10px 11px; }
+  details.pr > summary, details.ev > summary { list-style:none; display:block; cursor:pointer; }
+  details.pr > summary::-webkit-details-marker, details.ev > summary::-webkit-details-marker { display:none; }
+  .pr-top { display:flex; align-items:center; gap:6px; }
+  .pr-name { font-size:12.5px; font-weight:800; }
+  .pr-n { margin-left:auto; font-size:11px; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .pchev { width:14px; height:14px; flex:none; color:var(--dim); transition:transform .15s; }
+  details.pr[open] .pchev { transform:rotate(180deg); }
+  .pr-2h { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 10px; margin-top:7px; font-size:11.3px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .pr-2h .h { font-size:9.8px; font-weight:800; color:var(--dim); }
+  .pr-2h .g, .pr-more .g { color:#6EE7B7; }
+  .pr-2h .r, .pr-more .r { color:#FF8FA3; }
+  .pr-hint { margin-left:auto; font-size:9.8px; color:var(--dim2); font-weight:500; letter-spacing:.2px; }
+  .pr-more { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:9px; padding-top:8px; border-top:1px solid var(--line2); }
+  .pr-more > div { background:var(--card); border:1px solid var(--line2); border-radius:9px; padding:6px 7px; min-width:0; }
+  .pr-more span { display:block; font-size:9px; font-weight:800; letter-spacing:.4px; color:var(--dim); }
+  .pr-more b { display:block; font-size:11px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:2px; white-space:nowrap; }
+  .pr-back { display:flex; align-items:baseline; gap:8px; margin-top:8px; padding-top:7px; border-top:1px solid var(--line2); font-size:11px; color:var(--dim); }
+  .pr-back b { color:var(--txt); font-weight:700; font-variant-numeric:tabular-nums; }
+  .pr-back i { margin-left:auto; font-style:normal; color:var(--dim2); }
+
+  /* Event log: filter chips, ET day groups, compact rows that open on tap */
+  .echips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; }
+  .echip { border-radius:999px; padding:6px 10px; font-size:10.5px; font-weight:800; background:#221C3A; border:1px solid var(--line); color:var(--dim); cursor:pointer; line-height:1.2; }
+  .echip.on { background:var(--a2); border-color:var(--a2); color:#06141E; }
+  .eday { display:flex; align-items:center; gap:8px; margin:14px 0 7px; font-size:10.3px; }
+  .eday b { font-weight:800; letter-spacing:.5px; color:var(--a2); white-space:nowrap; }
+  .eday i { flex:1; height:1px; background:var(--line2); }
+  .eday span { font-size:10px; color:var(--dim); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .events { display:flex; flex-direction:column; gap:6px; }
+  details.ev { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--a2); border-radius:11px; padding:9px 10px; font-size:12px; }
+  details.ev.peak { border-left-color:#B28DFF; }
+  details.ev.level { border-left-color:var(--warn); }
+  details.ev.conf { border-left-color:var(--bad); }
+  .ev-h { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+  .ev-t { min-width:38px; font-size:10.3px; font-weight:700; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .badge { display:inline-block; padding:2px 6px; border-radius:6px; font-size:9px; font-weight:800; letter-spacing:.3px; line-height:1.35; white-space:nowrap; }
+  .bsym { background:#1E3A8A; color:#DBEAFE; border:1px solid #3B82F6; }
+  .badr { background:#113642; color:#A5F3FC; border:1px solid #22D3EE; }
+  .bpeak { background:#302654; color:#DDD6FE; border:1px solid #8B5CF6; }
+  .blevel { background:#40300E; color:#FDE68A; border:1px solid #FBBF24; }
+  .bconf { background:#461624; color:#FECDD3; border:1px solid #F43F5E; }
+  .ev-chev { margin-left:auto; width:14px; height:14px; flex:none; color:var(--dim); transition:transform .15s; }
+  details.ev[open] .ev-chev { transform:rotate(90deg); }
+  .ev-d { display:block; margin-top:5px; font-size:11.3px; line-height:1.4; color:var(--txt); }
+  .ev-p { display:block; margin-top:3px; font-size:10.2px; line-height:1.4; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .ev-more { margin-top:8px; padding-top:7px; border-top:1px solid var(--line2); font-size:11.5px; color:var(--dim); line-height:1.5; }
+  .ev-more b { color:var(--txt); font-weight:800; }
+  .ev-more .ev-when { font-size:11px; margin:2px 0; }
+  .nw { white-space:nowrap; }
+  @media (max-width: 360px) {
+    .brow { grid-template-columns:60px minmax(36px,128px) auto 1fr; column-gap:6px; }
+    .brow .bupdn { font-size:9.8px; }
+  }
+  .mmwrap { overflow-x:auto; border-radius:10px; }
+  table.mm { border-collapse:separate; border-spacing:2px; background:var(--card2); width:100%; min-width:660px; font-size:12px; font-variant-numeric:tabular-nums; }
+  table.mm th { background:#E0B94A; color:#1A1305; font-weight:800; font-size:11px; padding:5px 5px; text-align:center; white-space:nowrap; border-radius:6px; }
+  table.mm td { background:#2E2750; color:var(--txt); font-weight:700; padding:5px 5px; text-align:center; white-space:nowrap; }
+  table.mm td.sym { background:#3B82F6; color:#fff; font-weight:800; text-align:left; }
+  table.mm td.pfl { background:#16A34A; color:#fff; }
+  table.mm td.pfh { background:#E23D5A; color:#fff; }
+  table.mm td.off { background:#3B3358; color:var(--dim); }
+  table.mm td.rt { background:#3F5FA0; color:#fff; }
+  table.mm td.rt.hot { background:#38BDF8; color:#06121F; }
+  table.mm td.over { background:#E23D5A; color:#fff; }
+  table.mm td.lad { background:#3B3358; color:var(--txt); }
+  table.mm td.lad.on { background:#2563EB; color:#fff; }
+  table.mm td.lad.x3 { background:#E0B94A; color:#1A1305; font-weight:800; }
+  .pcard { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:12px; display:flex; flex-direction:column; gap:10px; color:var(--txt); }
+  .pcard.warn { border-color:rgba(251,191,36,.6); }
+  .pc-head { background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:12px 13px; }
+  .pc-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .pc-sym { font-size:25px; font-weight:800; letter-spacing:.4px; line-height:1.1; }
+  .pc-sym small { display:block; font-size:11px; color:var(--dim); font-weight:600; letter-spacing:.3px; margin-top:3px; }
+  .pc-px { text-align:right; }
+  .pc-px b { display:block; font-size:25px; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .pc-chg { font-size:13px; font-weight:700; margin-top:3px; font-variant-numeric:tabular-nums; }
+  .pc-chg.up { color:var(--good); }
+  .pc-chg.dn { color:#FF8FA3; }
+  .pc-chg.flat { color:var(--dim); }
+  .pc-div { border-top:1px solid var(--line); margin:11px 0 8px; }
+  .pc-kv { display:flex; justify-content:space-between; gap:8px; font-size:13px; margin-top:3px; flex-wrap:wrap; color:var(--dim); }
+  .pc-kv b { color:var(--txt); font-weight:700; font-variant-numeric:tabular-nums; }
+  .pc-cycle { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; border-radius:14px; padding:9px 11px; background:rgba(52,211,153,.10); border:1px solid rgba(52,211,153,.5); }
+  .pc-cycle.down { background:rgba(244,63,94,.10); border-color:rgba(244,63,94,.5); }
+  .pc-cycle.none { background:var(--card2); border-color:var(--line); }
+  .pc-pill { display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:6px 12px; font-size:12px; font-weight:800; letter-spacing:.4px; color:#7FF0B0; background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.6); }
+  .pc-cycle.down .pc-pill { color:#FFB1BF; background:rgba(244,63,94,.14); border-color:rgba(244,63,94,.6); }
+  .pc-cycle.none .pc-pill { color:var(--dim); background:var(--card2); border-color:var(--line); }
+  .pc-dot { width:8px; height:8px; border-radius:50%; background:var(--good); box-shadow:0 0 7px var(--good); display:inline-block; flex:none; }
+  .pc-cycle.down .pc-dot { background:#FF6B81; box-shadow:0 0 7px #FF6B81; }
+  .pc-cycle.none .pc-dot { background:#6B6390; box-shadow:none; }
+  .pc-bias { border-radius:999px; padding:4px 10px; font-size:10px; font-weight:700; letter-spacing:.5px; color:var(--dim); background:var(--card2); border:1px solid var(--line); white-space:nowrap; }
+  .pc-warn { margin:-4px 2px 0; font-size:11px; color:var(--warn); }
+  .pc-card { background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:12px 13px; }
+  .pc-title { font-size:11.5px; font-weight:800; letter-spacing:.7px; margin-bottom:8px; color:var(--dim); }
+  .pc-hl { display:flex; justify-content:space-between; gap:8px; }
+  .pc-hl div { flex:1 1 0; min-width:0; }
+  .pc-hl div:nth-child(2) { text-align:center; }
+  .pc-hl div:nth-child(3) { text-align:right; }
+  .pc-hl span { display:block; font-size:11px; color:var(--dim); }
+  .pc-hl b { display:block; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:1px; }
+  .pc-bar { position:relative; height:8px; border-radius:999px; background:#2A2444; margin:18px 0 0; }
+  .pc-bar i { position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:linear-gradient(90deg,var(--a1),var(--a2)); }
+  .pc-tick { position:absolute; top:-5px; width:2px; height:9px; margin-left:-1px; background:var(--dim); border-radius:1px; }
+  .pc-mark { position:absolute; top:-6px; bottom:-6px; border-left:1px dashed var(--dim); opacity:.85; }
+  .pc-knob { position:absolute; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:var(--card); border:3px solid var(--a2); box-shadow:0 0 9px var(--a2); }
+  .pc-marks { position:relative; height:14px; margin-top:4px; }
+  .pc-marks span { position:absolute; top:0; font-size:10px; color:var(--dim); white-space:nowrap; }
+  .pc-used { text-align:center; margin-top:6px; }
+  .pc-used b { display:block; font-size:14px; font-weight:800; color:var(--good); }
+  .pc-used.over b { color:var(--warn); }
+  .pc-used span { display:block; font-size:12px; color:var(--dim); margin-top:1px; font-variant-numeric:tabular-nums; }
+  .pc-peak { text-align:center; font-size:12px; color:var(--dim); margin-top:9px; }
+  table.pc-tbl { width:100%; border-collapse:separate; border-spacing:0 4px; margin-top:0; font-size:13px; font-variant-numeric:tabular-nums; }
+  table.pc-tbl th { text-align:right; background:transparent; color:var(--dim); font-weight:700; font-size:10px; letter-spacing:.3px; padding:4px 8px; text-transform:uppercase; }
+  table.pc-tbl th:first-child { text-align:left; }
+  table.pc-tbl td { background:#221C3A; padding:9px 8px; text-align:right; white-space:nowrap; color:var(--txt); font-weight:700; border-top:0; }
+  table.pc-tbl td:first-child { text-align:left; border-radius:8px 0 0 8px; }
+  table.pc-tbl td:last-child { border-radius:0 8px 8px 0; }
+  table.pc-tbl td.band { font-weight:800; }
+  table.pc-tbl .tp { color:var(--dim); font-weight:500; }
+  table.pc-tbl td.hit { color:var(--good); }
+  table.pc-tbl tr.m3 td { background:rgba(251,191,36,.14); color:var(--warn); }
+  table.pc-tbl tr.m3 .tp { color:var(--warn); }
+  .pc-next { margin-top:8px; background:rgba(34,211,238,.07); border:1px solid rgba(59,130,246,.4); border-radius:12px; padding:10px 11px; }
+  .pc-next-row { display:flex; gap:8px; align-items:flex-start; }
+  .pc-ico { flex:none; margin-top:2px; }
+  .pc-ico circle { stroke:var(--a2); }
+  .pc-next-row b { font-weight:800; }
+  .pc-next .away { color:var(--dim); font-weight:500; }
+  .pc-next .pc-lvls { font-size:12px; color:var(--dim); margin-top:3px; }
+  .pc-err { color:#FF9DB0; font-size:11px; }
   @media (max-width: 430px) {
-    table.pc-tbl { font-size: 12px; }
-    table.pc-tbl th { font-size: 9px; letter-spacing: 0; padding: 5px 5px; }
-    table.pc-tbl td { padding: 8px 5px; }
-    table.pc-tbl .tp { font-size: 10px; }
+    table.pc-tbl { font-size:12px; }
+    table.pc-tbl th { font-size:9px; letter-spacing:0; padding:4px 5px; }
+    table.pc-tbl td { padding:8px 5px; }
+    table.pc-tbl .tp { font-size:10px; }
   }
   @media (max-width: 360px) {
-    table.pc-tbl { font-size: 11px; }
-    table.pc-tbl td { padding: 7px 4px; }
-    table.pc-tbl .pu { display: none; }
+    table.pc-tbl { font-size:11px; }
+    table.pc-tbl td { padding:7px 4px; }
+    table.pc-tbl .pu { display:none; }
   }
+${THEME_CSS}
 ${UI_FX_CSS}
 </style>
 </head>
-<body>
-<header>
-  <div class="brand"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 68"><rect width="78" height="68" rx="11" fill="#fff"/><g transform="translate(2,1)"><path d="M25.5,33.5L47.5,11L54,30L65,10.5" fill="none" stroke="#F15A24" stroke-width="6.2"/><path d="M68.5,4.2L68.7,12.6L61.3,8.4Z" fill="#F15A24"/><path d="M19.5,57.5L44.5,27.5L54,51L67,26.5" fill="none" stroke="#2BA9E0" stroke-width="5.4"/><path d="M70.5,20L70.5,28.4L63.5,24.6Z" fill="#2BA9E0"/><path d="M3.8,34H11.8L10.2,49.3H2.2Z" fill="#0E2C5E"/><path d="M12.4,21.9H16.8L16.6,29.2H12.1Z" fill="#F15A24"/><path d="M15.8,30.4H20.4L19.4,39.3H14.8Z" fill="#2BA9E0"/><path d="M23.5,23.5H32.5L31,38H22Z" fill="#F15A24"/><path d="M16,43.5H27L23.8,63H13.2Z" fill="#0E2C5E"/></g></svg></span><h1><span>BTMMHACK</span> &middot; Peak Formations</h1></div>
-  <div class="sub">E8 15m + 1m candles &middot; checked every 2 minutes &middot; ADR(14) from rolled-up days &middot; all times Eastern (ET) &middot; research logger only, no orders</div>
-  <div class="row">
-    <a class="btn" href="/">High Low Alerts</a>
-    <span class="sub" id="checkInfo">loading...</span>
-  </div>
-</header>
+<body data-page="tracker">
+<div class="shell">${shellTop("tracker")}
 <main>
+  <div class="pagehead">
+    <div>
+      ${stepChip("tracker")}
+      <h1>Peak Formations</h1>
+      <div class="sub">ADR ladder and the 3-day cycle for each pair. Paper only, no orders.<br>Live prices from E8. Checked every 2 minutes. All times are ET.</div>
+      ${helpBtn("what")}
+    </div>
+    <div class="actions">
+      <span class="live" id="checkInfo">loading...</span>
+    </div>
+  </div>
   <div id="fatalBanner" class="banner err" style="display:none"></div>
   <div id="okBanner" class="banner err" style="display:none"></div>
-  <h2 style="margin-top:12px">Market Maker dashboard: all pairs</h2>
-  <div class="panel" style="padding:5px">
+  <div class="tiles" id="tiles"></div>
+  <div class="note" id="moreStats"></div>
+
+  <h2>Market Maker dashboard ${infoBtn("mm", "Market Maker dashboard")}</h2>
+  <div class="panel" style="padding:6px">
     <div class="mmwrap"><table class="mm"><thead><tr><th>SYMBOL</th><th>PF H/L</th><th>STATUS</th><th>REAL TIME</th><th>ADR PIPS</th><th>DR</th><th>3x ADR LADDER</th></tr></thead><tbody id="mmBody"></tbody></table></div>
   </div>
-  <div class="legend" style="margin-top:6px">Layout and colour key follow the Market Maker Dashboard by G Labs (MQL5 product 58535) that we own: gold header cells, green PFL / red PFH, blue STATUS and REAL TIME cells in *ADR units, red DR when today's range is above ADR(14). STATUS = furthest price has gone from the cycle peak in ADR units. REAL TIME = distance from the peak to current price in ADR units. PF H/L number = days since the peak (0 = today, grey cell). StopHunt and RSI are not shown: we do not track the Asian session box or M15 RSI. Paper data only, no orders.</div>
-  <div class="tiles" id="tiles"></div>
+
   <h2>Pairs: ADR ladder and 3-day cycle</h2>
   <div class="grid" id="cards"></div>
-  <h2>This week (ET)</h2>
+
+  <h2>This week (ET) ${infoBtn("week", "This week")}</h2>
   <div class="panel" id="weekPanel">loading...</div>
-  <h2>Event log and paper forward log</h2>
-  <ul class="events" id="events"></ul>
-  <h2>Rules used</h2>
-  <div class="panel" id="rules"></div>
-  <div class="legend">
-    Paper only. The tracker never places orders. First-touch times and event entries use 1-minute candles; the 3-day cycle uses closed 15-minute candles. MFE/MAE are excursions in ADR units (1.0 = one ADR(14)) after the event entry, in the fade or cycle direction, without stops or costs. Peak formations confirm only after price closes 0.35x ADR beyond a fresh (last 2 days) 5-day extreme and beyond EMA50(15m); an opposite peak needs Level III first. M/W and H&amp;S shapes stay for human review; the page only flags a chop candidate near Level III. Boot events are today's touches logged at first start, with no push. Not financial advice.
-  </div>
+
+  <h2>Events and paper log</h2>
+  <div class="echips" id="evChips"></div>
+  <div class="events" id="events"></div>
+
+  <h2>Rules used ${infoBtn("rules", "Rules used")}</h2>
+
+  ${stepNextCard("tracker")}
+  ${infoPanel("what", "What this means", "<ul><li><b>ADR(14)</b>: the average daily range over the last 14 full days.</li><li><b>x ADR</b>: how far price moved, in ADR units. 1.0x = one full ADR.</li><li><b>ADR ladder</b>: levels at 0.5, 1, 1.5, 2, 2.5 and 3 times ADR. They sit above and below the day open.</li><li><b>PFH / PFL</b>: a peak formation high or low. Price closed back from a 5-day extreme. The 3-day cycle starts there.</li><li><b>Level I / II / III</b>: 0.5x, 1.0x and 1.5x ADR from the peak, in the cycle direction.</li><li><b>MFE / MAE</b>: the best and worst move after an event, in ADR units.</li><li><b>Paper only</b>: the tracker logs events and results. It never places orders. This is not financial advice.</li></ul>")}
+  ${infoPanel("mm", "Market Maker dashboard", "<p>One row for each pair. <b>PF H/L</b> = the peak formation high or low and the days since the peak (0 = today). Green = PFL, red = PFH. <b>STATUS</b> and <b>REAL TIME</b> are in ADR units. Red <b>DR</b> = today's range is above ADR(14). <b>3x ADR LADDER</b> = the furthest ADR band touched today.</p><p>Colours follow the Market Maker Dashboard by G Labs (MQL5 product 58535). StopHunt and RSI are not shown. Paper data only.</p>")}
+  ${infoPanel("week", "This week", "<p>The tiles count cycle events this week: peaks, level reaches and Level III + ADR hits. Band touches show how many times each ADR band was touched this week, split into up and down.</p><p>Paper results have one row for each group. Tap a row to see EOD, 1D, 3D and back to open. Best + = MFE (the best move after the event). Worst - = MAE (the worst move against it). Values are in ADR units (1.0 = one full ADR) and have no stops or costs. Each average uses only events where that time has ended. n = all live events in the group. Empty groups are hidden.</p><p>This week counts live events only. Boot and backfill touches do not count.</p><p>Events and paper log: the filter chips pick one event type. Rows are grouped by ET day. Tap a row for the full text. Boot and backfill events show in the log but do not count in the week numbers.</p>")}
+  ${infoPanel("rules", "Rules used", "")}
+  <div class="foot">Research only. No orders. Not financial advice.</div>
 </main>
+</div>
+<script>${SHELL_JS}</script>
 <script>
 (function () {
   'use strict';
   var TM = [0.5, 1, 3];
+  var TYPE_NAMES = { adr_touch: 'ADR touch', new_peak: 'Peak formation', cycle_level: 'Cycle level', level3_confluence: 'Level III + ADR' };
+  var CHIP_TYPES = [['adr_touch', 'ADR touch'], ['new_peak', 'Peak'], ['cycle_level', 'Cycle level'], ['level3_confluence', 'Level III + ADR']];
+  var state = { filter: 'all', last: null, evOpen: {}, prOpen: {} };
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function num(v, prec) { return (v === null || v === undefined || !isFinite(v)) ? '-' : Number(v).toFixed(prec == null ? 2 : prec); }
@@ -1579,7 +1628,7 @@ ${UI_FX_CSS}
     }
 
     // Day's ADR progress
-    html += '<div class="pc-card"><div class="pc-title">DAY&#39;S ADR PROGRESS</div>';
+    html += '<div class="pc-card"><div class="pc-title">TODAY&#39;S RANGE VS ADR</div>';
     html += '<div class="pc-hl"><div><span>Day Low</span><b>' + num(s.low, p) + '</b></div><div><span>Current</span><b>' + num(s.price, p) + '</b></div><div><span>Day High</span><b>' + num(s.high, p) + '</b></div></div>';
     var usedX = (s.adr && s.high != null && s.low != null) ? (s.high - s.low) / s.adr : null;
     if (usedX != null && isFinite(usedX)) {
@@ -1599,8 +1648,8 @@ ${UI_FX_CSS}
     html += '</div>';
 
     // Target table and next target
-    html += '<div class="pc-card"><div class="pc-title">TARGET TABLE</div>';
-    html += '<table class="pc-tbl"><tr><th>BAND</th><th>DOWN BAND (PIPS TO)</th><th>UP BAND (PIPS TO)</th></tr>';
+    html += '<div class="pc-card"><div class="pc-title">TARGETS</div>';
+    html += '<table class="pc-tbl"><tr><th>BAND</th><th>DOWN TARGET (PIPS)</th><th>UP TARGET (PIPS)</th></tr>';
     for (var i = 0; i < TM.length; i++) {
       var b = null;
       for (var j = 0; j < s.bands.length; j++) if (s.bands[j].m === TM[i]) b = s.bands[j];
@@ -1615,14 +1664,14 @@ ${UI_FX_CSS}
       var activeTxt = activeLabel ? 'Level ' + esc(activeLabel) + ' [Active]' : 'Peak [Active]';
       if (c.nextLevel) {
         html += '<div><b>NEXT TARGET:</b> LEVEL ' + esc(c.nextLevel.label) + ' at ' + num(c.nextLevel.price, p) + ' <span class="away">(' + (c.nextLevel.distPips == null ? '-' : Math.round(c.nextLevel.distPips) + ' ' + pipU(c.nextLevel.distPips) + ' away') + ')</span></div>';
-        html += '<div class="pc-lvls">Intraday Levels: ' + activeTxt + ' &rarr; Level ' + esc(c.nextLevel.label) + ' [Next]</div>';
+        html += '<div class="pc-lvls">Levels: ' + activeTxt + ' &rarr; Level ' + esc(c.nextLevel.label) + ' [Next]</div>';
       } else {
         html += '<div><b>NEXT TARGET:</b> all cycle levels reached</div>';
-        html += '<div class="pc-lvls">Intraday Levels: ' + activeTxt + '</div>';
+        html += '<div class="pc-lvls">Levels: ' + activeTxt + '</div>';
       }
     } else {
       html += '<div><b>NEXT TARGET:</b> waiting for a confirmed peak formation</div>';
-      html += '<div class="pc-lvls">Levels appear after a fresh 5-day extreme, a 0.35x ADR close and EMA50.</div>';
+      html += '<div class="pc-lvls">Levels show after a new 5-day extreme, a 0.35x ADR close and the EMA50.</div>';
     }
     html += '</div></div></div></div>';
     if (s.error) html += '<div class="pc-err">' + esc(s.error) + '</div>';
@@ -1672,109 +1721,229 @@ ${UI_FX_CSS}
     if (top) ladCell = '<td class="lad ' + (top.mult >= 3 ? 'x3' : 'on') + '" title="' + esc(top.time) + ' ET ' + esc(top.side) + ' band ' + num(top.price, p) + '">' + top.mult + 'x ' + esc(top.side) + '</td>';
     return '<tr><td class="sym">' + esc(s.name) + '</td>' + pfCell + stCell + rtCell + adrCell + drCell + ladCell + '</tr>';
   }
-  function outText(e) {
+  function paperParts(e, withR) {
+    var R = withR ? ' R' : '';
     var parts = [];
-    if (e.done1h && (e.mfe1hR != null || e.mae1hR != null)) parts.push('1h ' + sgn(e.mfe1hR, 2) + '/' + sgn(e.mae1hR, 2) + ' R');
-    if (e.done2h && (e.mfe2hR != null || e.mae2hR != null)) parts.push('2h ' + sgn(e.mfe2hR, 2) + '/' + sgn(e.mae2hR, 2) + ' R');
-    if (e.doneEod && (e.mfeEodR != null || e.maeEodR != null)) parts.push('EOD ' + sgn(e.mfeEodR, 2) + '/' + sgn(e.maeEodR, 2) + ' R');
+    if (e.done1h && (e.mfe1hR != null || e.mae1hR != null)) parts.push('1h ' + sgn(e.mfe1hR, 2) + '/' + sgn(e.mae1hR, 2) + R);
+    if (e.done2h && (e.mfe2hR != null || e.mae2hR != null)) parts.push('2h ' + sgn(e.mfe2hR, 2) + '/' + sgn(e.mae2hR, 2) + R);
+    if (e.doneEod && (e.mfeEodR != null || e.maeEodR != null)) parts.push('EOD ' + sgn(e.mfeEodR, 2) + '/' + sgn(e.maeEodR, 2) + R);
     if (e.doneD1 && (e.mfe1dR != null || e.mae1dR != null)) parts.push('1d ' + sgn(e.mfe1dR, 2) + '/' + sgn(e.mae1dR, 2));
     if (e.doneD3 && (e.mfe3dR != null || e.mae3dR != null)) parts.push('3d ' + sgn(e.mfe3dR, 2) + '/' + sgn(e.mae3dR, 2));
     if (e.type === 'adr_touch' && e.doneEod && e.backToOpen != null) parts.push('back to open ' + (e.backToOpen ? 'yes' : 'no'));
     if (e.nextLevelMult != null) parts.push('next ' + e.nextLevelMult + 'x hit ' + fmtTime(e.nextLevelTs));
-    if (!parts.length) parts.push('outcomes pending');
-    return parts.join(' &middot; ');
+    return parts;
   }
-  function eventHtml(e) {
-    var cls = e.type === 'adr_touch' ? 'adr' : e.type === 'new_peak' ? 'peak' : e.type === 'cycle_level' ? 'level' : 'conf';
-    var label = '', desc = '';
+  // One nowrap span per part: the line wraps only between parts, never inside one.
+  function paperJoin(parts) { return '<span class="nw">' + parts.join('</span> &middot; <span class="nw">') + '</span>'; }
+  // Full paper text (tap a row to see it): 1h / 2h / EOD carry " R".
+  function outText(e) {
+    var parts = paperParts(e, true);
+    return parts.length ? paperJoin(parts) : 'results pending';
+  }
+  // Short paper line for the compact row: one "R" at the front.
+  function paperLine(e) {
+    var parts = paperParts(e, false);
+    return parts.length ? 'Paper R: ' + paperJoin(parts) : 'Paper: results pending';
+  }
+  function evRoman(lv) { return lv === 1 ? 'I' : lv === 2 ? 'II' : 'III'; }
+  function evKind(e) { return e.type === 'adr_touch' ? 'adr' : e.type === 'new_peak' ? 'peak' : e.type === 'cycle_level' ? 'level' : 'conf'; }
+  function evBadge(e) {
+    if (e.type === 'adr_touch') return e.mult + 'x ADR ' + e.side;
+    if (e.type === 'new_peak') return e.peakLabel + ' PEAK';
+    if (e.type === 'cycle_level') return 'CYCLE LEVEL ' + evRoman(e.level);
+    return 'LEVEL III + ADR';
+  }
+  function evLabel(e) {
+    if (e.type === 'adr_touch') return e.mult + 'x ADR ' + e.side + ' touched';
+    if (e.type === 'new_peak') return e.peakLabel + ' confirmed (' + e.cycleDir + ' cycle)';
+    if (e.type === 'cycle_level') return 'Cycle Level ' + evRoman(e.level) + ' reached';
+    return 'Level III + ADR hit';
+  }
+  function evDesc(e) {
     if (e.type === 'adr_touch') {
-      label = e.mult + 'x ADR ' + e.side + ' touched';
-      desc = esc(e.name) + ' band ' + num(e.band, e.prec) + ' &middot; price ' + num(e.price, e.prec) + ' &middot; ADR ' + (e.adrPips == null ? '-' : Math.round(e.adrPips) + ' pips') + ' &middot; fade ' + (e.dir === -1 ? 'sell' : 'buy') + ' &middot; ' + esc(e.session || '');
-    } else if (e.type === 'new_peak') {
-      label = e.peakLabel + ' confirmed (' + e.cycleDir + ' cycle)';
-      desc = esc(e.name) + ' peak ' + num(e.peakPrice, e.prec) + ' &middot; confirm close ' + num(e.price, e.prec) + ' &middot; paper ' + (e.dir === -1 ? 'sell' : 'buy');
-    } else if (e.type === 'cycle_level') {
-      label = 'Cycle Level ' + (e.level === 1 ? 'I' : e.level === 2 ? 'II' : 'III') + ' reached';
-      desc = esc(e.name) + ' ' + e.cycleDir + ' cycle from ' + e.peakLabel + ' ' + num(e.peakPrice, e.prec) + ' &middot; price ' + num(e.price, e.prec) + ' &middot; paper ' + (e.dir === -1 ? 'sell' : 'buy');
-    } else {
-      label = 'Level III + ADR hit';
-      desc = esc(e.name) + ' touched 1.5x ' + e.side + ' band ' + num(e.band, e.prec) + ' &middot; cycle ' + e.cycleDir + ' at Level III &middot; check M/W or H&amp;S';
+      return 'Band ' + num(e.band, e.prec) + ' &middot; price ' + num(e.price, e.prec) + ' &middot; ADR ' + (e.adrPips == null ? '-' : Math.round(e.adrPips) + ' pips') + ' &middot; fade ' + (e.dir === -1 ? 'sell' : 'buy') + (e.session ? ' &middot; ' + esc(e.session) : '');
     }
-    var when = '<div class="when">' + esc(fmtTime(e.ts)) + ' &middot; ' + esc(e.sym) + (e.weekday ? ' &middot; ' + esc(e.weekday) : '') + (e.boot ? ' &middot; boot (no push)' : e.backfill ? ' &middot; backfill (no push)' : '') + '</div>';
-    var out = outText(e);
-    return '<li class="' + cls + '"><b>' + esc(e.name) + ' (' + esc(e.sym) + ') ' + label + '</b> &middot; ' + desc + when + (out ? '<div class="out">Paper: ' + out + '</div>' : '') + '</li>';
+    if (e.type === 'new_peak') {
+      return 'Peak ' + num(e.peakPrice, e.prec) + ' &middot; confirm close ' + num(e.price, e.prec) + ' &middot; paper ' + (e.dir === -1 ? 'sell' : 'buy');
+    }
+    if (e.type === 'cycle_level') {
+      return e.cycleDir + ' cycle from ' + e.peakLabel + ' ' + num(e.peakPrice, e.prec) + ' &middot; price ' + num(e.price, e.prec) + ' &middot; paper ' + (e.dir === -1 ? 'sell' : 'buy');
+    }
+    return 'Touched 1.5x ' + e.side + ' band ' + num(e.band, e.prec) + ' &middot; cycle ' + e.cycleDir + ' at Level III &middot; check M/W or H&amp;S';
+  }
+  function etDay(ts) {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: ET, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).formatToParts(new Date(ts * 1000));
+    var o = {};
+    for (var i = 0; i < p.length; i++) o[p[i].type] = p[i].value;
+    var q = new Intl.DateTimeFormat('en-US', { timeZone: ET, month: 'short', day: '2-digit' }).formatToParts(new Date(ts * 1000));
+    var m = {};
+    for (var j = 0; j < q.length; j++) m[q[j].type] = q[j].value;
+    return { key: o.year + '-' + o.month + '-' + o.day, label: (o.weekday + ' ' + m.month + ' ' + m.day).toUpperCase() };
+  }
+  function openMap(sel, attr) {
+    var o = {}, els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) { var k = els[i].getAttribute(attr); if (k) o[k] = true; }
+    return o;
+  }
+  // Compact event row: time + badges, one sentence, one paper line. Tap = full text.
+  function eventHtml(e) {
+    var kind = evKind(e);
+    var badge = e.type === 'adr_touch' ? 'badr' : e.type === 'new_peak' ? 'bpeak' : e.type === 'cycle_level' ? 'blevel' : 'bconf';
+    var id = e.id || (e.type + '|' + e.ts + '|' + e.sym);
+    var open = state.evOpen && state.evOpen[id] ? ' open' : '';
+    var when = fmtFull(e.ts) + (e.weekday ? ' &middot; ' + esc(e.weekday) : '') + (e.boot ? ' &middot; boot (no push)' : e.backfill ? ' &middot; backfill (no push)' : '');
+    return '<details class="ev ' + kind + '" data-id="' + esc(id) + '"' + open + '><summary>' +
+      '<span class="ev-h"><span class="ev-t">' + esc(fmtTime(e.ts).replace(' ET', '')) + '</span>' +
+      '<span class="badge bsym">' + esc(e.sym) + '</span><span class="badge ' + badge + '">' + esc(evBadge(e)) + '</span>' +
+      '<svg class="ev-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>' +
+      '<span class="ev-d">' + evDesc(e) + '</span><span class="ev-p">' + paperLine(e) + '</span></summary>' +
+      '<div class="ev-more"><b>' + esc(e.name) + ' (' + esc(e.sym) + ') ' + esc(evLabel(e)) + '</b>' +
+      '<div class="ev-when">' + when + '</div><div>Paper: ' + outText(e) + '</div></div></details>';
+  }
+  function renderEvents() {
+    var d = state.last || {};
+    var ev = d.events || [];
+    state.evOpen = openMap('#events details.ev[open]', 'data-id');
+    var cnt = { all: ev.length };
+    for (var i = 0; i < ev.length; i++) cnt[ev[i].type] = (cnt[ev[i].type] || 0) + 1;
+    if (state.filter !== 'all' && !cnt[state.filter]) state.filter = 'all';
+    var ch = '<button type="button" class="echip' + (state.filter === 'all' ? ' on' : '') + '" data-f="all">All ' + cnt.all + '</button>';
+    for (var c = 0; c < CHIP_TYPES.length; c++) {
+      var cn = cnt[CHIP_TYPES[c][0]] || 0;
+      if (!cn) continue;
+      ch += '<button type="button" class="echip' + (state.filter === CHIP_TYPES[c][0] ? ' on' : '') + '" data-f="' + CHIP_TYPES[c][0] + '">' + CHIP_TYPES[c][1] + ' ' + cn + '</button>';
+    }
+    $('evChips').innerHTML = ev.length ? ch : '';
+    var days = [];
+    for (var k = 0; k < ev.length; k++) {
+      var e = ev[k];
+      if (state.filter !== 'all' && e.type !== state.filter) continue;
+      var dk = etDay(e.ts);
+      var last = days.length ? days[days.length - 1] : null;
+      if (!last || last.key !== dk.key) { last = { key: dk.key, label: dk.label, n: 0, html: '' }; days.push(last); }
+      last.n++;
+      last.html += eventHtml(e);
+    }
+    var html = '';
+    for (var g = 0; g < days.length; g++) {
+      html += '<div class="eday"><b>' + esc(days[g].label) + '</b><i></i><span>' + days[g].n + (days[g].n === 1 ? ' event' : ' events') + '</span></div>' + days[g].html;
+    }
+    $('events').innerHTML = html || '<div class="note">No tracker events yet. Events are logged live from now on.</div>';
+  }
+  function listAnd(arr) {
+    if (!arr.length) return '';
+    if (arr.length === 1) return arr[0];
+    return arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
+  }
+  function fsw(v) { return v == null || !isFinite(v) ? '-' : '-' + Math.abs(v).toFixed(2); }
+  function prRow(key, name, r) {
+    var open = state.prOpen && state.prOpen[key] ? ' open' : '';
+    var h = '<details class="pr" data-g="' + esc(key) + '"' + open + '><summary>' +
+      '<span class="pr-top"><span class="pr-name">' + esc(name) + '</span><span class="pr-n">n ' + r.n + '</span>' +
+      '<svg class="pchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span>' +
+      '<span class="pr-2h"><span class="h">2H</span><span class="g">best ' + sgn(r.mfe2hR, 2) + '</span><span class="r">worst ' + fsw(r.mae2hR) + '</span><span class="pr-hint">EOD &middot; 1D &middot; 3D</span></span></summary>' +
+      '<div class="pr-more">';
+    var hs = [['EOD', r.mfeEodR, r.maeEodR], ['1D', r.mfe1dR, r.mae1dR], ['3D', r.mfe3dR, r.mae3dR]];
+    for (var i = 0; i < hs.length; i++) {
+      h += '<div><span>' + hs[i][0] + '</span><b class="g">best ' + sgn(hs[i][1], 2) + '</b><b class="r">worst ' + fsw(hs[i][2]) + '</b></div>';
+    }
+    h += '</div>';
+    if (r.backToOpenPct != null) h += '<div class="pr-back"><span>Back to open</span><b>' + pct(r.backToOpenPct) + '</b><i>n ' + (r.nBackToOpen || 0) + '</i></div>';
+    return h + '</details>';
+  }
+  // Scoreboard: cycle tiles, band-touch bars, tap-for-more paper rows.
+  function weekHtml(d) {
+    var w = d.week || {};
+    var bt = w.bandTouches || [];
+    var ce = w.cycleEvents || {};
+    var h = '<div class="sub">Week start ' + esc(fmtFull(w.start)) + '.</div>';
+    h += '<div class="wk-tiles"><div class="wk-tile"><b>' + (ce.newPeak || 0) + '</b><span>Peaks</span></div>' +
+      '<div class="wk-tile"><b>' + (ce.cycleLevel || 0) + '</b><span>Level reaches</span></div>' +
+      '<div class="wk-tile"><b>' + (ce.confluence || 0) + '</b><span>Level III + ADR</span></div></div>';
+    h += '<div class="wk-sub">Band touches this week<span class="wk-leg"><i class="up"></i>up<i class="dn"></i>down</span></div>';
+    var maxT = 0, empties = [], rows = '';
+    for (var i = 0; i < bt.length; i++) if (bt[i].total > maxT) maxT = bt[i].total;
+    for (var j = bt.length - 1; j >= 0; j--) if (!bt[j].total) empties.push(bt[j].m + 'x');
+    for (var k = 0; k < bt.length; k++) {
+      var r = bt[k];
+      if (!r.total) continue;
+      var bw = Math.max(5, Math.round(r.total / maxT * 100));
+      var uw = Math.round(r.up / r.total * 100);
+      rows += '<div class="brow"><span class="blab">' + r.m + 'x ADR</span>' +
+        '<span class="btrack"><span class="bbar" style="width:' + bw + '%">' +
+        (r.up ? '<i class="up" style="width:' + uw + '%"></i>' : '') +
+        (r.down ? '<i class="dn" style="width:' + (100 - uw) + '%"></i>' : '') +
+        '</span></span><span class="bupdn">' + r.up + ' up &middot; ' + r.down + ' down</span><b class="btot">' + r.total + '</b></div>';
+    }
+    if (rows) h += '<div class="wk-bands">' + rows + '</div>';
+    if (empties.length) h += '<div class="wk-none">' + (bt.length && empties.length === bt.length ? 'No band touches this week.' : esc(listAnd(empties)) + ' ADR: none this week.') + '</div>';
+    h += '<div class="wk-prhead"><b>Paper results</b><span>tap a row for more</span></div>';
+    h += '<div class="wk-prnote">Live events, all time. Best + = MFE, worst - = MAE, in ADR. Empty groups are hidden.</div>';
+    var byBand = (d.forward && d.forward.byBand) || [];
+    var byType = (d.forward && d.forward.byType) || [];
+    var bRows = '', tRows = '';
+    for (var m = 0; m < byBand.length; m++) if (byBand[m].n) bRows += prRow('band:' + byBand[m].m, byBand[m].m + 'x ADR', byBand[m]);
+    for (var n = 0; n < byType.length; n++) if (byType[n].n) tRows += prRow('type:' + byType[n].type, TYPE_NAMES[byType[n].type] || byType[n].type, byType[n]);
+    h += '<div class="prs">';
+    if (bRows) h += '<div class="wk-grp">By band</div>' + bRows;
+    if (tRows) h += '<div class="wk-grp">By event type</div>' + tRows;
+    if (!bRows && !tRows) h += '<div class="note">No live events yet. Paper results show after the first live event.</div>';
+    return h + '</div>';
   }
 
   function render(d) {
     var s = d.summary || {};
-    var tiles = [
-      ['3x ADR today', s.threeXToday, true],
-      ['3x ADR this week', s.threeXWeek, true],
-      ['2x / 1x this week', (s.twoXWeek || 0) + ' / ' + (s.oneXWeek || 0), false],
-      ['Live events', s.liveEvents, false],
-      ['Events today', s.eventsToday, false],
-      ['Scored EOD', s.scoredEod, false],
-      ['Boot events', s.bootEvents, false],
-    ];
-    var th = '';
-    for (var i = 0; i < tiles.length; i++) {
-      th += '<div class="tile' + (tiles[i][2] && tiles[i][1] > 0 ? ' hot' : '') + '"><b>' + tiles[i][1] + '</b><span>' + tiles[i][0] + '</span></div>';
+    // Today's range vs ADR(14) for the pairs that have data now (same math as the cards below).
+    var usedX = [];
+    for (var u = 0; u < (d.symbols || []).length; u++) {
+      var su = d.symbols[u];
+      if (su && !su.empty && su.adr && su.high != null && su.low != null) {
+        var ux = (su.high - su.low) / su.adr;
+        if (isFinite(ux)) usedX.push(ux);
+      }
     }
+    var over1 = 0, sumX = 0;
+    for (var v = 0; v < usedX.length; v++) { sumX += usedX[v]; if (usedX[v] >= 1) over1++; }
+    var avgX = usedX.length ? sumX / usedX.length : null;
+    var th = '';
+    th += uiTile({ label: 'Pairs at 1x+ ADR', value: usedX.length ? over1 + ' of ' + usedX.length : '-', sub: 'today, range vs ADR(14)', pct: usedX.length ? Math.round(over1 / usedX.length * 100) : undefined, pctLabel: usedX.length ? over1 + '/' + usedX.length : undefined });
+    th += uiTile({ label: 'Avg ADR used', value: avgX == null ? '-' : avgX.toFixed(2) + 'x', sub: 'today' });
+    th += uiTile({ label: '3x ADR today', value: s.threeXToday, sub: 'this week: ' + s.threeXWeek });
+    th += uiTile({ label: 'Events today', value: s.eventsToday, sub: 'live ' + s.liveEvents + ' | scored ' + s.scoredEod });
     $('tiles').innerHTML = th;
+    $('moreStats').innerHTML = '2x / 1x ADR this week: ' + (s.twoXWeek || 0) + ' / ' + (s.oneXWeek || 0) + ' &middot; Boot events: ' + s.bootEvents;
     var mmh = '';
     for (var mq = 0; mq < d.symbols.length; mq++) mmh += mmRowHtml(d.symbols[mq], d.day);
     $('mmBody').innerHTML = mmh || '<tr><td class="sym">-</td><td class="off" colspan="6">No pairs selected.</td></tr>';
     var cards = '';
     for (var j = 0; j < d.symbols.length; j++) cards += cardHtml(d.symbols[j]);
-    $('cards').innerHTML = cards || '<div class="banner ok">No pairs selected. Pick pairs on the weekly alerts page.</div>';
+    $('cards').innerHTML = cards || '<div class="banner ok">No pairs selected. Pick pairs on the Home page.</div>';
 
-    var w = d.week || {};
-    var wh = '<div class="sub" style="margin-bottom:4px">Week start ' + esc(fmtFull(w.start)) + ' &middot; live events only (boot and backfill touches are not counted)</div>';
-    wh += '<table class="wk"><tr><th>Band</th><th>UP</th><th>DOWN</th><th>Total this week</th><th>All live</th></tr>';
-    var bt = w.bandTouches || [];
-    for (var b = 0; b < bt.length; b++) wh += '<tr><td>' + bt[b].m + 'x ADR</td><td>' + bt[b].up + '</td><td>' + bt[b].down + '</td><td>' + bt[b].total + '</td><td>' + bt[b].allTime + '</td></tr>';
-    wh += '</table>';
-    var tx = w.threeXByPair || [];
-    var txHtml = tx.map(function (x) { return esc(x.e8) + ' ' + x.n + '/' + x.nAll; }).join(' &middot; ');
-    wh += '<div class="meta" style="margin-top:6px"><span>3x ADR by pair (week/all): ' + (txHtml || '-') + '</span></div>';
-    var ce = w.cycleEvents || {};
-    wh += '<div class="meta"><span>Cycle events this week: peaks ' + (ce.newPeak || 0) + ' &middot; level reaches ' + (ce.cycleLevel || 0) + ' &middot; Level III + ADR ' + (ce.confluence || 0) + '</span></div>';
-    wh += '<div class="sub" style="margin-top:8px">Paper outcomes on live events (all time, ADR units, no stops/costs):</div>';
-    wh += '<div class="sub" style="margin-top:2px">Each average uses only events where that horizon has ended; n is all live events in the group.</div>';
-    wh += '<table class="wk"><tr><th>Group</th><th>n</th><th>2h MFE/MAE</th><th>EOD MFE/MAE</th><th>1d MFE/MAE</th><th>3d MFE/MAE</th><th>Back open</th></tr>';
-    var fo = (d.forward && d.forward.byBand) || [];
-    for (var f = 0; f < fo.length; f++) {
-      var r = fo[f];
-      wh += '<tr><td>' + r.m + 'x ADR</td><td>' + r.n + '</td><td>' + sgn(r.mfe2hR, 2) + ' / ' + sgn(r.mae2hR, 2) + '</td><td>' + sgn(r.mfeEodR, 2) + ' / ' + sgn(r.maeEodR, 2) + '</td><td>' + sgn(r.mfe1dR, 2) + ' / ' + sgn(r.mae1dR, 2) + '</td><td>' + sgn(r.mfe3dR, 2) + ' / ' + sgn(r.mae3dR, 2) + '</td><td>' + pct(r.backToOpenPct) + '</td></tr>';
-    }
-    var ty = (d.forward && d.forward.byType) || [];
-    var names = { adr_touch: 'ADR touch', new_peak: 'Peak formation', cycle_level: 'Cycle level', level3_confluence: 'Level III + ADR' };
-    for (var y = 0; y < ty.length; y++) {
-      var t = ty[y];
-      wh += '<tr><td>' + esc(names[t.type] || t.type) + '</td><td>' + t.n + '</td><td>' + sgn(t.mfe2hR, 2) + ' / ' + sgn(t.mae2hR, 2) + '</td><td>' + sgn(t.mfeEodR, 2) + ' / ' + sgn(t.maeEodR, 2) + '</td><td>' + sgn(t.mfe1dR, 2) + ' / ' + sgn(t.mae1dR, 2) + '</td><td>' + sgn(t.mfe3dR, 2) + ' / ' + sgn(t.mae3dR, 2) + '</td><td>-</td></tr>';
-    }
-    wh += '</table>';
-    $('weekPanel').innerHTML = wh;
-
-    var ev = d.events || [];
-    var ehtml = '';
-    for (var k = 0; k < ev.length && k < 80; k++) ehtml += eventHtml(ev[k]);
-    $('events').innerHTML = ehtml || '<li>No tracker events yet. Events are logged live from now on.</li>';
+    state.prOpen = openMap('#weekPanel details.pr[open]', 'data-g');
+    $('weekPanel').innerHTML = weekHtml(d);
+    state.last = d;
+    renderEvents();
 
     var r = d.rules || {};
-    $('rules').innerHTML = '<div style="font-size:12px;line-height:1.6">' +
+    $('info-rules').innerHTML = '<div style="font-size:12px;line-height:1.6">' +
       '<div><b>ADR ladder:</b> ' + esc(r.adr || '') + ' ' + esc(r.ladder || '') + '</div>' +
       '<div><b>Peak formation:</b> ' + esc(r.peak || '') + '</div>' +
       '<div><b>3-day cycle:</b> ' + esc(r.cycle || '') + ' ' + esc(r.confluence || '') + '</div>' +
       '<div><b>Paper log:</b> ' + esc(r.paper || '') + '</div></div>';
 
-    var dp = d.lastRun ? etParts(d.lastRun) : null;
-    $('checkInfo').textContent = 'last check ' + (d.lastRun ? fmtAgo(d.lastRun) + ' (' + fmtFull(d.lastRun) + ')' : 'not yet') + (dp ? ' · ' + dp.year + '-' + dp.month + '-' + dp.day : '');
+    $('checkInfo').textContent = 'Updated ' + (d.lastRun ? fmtAgo(d.lastRun) + ' (' + fmtFull(d.lastRun) + ')' : 'not yet');
     if (d.fatal) { $('fatalBanner').style.display = 'block'; $('fatalBanner').textContent = 'Feed error: ' + d.fatal; } else { $('fatalBanner').style.display = 'none'; }
     var errs = (d.errors || []);
     if (errs.length) { $('okBanner').style.display = 'block'; $('okBanner').textContent = 'Tracker pair errors: ' + errs.join(' | '); } else { $('okBanner').style.display = 'none'; }
   }
 
+  $('evChips').addEventListener('click', function (e) {
+    var t = e.target;
+    var b = t && t.closest ? t.closest('[data-f]') : null;
+    if (!b) return;
+    state.filter = b.getAttribute('data-f') || 'all';
+    renderEvents();
+  });
   function load() {
     fetch('/api/tracker', { cache: 'no-store' })
       .then(function (r) { return r.json(); })

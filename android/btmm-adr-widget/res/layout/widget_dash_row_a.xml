@@ -19,7 +19,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1.25"
-        android:background="#2E7BD6"
+        android:background="@drawable/chip_blue_bg"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -27,7 +27,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="SYM"
-        android:textColor="#F4F8FC"
+        android:textColor="#F1EEFF"
         android:textSize="7.6sp"
         android:textStyle="bold" />
     <TextView
@@ -36,7 +36,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -44,7 +44,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="6.3sp"
         android:textStyle="bold" />
     <TextView
@@ -53,7 +53,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -61,7 +61,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="6.3sp"
         android:textStyle="bold" />
     <TextView
@@ -70,7 +70,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -78,7 +78,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="6.3sp"
         android:textStyle="bold" />
     <TextView
@@ -87,7 +87,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -95,7 +95,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="6.3sp"
         android:textStyle="bold" />
     <TextView
@@ -104,7 +104,7 @@
         android:layout_height="match_parent"
         android:layout_marginRight="2dp"
         android:layout_weight="1"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -112,7 +112,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="6.3sp"
         android:textStyle="bold" />
     <TextView
@@ -120,7 +120,7 @@
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:background="#3D4B5C"
+        android:background="#2A2440"
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
@@ -128,7 +128,7 @@
         android:paddingRight="1dp"
         android:singleLine="true"
         android:text="-"
-        android:textColor="#9FB0C4"
+        android:textColor="#A79FC8"
         android:textSize="6.3sp"
         android:textStyle="bold" />
 

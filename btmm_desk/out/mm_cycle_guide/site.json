@@ -1,0 +1,12 @@
+{
+  "siteId": "3f6c2a14-9b7d-4e58-a1c3-6d5e8f0b2a47",
+  "name": "MM Cycle Guide",
+  "previewUrl": "https://mm-cycle-guide-hdcmn3-preview.freebuff.site",
+  "productionUrl": "https://mm-cycle-guide-hdcmn3.freebuff.site",
+  "productionPublished": true,
+  "productionDeployedAt": "2026-12-29T02:14:35.962Z",
+  "manifest": "deploy.json",
+  "sourcePage": "btmm_desk/out/mm_cycle_guide/index.html",
+  "siteDir": "btmm_desk/out/mm_guide_site",
+  "note": "Copy btmm_desk/out/mm_cycle_guide/index.html to btmm_desk/out/mm_guide_site/public/index.html before each deploy. 2026-12-29 02:14 UTC: 15-minute-bars-only page deployed (360,321 B, sha256 25f5443b...24c648; includes GUIDE + BACKTEST, 2-tap delete); production served the new file on recheck. The static site has no /api/mm-backtest, so marks on the public site stay in the browser only (phone server /mm-guide saves them to KV)."
+}

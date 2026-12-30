@@ -1,5 +1,6 @@
 package com.btmmhack.adrwidget;
 
+import android.content.SharedPreferences;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
@@ -91,23 +92,28 @@ public class AdrWidgetProvider extends AppWidgetProvider {
         } catch (Exception e) {
             return;
         }
+        SharedPreferences p = Api.prefs(context);
+        boolean white = WidgetTheme.isWhite(context);
+        String errSig = WidgetRenderCache.err(p.getString(Api.K_LAST_ERR, null), p.getLong(Api.K_LAST_TRY, 0L));
+        String dataSig = WidgetRenderCache.norm(p.getString(Api.K_PAYLOAD, null));
         boolean one = ids.length == 1;
         for (int id : ids) {
             try {
+                int[] sz = sizeDp(context, mgr, id, one ? options : null);
+                // v3.70: skip the rebuild when nothing shown on the card changed.
+                String sig = "adr|" + sz[0] + "x" + sz[1] + "|" + (white ? "w" : "d") + "|" + t.state + "|" + errSig + "|" + dataSig;
+                if (WidgetRenderCache.isSame("adr", id, sig)) continue;
                 RemoteViews rv = buildViews(context, mgr, id, t, one ? options : null);
                 mgr.updateAppWidget(id, rv);
+                WidgetRenderCache.remember("adr", id, sig);
             } catch (Exception ignored) {
                 // Never crash from a widget refresh.
             }
         }
     }
 
-    /**
-     * Scale factor for one widget instance, from its current size in dp.
-     * 1.0 at the base 4x5 size (270 x 320 dp). The smaller of the width and
-     * height ratios is used, so text fits both ways.
-     */
-    static float scaleFor(Context context, AppWidgetManager mgr, int appWidgetId, Bundle options) {
+    /** Widget size in dp (portrait: MIN_WIDTH x MAX_HEIGHT; landscape: MAX_WIDTH x MIN_HEIGHT). */
+    static int[] sizeDp(Context context, AppWidgetManager mgr, int appWidgetId, Bundle options) {
         int wDp = 0;
         int hDp = 0;
         try {
@@ -129,14 +135,85 @@ public class AdrWidgetProvider extends AppWidgetProvider {
         }
         if (wDp <= 0) wDp = 270;
         if (hDp <= 0) hDp = 320;
-        float sc = Math.min(wDp / BASE_W_DP, hDp / BASE_H_DP);
+        return new int[]{wDp, hDp};
+    }
+
+    /**
+     * Scale factor for one widget instance, from its current size in dp.
+     * 1.0 at the base 4x5 size (270 x 320 dp). The smaller of the width and
+     * height ratios is used, so text fits both ways.
+     */
+    static float scaleFor(Context context, AppWidgetManager mgr, int appWidgetId, Bundle options) {
+        int[] sz = sizeDp(context, mgr, appWidgetId, options);
+        float sc = Math.min(sz[0] / BASE_W_DP, sz[1] / BASE_H_DP);
         if (sc < 0.6f) sc = 0.6f;
         if (sc > 2.4f) sc = 2.4f;
         return sc;
     }
 
+    /**
+     * v3.46 mini card: 2x2 square and other small sizes (Tracker.widgetIsMini:
+     * below 220 x 230 dp). Pink sync cell, gold title, state cell, header row
+     * SYMBOL | PF | DR, up to 3 pair rows and the footer.
+     */
+    private static RemoteViews buildMiniViews(Context context, int appWidgetId, Tracker t, int wDp, int hDp) {
+        String pkg = context.getPackageName();
+        RemoteViews rv = new RemoteViews(pkg, R.layout.widget_adr_mini);
+        boolean white = WidgetTheme.isWhite(context); // v3.69 global theme
+        WidgetTheme.apply(rv, R.layout.widget_adr_mini, white);
+        float msc = Tracker.widgetMiniScale(wDp, hDp);
+        float density = context.getResources().getDisplayMetrics().density;
+
+        rv.setTextViewText(R.id.w_title, "3x ADR");
+        rv.setTextViewText(R.id.w_state, t.state);
+        rv.setInt(R.id.w_state, "setBackgroundColor", t.stateBg);
+        rv.setTextColor(R.id.w_state, t.stateTextColor);
+        rv.setTextViewText(R.id.w_footer, t.footer);
+
+        rv.removeAllViews(R.id.w_rows);
+        if (t.rows.isEmpty()) {
+            rv.setViewVisibility(R.id.w_rows, View.GONE);
+            rv.setViewVisibility(R.id.w_msg, View.VISIBLE);
+            rv.setTextViewText(R.id.w_msg, t.message.replace('\n', ' '));
+        } else {
+            rv.setViewVisibility(R.id.w_msg, View.GONE);
+            rv.setViewVisibility(R.id.w_rows, View.VISIBLE);
+            int n = Math.min(Tracker.WIDGET_MINI_ROWS, t.rows.size());
+            for (int i = 0; i < n; i++) {
+                Tracker.Row r = t.rows.get(i);
+                RemoteViews row = new RemoteViews(pkg, R.layout.widget_adr_mini_row);
+                WidgetTheme.setCell(row, R.id.c_sym, r.sym, r.symBg, r.symColor, white);
+                WidgetTheme.setCell(row, R.id.c_pf, r.pf, r.pfBg, r.pfColor, white);
+                WidgetTheme.setCell(row, R.id.c_dr, r.dr, r.drBg, r.drColor, white);
+                row.setTextViewTextSize(R.id.c_sym, TypedValue.COMPLEX_UNIT_SP, 7.4f * msc);
+                row.setTextViewTextSize(R.id.c_pf, TypedValue.COMPLEX_UNIT_SP, 6.6f * msc);
+                row.setTextViewTextSize(R.id.c_dr, TypedValue.COMPLEX_UNIT_SP, 6.6f * msc);
+                rv.addView(R.id.w_rows, row);
+            }
+        }
+
+        rv.setTextViewTextSize(R.id.w_sync, TypedValue.COMPLEX_UNIT_SP, 8f * msc);
+        rv.setTextViewTextSize(R.id.w_title, TypedValue.COMPLEX_UNIT_SP, 7.6f * msc);
+        rv.setTextViewTextSize(R.id.w_state, TypedValue.COMPLEX_UNIT_SP, 6.8f * msc);
+        rv.setTextViewTextSize(R.id.w_footer, TypedValue.COMPLEX_UNIT_SP, 6.2f * msc);
+        rv.setTextViewTextSize(R.id.w_msg, TypedValue.COMPLEX_UNIT_SP, 7f * msc);
+        int pad = Math.max(2, Math.round(3f * msc * density));
+        rv.setViewPadding(R.id.widget_root, pad, pad, pad, pad);
+
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
+        rv.setOnClickPendingIntent(R.id.widget_root, OpenActivity.pending(context, 1, Api.PAGE_URL));
+        Intent ref = new Intent(context, AdrWidgetProvider.class);
+        ref.setAction(ACTION_REFRESH);
+        rv.setOnClickPendingIntent(R.id.w_sync, PendingIntent.getBroadcast(context, 2, ref, flags));
+        return rv;
+    }
+
     private static RemoteViews buildViews(Context context, AppWidgetManager mgr, int appWidgetId, Tracker t, Bundle options) {
+        int[] sz = sizeDp(context, mgr, appWidgetId, options);
+        if (Tracker.widgetIsMini(sz[0], sz[1])) return buildMiniViews(context, appWidgetId, t, sz[0], sz[1]);
         RemoteViews rv = new RemoteViews(context.getPackageName(), R.layout.widget_adr);
+        boolean white = WidgetTheme.isWhite(context); // v3.69 global theme
+        WidgetTheme.apply(rv, R.layout.widget_adr, white);
         float sc = scaleFor(context, mgr, appWidgetId, options);
 
         rv.setTextViewText(R.id.w_state, t.state);
@@ -159,27 +236,13 @@ public class AdrWidgetProvider extends AppWidgetProvider {
             for (int i = 0; i < t.rows.size(); i++) {
                 Tracker.Row r = t.rows.get(i);
                 RemoteViews row = new RemoteViews(context.getPackageName(), R.layout.widget_adr_row);
-                row.setTextViewText(R.id.c_sym, r.sym);
-                row.setInt(R.id.c_sym, "setBackgroundColor", r.symBg);
-                row.setTextColor(R.id.c_sym, r.symColor);
-                row.setTextViewText(R.id.c_pf, r.pf);
-                row.setInt(R.id.c_pf, "setBackgroundColor", r.pfBg);
-                row.setTextColor(R.id.c_pf, r.pfColor);
-                row.setTextViewText(R.id.c_status, r.status);
-                row.setInt(R.id.c_status, "setBackgroundColor", r.statusBg);
-                row.setTextColor(R.id.c_status, r.statusColor);
-                row.setTextViewText(R.id.c_rt, r.rt);
-                row.setInt(R.id.c_rt, "setBackgroundColor", r.rtBg);
-                row.setTextColor(R.id.c_rt, r.rtColor);
-                row.setTextViewText(R.id.c_adr, r.adr);
-                row.setInt(R.id.c_adr, "setBackgroundColor", r.adrBg);
-                row.setTextColor(R.id.c_adr, r.adrColor);
-                row.setTextViewText(R.id.c_dr, r.dr);
-                row.setInt(R.id.c_dr, "setBackgroundColor", r.drBg);
-                row.setTextColor(R.id.c_dr, r.drColor);
-                row.setTextViewText(R.id.c_lad, r.lad);
-                row.setInt(R.id.c_lad, "setBackgroundColor", r.ladBg);
-                row.setTextColor(R.id.c_lad, r.ladColor);
+                WidgetTheme.setCell(row, R.id.c_sym, r.sym, r.symBg, r.symColor, white);
+                WidgetTheme.setCell(row, R.id.c_pf, r.pf, r.pfBg, r.pfColor, white);
+                WidgetTheme.setCell(row, R.id.c_status, r.status, r.statusBg, r.statusColor, white);
+                WidgetTheme.setCell(row, R.id.c_rt, r.rt, r.rtBg, r.rtColor, white);
+                WidgetTheme.setCell(row, R.id.c_adr, r.adr, r.adrBg, r.adrColor, white);
+                WidgetTheme.setCell(row, R.id.c_dr, r.dr, r.drBg, r.drColor, white);
+                WidgetTheme.setCell(row, R.id.c_lad, r.lad, r.ladBg, r.ladColor, white);
                 sizeRow(row, sc);
                 rv.addView(R.id.w_rows, row);
             }

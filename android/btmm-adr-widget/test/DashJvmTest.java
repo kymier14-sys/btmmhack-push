@@ -4,11 +4,12 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Desktop JVM check of the HIGH LOW page model (Dash.java, v3.30): the new
- * state colours with CLEAR on / off, the grey look of a level whose alert
+ * Desktop JVM check of the HIGH LOW page model (Dash.java, v3.30, v3.32): the
+ * new state colours with CLEAR on / off, the grey look of a level whose alert
  * switch is OFF, the compact /api/status payload (3 switches + 3 level
  * groups), the page model (rows, 6 cells per row, footer, LIVE / OFF / STALE
- * / NO DATA / ERROR states) and the switch helper.
+ * / NO DATA / ERROR states), the switch helper and the shared page key /
+ * page flip (v3.32: all 2 Page Dashboard widgets share one page).
  * Run after build.sh (build/classes holds the app classes):
  *   javac -cp build/classes:android.jar:json.jar -d out test/DashJvmTest.java
  *   java -cp out:build/classes:json.jar:android.jar com.btmmhack.adrwidget.DashJvmTest
@@ -77,6 +78,14 @@ public class DashJvmTest {
         eq("title wraps", Dash.title(2), "BTMM \u00b7 HIGH LOW");
         eq("timeHM ET", Dash.timeHM(1798122720L), "09:32 ET");
         eq("clear pref key", Dash.PREF_CLEAR, "dash_clear_on");
+        // v3.32: one shared page for every 2 Page Dashboard widget.
+        eq("page pref key", Dash.PREF_PAGE, "dash_page");
+        eq("clamp page -1/0/1/2", Dash.clampPage(-1) + "," + Dash.clampPage(0) + "," + Dash.clampPage(1) + "," + Dash.clampPage(2), "0,0,1,0");
+        eq("page next 0 -> 1", Dash.flipPage(0, 1), 1);
+        eq("page next 1 -> 0", Dash.flipPage(1, 1), 0);
+        eq("page prev 0 -> 1", Dash.flipPage(0, -1), 1);
+        eq("page prev 1 -> 0", Dash.flipPage(1, -1), 0);
+        eq("page flip bad page 7 -> 1", Dash.flipPage(7, 1), 1);
 
         // ---- state colours: CLEAR OFF (solid new colours) ----
         eq("solid ARMED HIGH", col(Dash.stateCell("ARMED", "HIGH", false, true)), "FF1F5AA8/FFF4F8FC");
@@ -99,7 +108,7 @@ public class DashJvmTest {
         eq("bad state treated as no state", col(Dash.stateCell("TOUCHED", "HIGH", false, true)), "FF3D4B5C/FF9FB0C4");
         eq("null state treated as no state", col(Dash.stateCell(null, "HIGH", true, true)), "00000000/FF55677C");
         // ---- footer colours ----
-        eq("footer colours", String.format("%08X/%08X", Dash.FG_FOOTER, Dash.FG_FOOTER_CLEAR), "FF9DB2CC/FF1F2D3D");
+        eq("footer colours", String.format("%08X/%08X", Dash.FG_FOOTER, Dash.FG_FOOTER_CLEAR), "FF9DB2CC/FFF1EEFF");
 
         // ---- status -> compact payload ----
         JSONArray syms = new JSONArray();
@@ -204,6 +213,40 @@ public class DashJvmTest {
         // ---- tracker page footer text (page 2) stays the same ----
         Tracker tr = new Tracker();
         eq("tracker footer empty", Dash.trackerFooter(tr), "Page 2/2 \u00b7 waiting for first build \u00b7 tap = /tracker");
+
+        // ---- mini card (2x2 square and other small sizes, v3.46) ----
+        eq("dash mini 2x2", Dash.isMini(110, 110), true);
+        eq("dash mini 4x2", Dash.isMini(250, 110), true);
+        eq("dash full 240x230", Dash.isMini(240, 230), false);
+        eq("dash full 270x320", Dash.isMini(270, 320), false);
+        eq("dash mini rows", Dash.MINI_ROWS, 3);
+        eq("dash mini scale 2x2 = 1.0", Dash.miniScale(110, 110), 1.0f);
+        eq("dash mini scale clamps 0.75", Dash.miniScale(40, 40), 0.75f);
+        eq("dash mini scale clamps 1.4", Dash.miniScale(400, 400), 1.4f);
+        eq("tracker mini 2x2", Tracker.widgetIsMini(110, 110), true);
+        eq("tracker mini 3x3", Tracker.widgetIsMini(180, 180), true);
+        eq("tracker full 220x230", Tracker.widgetIsMini(220, 230), false);
+        eq("tracker mini rows", Tracker.WIDGET_MINI_ROWS, 3);
+        eq("tracker mini scale 2x2 = 1.0", Tracker.widgetMiniScale(110, 110), 1.0f);
+        eq("tracker mini scale clamps 1.4", Tracker.widgetMiniScale(400, 400), 1.4f);
+        // groupCell: the strongest state of the HIGH and LOW cells of a group.
+        Dash.AlertsRow ar = new Dash.AlertsRow();
+        ar.sym = "GBPUSD";
+        ar.cells[0].text = "ARMED";
+        ar.cells[1].text = "FIRED";
+        ar.cells[1].bg = 0xFF1E86E0;
+        eq("groupCell FIRED wins", Dash.groupCell(ar, 0).text, "FIRED");
+        eq("groupCell keeps the FIRED cell colours", Dash.groupCell(ar, 0).bg, 0xFF1E86E0);
+        ar.cells[2].text = "ARMED";
+        ar.cells[3].text = "-";
+        eq("groupCell ARMED from HIGH", Dash.groupCell(ar, 1).text, "ARMED");
+        ar.cells[4].text = "-";
+        ar.cells[5].text = "BEYOND";
+        eq("groupCell BEYOND from LOW", Dash.groupCell(ar, 2).text, "BEYOND");
+        Dash.AlertsRow emptyRow = new Dash.AlertsRow();
+        eq("groupCell no state -> HIGH cell", Dash.groupCell(emptyRow, 0).text, "-");
+        eq("groupCell null row", Dash.groupCell(null, 0).text, "-");
+        eq("groupCell bad group", Dash.groupCell(emptyRow, 9).text, "-");
 
         System.out.println(fails == 0 ? "DashJvmTest: all checks passed" : "DashJvmTest: " + fails + " check(s) FAILED");
         if (fails > 0) System.exit(1);

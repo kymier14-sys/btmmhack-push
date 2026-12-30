@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v3.66 webcard theme: OFF button (web bad red/pink) when the switch is OFF: white ring inset. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#BE123C" />
+            <corners android:radius="9dp" />
+        </shape>
+    </item>
+    <item android:bottom="1.2dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#FB7185"
+                android:endColor="#F43F5E" />
+            <corners android:radius="9dp" />
+        </shape>
+    </item>
+    <item
+        android:bottom="2.6dp"
+        android:left="1.4dp"
+        android:right="1.4dp"
+        android:top="1.4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#00000000" />
+            <corners android:radius="8dp" />
+            <stroke
+                android:width="1.4dp"
+                android:color="#FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

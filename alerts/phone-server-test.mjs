@@ -382,17 +382,32 @@ async function main() {
     r = await j("/api/test-alert", { method: "POST", headers: { "content-type": "application/json", "x-ui-key": "wrong" }, body: JSON.stringify({ tool: "all" }) });
     eq("test-alert: wrong key -> 403", r.status, 403);
     r = await j("/api/test-alert", { method: "POST", headers: H, body: JSON.stringify({ tool: "bogus" }) });
-    eq("test-alert: bad tool -> 400", r.status, 400);
+    eq("test-alert: bad tool -> 400", [r.status, r.body.error], [400, "bad request: tool must be all, legA, legB, rev, mp or tm"]);
     r = await j("/api/test-alert", { method: "POST", headers: H, body: JSON.stringify({ tool: "all" }) });
-    eq("test-alert: all -> 200, legA + legB results", [r.status, r.body.ok, r.body.test, r.body.tool, r.body.results.map((x) => x.tool)], [200, true, true, "all", ["legA", "legB"]]);
+    eq("test-alert: all -> 200, legA + legB + rev + mp + tm results", [r.status, r.body.ok, r.body.test, r.body.tool, r.body.results.map((x) => x.tool)], [200, true, true, "all", ["legA", "legB", "rev", "rev", "mp", "mp", "tm"]]);
     r = await j("/api/status");
-    eq("test-alert: both recorded as pair alerts, leg B first", r.body.alerts.slice(0, 2).map((a) => [a.test, a.type, a.leg, a.sweepPips]), [[true, "pair", "B", 31], [true, "pair", "A", 0]]);
-    eq("test-alert: leg B text + notifyId = the leg A test alert", [r.body.alerts[0].title, r.body.alerts[0].body, r.body.alerts[0].notifyId], ["Pair Chart · TEST H1", "leg B: back at last week high 1.3000 after a 31-pip sweep. Potential second leg. Price 1.3002.", r.body.alerts[1].id]);
-    eq("test-alert: leg A text", [r.body.alerts[1].title, r.body.alerts[1].body], ["Pair Chart · TEST H1", "leg A: touched last week high 1.3000. Price 1.3005."]);
+    eq("test-alert: all 7 recorded newest first (tm, mp level, mp confirmed, rev retest, rev shift, pair B, pair A)", r.body.alerts.slice(0, 7).map((a) => [a.test, a.type, a.leg === "A" || a.leg === "B" ? a.leg : a.kind]), [[true, "tm", "be"], [true, "mp", "level"], [true, "mp", "confirmed"], [true, "rev", "retest"], [true, "rev", "shift"], [true, "pair", "B"], [true, "pair", "A"]]);
+    eq("test-alert: tm test alert (id, title, body)", [r.body.alerts[0].id, r.body.alerts[0].sym, r.body.alerts[0].title, r.body.alerts[0].body], ["test-TEST-TM-be-" + r.body.alerts[0].t, "TEST", "Trade Manager · TEST", "Break-even hit: price +15 pips (1.26950). Move SL to entry 1.26800."]);
+    eq("test-alert: pair leg B text + notifyId = the leg A test alert", [r.body.alerts[5].title, r.body.alerts[5].body, r.body.alerts[5].notifyId, r.body.alerts[5].sweepPips], ["Pair Chart · TEST H1", "leg B: back at last week high 1.3000 after a 31-pip sweep. Potential second leg. Price 1.3002.", r.body.alerts[6].id, 31]);
+    eq("test-alert: pair leg A text", [r.body.alerts[6].title, r.body.alerts[6].body], ["Pair Chart · TEST H1", "leg A: touched last week high 1.3000. Price 1.3005."]);
+    eq("test-alert: rev test alerts (RE-TEST + SHIFT SHORT)", r.body.alerts.slice(3, 5).map((a) => [a.type, a.kind, a.dir, a.side, a.title, a.body]), [
+      ["rev", "retest", "SHORT", "HIGH", "Market Reversal · TEST H1", "Re-test SHORT: back in the zone 1.27014-1.27050 and closed below 1.26990. Price 1.26985."],
+      ["rev", "shift", "SHORT", "HIGH", "Market Reversal · TEST H1", "Shift SHORT: closed below the zone 1.27014-1.27050. Price 1.26990."],
+    ]);
+    eq("test-alert: mp test alerts (level + confirmed)", r.body.alerts.slice(1, 3).map((a) => [a.type, a.kind, a.level, a.title, a.body]), [
+      ["mp", "level", 1.27025, "Master Pattern · TEST H1", "Back at the sensitive level 1.27025 (box 1.27005-1.27044). Box confirmed 10:00 ET. Price 1.27030."],
+      ["mp", "confirmed", 1.27025, "Master Pattern · TEST H1", "Box confirmed. Sensitive level 1.27025 (box 1.27005-1.27044). Leg 1 low 1.26980, leg 2 high 1.27090. Price 1.27060."],
+    ]);
     r = await j("/api/test-alert", { method: "POST", headers: H, body: JSON.stringify({ tool: "legA" }) });
-    eq("test-alert: legA only", [r.body.results.map((x) => x.tool), (await j("/api/status")).body.alerts.length, (await j("/api/status")).body.alerts[0].leg], [["legA"], 4, "A"]);
+    eq("test-alert: legA only", [r.body.results.map((x) => x.tool), (await j("/api/status")).body.alerts.length, (await j("/api/status")).body.alerts[0].leg], [["legA"], 9, "A"]);
     r = await j("/api/test-alert", { method: "POST", headers: H, body: JSON.stringify({ tool: "legB" }) });
-    eq("test-alert: legB only", [r.body.results.map((x) => x.tool), (await j("/api/status")).body.alerts.length, (await j("/api/status")).body.alerts[0].leg], [["legB"], 5, "B"]);
+    eq("test-alert: legB only", [r.body.results.map((x) => x.tool), (await j("/api/status")).body.alerts.length, (await j("/api/status")).body.alerts[0].leg], [["legB"], 10, "B"]);
+    r = await j("/api/test-alert", { method: "POST", headers: H, body: JSON.stringify({ tool: "rev" }) });
+    eq("test-alert: rev only -> 2 rev results, newest first is the re-test", [r.body.results.map((x) => x.tool), (await j("/api/status")).body.alerts.length, (await j("/api/status")).body.alerts[0].type, (await j("/api/status")).body.alerts[0].kind], [["rev", "rev"], 12, "rev", "retest"]);
+    r = await j("/api/test-alert", { method: "POST", headers: H, body: JSON.stringify({ tool: "mp" }) });
+    eq("test-alert: mp only -> 2 mp results, newest first is the level alert", [r.body.results.map((x) => x.tool), (await j("/api/status")).body.alerts.length, (await j("/api/status")).body.alerts[0].type, (await j("/api/status")).body.alerts[0].kind], [["mp", "mp"], 14, "mp", "level"]);
+    r = await j("/api/test-alert", { method: "POST", headers: H, body: JSON.stringify({ tool: "tm" }) });
+    eq("test-alert: tm only -> 1 tm result, newest first is the Trade Manager alert", [r.body.results.map((x) => x.tool), (await j("/api/status")).body.alerts.length, (await j("/api/status")).body.alerts[0].type, (await j("/api/status")).body.alerts[0].title], [["tm"], 15, "tm", "Trade Manager · TEST"]);
     eq("test-alert: no push fields on the alerts", r.body.alerts === undefined && (await j("/api/status")).body.alerts.every((a) => !("pushed" in a) && !("pushError" in a)), true);
     await app.close();
   }
@@ -418,7 +433,7 @@ async function main() {
     const alertP = fetch(b7 + "/api/test-alert", { method: "POST", headers: { "content-type": "application/json", "x-ui-key": ENV.UI_KEY }, body: JSON.stringify({ tool: "all" }) }).then((r) => r.json());
     const [tr, ar] = await Promise.all([tickP, alertP]);
     const st7 = JSON.parse(JSON.parse(fs.readFileSync(kvf, "utf8")).state);
-    eq("lock: tick + test-alert both ok, tick write first, both test alerts kept", [tr.ok, ar.ok, st7.lastRun, st7.alerts.map((a) => a.leg)], [true, true, NOW + 9, ["B", "A"]]);
+    eq("lock: tick + test-alert both ok, tick write first, both pair test alerts kept", [tr.ok, ar.ok, st7.lastRun, st7.alerts.filter((a) => a.type === "pair").map((a) => a.leg)], [true, true, NOW + 9, ["B", "A"]]);
     await a7.close();
   }
 }

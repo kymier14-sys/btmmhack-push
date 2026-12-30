@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kill-switch widget mini card (v3.46): shown when the widget is smaller
+     than the full 4x2 minimum (KillSwitch.isMini: width < 200 dp or height <
+     110 dp), so the widget goes down to a 2x2 square (110 x 110 dp) like the
+     other widgets. Layout at 2x2: header (logo, KILL SWITCH, state pill),
+     round power badge + "Everything ON / OFF" line, red OFF | green ON buttons
+     (the active one has a white ring and a check mark). Same taps as the full
+     card: OFF = two taps, ON = one tap. RemoteViews-allowed views only. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/kill_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/kill_card_bg"
+    android:padding="4dp">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:orientation="vertical">
+
+    <!-- Header: logo, KILL SWITCH, state pill -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+      <ImageView
+          android:id="@+id/k_logo"
+          android:layout_width="11dp"
+          android:layout_height="11dp"
+          android:background="@drawable/kill_logo_bg"
+          android:importantForAccessibility="no"
+          android:padding="1.5dp"
+          android:scaleType="fitCenter"
+          android:src="@drawable/ic_power_white" />
+
+      <TextView
+          android:id="@+id/k_head"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginLeft="3dp"
+          android:layout_weight="1"
+          android:ellipsize="end"
+          android:includeFontPadding="false"
+          android:letterSpacing="0.06"
+          android:singleLine="true"
+          android:text="KILL SWITCH"
+          android:textColor="#F1EEFF"
+          android:textSize="7.2sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/k_state"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:background="@drawable/kill_pill_on"
+          android:gravity="center"
+          android:includeFontPadding="false"
+          android:paddingLeft="5dp"
+          android:paddingTop="2dp"
+          android:paddingRight="5dp"
+          android:paddingBottom="2dp"
+          android:singleLine="true"
+          android:text="ON"
+          android:textColor="#34D399"
+          android:textSize="6.6sp"
+          android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Status block: round badge, Everything ON / OFF -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="2dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+      <ImageView
+          android:id="@+id/k_badge"
+          android:layout_width="22dp"
+          android:layout_height="22dp"
+          android:background="@drawable/kill_badge_on"
+          android:importantForAccessibility="no"
+          android:padding="4.5dp"
+          android:scaleType="fitCenter"
+          android:src="@drawable/ic_power_green" />
+
+      <TextView
+          android:id="@+id/k_big"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginLeft="4dp"
+          android:layout_weight="1"
+          android:ellipsize="end"
+          android:includeFontPadding="false"
+          android:singleLine="true"
+          android:text="Everything ON"
+          android:textColor="#34D399"
+          android:textSize="10sp"
+          android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Buttons: red OFF | green ON -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:orientation="horizontal">
+
+      <LinearLayout
+          android:id="@+id/k_off"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:background="@drawable/kill_btn_red_ring"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center"
+          android:orientation="horizontal"
+          android:paddingTop="5dp"
+          android:paddingBottom="5dp">
+
+        <ImageView
+            android:id="@+id/k_off_chk"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginRight="1.5dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_check_white"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/k_off_ic"
+            android:layout_width="9dp"
+            android:layout_height="9dp"
+            android:layout_marginRight="2dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_power_white" />
+
+        <TextView
+            android:id="@+id/k_off_tx"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:text="OFF"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+      </LinearLayout>
+
+      <LinearLayout
+          android:id="@+id/k_on"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginLeft="3dp"
+          android:layout_weight="1"
+          android:background="@drawable/kill_btn_green_ring"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center"
+          android:orientation="horizontal"
+          android:paddingTop="5dp"
+          android:paddingBottom="5dp">
+
+        <ImageView
+            android:id="@+id/k_on_chk"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginRight="1.5dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_check_white" />
+
+        <ImageView
+            android:id="@+id/k_on_ic"
+            android:layout_width="9dp"
+            android:layout_height="9dp"
+            android:layout_marginRight="2dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_power_white" />
+
+        <TextView
+            android:id="@+id/k_on_tx"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:text="ON"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+      </LinearLayout>
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>

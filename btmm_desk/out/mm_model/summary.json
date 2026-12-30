@@ -1,0 +1,7654 @@
+{
+  "generatedAt": "2026-12-28T19:33:01Z",
+  "spread": {
+    "BTCUSD": 20.0,
+    "NSDQ": 1.3
+  },
+  "model1": {
+    "bos_tp1": {
+      "BTCUSD": {
+        "all": {
+          "n": 976,
+          "win": 48.1,
+          "avg": -0.082,
+          "sum": -80.3,
+          "pf": 0.82,
+          "tp": 360,
+          "sl": 337,
+          "time": 279,
+          "maxLoseRun": 8,
+          "avgRiskPts": 326.49,
+          "avgPts": -16.33
+        },
+        "short": {
+          "n": 518,
+          "win": 47.1,
+          "avg": -0.108,
+          "sum": -55.9,
+          "pf": 0.77,
+          "tp": 193,
+          "sl": 189,
+          "time": 136,
+          "maxLoseRun": 8,
+          "avgRiskPts": 299.81,
+          "avgPts": -22.73
+        },
+        "long": {
+          "n": 458,
+          "win": 49.1,
+          "avg": -0.053,
+          "sum": -24.4,
+          "pf": 0.87,
+          "tp": 167,
+          "sl": 148,
+          "time": 143,
+          "maxLoseRun": 7,
+          "avgRiskPts": 356.67,
+          "avgPts": -9.09
+        },
+        "months": {
+          "2026-06": {
+            "n": 48,
+            "win": 43.8,
+            "avg": -0.149,
+            "sum": -7.1,
+            "pf": 0.7,
+            "tp": 18,
+            "sl": 19,
+            "time": 11,
+            "maxLoseRun": 3,
+            "avgRiskPts": 313.42,
+            "avgPts": -32.18
+          },
+          "2026-07": {
+            "n": 172,
+            "win": 48.3,
+            "avg": -0.128,
+            "sum": -22.0,
+            "pf": 0.74,
+            "tp": 64,
+            "sl": 66,
+            "time": 42,
+            "maxLoseRun": 6,
+            "avgRiskPts": 241.49,
+            "avgPts": -22.91
+          },
+          "2026-08": {
+            "n": 161,
+            "win": 51.6,
+            "avg": -0.038,
+            "sum": -6.1,
+            "pf": 0.9,
+            "tp": 62,
+            "sl": 44,
+            "time": 55,
+            "maxLoseRun": 5,
+            "avgRiskPts": 278.92,
+            "avgPts": -21.23
+          },
+          "2026-09": {
+            "n": 164,
+            "win": 41.5,
+            "avg": -0.147,
+            "sum": -24.1,
+            "pf": 0.7,
+            "tp": 55,
+            "sl": 61,
+            "time": 48,
+            "maxLoseRun": 8,
+            "avgRiskPts": 321.83,
+            "avgPts": -26.95
+          },
+          "2026-10": {
+            "n": 158,
+            "win": 48.1,
+            "avg": -0.09,
+            "sum": -14.2,
+            "pf": 0.79,
+            "tp": 51,
+            "sl": 50,
+            "time": 57,
+            "maxLoseRun": 7,
+            "avgRiskPts": 333.56,
+            "avgPts": -21.43
+          },
+          "2026-11": {
+            "n": 163,
+            "win": 53.4,
+            "avg": 0.02,
+            "sum": 3.3,
+            "pf": 1.05,
+            "tp": 71,
+            "sl": 55,
+            "time": 37,
+            "maxLoseRun": 6,
+            "avgRiskPts": 379.85,
+            "avgPts": 25.35
+          },
+          "2026-12": {
+            "n": 110,
+            "win": 46.4,
+            "avg": -0.092,
+            "sum": -10.1,
+            "pf": 0.8,
+            "tp": 39,
+            "sl": 42,
+            "time": 29,
+            "maxLoseRun": 8,
+            "avgRiskPts": 452.47,
+            "avgPts": -30.56
+          }
+        },
+        "train": {
+          "n": 545,
+          "win": 46.8,
+          "avg": -0.109,
+          "sum": -59.3,
+          "pf": 0.76,
+          "tp": 199,
+          "sl": 190,
+          "time": 156,
+          "maxLoseRun": 8,
+          "avgRiskPts": 283.06,
+          "avgPts": -24.45
+        },
+        "test": {
+          "n": 431,
+          "win": 49.7,
+          "avg": -0.049,
+          "sum": -21.0,
+          "pf": 0.89,
+          "tp": 161,
+          "sl": 147,
+          "time": 123,
+          "maxLoseRun": 8,
+          "avgRiskPts": 381.42,
+          "avgPts": -6.07
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 666,
+          "win": 47.1,
+          "avg": -0.06,
+          "sum": -39.9,
+          "pf": 0.86,
+          "tp": 224,
+          "sl": 247,
+          "time": 195,
+          "maxLoseRun": 8,
+          "avgRiskPts": 97.46,
+          "avgPts": -5.79
+        },
+        "short": {
+          "n": 336,
+          "win": 46.4,
+          "avg": -0.041,
+          "sum": -13.8,
+          "pf": 0.9,
+          "tp": 122,
+          "sl": 118,
+          "time": 96,
+          "maxLoseRun": 6,
+          "avgRiskPts": 90.72,
+          "avgPts": -0.34
+        },
+        "long": {
+          "n": 330,
+          "win": 47.9,
+          "avg": -0.079,
+          "sum": -26.1,
+          "pf": 0.82,
+          "tp": 102,
+          "sl": 129,
+          "time": 99,
+          "maxLoseRun": 10,
+          "avgRiskPts": 104.33,
+          "avgPts": -11.34
+        },
+        "months": {
+          "2026-06": {
+            "n": 37,
+            "win": 37.8,
+            "avg": -0.264,
+            "sum": -9.8,
+            "pf": 0.53,
+            "tp": 10,
+            "sl": 18,
+            "time": 9,
+            "maxLoseRun": 6,
+            "avgRiskPts": 122.77,
+            "avgPts": -29.98
+          },
+          "2026-07": {
+            "n": 119,
+            "win": 52.1,
+            "avg": 0.058,
+            "sum": 7.0,
+            "pf": 1.15,
+            "tp": 48,
+            "sl": 41,
+            "time": 30,
+            "maxLoseRun": 6,
+            "avgRiskPts": 99.0,
+            "avgPts": 11.81
+          },
+          "2026-08": {
+            "n": 114,
+            "win": 43.0,
+            "avg": -0.102,
+            "sum": -11.6,
+            "pf": 0.79,
+            "tp": 43,
+            "sl": 49,
+            "time": 22,
+            "maxLoseRun": 8,
+            "avgRiskPts": 68.05,
+            "avgPts": -10.71
+          },
+          "2026-09": {
+            "n": 117,
+            "win": 53.8,
+            "avg": 0.088,
+            "sum": 10.3,
+            "pf": 1.26,
+            "tp": 47,
+            "sl": 30,
+            "time": 40,
+            "maxLoseRun": 4,
+            "avgRiskPts": 65.67,
+            "avgPts": 4.31
+          },
+          "2026-10": {
+            "n": 111,
+            "win": 53.2,
+            "avg": -0.034,
+            "sum": -3.8,
+            "pf": 0.92,
+            "tp": 35,
+            "sl": 39,
+            "time": 37,
+            "maxLoseRun": 7,
+            "avgRiskPts": 91.18,
+            "avgPts": -2.91
+          },
+          "2026-11": {
+            "n": 92,
+            "win": 39.1,
+            "avg": -0.173,
+            "sum": -16.0,
+            "pf": 0.63,
+            "tp": 23,
+            "sl": 36,
+            "time": 33,
+            "maxLoseRun": 7,
+            "avgRiskPts": 144.96,
+            "avgPts": -13.92
+          },
+          "2026-12": {
+            "n": 76,
+            "win": 40.8,
+            "avg": -0.211,
+            "sum": -16.0,
+            "pf": 0.58,
+            "tp": 18,
+            "sl": 34,
+            "time": 24,
+            "maxLoseRun": 6,
+            "avgRiskPts": 127.47,
+            "avgPts": -24.11
+          }
+        },
+        "train": {
+          "n": 387,
+          "win": 48.6,
+          "avg": -0.01,
+          "sum": -4.1,
+          "pf": 0.98,
+          "tp": 148,
+          "sl": 138,
+          "time": 101,
+          "maxLoseRun": 8,
+          "avgRiskPts": 82.08,
+          "avgPts": -1.09
+        },
+        "test": {
+          "n": 279,
+          "win": 45.2,
+          "avg": -0.128,
+          "sum": -35.8,
+          "pf": 0.72,
+          "tp": 76,
+          "sl": 109,
+          "time": 94,
+          "maxLoseRun": 7,
+          "avgRiskPts": 118.8,
+          "avgPts": -12.32
+        }
+      }
+    },
+    "bos_tp2": {
+      "BTCUSD": {
+        "all": {
+          "n": 941,
+          "win": 41.1,
+          "avg": -0.088,
+          "sum": -82.7,
+          "pf": 0.83,
+          "tp": 130,
+          "sl": 363,
+          "time": 448,
+          "maxLoseRun": 8,
+          "avgRiskPts": 324.32,
+          "avgPts": -20.63
+        },
+        "short": {
+          "n": 505,
+          "win": 40.2,
+          "avg": -0.088,
+          "sum": -44.7,
+          "pf": 0.83,
+          "tp": 80,
+          "sl": 206,
+          "time": 219,
+          "maxLoseRun": 8,
+          "avgRiskPts": 298.01,
+          "avgPts": -18.65
+        },
+        "long": {
+          "n": 436,
+          "win": 42.2,
+          "avg": -0.087,
+          "sum": -38.0,
+          "pf": 0.82,
+          "tp": 50,
+          "sl": 157,
+          "time": 229,
+          "maxLoseRun": 7,
+          "avgRiskPts": 354.79,
+          "avgPts": -22.92
+        },
+        "months": {
+          "2026-06": {
+            "n": 46,
+            "win": 32.6,
+            "avg": -0.214,
+            "sum": -9.9,
+            "pf": 0.64,
+            "tp": 6,
+            "sl": 21,
+            "time": 19,
+            "maxLoseRun": 4,
+            "avgRiskPts": 314.92,
+            "avgPts": -33.12
+          },
+          "2026-07": {
+            "n": 164,
+            "win": 39.6,
+            "avg": -0.186,
+            "sum": -30.5,
+            "pf": 0.66,
+            "tp": 16,
+            "sl": 69,
+            "time": 79,
+            "maxLoseRun": 8,
+            "avgRiskPts": 239.46,
+            "avgPts": -29.23
+          },
+          "2026-08": {
+            "n": 156,
+            "win": 48.1,
+            "avg": 0.051,
+            "sum": 8.0,
+            "pf": 1.12,
+            "tp": 31,
+            "sl": 49,
+            "time": 76,
+            "maxLoseRun": 6,
+            "avgRiskPts": 278.75,
+            "avgPts": -16.84
+          },
+          "2026-09": {
+            "n": 159,
+            "win": 36.5,
+            "avg": -0.126,
+            "sum": -20.0,
+            "pf": 0.76,
+            "tp": 23,
+            "sl": 65,
+            "time": 71,
+            "maxLoseRun": 8,
+            "avgRiskPts": 322.65,
+            "avgPts": -24.28
+          },
+          "2026-10": {
+            "n": 155,
+            "win": 41.3,
+            "avg": -0.158,
+            "sum": -24.5,
+            "pf": 0.68,
+            "tp": 12,
+            "sl": 55,
+            "time": 88,
+            "maxLoseRun": 7,
+            "avgRiskPts": 332.65,
+            "avgPts": -43.29
+          },
+          "2026-11": {
+            "n": 154,
+            "win": 45.5,
+            "avg": 0.035,
+            "sum": 5.4,
+            "pf": 1.07,
+            "tp": 27,
+            "sl": 59,
+            "time": 68,
+            "maxLoseRun": 6,
+            "avgRiskPts": 367.55,
+            "avgPts": 21.41
+          },
+          "2026-12": {
+            "n": 107,
+            "win": 37.4,
+            "avg": -0.106,
+            "sum": -11.3,
+            "pf": 0.8,
+            "tp": 15,
+            "sl": 45,
+            "time": 47,
+            "maxLoseRun": 8,
+            "avgRiskPts": 453.05,
+            "avgPts": -29.85
+          }
+        },
+        "train": {
+          "n": 525,
+          "win": 40.6,
+          "avg": -0.1,
+          "sum": -52.3,
+          "pf": 0.81,
+          "tp": 76,
+          "sl": 204,
+          "time": 245,
+          "maxLoseRun": 8,
+          "avgRiskPts": 282.94,
+          "avgPts": -24.39
+        },
+        "test": {
+          "n": 416,
+          "win": 41.8,
+          "avg": -0.073,
+          "sum": -30.4,
+          "pf": 0.85,
+          "tp": 54,
+          "sl": 159,
+          "time": 203,
+          "maxLoseRun": 8,
+          "avgRiskPts": 376.54,
+          "avgPts": -15.88
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 641,
+          "win": 41.5,
+          "avg": -0.065,
+          "sum": -41.9,
+          "pf": 0.87,
+          "tp": 81,
+          "sl": 265,
+          "time": 295,
+          "maxLoseRun": 8,
+          "avgRiskPts": 96.5,
+          "avgPts": -4.88
+        },
+        "short": {
+          "n": 319,
+          "win": 40.1,
+          "avg": -0.037,
+          "sum": -11.7,
+          "pf": 0.92,
+          "tp": 50,
+          "sl": 128,
+          "time": 141,
+          "maxLoseRun": 8,
+          "avgRiskPts": 90.04,
+          "avgPts": 1.17
+        },
+        "long": {
+          "n": 322,
+          "win": 42.9,
+          "avg": -0.094,
+          "sum": -30.2,
+          "pf": 0.81,
+          "tp": 31,
+          "sl": 137,
+          "time": 154,
+          "maxLoseRun": 9,
+          "avgRiskPts": 102.89,
+          "avgPts": -10.88
+        },
+        "months": {
+          "2026-06": {
+            "n": 36,
+            "win": 33.3,
+            "avg": -0.221,
+            "sum": -8.0,
+            "pf": 0.64,
+            "tp": 5,
+            "sl": 19,
+            "time": 12,
+            "maxLoseRun": 6,
+            "avgRiskPts": 121.55,
+            "avgPts": -28.53
+          },
+          "2026-07": {
+            "n": 111,
+            "win": 43.2,
+            "avg": 0.008,
+            "sum": 0.9,
+            "pf": 1.02,
+            "tp": 16,
+            "sl": 47,
+            "time": 48,
+            "maxLoseRun": 8,
+            "avgRiskPts": 95.77,
+            "avgPts": 9.39
+          },
+          "2026-08": {
+            "n": 109,
+            "win": 38.5,
+            "avg": -0.115,
+            "sum": -12.5,
+            "pf": 0.78,
+            "tp": 13,
+            "sl": 52,
+            "time": 44,
+            "maxLoseRun": 8,
+            "avgRiskPts": 68.47,
+            "avgPts": -11.87
+          },
+          "2026-09": {
+            "n": 114,
+            "win": 47.4,
+            "avg": 0.118,
+            "sum": 13.4,
+            "pf": 1.29,
+            "tp": 23,
+            "sl": 33,
+            "time": 58,
+            "maxLoseRun": 5,
+            "avgRiskPts": 65.78,
+            "avgPts": 4.9
+          },
+          "2026-10": {
+            "n": 107,
+            "win": 46.7,
+            "avg": -0.065,
+            "sum": -6.9,
+            "pf": 0.85,
+            "tp": 9,
+            "sl": 40,
+            "time": 58,
+            "maxLoseRun": 7,
+            "avgRiskPts": 91.31,
+            "avgPts": -5.48
+          },
+          "2026-11": {
+            "n": 90,
+            "win": 35.6,
+            "avg": -0.143,
+            "sum": -12.9,
+            "pf": 0.72,
+            "tp": 8,
+            "sl": 38,
+            "time": 44,
+            "maxLoseRun": 7,
+            "avgRiskPts": 140.57,
+            "avgPts": -3.31
+          },
+          "2026-12": {
+            "n": 74,
+            "win": 37.8,
+            "avg": -0.214,
+            "sum": -15.8,
+            "pf": 0.61,
+            "tp": 7,
+            "sl": 36,
+            "time": 31,
+            "maxLoseRun": 6,
+            "avgRiskPts": 127.9,
+            "avgPts": -20.62
+          }
+        },
+        "train": {
+          "n": 370,
+          "win": 42.2,
+          "avg": -0.017,
+          "sum": -6.2,
+          "pf": 0.97,
+          "tp": 57,
+          "sl": 151,
+          "time": 162,
+          "maxLoseRun": 8,
+          "avgRiskPts": 81.0,
+          "avgPts": -1.95
+        },
+        "test": {
+          "n": 271,
+          "win": 40.6,
+          "avg": -0.132,
+          "sum": -35.7,
+          "pf": 0.73,
+          "tp": 24,
+          "sl": 114,
+          "time": 133,
+          "maxLoseRun": 7,
+          "avgRiskPts": 117.66,
+          "avgPts": -8.89
+        }
+      }
+    },
+    "fvg_tp1": {
+      "BTCUSD": {
+        "all": {
+          "n": 454,
+          "win": 49.6,
+          "avg": -0.111,
+          "sum": -50.3,
+          "pf": 0.78,
+          "tp": 205,
+          "sl": 189,
+          "time": 60,
+          "maxLoseRun": 8,
+          "avgRiskPts": 222.18,
+          "avgPts": -28.31
+        },
+        "short": {
+          "n": 261,
+          "win": 49.8,
+          "avg": -0.108,
+          "sum": -28.1,
+          "pf": 0.79,
+          "tp": 122,
+          "sl": 109,
+          "time": 30,
+          "maxLoseRun": 6,
+          "avgRiskPts": 210.74,
+          "avgPts": -27.56
+        },
+        "long": {
+          "n": 193,
+          "win": 49.2,
+          "avg": -0.115,
+          "sum": -22.2,
+          "pf": 0.77,
+          "tp": 83,
+          "sl": 80,
+          "time": 30,
+          "maxLoseRun": 12,
+          "avgRiskPts": 237.65,
+          "avgPts": -29.32
+        },
+        "months": {
+          "2026-06": {
+            "n": 25,
+            "win": 60.0,
+            "avg": 0.078,
+            "sum": 2.0,
+            "pf": 1.23,
+            "tp": 11,
+            "sl": 7,
+            "time": 7,
+            "maxLoseRun": 4,
+            "avgRiskPts": 250.32,
+            "avgPts": 31.18
+          },
+          "2026-07": {
+            "n": 83,
+            "win": 49.4,
+            "avg": -0.15,
+            "sum": -12.5,
+            "pf": 0.71,
+            "tp": 37,
+            "sl": 34,
+            "time": 12,
+            "maxLoseRun": 4,
+            "avgRiskPts": 170.65,
+            "avgPts": -13.14
+          },
+          "2026-08": {
+            "n": 76,
+            "win": 47.4,
+            "avg": -0.172,
+            "sum": -13.0,
+            "pf": 0.67,
+            "tp": 33,
+            "sl": 32,
+            "time": 11,
+            "maxLoseRun": 8,
+            "avgRiskPts": 197.42,
+            "avgPts": -65.94
+          },
+          "2026-09": {
+            "n": 72,
+            "win": 54.2,
+            "avg": 0.001,
+            "sum": 0.1,
+            "pf": 1.0,
+            "tp": 39,
+            "sl": 28,
+            "time": 5,
+            "maxLoseRun": 6,
+            "avgRiskPts": 206.18,
+            "avgPts": -0.68
+          },
+          "2026-10": {
+            "n": 76,
+            "win": 52.6,
+            "avg": -0.036,
+            "sum": -2.7,
+            "pf": 0.92,
+            "tp": 38,
+            "sl": 29,
+            "time": 9,
+            "maxLoseRun": 5,
+            "avgRiskPts": 219.49,
+            "avgPts": -23.54
+          },
+          "2026-11": {
+            "n": 69,
+            "win": 47.8,
+            "avg": -0.109,
+            "sum": -7.5,
+            "pf": 0.78,
+            "tp": 28,
+            "sl": 29,
+            "time": 12,
+            "maxLoseRun": 7,
+            "avgRiskPts": 281.85,
+            "avgPts": -4.48
+          },
+          "2026-12": {
+            "n": 53,
+            "win": 39.6,
+            "avg": -0.313,
+            "sum": -16.6,
+            "pf": 0.51,
+            "tp": 19,
+            "sl": 30,
+            "time": 4,
+            "maxLoseRun": 7,
+            "avgRiskPts": 273.03,
+            "avgPts": -101.55
+          }
+        },
+        "train": {
+          "n": 256,
+          "win": 51.2,
+          "avg": -0.092,
+          "sum": -23.4,
+          "pf": 0.81,
+          "tp": 120,
+          "sl": 101,
+          "time": 35,
+          "maxLoseRun": 8,
+          "avgRiskPts": 196.37,
+          "avgPts": -20.98
+        },
+        "test": {
+          "n": 198,
+          "win": 47.5,
+          "avg": -0.136,
+          "sum": -26.9,
+          "pf": 0.74,
+          "tp": 85,
+          "sl": 88,
+          "time": 25,
+          "maxLoseRun": 7,
+          "avgRiskPts": 255.55,
+          "avgPts": -37.78
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 278,
+          "win": 54.0,
+          "avg": 0.024,
+          "sum": 6.7,
+          "pf": 1.05,
+          "tp": 125,
+          "sl": 116,
+          "time": 37,
+          "maxLoseRun": 5,
+          "avgRiskPts": 66.42,
+          "avgPts": -2.24
+        },
+        "short": {
+          "n": 148,
+          "win": 58.1,
+          "avg": 0.137,
+          "sum": 20.2,
+          "pf": 1.35,
+          "tp": 79,
+          "sl": 54,
+          "time": 15,
+          "maxLoseRun": 4,
+          "avgRiskPts": 60.61,
+          "avgPts": 4.78
+        },
+        "long": {
+          "n": 130,
+          "win": 49.2,
+          "avg": -0.104,
+          "sum": -13.6,
+          "pf": 0.79,
+          "tp": 46,
+          "sl": 62,
+          "time": 22,
+          "maxLoseRun": 9,
+          "avgRiskPts": 73.04,
+          "avgPts": -10.22
+        },
+        "months": {
+          "2026-06": {
+            "n": 19,
+            "win": 36.8,
+            "avg": -0.327,
+            "sum": -6.2,
+            "pf": 0.49,
+            "tp": 6,
+            "sl": 12,
+            "time": 1,
+            "maxLoseRun": 5,
+            "avgRiskPts": 87.69,
+            "avgPts": -8.04
+          },
+          "2026-07": {
+            "n": 61,
+            "win": 59.0,
+            "avg": 0.098,
+            "sum": 6.0,
+            "pf": 1.24,
+            "tp": 29,
+            "sl": 24,
+            "time": 8,
+            "maxLoseRun": 2,
+            "avgRiskPts": 71.83,
+            "avgPts": 10.58
+          },
+          "2026-08": {
+            "n": 51,
+            "win": 49.0,
+            "avg": -0.047,
+            "sum": -2.4,
+            "pf": 0.9,
+            "tp": 20,
+            "sl": 22,
+            "time": 9,
+            "maxLoseRun": 5,
+            "avgRiskPts": 52.97,
+            "avgPts": -12.18
+          },
+          "2026-09": {
+            "n": 36,
+            "win": 66.7,
+            "avg": 0.257,
+            "sum": 9.2,
+            "pf": 1.77,
+            "tp": 22,
+            "sl": 11,
+            "time": 3,
+            "maxLoseRun": 2,
+            "avgRiskPts": 40.07,
+            "avgPts": 9.63
+          },
+          "2026-10": {
+            "n": 43,
+            "win": 48.8,
+            "avg": -0.057,
+            "sum": -2.4,
+            "pf": 0.88,
+            "tp": 16,
+            "sl": 19,
+            "time": 8,
+            "maxLoseRun": 5,
+            "avgRiskPts": 62.66,
+            "avgPts": -13.29
+          },
+          "2026-11": {
+            "n": 33,
+            "win": 48.5,
+            "avg": -0.094,
+            "sum": -3.1,
+            "pf": 0.81,
+            "tp": 13,
+            "sl": 16,
+            "time": 4,
+            "maxLoseRun": 4,
+            "avgRiskPts": 88.41,
+            "avgPts": -7.87
+          },
+          "2026-12": {
+            "n": 35,
+            "win": 60.0,
+            "avg": 0.161,
+            "sum": 5.6,
+            "pf": 1.43,
+            "tp": 19,
+            "sl": 12,
+            "time": 4,
+            "maxLoseRun": 5,
+            "avgRiskPts": 76.05,
+            "avgPts": -0.24
+          }
+        },
+        "train": {
+          "n": 167,
+          "win": 55.1,
+          "avg": 0.04,
+          "sum": 6.6,
+          "pf": 1.09,
+          "tp": 77,
+          "sl": 69,
+          "time": 21,
+          "maxLoseRun": 5,
+          "avgRiskPts": 61.03,
+          "avgPts": 1.31
+        },
+        "test": {
+          "n": 111,
+          "win": 52.3,
+          "avg": 0.001,
+          "sum": 0.1,
+          "pf": 1.0,
+          "tp": 48,
+          "sl": 47,
+          "time": 16,
+          "maxLoseRun": 5,
+          "avgRiskPts": 74.54,
+          "avgPts": -7.57
+        }
+      }
+    },
+    "fvg_tp2": {
+      "BTCUSD": {
+        "all": {
+          "n": 442,
+          "win": 37.1,
+          "avg": -0.173,
+          "sum": -76.3,
+          "pf": 0.73,
+          "tp": 81,
+          "sl": 229,
+          "time": 132,
+          "maxLoseRun": 10,
+          "avgRiskPts": 221.06,
+          "avgPts": -35.93
+        },
+        "short": {
+          "n": 255,
+          "win": 37.6,
+          "avg": -0.119,
+          "sum": -30.3,
+          "pf": 0.81,
+          "tp": 59,
+          "sl": 133,
+          "time": 63,
+          "maxLoseRun": 11,
+          "avgRiskPts": 212.57,
+          "avgPts": -27.86
+        },
+        "long": {
+          "n": 187,
+          "win": 36.4,
+          "avg": -0.246,
+          "sum": -46.0,
+          "pf": 0.61,
+          "tp": 22,
+          "sl": 96,
+          "time": 69,
+          "maxLoseRun": 11,
+          "avgRiskPts": 232.62,
+          "avgPts": -46.93
+        },
+        "months": {
+          "2026-06": {
+            "n": 25,
+            "win": 40.0,
+            "avg": -0.225,
+            "sum": -5.6,
+            "pf": 0.59,
+            "tp": 2,
+            "sl": 11,
+            "time": 12,
+            "maxLoseRun": 3,
+            "avgRiskPts": 233.16,
+            "avgPts": -31.37
+          },
+          "2026-07": {
+            "n": 81,
+            "win": 29.6,
+            "avg": -0.421,
+            "sum": -34.1,
+            "pf": 0.43,
+            "tp": 9,
+            "sl": 47,
+            "time": 25,
+            "maxLoseRun": 9,
+            "avgRiskPts": 172.16,
+            "avgPts": -35.49
+          },
+          "2026-08": {
+            "n": 73,
+            "win": 37.0,
+            "avg": -0.189,
+            "sum": -13.8,
+            "pf": 0.7,
+            "tp": 13,
+            "sl": 35,
+            "time": 25,
+            "maxLoseRun": 8,
+            "avgRiskPts": 199.95,
+            "avgPts": -59.29
+          },
+          "2026-09": {
+            "n": 71,
+            "win": 42.3,
+            "avg": -0.043,
+            "sum": -3.1,
+            "pf": 0.93,
+            "tp": 16,
+            "sl": 35,
+            "time": 20,
+            "maxLoseRun": 6,
+            "avgRiskPts": 205.94,
+            "avgPts": -16.15
+          },
+          "2026-10": {
+            "n": 76,
+            "win": 39.5,
+            "avg": -0.093,
+            "sum": -7.0,
+            "pf": 0.85,
+            "tp": 15,
+            "sl": 38,
+            "time": 23,
+            "maxLoseRun": 6,
+            "avgRiskPts": 219.49,
+            "avgPts": -34.24
+          },
+          "2026-11": {
+            "n": 67,
+            "win": 37.3,
+            "avg": -0.067,
+            "sum": -4.5,
+            "pf": 0.89,
+            "tp": 16,
+            "sl": 34,
+            "time": 17,
+            "maxLoseRun": 9,
+            "avgRiskPts": 274.94,
+            "avgPts": -9.36
+          },
+          "2026-12": {
+            "n": 49,
+            "win": 36.7,
+            "avg": -0.167,
+            "sum": -8.2,
+            "pf": 0.75,
+            "tp": 10,
+            "sl": 29,
+            "time": 10,
+            "maxLoseRun": 7,
+            "avgRiskPts": 277.8,
+            "avgPts": -71.76
+          }
+        },
+        "train": {
+          "n": 250,
+          "win": 36.4,
+          "avg": -0.226,
+          "sum": -56.6,
+          "pf": 0.65,
+          "tp": 40,
+          "sl": 128,
+          "time": 82,
+          "maxLoseRun": 10,
+          "avgRiskPts": 195.97,
+          "avgPts": -36.53
+        },
+        "test": {
+          "n": 192,
+          "win": 38.0,
+          "avg": -0.103,
+          "sum": -19.7,
+          "pf": 0.83,
+          "tp": 41,
+          "sl": 101,
+          "time": 50,
+          "maxLoseRun": 9,
+          "avgRiskPts": 253.72,
+          "avgPts": -35.13
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 273,
+          "win": 38.5,
+          "avg": -0.063,
+          "sum": -17.3,
+          "pf": 0.89,
+          "tp": 56,
+          "sl": 149,
+          "time": 68,
+          "maxLoseRun": 7,
+          "avgRiskPts": 66.72,
+          "avgPts": -6.27
+        },
+        "short": {
+          "n": 146,
+          "win": 35.6,
+          "avg": -0.096,
+          "sum": -14.0,
+          "pf": 0.84,
+          "tp": 29,
+          "sl": 81,
+          "time": 36,
+          "maxLoseRun": 7,
+          "avgRiskPts": 60.49,
+          "avgPts": -4.11
+        },
+        "long": {
+          "n": 127,
+          "win": 41.7,
+          "avg": -0.025,
+          "sum": -3.2,
+          "pf": 0.95,
+          "tp": 27,
+          "sl": 68,
+          "time": 32,
+          "maxLoseRun": 8,
+          "avgRiskPts": 73.89,
+          "avgPts": -8.76
+        },
+        "months": {
+          "2026-06": {
+            "n": 19,
+            "win": 21.1,
+            "avg": -0.526,
+            "sum": -10.0,
+            "pf": 0.31,
+            "tp": 1,
+            "sl": 14,
+            "time": 4,
+            "maxLoseRun": 6,
+            "avgRiskPts": 87.69,
+            "avgPts": -23.54
+          },
+          "2026-07": {
+            "n": 59,
+            "win": 45.8,
+            "avg": 0.085,
+            "sum": 5.0,
+            "pf": 1.16,
+            "tp": 14,
+            "sl": 30,
+            "time": 15,
+            "maxLoseRun": 3,
+            "avgRiskPts": 72.35,
+            "avgPts": 11.21
+          },
+          "2026-08": {
+            "n": 49,
+            "win": 36.7,
+            "avg": -0.024,
+            "sum": -1.2,
+            "pf": 0.96,
+            "tp": 11,
+            "sl": 25,
+            "time": 13,
+            "maxLoseRun": 5,
+            "avgRiskPts": 53.63,
+            "avgPts": -10.29
+          },
+          "2026-09": {
+            "n": 34,
+            "win": 52.9,
+            "avg": 0.212,
+            "sum": 7.2,
+            "pf": 1.45,
+            "tp": 9,
+            "sl": 15,
+            "time": 10,
+            "maxLoseRun": 2,
+            "avgRiskPts": 40.35,
+            "avgPts": 4.96
+          },
+          "2026-10": {
+            "n": 44,
+            "win": 31.8,
+            "avg": -0.216,
+            "sum": -9.5,
+            "pf": 0.67,
+            "tp": 8,
+            "sl": 27,
+            "time": 9,
+            "maxLoseRun": 5,
+            "avgRiskPts": 61.92,
+            "avgPts": -18.51
+          },
+          "2026-11": {
+            "n": 33,
+            "win": 27.3,
+            "avg": -0.43,
+            "sum": -14.2,
+            "pf": 0.39,
+            "tp": 3,
+            "sl": 22,
+            "time": 8,
+            "maxLoseRun": 7,
+            "avgRiskPts": 87.72,
+            "avgPts": -29.6
+          },
+          "2026-12": {
+            "n": 35,
+            "win": 42.9,
+            "avg": 0.153,
+            "sum": 5.4,
+            "pf": 1.29,
+            "tp": 10,
+            "sl": 16,
+            "time": 9,
+            "maxLoseRun": 6,
+            "avgRiskPts": 76.05,
+            "avgPts": 5.73
+          }
+        },
+        "train": {
+          "n": 161,
+          "win": 41.6,
+          "avg": 0.007,
+          "sum": 1.1,
+          "pf": 1.01,
+          "tp": 35,
+          "sl": 84,
+          "time": 42,
+          "maxLoseRun": 6,
+          "avgRiskPts": 61.7,
+          "avgPts": -0.76
+        },
+        "test": {
+          "n": 112,
+          "win": 33.9,
+          "avg": -0.164,
+          "sum": -18.3,
+          "pf": 0.74,
+          "tp": 21,
+          "sl": 65,
+          "time": 26,
+          "maxLoseRun": 7,
+          "avgRiskPts": 73.94,
+          "avgPts": -14.2
+        }
+      }
+    },
+    "ob_tp1": {
+      "BTCUSD": {
+        "all": {
+          "n": 599,
+          "win": 51.3,
+          "avg": -0.09,
+          "sum": -54.0,
+          "pf": 0.81,
+          "tp": 271,
+          "sl": 235,
+          "time": 93,
+          "maxLoseRun": 9,
+          "avgRiskPts": 229.08,
+          "avgPts": -21.66
+        },
+        "short": {
+          "n": 336,
+          "win": 52.1,
+          "avg": -0.087,
+          "sum": -29.1,
+          "pf": 0.82,
+          "tp": 159,
+          "sl": 134,
+          "time": 43,
+          "maxLoseRun": 9,
+          "avgRiskPts": 208.01,
+          "avgPts": -19.58
+        },
+        "long": {
+          "n": 263,
+          "win": 50.2,
+          "avg": -0.095,
+          "sum": -24.9,
+          "pf": 0.8,
+          "tp": 112,
+          "sl": 101,
+          "time": 50,
+          "maxLoseRun": 8,
+          "avgRiskPts": 256.0,
+          "avgPts": -24.32
+        },
+        "months": {
+          "2026-06": {
+            "n": 29,
+            "win": 55.2,
+            "avg": -0.053,
+            "sum": -1.5,
+            "pf": 0.88,
+            "tp": 13,
+            "sl": 11,
+            "time": 5,
+            "maxLoseRun": 4,
+            "avgRiskPts": 205.34,
+            "avgPts": -4.97
+          },
+          "2026-07": {
+            "n": 109,
+            "win": 49.5,
+            "avg": -0.212,
+            "sum": -23.1,
+            "pf": 0.62,
+            "tp": 46,
+            "sl": 49,
+            "time": 14,
+            "maxLoseRun": 5,
+            "avgRiskPts": 158.58,
+            "avgPts": -30.0
+          },
+          "2026-08": {
+            "n": 92,
+            "win": 50.0,
+            "avg": -0.103,
+            "sum": -9.4,
+            "pf": 0.78,
+            "tp": 43,
+            "sl": 32,
+            "time": 17,
+            "maxLoseRun": 5,
+            "avgRiskPts": 217.8,
+            "avgPts": -25.19
+          },
+          "2026-09": {
+            "n": 104,
+            "win": 47.1,
+            "avg": -0.125,
+            "sum": -13.0,
+            "pf": 0.74,
+            "tp": 43,
+            "sl": 42,
+            "time": 19,
+            "maxLoseRun": 8,
+            "avgRiskPts": 250.98,
+            "avgPts": -27.8
+          },
+          "2026-10": {
+            "n": 94,
+            "win": 50.0,
+            "avg": -0.091,
+            "sum": -8.6,
+            "pf": 0.8,
+            "tp": 41,
+            "sl": 35,
+            "time": 18,
+            "maxLoseRun": 9,
+            "avgRiskPts": 240.91,
+            "avgPts": -25.73
+          },
+          "2026-11": {
+            "n": 100,
+            "win": 59.0,
+            "avg": 0.077,
+            "sum": 7.7,
+            "pf": 1.19,
+            "tp": 53,
+            "sl": 34,
+            "time": 13,
+            "maxLoseRun": 3,
+            "avgRiskPts": 242.54,
+            "avgPts": 13.46
+          },
+          "2026-12": {
+            "n": 71,
+            "win": 50.7,
+            "avg": -0.084,
+            "sum": -6.0,
+            "pf": 0.83,
+            "tp": 32,
+            "sl": 32,
+            "time": 7,
+            "maxLoseRun": 5,
+            "avgRiskPts": 294.92,
+            "avgPts": -46.17
+          }
+        },
+        "train": {
+          "n": 334,
+          "win": 49.4,
+          "avg": -0.141,
+          "sum": -47.1,
+          "pf": 0.72,
+          "tp": 145,
+          "sl": 134,
+          "time": 55,
+          "maxLoseRun": 8,
+          "avgRiskPts": 207.73,
+          "avgPts": -25.82
+        },
+        "test": {
+          "n": 265,
+          "win": 53.6,
+          "avg": -0.026,
+          "sum": -6.9,
+          "pf": 0.94,
+          "tp": 126,
+          "sl": 101,
+          "time": 38,
+          "maxLoseRun": 9,
+          "avgRiskPts": 256.0,
+          "avgPts": -16.42
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 437,
+          "win": 53.5,
+          "avg": 0.015,
+          "sum": 6.7,
+          "pf": 1.03,
+          "tp": 192,
+          "sl": 179,
+          "time": 66,
+          "maxLoseRun": 5,
+          "avgRiskPts": 65.07,
+          "avgPts": -4.43
+        },
+        "short": {
+          "n": 225,
+          "win": 56.0,
+          "avg": 0.101,
+          "sum": 22.7,
+          "pf": 1.25,
+          "tp": 112,
+          "sl": 82,
+          "time": 31,
+          "maxLoseRun": 5,
+          "avgRiskPts": 58.5,
+          "avgPts": 0.56
+        },
+        "long": {
+          "n": 212,
+          "win": 50.9,
+          "avg": -0.075,
+          "sum": -16.0,
+          "pf": 0.84,
+          "tp": 80,
+          "sl": 97,
+          "time": 35,
+          "maxLoseRun": 8,
+          "avgRiskPts": 72.04,
+          "avgPts": -9.73
+        },
+        "months": {
+          "2026-06": {
+            "n": 22,
+            "win": 59.1,
+            "avg": 0.134,
+            "sum": 2.9,
+            "pf": 1.35,
+            "tp": 11,
+            "sl": 8,
+            "time": 3,
+            "maxLoseRun": 3,
+            "avgRiskPts": 85.76,
+            "avgPts": -2.17
+          },
+          "2026-07": {
+            "n": 74,
+            "win": 59.5,
+            "avg": 0.139,
+            "sum": 10.3,
+            "pf": 1.37,
+            "tp": 37,
+            "sl": 26,
+            "time": 11,
+            "maxLoseRun": 4,
+            "avgRiskPts": 67.35,
+            "avgPts": 3.62
+          },
+          "2026-08": {
+            "n": 83,
+            "win": 54.2,
+            "avg": 0.003,
+            "sum": 0.3,
+            "pf": 1.01,
+            "tp": 36,
+            "sl": 35,
+            "time": 12,
+            "maxLoseRun": 5,
+            "avgRiskPts": 48.23,
+            "avgPts": -6.2
+          },
+          "2026-09": {
+            "n": 73,
+            "win": 57.5,
+            "avg": 0.081,
+            "sum": 5.9,
+            "pf": 1.2,
+            "tp": 34,
+            "sl": 27,
+            "time": 12,
+            "maxLoseRun": 2,
+            "avgRiskPts": 47.72,
+            "avgPts": 2.41
+          },
+          "2026-10": {
+            "n": 68,
+            "win": 50.0,
+            "avg": -0.045,
+            "sum": -3.1,
+            "pf": 0.91,
+            "tp": 28,
+            "sl": 30,
+            "time": 10,
+            "maxLoseRun": 4,
+            "avgRiskPts": 55.05,
+            "avgPts": -5.48
+          },
+          "2026-11": {
+            "n": 61,
+            "win": 44.3,
+            "avg": -0.12,
+            "sum": -7.3,
+            "pf": 0.77,
+            "tp": 24,
+            "sl": 30,
+            "time": 7,
+            "maxLoseRun": 4,
+            "avgRiskPts": 86.11,
+            "avgPts": -15.02
+          },
+          "2026-12": {
+            "n": 56,
+            "win": 51.8,
+            "avg": -0.041,
+            "sum": -2.3,
+            "pf": 0.91,
+            "tp": 22,
+            "sl": 23,
+            "time": 11,
+            "maxLoseRun": 5,
+            "avgRiskPts": 90.75,
+            "avgPts": -9.46
+          }
+        },
+        "train": {
+          "n": 252,
+          "win": 57.1,
+          "avg": 0.077,
+          "sum": 19.4,
+          "pf": 1.19,
+          "tp": 118,
+          "sl": 96,
+          "time": 38,
+          "maxLoseRun": 5,
+          "avgRiskPts": 56.97,
+          "avgPts": -0.47
+        },
+        "test": {
+          "n": 185,
+          "win": 48.6,
+          "avg": -0.069,
+          "sum": -12.7,
+          "pf": 0.86,
+          "tp": 74,
+          "sl": 83,
+          "time": 28,
+          "maxLoseRun": 5,
+          "avgRiskPts": 76.1,
+          "avgPts": -9.83
+        }
+      }
+    },
+    "ob_tp2": {
+      "BTCUSD": {
+        "all": {
+          "n": 572,
+          "win": 39.0,
+          "avg": -0.114,
+          "sum": -65.5,
+          "pf": 0.81,
+          "tp": 124,
+          "sl": 285,
+          "time": 163,
+          "maxLoseRun": 14,
+          "avgRiskPts": 231.51,
+          "avgPts": -33.84
+        },
+        "short": {
+          "n": 321,
+          "win": 39.3,
+          "avg": -0.097,
+          "sum": -31.1,
+          "pf": 0.84,
+          "tp": 78,
+          "sl": 164,
+          "time": 79,
+          "maxLoseRun": 16,
+          "avgRiskPts": 207.63,
+          "avgPts": -34.22
+        },
+        "long": {
+          "n": 251,
+          "win": 38.6,
+          "avg": -0.137,
+          "sum": -34.3,
+          "pf": 0.77,
+          "tp": 46,
+          "sl": 121,
+          "time": 84,
+          "maxLoseRun": 8,
+          "avgRiskPts": 262.05,
+          "avgPts": -33.36
+        },
+        "months": {
+          "2026-06": {
+            "n": 27,
+            "win": 40.7,
+            "avg": -0.189,
+            "sum": -5.1,
+            "pf": 0.71,
+            "tp": 3,
+            "sl": 14,
+            "time": 10,
+            "maxLoseRun": 4,
+            "avgRiskPts": 192.08,
+            "avgPts": -10.14
+          },
+          "2026-07": {
+            "n": 103,
+            "win": 37.9,
+            "avg": -0.207,
+            "sum": -21.3,
+            "pf": 0.69,
+            "tp": 24,
+            "sl": 55,
+            "time": 24,
+            "maxLoseRun": 7,
+            "avgRiskPts": 156.01,
+            "avgPts": -47.18
+          },
+          "2026-08": {
+            "n": 86,
+            "win": 40.7,
+            "avg": -0.049,
+            "sum": -4.2,
+            "pf": 0.91,
+            "tp": 22,
+            "sl": 36,
+            "time": 28,
+            "maxLoseRun": 9,
+            "avgRiskPts": 218.78,
+            "avgPts": -38.37
+          },
+          "2026-09": {
+            "n": 99,
+            "win": 37.4,
+            "avg": -0.156,
+            "sum": -15.4,
+            "pf": 0.74,
+            "tp": 18,
+            "sl": 50,
+            "time": 31,
+            "maxLoseRun": 14,
+            "avgRiskPts": 255.09,
+            "avgPts": -52.31
+          },
+          "2026-10": {
+            "n": 92,
+            "win": 33.7,
+            "avg": -0.244,
+            "sum": -22.5,
+            "pf": 0.61,
+            "tp": 12,
+            "sl": 46,
+            "time": 34,
+            "maxLoseRun": 12,
+            "avgRiskPts": 243.25,
+            "avgPts": -55.43
+          },
+          "2026-11": {
+            "n": 96,
+            "win": 44.8,
+            "avg": 0.081,
+            "sum": 7.8,
+            "pf": 1.15,
+            "tp": 28,
+            "sl": 46,
+            "time": 22,
+            "maxLoseRun": 5,
+            "avgRiskPts": 250.89,
+            "avgPts": 16.12
+          },
+          "2026-12": {
+            "n": 69,
+            "win": 39.1,
+            "avg": -0.07,
+            "sum": -4.8,
+            "pf": 0.89,
+            "tp": 17,
+            "sl": 38,
+            "time": 14,
+            "maxLoseRun": 5,
+            "avgRiskPts": 299.07,
+            "avgPts": -31.78
+          }
+        },
+        "train": {
+          "n": 315,
+          "win": 38.7,
+          "avg": -0.146,
+          "sum": -46.0,
+          "pf": 0.76,
+          "tp": 67,
+          "sl": 155,
+          "time": 93,
+          "maxLoseRun": 14,
+          "avgRiskPts": 207.38,
+          "avgPts": -43.21
+        },
+        "test": {
+          "n": 257,
+          "win": 39.3,
+          "avg": -0.076,
+          "sum": -19.4,
+          "pf": 0.87,
+          "tp": 57,
+          "sl": 130,
+          "time": 70,
+          "maxLoseRun": 12,
+          "avgRiskPts": 261.09,
+          "avgPts": -22.36
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 422,
+          "win": 39.3,
+          "avg": -0.057,
+          "sum": -23.9,
+          "pf": 0.9,
+          "tp": 82,
+          "sl": 221,
+          "time": 119,
+          "maxLoseRun": 9,
+          "avgRiskPts": 65.71,
+          "avgPts": -7.55
+        },
+        "short": {
+          "n": 218,
+          "win": 39.4,
+          "avg": 0.043,
+          "sum": 9.4,
+          "pf": 1.08,
+          "tp": 54,
+          "sl": 106,
+          "time": 58,
+          "maxLoseRun": 6,
+          "avgRiskPts": 58.16,
+          "avgPts": -2.84
+        },
+        "long": {
+          "n": 204,
+          "win": 39.2,
+          "avg": -0.163,
+          "sum": -33.3,
+          "pf": 0.73,
+          "tp": 28,
+          "sl": 115,
+          "time": 61,
+          "maxLoseRun": 7,
+          "avgRiskPts": 73.79,
+          "avgPts": -12.58
+        },
+        "months": {
+          "2026-06": {
+            "n": 20,
+            "win": 40.0,
+            "avg": -0.075,
+            "sum": -1.5,
+            "pf": 0.86,
+            "tp": 3,
+            "sl": 10,
+            "time": 7,
+            "maxLoseRun": 4,
+            "avgRiskPts": 89.51,
+            "avgPts": -17.28
+          },
+          "2026-07": {
+            "n": 71,
+            "win": 40.8,
+            "avg": 0.037,
+            "sum": 2.6,
+            "pf": 1.07,
+            "tp": 16,
+            "sl": 36,
+            "time": 19,
+            "maxLoseRun": 7,
+            "avgRiskPts": 67.98,
+            "avgPts": 1.36
+          },
+          "2026-08": {
+            "n": 78,
+            "win": 43.6,
+            "avg": 0.069,
+            "sum": 5.4,
+            "pf": 1.13,
+            "tp": 21,
+            "sl": 39,
+            "time": 18,
+            "maxLoseRun": 5,
+            "avgRiskPts": 48.92,
+            "avgPts": -3.28
+          },
+          "2026-09": {
+            "n": 72,
+            "win": 48.6,
+            "avg": 0.109,
+            "sum": 7.9,
+            "pf": 1.23,
+            "tp": 16,
+            "sl": 31,
+            "time": 25,
+            "maxLoseRun": 3,
+            "avgRiskPts": 47.94,
+            "avgPts": 1.06
+          },
+          "2026-10": {
+            "n": 66,
+            "win": 33.3,
+            "avg": -0.212,
+            "sum": -14.0,
+            "pf": 0.67,
+            "tp": 9,
+            "sl": 39,
+            "time": 18,
+            "maxLoseRun": 7,
+            "avgRiskPts": 54.98,
+            "avgPts": -14.04
+          },
+          "2026-11": {
+            "n": 60,
+            "win": 30.0,
+            "avg": -0.253,
+            "sum": -15.2,
+            "pf": 0.62,
+            "tp": 9,
+            "sl": 37,
+            "time": 14,
+            "maxLoseRun": 8,
+            "avgRiskPts": 86.09,
+            "avgPts": -18.44
+          },
+          "2026-12": {
+            "n": 55,
+            "win": 36.4,
+            "avg": -0.165,
+            "sum": -9.1,
+            "pf": 0.72,
+            "tp": 8,
+            "sl": 29,
+            "time": 18,
+            "maxLoseRun": 9,
+            "avgRiskPts": 91.84,
+            "avgPts": -13.14
+          }
+        },
+        "train": {
+          "n": 241,
+          "win": 44.0,
+          "avg": 0.059,
+          "sum": 14.3,
+          "pf": 1.11,
+          "tp": 56,
+          "sl": 116,
+          "time": 69,
+          "maxLoseRun": 7,
+          "avgRiskPts": 57.61,
+          "avgPts": -1.78
+        },
+        "test": {
+          "n": 181,
+          "win": 33.1,
+          "avg": -0.211,
+          "sum": -38.2,
+          "pf": 0.66,
+          "tp": 26,
+          "sl": 105,
+          "time": 50,
+          "maxLoseRun": 9,
+          "avgRiskPts": 76.49,
+          "avgPts": -15.23
+        }
+      }
+    },
+    "bos_tp2_btc_spread66.9": {
+      "BTCUSD": {
+        "n": 941,
+        "win": 34.9,
+        "avg": -0.311,
+        "sum": -292.3,
+        "pf": 0.52,
+        "tp": 130,
+        "sl": 363,
+        "time": 448,
+        "maxLoseRun": 11,
+        "avgRiskPts": 324.32,
+        "avgPts": -67.53
+      }
+    },
+    "fvg_tp2_btc_spread66.9": {
+      "BTCUSD": {
+        "n": 442,
+        "win": 31.9,
+        "avg": -0.491,
+        "sum": -217.0,
+        "pf": 0.42,
+        "tp": 81,
+        "sl": 229,
+        "time": 132,
+        "maxLoseRun": 16,
+        "avgRiskPts": 221.06,
+        "avgPts": -82.83
+      }
+    },
+    "ob_tp2_btc_spread66.9": {
+      "BTCUSD": {
+        "n": 572,
+        "win": 33.6,
+        "avg": -0.458,
+        "sum": -261.7,
+        "pf": 0.44,
+        "tp": 124,
+        "sl": 285,
+        "time": 163,
+        "maxLoseRun": 14,
+        "avgRiskPts": 231.51,
+        "avgPts": -80.74
+      }
+    },
+    "bos_tp2_full": {
+      "BTCUSD": {
+        "n": 1137,
+        "win": 42.0,
+        "avg": -0.068,
+        "sum": -77.7,
+        "pf": 0.86,
+        "tp": 162,
+        "sl": 431,
+        "time": 544,
+        "maxLoseRun": 8,
+        "avgRiskPts": 326.08,
+        "avgPts": -12.52
+      },
+      "NSDQ": {
+        "n": 760,
+        "win": 41.6,
+        "avg": -0.052,
+        "sum": -39.2,
+        "pf": 0.89,
+        "tp": 99,
+        "sl": 313,
+        "time": 348,
+        "maxLoseRun": 8,
+        "avgRiskPts": 94.34,
+        "avgPts": -4.12
+      }
+    },
+    "fvg_tp2_full": {
+      "BTCUSD": {
+        "n": 525,
+        "win": 38.5,
+        "avg": -0.147,
+        "sum": -77.3,
+        "pf": 0.76,
+        "tp": 98,
+        "sl": 261,
+        "time": 166,
+        "maxLoseRun": 10,
+        "avgRiskPts": 226.12,
+        "avgPts": -30.65
+      },
+      "NSDQ": {
+        "n": 320,
+        "win": 39.4,
+        "avg": -0.027,
+        "sum": -8.8,
+        "pf": 0.95,
+        "tp": 70,
+        "sl": 170,
+        "time": 80,
+        "maxLoseRun": 7,
+        "avgRiskPts": 65.35,
+        "avgPts": -3.63
+      }
+    },
+    "ob_tp2_full": {
+      "BTCUSD": {
+        "n": 684,
+        "win": 39.5,
+        "avg": -0.095,
+        "sum": -65.1,
+        "pf": 0.84,
+        "tp": 152,
+        "sl": 336,
+        "time": 196,
+        "maxLoseRun": 14,
+        "avgRiskPts": 233.74,
+        "avgPts": -26.5
+      },
+      "NSDQ": {
+        "n": 496,
+        "win": 39.1,
+        "avg": -0.056,
+        "sum": -27.9,
+        "pf": 0.9,
+        "tp": 99,
+        "sl": 262,
+        "time": 135,
+        "maxLoseRun": 9,
+        "avgRiskPts": 64.68,
+        "avgPts": -6.76
+      }
+    }
+  },
+  "model2": {
+    "bos_ny_open_noTP_strict": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.24,
+          "sum": 1.0,
+          "pf": 2.18,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 1010.11,
+          "avgPts": 169.52
+        },
+        "short": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.119,
+          "sum": 0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 916.08,
+          "avgPts": 109.14
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": 0.28,
+          "sum": 0.8,
+          "pf": 2.03,
+          "tp": 0,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 2,
+          "avgRiskPts": 1041.46,
+          "avgPts": 189.64
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 50.0,
+            "avg": 0.24,
+            "sum": 1.0,
+            "pf": 2.18,
+            "tp": 0,
+            "sl": 0,
+            "time": 4,
+            "maxLoseRun": 1,
+            "avgRiskPts": 1010.11,
+            "avgPts": 169.52
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.24,
+          "sum": 1.0,
+          "pf": 2.18,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 1010.11,
+          "avgPts": 169.52
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 5,
+          "win": 80.0,
+          "avg": 0.1,
+          "sum": 0.5,
+          "pf": 3.57,
+          "tp": 0,
+          "sl": 0,
+          "time": 5,
+          "maxLoseRun": 1,
+          "avgRiskPts": 289.91,
+          "avgPts": 31.48
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -0.196,
+          "sum": -0.2,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 264.33,
+          "avgPts": -51.7
+        },
+        "long": {
+          "n": 4,
+          "win": 100.0,
+          "avg": 0.174,
+          "sum": 0.7,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 0,
+          "avgRiskPts": 296.31,
+          "avgPts": 52.27
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.323,
+            "sum": 0.3,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 322.36,
+            "avgPts": 104.18
+          },
+          "2026-10": {
+            "n": 2,
+            "win": 100.0,
+            "avg": 0.031,
+            "sum": 0.1,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 0,
+            "avgRiskPts": 291.34,
+            "avgPts": 8.75
+          },
+          "2026-12": {
+            "n": 2,
+            "win": 50.0,
+            "avg": 0.058,
+            "sum": 0.1,
+            "pf": 1.59,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 1,
+            "avgRiskPts": 272.25,
+            "avgPts": 17.85
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.323,
+          "sum": 0.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 322.36,
+          "avgPts": 104.18
+        },
+        "test": {
+          "n": 4,
+          "win": 75.0,
+          "avg": 0.045,
+          "sum": 0.2,
+          "pf": 1.91,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 281.8,
+          "avgPts": 13.3
+        }
+      }
+    },
+    "bos_ny_open_tp2_strict": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.24,
+          "sum": 1.0,
+          "pf": 2.18,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 1010.11,
+          "avgPts": 169.52
+        },
+        "short": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.119,
+          "sum": 0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 916.08,
+          "avgPts": 109.14
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": 0.28,
+          "sum": 0.8,
+          "pf": 2.03,
+          "tp": 0,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 2,
+          "avgRiskPts": 1041.46,
+          "avgPts": 189.64
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 50.0,
+            "avg": 0.24,
+            "sum": 1.0,
+            "pf": 2.18,
+            "tp": 0,
+            "sl": 0,
+            "time": 4,
+            "maxLoseRun": 1,
+            "avgRiskPts": 1010.11,
+            "avgPts": 169.52
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.24,
+          "sum": 1.0,
+          "pf": 2.18,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 1010.11,
+          "avgPts": 169.52
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 5,
+          "win": 80.0,
+          "avg": 0.1,
+          "sum": 0.5,
+          "pf": 3.57,
+          "tp": 0,
+          "sl": 0,
+          "time": 5,
+          "maxLoseRun": 1,
+          "avgRiskPts": 289.91,
+          "avgPts": 31.48
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -0.196,
+          "sum": -0.2,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 264.33,
+          "avgPts": -51.7
+        },
+        "long": {
+          "n": 4,
+          "win": 100.0,
+          "avg": 0.174,
+          "sum": 0.7,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 0,
+          "avgRiskPts": 296.31,
+          "avgPts": 52.27
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.323,
+            "sum": 0.3,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 322.36,
+            "avgPts": 104.18
+          },
+          "2026-10": {
+            "n": 2,
+            "win": 100.0,
+            "avg": 0.031,
+            "sum": 0.1,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 0,
+            "avgRiskPts": 291.34,
+            "avgPts": 8.75
+          },
+          "2026-12": {
+            "n": 2,
+            "win": 50.0,
+            "avg": 0.058,
+            "sum": 0.1,
+            "pf": 1.59,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 1,
+            "avgRiskPts": 272.25,
+            "avgPts": 17.85
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.323,
+          "sum": 0.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 322.36,
+          "avgPts": 104.18
+        },
+        "test": {
+          "n": 4,
+          "win": 75.0,
+          "avg": 0.045,
+          "sum": 0.2,
+          "pf": 1.91,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 281.8,
+          "avgPts": 13.3
+        }
+      }
+    },
+    "bos_ny_end_noTP_strict": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 0.0,
+          "avg": -0.82,
+          "sum": -3.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 3,
+          "time": 1,
+          "maxLoseRun": 4,
+          "avgRiskPts": 1010.11,
+          "avgPts": -848.01
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.022,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 916.08,
+          "avgPts": -936.08
+        },
+        "long": {
+          "n": 3,
+          "win": 0.0,
+          "avg": -0.753,
+          "sum": -2.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 2,
+          "time": 1,
+          "maxLoseRun": 3,
+          "avgRiskPts": 1041.46,
+          "avgPts": -818.65
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 0.0,
+            "avg": -0.82,
+            "sum": -3.3,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 3,
+            "time": 1,
+            "maxLoseRun": 4,
+            "avgRiskPts": 1010.11,
+            "avgPts": -848.01
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 0.0,
+          "avg": -0.82,
+          "sum": -3.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 3,
+          "time": 1,
+          "maxLoseRun": 4,
+          "avgRiskPts": 1010.11,
+          "avgPts": -848.01
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 5,
+          "win": 80.0,
+          "avg": 0.666,
+          "sum": 3.3,
+          "pf": 4.32,
+          "tp": 0,
+          "sl": 1,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 289.91,
+          "avgPts": 207.31
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.005,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 264.33,
+          "avgPts": -265.63
+        },
+        "long": {
+          "n": 4,
+          "win": 100.0,
+          "avg": 1.084,
+          "sum": 4.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 0,
+          "avgRiskPts": 296.31,
+          "avgPts": 325.55
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 1.683,
+            "sum": 1.7,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 322.36,
+            "avgPts": 542.5
+          },
+          "2026-10": {
+            "n": 2,
+            "win": 100.0,
+            "avg": 0.658,
+            "sum": 1.3,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 0,
+            "avgRiskPts": 291.34,
+            "avgPts": 192.55
+          },
+          "2026-12": {
+            "n": 2,
+            "win": 50.0,
+            "avg": 0.166,
+            "sum": 0.3,
+            "pf": 1.33,
+            "tp": 0,
+            "sl": 1,
+            "time": 1,
+            "maxLoseRun": 1,
+            "avgRiskPts": 272.25,
+            "avgPts": 54.49
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 1.683,
+          "sum": 1.7,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 322.36,
+          "avgPts": 542.5
+        },
+        "test": {
+          "n": 4,
+          "win": 75.0,
+          "avg": 0.412,
+          "sum": 1.6,
+          "pf": 2.64,
+          "tp": 0,
+          "sl": 1,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 281.8,
+          "avgPts": 123.52
+        }
+      }
+    },
+    "bos_ny_end_tp2_strict": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 25.0,
+          "avg": -0.271,
+          "sum": -1.1,
+          "pf": 0.65,
+          "tp": 1,
+          "sl": 3,
+          "time": 0,
+          "maxLoseRun": 3,
+          "avgRiskPts": 1010.11,
+          "avgPts": -348.75
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.022,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 916.08,
+          "avgPts": -936.08
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": -0.02,
+          "sum": -0.1,
+          "pf": 0.97,
+          "tp": 1,
+          "sl": 2,
+          "time": 0,
+          "maxLoseRun": 2,
+          "avgRiskPts": 1041.46,
+          "avgPts": -152.98
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 25.0,
+            "avg": -0.271,
+            "sum": -1.1,
+            "pf": 0.65,
+            "tp": 1,
+            "sl": 3,
+            "time": 0,
+            "maxLoseRun": 3,
+            "avgRiskPts": 1010.11,
+            "avgPts": -348.75
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 25.0,
+          "avg": -0.271,
+          "sum": -1.1,
+          "pf": 0.65,
+          "tp": 1,
+          "sl": 3,
+          "time": 0,
+          "maxLoseRun": 3,
+          "avgRiskPts": 1010.11,
+          "avgPts": -348.75
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 5,
+          "win": 80.0,
+          "avg": 0.666,
+          "sum": 3.3,
+          "pf": 4.32,
+          "tp": 0,
+          "sl": 1,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 289.91,
+          "avgPts": 207.31
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.005,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 264.33,
+          "avgPts": -265.63
+        },
+        "long": {
+          "n": 4,
+          "win": 100.0,
+          "avg": 1.084,
+          "sum": 4.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 0,
+          "avgRiskPts": 296.31,
+          "avgPts": 325.55
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 1.683,
+            "sum": 1.7,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 322.36,
+            "avgPts": 542.5
+          },
+          "2026-10": {
+            "n": 2,
+            "win": 100.0,
+            "avg": 0.658,
+            "sum": 1.3,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 0,
+            "avgRiskPts": 291.34,
+            "avgPts": 192.55
+          },
+          "2026-12": {
+            "n": 2,
+            "win": 50.0,
+            "avg": 0.166,
+            "sum": 0.3,
+            "pf": 1.33,
+            "tp": 0,
+            "sl": 1,
+            "time": 1,
+            "maxLoseRun": 1,
+            "avgRiskPts": 272.25,
+            "avgPts": 54.49
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 1.683,
+          "sum": 1.7,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 322.36,
+          "avgPts": 542.5
+        },
+        "test": {
+          "n": 4,
+          "win": 75.0,
+          "avg": 0.412,
+          "sum": 1.6,
+          "pf": 2.64,
+          "tp": 0,
+          "sl": 1,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 281.8,
+          "avgPts": 123.52
+        }
+      }
+    },
+    "rto_ny_open_noTP_strict": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.327,
+          "sum": 1.3,
+          "pf": 3.14,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 916.0,
+          "avgPts": 263.63
+        },
+        "short": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.141,
+          "sum": 0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 898.88,
+          "avgPts": 126.34
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": 0.39,
+          "sum": 1.2,
+          "pf": 2.91,
+          "tp": 0,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 2,
+          "avgRiskPts": 921.71,
+          "avgPts": 309.39
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 50.0,
+            "avg": 0.327,
+            "sum": 1.3,
+            "pf": 3.14,
+            "tp": 0,
+            "sl": 0,
+            "time": 4,
+            "maxLoseRun": 1,
+            "avgRiskPts": 916.0,
+            "avgPts": 263.63
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.327,
+          "sum": 1.3,
+          "pf": 3.14,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 916.0,
+          "avgPts": 263.63
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 3,
+          "win": 66.7,
+          "avg": 0.097,
+          "sum": 0.3,
+          "pf": 3.17,
+          "tp": 0,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 287.3,
+          "avgPts": 32.88
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -0.135,
+          "sum": -0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 245.83,
+          "avgPts": -33.2
+        },
+        "long": {
+          "n": 2,
+          "win": 100.0,
+          "avg": 0.214,
+          "sum": 0.4,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.04,
+          "avgPts": 65.92
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.383,
+            "sum": 0.4,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 308.49,
+            "avgPts": 118.05
+          },
+          "2026-10": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.045,
+            "sum": 0.0,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 307.58,
+            "avgPts": 13.8
+          },
+          "2026-12": {
+            "n": 1,
+            "win": 0.0,
+            "avg": -0.135,
+            "sum": -0.1,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 1,
+            "avgRiskPts": 245.83,
+            "avgPts": -33.2
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.383,
+          "sum": 0.4,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.49,
+          "avgPts": 118.05
+        },
+        "test": {
+          "n": 2,
+          "win": 50.0,
+          "avg": -0.045,
+          "sum": -0.1,
+          "pf": 0.33,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 1,
+          "avgRiskPts": 276.7,
+          "avgPts": -9.7
+        }
+      }
+    },
+    "rto_ny_open_tp2_strict": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.377,
+          "sum": 1.5,
+          "pf": 3.46,
+          "tp": 1,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 916.0,
+          "avgPts": 306.3
+        },
+        "short": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.141,
+          "sum": 0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 898.88,
+          "avgPts": 126.34
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": 0.455,
+          "sum": 1.4,
+          "pf": 3.23,
+          "tp": 1,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 2,
+          "avgRiskPts": 921.71,
+          "avgPts": 366.29
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 50.0,
+            "avg": 0.377,
+            "sum": 1.5,
+            "pf": 3.46,
+            "tp": 1,
+            "sl": 0,
+            "time": 3,
+            "maxLoseRun": 1,
+            "avgRiskPts": 916.0,
+            "avgPts": 306.3
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.377,
+          "sum": 1.5,
+          "pf": 3.46,
+          "tp": 1,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 916.0,
+          "avgPts": 306.3
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 3,
+          "win": 66.7,
+          "avg": 0.097,
+          "sum": 0.3,
+          "pf": 3.17,
+          "tp": 0,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 287.3,
+          "avgPts": 32.88
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -0.135,
+          "sum": -0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 245.83,
+          "avgPts": -33.2
+        },
+        "long": {
+          "n": 2,
+          "win": 100.0,
+          "avg": 0.214,
+          "sum": 0.4,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.04,
+          "avgPts": 65.92
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.383,
+            "sum": 0.4,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 308.49,
+            "avgPts": 118.05
+          },
+          "2026-10": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.045,
+            "sum": 0.0,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 307.58,
+            "avgPts": 13.8
+          },
+          "2026-12": {
+            "n": 1,
+            "win": 0.0,
+            "avg": -0.135,
+            "sum": -0.1,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 1,
+            "avgRiskPts": 245.83,
+            "avgPts": -33.2
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.383,
+          "sum": 0.4,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.49,
+          "avgPts": 118.05
+        },
+        "test": {
+          "n": 2,
+          "win": 50.0,
+          "avg": -0.045,
+          "sum": -0.1,
+          "pf": 0.33,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 1,
+          "avgRiskPts": 276.7,
+          "avgPts": -9.7
+        }
+      }
+    },
+    "rto_ny_end_noTP_strict": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 0.0,
+          "avg": -0.812,
+          "sum": -3.2,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 3,
+          "time": 1,
+          "maxLoseRun": 4,
+          "avgRiskPts": 916.0,
+          "avgPts": -753.9
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.022,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 898.88,
+          "avgPts": -918.88
+        },
+        "long": {
+          "n": 3,
+          "win": 0.0,
+          "avg": -0.743,
+          "sum": -2.2,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 2,
+          "time": 1,
+          "maxLoseRun": 3,
+          "avgRiskPts": 921.71,
+          "avgPts": -698.91
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 0.0,
+            "avg": -0.812,
+            "sum": -3.2,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 3,
+            "time": 1,
+            "maxLoseRun": 4,
+            "avgRiskPts": 916.0,
+            "avgPts": -753.9
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 0.0,
+          "avg": -0.812,
+          "sum": -3.2,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 3,
+          "time": 1,
+          "maxLoseRun": 4,
+          "avgRiskPts": 916.0,
+          "avgPts": -753.9
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 3,
+          "win": 66.7,
+          "avg": 0.511,
+          "sum": 1.5,
+          "pf": 2.52,
+          "tp": 0,
+          "sl": 1,
+          "time": 2,
+          "maxLoseRun": 1,
+          "avgRiskPts": 287.3,
+          "avgPts": 178.32
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.005,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 245.83,
+          "avgPts": -247.13
+        },
+        "long": {
+          "n": 2,
+          "win": 100.0,
+          "avg": 1.269,
+          "sum": 2.5,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.04,
+          "avgPts": 391.04
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 1.804,
+            "sum": 1.8,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 308.49,
+            "avgPts": 556.37
+          },
+          "2026-10": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.734,
+            "sum": 0.7,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 307.58,
+            "avgPts": 225.7
+          },
+          "2026-12": {
+            "n": 1,
+            "win": 0.0,
+            "avg": -1.005,
+            "sum": -1.0,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 1,
+            "time": 0,
+            "maxLoseRun": 1,
+            "avgRiskPts": 245.83,
+            "avgPts": -247.13
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 1.804,
+          "sum": 1.8,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.49,
+          "avgPts": 556.37
+        },
+        "test": {
+          "n": 2,
+          "win": 50.0,
+          "avg": -0.136,
+          "sum": -0.3,
+          "pf": 0.73,
+          "tp": 0,
+          "sl": 1,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 276.7,
+          "avgPts": -10.71
+        }
+      }
+    },
+    "rto_ny_end_tp2_strict": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 25.0,
+          "avg": -0.273,
+          "sum": -1.1,
+          "pf": 0.64,
+          "tp": 1,
+          "sl": 3,
+          "time": 0,
+          "maxLoseRun": 3,
+          "avgRiskPts": 916.0,
+          "avgPts": -285.77
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.022,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 898.88,
+          "avgPts": -918.88
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": -0.023,
+          "sum": -0.1,
+          "pf": 0.97,
+          "tp": 1,
+          "sl": 2,
+          "time": 0,
+          "maxLoseRun": 2,
+          "avgRiskPts": 921.71,
+          "avgPts": -74.73
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 25.0,
+            "avg": -0.273,
+            "sum": -1.1,
+            "pf": 0.64,
+            "tp": 1,
+            "sl": 3,
+            "time": 0,
+            "maxLoseRun": 3,
+            "avgRiskPts": 916.0,
+            "avgPts": -285.77
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 25.0,
+          "avg": -0.273,
+          "sum": -1.1,
+          "pf": 0.64,
+          "tp": 1,
+          "sl": 3,
+          "time": 0,
+          "maxLoseRun": 3,
+          "avgRiskPts": 916.0,
+          "avgPts": -285.77
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 3,
+          "win": 66.7,
+          "avg": 0.511,
+          "sum": 1.5,
+          "pf": 2.52,
+          "tp": 0,
+          "sl": 1,
+          "time": 2,
+          "maxLoseRun": 1,
+          "avgRiskPts": 287.3,
+          "avgPts": 178.32
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.005,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 245.83,
+          "avgPts": -247.13
+        },
+        "long": {
+          "n": 2,
+          "win": 100.0,
+          "avg": 1.269,
+          "sum": 2.5,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.04,
+          "avgPts": 391.04
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 1.804,
+            "sum": 1.8,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 308.49,
+            "avgPts": 556.37
+          },
+          "2026-10": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.734,
+            "sum": 0.7,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 307.58,
+            "avgPts": 225.7
+          },
+          "2026-12": {
+            "n": 1,
+            "win": 0.0,
+            "avg": -1.005,
+            "sum": -1.0,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 1,
+            "time": 0,
+            "maxLoseRun": 1,
+            "avgRiskPts": 245.83,
+            "avgPts": -247.13
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 1.804,
+          "sum": 1.8,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.49,
+          "avgPts": 556.37
+        },
+        "test": {
+          "n": 2,
+          "win": 50.0,
+          "avg": -0.136,
+          "sum": -0.3,
+          "pf": 0.73,
+          "tp": 0,
+          "sl": 1,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 276.7,
+          "avgPts": -10.71
+        }
+      }
+    },
+    "bos_ny_open_noTP_loose": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.246,
+          "sum": 1.0,
+          "pf": 2.25,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 1029.73,
+          "avgPts": 169.52
+        },
+        "short": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.119,
+          "sum": 0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 916.08,
+          "avgPts": 109.14
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": 0.289,
+          "sum": 0.9,
+          "pf": 2.1,
+          "tp": 0,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 2,
+          "avgRiskPts": 1067.61,
+          "avgPts": 189.64
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 50.0,
+            "avg": 0.246,
+            "sum": 1.0,
+            "pf": 2.25,
+            "tp": 0,
+            "sl": 0,
+            "time": 4,
+            "maxLoseRun": 1,
+            "avgRiskPts": 1029.73,
+            "avgPts": 169.52
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.246,
+          "sum": 1.0,
+          "pf": 2.25,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 1029.73,
+          "avgPts": 169.52
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 5,
+          "win": 80.0,
+          "avg": 0.098,
+          "sum": 0.5,
+          "pf": 3.55,
+          "tp": 0,
+          "sl": 0,
+          "time": 5,
+          "maxLoseRun": 1,
+          "avgRiskPts": 292.91,
+          "avgPts": 31.48
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -0.193,
+          "sum": -0.2,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 267.83,
+          "avgPts": -51.7
+        },
+        "long": {
+          "n": 4,
+          "win": 100.0,
+          "avg": 0.171,
+          "sum": 0.7,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 0,
+          "avgRiskPts": 299.18,
+          "avgPts": 52.27
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.323,
+            "sum": 0.3,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 322.36,
+            "avgPts": 104.18
+          },
+          "2026-10": {
+            "n": 2,
+            "win": 100.0,
+            "avg": 0.031,
+            "sum": 0.1,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 0,
+            "avgRiskPts": 291.34,
+            "avgPts": 8.75
+          },
+          "2026-12": {
+            "n": 2,
+            "win": 50.0,
+            "avg": 0.053,
+            "sum": 0.1,
+            "pf": 1.55,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 1,
+            "avgRiskPts": 279.75,
+            "avgPts": 17.85
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.323,
+          "sum": 0.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 322.36,
+          "avgPts": 104.18
+        },
+        "test": {
+          "n": 4,
+          "win": 75.0,
+          "avg": 0.042,
+          "sum": 0.2,
+          "pf": 1.88,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 285.55,
+          "avgPts": 13.3
+        }
+      }
+    },
+    "bos_ny_open_tp2_loose": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.246,
+          "sum": 1.0,
+          "pf": 2.25,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 1029.73,
+          "avgPts": 169.52
+        },
+        "short": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.119,
+          "sum": 0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 916.08,
+          "avgPts": 109.14
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": 0.289,
+          "sum": 0.9,
+          "pf": 2.1,
+          "tp": 0,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 2,
+          "avgRiskPts": 1067.61,
+          "avgPts": 189.64
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 50.0,
+            "avg": 0.246,
+            "sum": 1.0,
+            "pf": 2.25,
+            "tp": 0,
+            "sl": 0,
+            "time": 4,
+            "maxLoseRun": 1,
+            "avgRiskPts": 1029.73,
+            "avgPts": 169.52
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.246,
+          "sum": 1.0,
+          "pf": 2.25,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 1029.73,
+          "avgPts": 169.52
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 5,
+          "win": 80.0,
+          "avg": 0.098,
+          "sum": 0.5,
+          "pf": 3.55,
+          "tp": 0,
+          "sl": 0,
+          "time": 5,
+          "maxLoseRun": 1,
+          "avgRiskPts": 292.91,
+          "avgPts": 31.48
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -0.193,
+          "sum": -0.2,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 267.83,
+          "avgPts": -51.7
+        },
+        "long": {
+          "n": 4,
+          "win": 100.0,
+          "avg": 0.171,
+          "sum": 0.7,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 0,
+          "avgRiskPts": 299.18,
+          "avgPts": 52.27
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.323,
+            "sum": 0.3,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 322.36,
+            "avgPts": 104.18
+          },
+          "2026-10": {
+            "n": 2,
+            "win": 100.0,
+            "avg": 0.031,
+            "sum": 0.1,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 0,
+            "avgRiskPts": 291.34,
+            "avgPts": 8.75
+          },
+          "2026-12": {
+            "n": 2,
+            "win": 50.0,
+            "avg": 0.053,
+            "sum": 0.1,
+            "pf": 1.55,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 1,
+            "avgRiskPts": 279.75,
+            "avgPts": 17.85
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.323,
+          "sum": 0.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 322.36,
+          "avgPts": 104.18
+        },
+        "test": {
+          "n": 4,
+          "win": 75.0,
+          "avg": 0.042,
+          "sum": 0.2,
+          "pf": 1.88,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 285.55,
+          "avgPts": 13.3
+        }
+      }
+    },
+    "bos_ny_end_noTP_loose": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 0.0,
+          "avg": -0.82,
+          "sum": -3.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 3,
+          "time": 1,
+          "maxLoseRun": 4,
+          "avgRiskPts": 1029.73,
+          "avgPts": -867.62
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.022,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 916.08,
+          "avgPts": -936.08
+        },
+        "long": {
+          "n": 3,
+          "win": 0.0,
+          "avg": -0.753,
+          "sum": -2.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 2,
+          "time": 1,
+          "maxLoseRun": 3,
+          "avgRiskPts": 1067.61,
+          "avgPts": -844.81
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 0.0,
+            "avg": -0.82,
+            "sum": -3.3,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 3,
+            "time": 1,
+            "maxLoseRun": 4,
+            "avgRiskPts": 1029.73,
+            "avgPts": -867.62
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 0.0,
+          "avg": -0.82,
+          "sum": -3.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 3,
+          "time": 1,
+          "maxLoseRun": 4,
+          "avgRiskPts": 1029.73,
+          "avgPts": -867.62
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 5,
+          "win": 80.0,
+          "avg": 0.656,
+          "sum": 3.3,
+          "pf": 4.26,
+          "tp": 0,
+          "sl": 1,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 292.91,
+          "avgPts": 206.61
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.005,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 267.83,
+          "avgPts": -269.13
+        },
+        "long": {
+          "n": 4,
+          "win": 100.0,
+          "avg": 1.071,
+          "sum": 4.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 0,
+          "avgRiskPts": 299.18,
+          "avgPts": 325.55
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 1.683,
+            "sum": 1.7,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 322.36,
+            "avgPts": 542.5
+          },
+          "2026-10": {
+            "n": 2,
+            "win": 100.0,
+            "avg": 0.658,
+            "sum": 1.3,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 0,
+            "avgRiskPts": 291.34,
+            "avgPts": 192.55
+          },
+          "2026-12": {
+            "n": 2,
+            "win": 50.0,
+            "avg": 0.14,
+            "sum": 0.3,
+            "pf": 1.28,
+            "tp": 0,
+            "sl": 1,
+            "time": 1,
+            "maxLoseRun": 1,
+            "avgRiskPts": 279.75,
+            "avgPts": 52.74
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 1.683,
+          "sum": 1.7,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 322.36,
+          "avgPts": 542.5
+        },
+        "test": {
+          "n": 4,
+          "win": 75.0,
+          "avg": 0.399,
+          "sum": 1.6,
+          "pf": 2.59,
+          "tp": 0,
+          "sl": 1,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 285.55,
+          "avgPts": 122.64
+        }
+      }
+    },
+    "bos_ny_end_tp2_loose": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 25.0,
+          "avg": -0.27,
+          "sum": -1.1,
+          "pf": 0.65,
+          "tp": 1,
+          "sl": 3,
+          "time": 0,
+          "maxLoseRun": 3,
+          "avgRiskPts": 1029.73,
+          "avgPts": -368.37
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.022,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 916.08,
+          "avgPts": -936.08
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": -0.02,
+          "sum": -0.1,
+          "pf": 0.97,
+          "tp": 1,
+          "sl": 2,
+          "time": 0,
+          "maxLoseRun": 2,
+          "avgRiskPts": 1067.61,
+          "avgPts": -179.13
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 25.0,
+            "avg": -0.27,
+            "sum": -1.1,
+            "pf": 0.65,
+            "tp": 1,
+            "sl": 3,
+            "time": 0,
+            "maxLoseRun": 3,
+            "avgRiskPts": 1029.73,
+            "avgPts": -368.37
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 25.0,
+          "avg": -0.27,
+          "sum": -1.1,
+          "pf": 0.65,
+          "tp": 1,
+          "sl": 3,
+          "time": 0,
+          "maxLoseRun": 3,
+          "avgRiskPts": 1029.73,
+          "avgPts": -368.37
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 5,
+          "win": 80.0,
+          "avg": 0.656,
+          "sum": 3.3,
+          "pf": 4.26,
+          "tp": 0,
+          "sl": 1,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 292.91,
+          "avgPts": 206.61
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.005,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 267.83,
+          "avgPts": -269.13
+        },
+        "long": {
+          "n": 4,
+          "win": 100.0,
+          "avg": 1.071,
+          "sum": 4.3,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 0,
+          "avgRiskPts": 299.18,
+          "avgPts": 325.55
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 1.683,
+            "sum": 1.7,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 322.36,
+            "avgPts": 542.5
+          },
+          "2026-10": {
+            "n": 2,
+            "win": 100.0,
+            "avg": 0.658,
+            "sum": 1.3,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 2,
+            "maxLoseRun": 0,
+            "avgRiskPts": 291.34,
+            "avgPts": 192.55
+          },
+          "2026-12": {
+            "n": 2,
+            "win": 50.0,
+            "avg": 0.14,
+            "sum": 0.3,
+            "pf": 1.28,
+            "tp": 0,
+            "sl": 1,
+            "time": 1,
+            "maxLoseRun": 1,
+            "avgRiskPts": 279.75,
+            "avgPts": 52.74
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 1.683,
+          "sum": 1.7,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 322.36,
+          "avgPts": 542.5
+        },
+        "test": {
+          "n": 4,
+          "win": 75.0,
+          "avg": 0.399,
+          "sum": 1.6,
+          "pf": 2.59,
+          "tp": 0,
+          "sl": 1,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 285.55,
+          "avgPts": 122.64
+        }
+      }
+    },
+    "rto_ny_open_noTP_loose": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.333,
+          "sum": 1.3,
+          "pf": 3.27,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 935.62,
+          "avgPts": 263.63
+        },
+        "short": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.141,
+          "sum": 0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 898.88,
+          "avgPts": 126.34
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": 0.397,
+          "sum": 1.2,
+          "pf": 3.03,
+          "tp": 0,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 2,
+          "avgRiskPts": 947.86,
+          "avgPts": 309.39
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 50.0,
+            "avg": 0.333,
+            "sum": 1.3,
+            "pf": 3.27,
+            "tp": 0,
+            "sl": 0,
+            "time": 4,
+            "maxLoseRun": 1,
+            "avgRiskPts": 935.62,
+            "avgPts": 263.63
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.333,
+          "sum": 1.3,
+          "pf": 3.27,
+          "tp": 0,
+          "sl": 0,
+          "time": 4,
+          "maxLoseRun": 1,
+          "avgRiskPts": 935.62,
+          "avgPts": 263.63
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 3,
+          "win": 66.7,
+          "avg": 0.098,
+          "sum": 0.3,
+          "pf": 3.21,
+          "tp": 0,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 288.47,
+          "avgPts": 32.88
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -0.133,
+          "sum": -0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 249.33,
+          "avgPts": -33.2
+        },
+        "long": {
+          "n": 2,
+          "win": 100.0,
+          "avg": 0.214,
+          "sum": 0.4,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.04,
+          "avgPts": 65.92
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.383,
+            "sum": 0.4,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 308.49,
+            "avgPts": 118.05
+          },
+          "2026-10": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.045,
+            "sum": 0.0,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 307.58,
+            "avgPts": 13.8
+          },
+          "2026-12": {
+            "n": 1,
+            "win": 0.0,
+            "avg": -0.133,
+            "sum": -0.1,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 1,
+            "avgRiskPts": 249.33,
+            "avgPts": -33.2
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.383,
+          "sum": 0.4,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.49,
+          "avgPts": 118.05
+        },
+        "test": {
+          "n": 2,
+          "win": 50.0,
+          "avg": -0.044,
+          "sum": -0.1,
+          "pf": 0.34,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 1,
+          "avgRiskPts": 278.45,
+          "avgPts": -9.7
+        }
+      }
+    },
+    "rto_ny_open_tp2_loose": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.382,
+          "sum": 1.5,
+          "pf": 3.6,
+          "tp": 1,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 935.62,
+          "avgPts": 306.3
+        },
+        "short": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.141,
+          "sum": 0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 898.88,
+          "avgPts": 126.34
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": 0.463,
+          "sum": 1.4,
+          "pf": 3.36,
+          "tp": 1,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 2,
+          "avgRiskPts": 947.86,
+          "avgPts": 366.29
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 50.0,
+            "avg": 0.382,
+            "sum": 1.5,
+            "pf": 3.6,
+            "tp": 1,
+            "sl": 0,
+            "time": 3,
+            "maxLoseRun": 1,
+            "avgRiskPts": 935.62,
+            "avgPts": 306.3
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 50.0,
+          "avg": 0.382,
+          "sum": 1.5,
+          "pf": 3.6,
+          "tp": 1,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 935.62,
+          "avgPts": 306.3
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 3,
+          "win": 66.7,
+          "avg": 0.098,
+          "sum": 0.3,
+          "pf": 3.21,
+          "tp": 0,
+          "sl": 0,
+          "time": 3,
+          "maxLoseRun": 1,
+          "avgRiskPts": 288.47,
+          "avgPts": 32.88
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -0.133,
+          "sum": -0.1,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 249.33,
+          "avgPts": -33.2
+        },
+        "long": {
+          "n": 2,
+          "win": 100.0,
+          "avg": 0.214,
+          "sum": 0.4,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.04,
+          "avgPts": 65.92
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.383,
+            "sum": 0.4,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 308.49,
+            "avgPts": 118.05
+          },
+          "2026-10": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.045,
+            "sum": 0.0,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 307.58,
+            "avgPts": 13.8
+          },
+          "2026-12": {
+            "n": 1,
+            "win": 0.0,
+            "avg": -0.133,
+            "sum": -0.1,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 1,
+            "avgRiskPts": 249.33,
+            "avgPts": -33.2
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 0.383,
+          "sum": 0.4,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.49,
+          "avgPts": 118.05
+        },
+        "test": {
+          "n": 2,
+          "win": 50.0,
+          "avg": -0.044,
+          "sum": -0.1,
+          "pf": 0.34,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 1,
+          "avgRiskPts": 278.45,
+          "avgPts": -9.7
+        }
+      }
+    },
+    "rto_ny_end_noTP_loose": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 0.0,
+          "avg": -0.812,
+          "sum": -3.2,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 3,
+          "time": 1,
+          "maxLoseRun": 4,
+          "avgRiskPts": 935.62,
+          "avgPts": -773.51
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.022,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 898.88,
+          "avgPts": -918.88
+        },
+        "long": {
+          "n": 3,
+          "win": 0.0,
+          "avg": -0.742,
+          "sum": -2.2,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 2,
+          "time": 1,
+          "maxLoseRun": 3,
+          "avgRiskPts": 947.86,
+          "avgPts": -725.06
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 0.0,
+            "avg": -0.812,
+            "sum": -3.2,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 3,
+            "time": 1,
+            "maxLoseRun": 4,
+            "avgRiskPts": 935.62,
+            "avgPts": -773.51
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 0.0,
+          "avg": -0.812,
+          "sum": -3.2,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 3,
+          "time": 1,
+          "maxLoseRun": 4,
+          "avgRiskPts": 935.62,
+          "avgPts": -773.51
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 3,
+          "win": 66.7,
+          "avg": 0.511,
+          "sum": 1.5,
+          "pf": 2.52,
+          "tp": 0,
+          "sl": 1,
+          "time": 2,
+          "maxLoseRun": 1,
+          "avgRiskPts": 288.47,
+          "avgPts": 177.15
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.005,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 249.33,
+          "avgPts": -250.63
+        },
+        "long": {
+          "n": 2,
+          "win": 100.0,
+          "avg": 1.269,
+          "sum": 2.5,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.04,
+          "avgPts": 391.04
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 1.804,
+            "sum": 1.8,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 308.49,
+            "avgPts": 556.37
+          },
+          "2026-10": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.734,
+            "sum": 0.7,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 307.58,
+            "avgPts": 225.7
+          },
+          "2026-12": {
+            "n": 1,
+            "win": 0.0,
+            "avg": -1.005,
+            "sum": -1.0,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 1,
+            "time": 0,
+            "maxLoseRun": 1,
+            "avgRiskPts": 249.33,
+            "avgPts": -250.63
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 1.804,
+          "sum": 1.8,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.49,
+          "avgPts": 556.37
+        },
+        "test": {
+          "n": 2,
+          "win": 50.0,
+          "avg": -0.136,
+          "sum": -0.3,
+          "pf": 0.73,
+          "tp": 0,
+          "sl": 1,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 278.45,
+          "avgPts": -12.46
+        }
+      }
+    },
+    "rto_ny_end_tp2_loose": {
+      "BTCUSD": {
+        "all": {
+          "n": 4,
+          "win": 25.0,
+          "avg": -0.272,
+          "sum": -1.1,
+          "pf": 0.64,
+          "tp": 1,
+          "sl": 3,
+          "time": 0,
+          "maxLoseRun": 3,
+          "avgRiskPts": 935.62,
+          "avgPts": -305.38
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.022,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 898.88,
+          "avgPts": -918.88
+        },
+        "long": {
+          "n": 3,
+          "win": 33.3,
+          "avg": -0.022,
+          "sum": -0.1,
+          "pf": 0.97,
+          "tp": 1,
+          "sl": 2,
+          "time": 0,
+          "maxLoseRun": 2,
+          "avgRiskPts": 947.86,
+          "avgPts": -100.88
+        },
+        "months": {
+          "2026-09": {
+            "n": 4,
+            "win": 25.0,
+            "avg": -0.272,
+            "sum": -1.1,
+            "pf": 0.64,
+            "tp": 1,
+            "sl": 3,
+            "time": 0,
+            "maxLoseRun": 3,
+            "avgRiskPts": 935.62,
+            "avgPts": -305.38
+          }
+        },
+        "train": {
+          "n": 4,
+          "win": 25.0,
+          "avg": -0.272,
+          "sum": -1.1,
+          "pf": 0.64,
+          "tp": 1,
+          "sl": 3,
+          "time": 0,
+          "maxLoseRun": 3,
+          "avgRiskPts": 935.62,
+          "avgPts": -305.38
+        },
+        "test": {
+          "n": 0
+        }
+      },
+      "NSDQ": {
+        "all": {
+          "n": 3,
+          "win": 66.7,
+          "avg": 0.511,
+          "sum": 1.5,
+          "pf": 2.52,
+          "tp": 0,
+          "sl": 1,
+          "time": 2,
+          "maxLoseRun": 1,
+          "avgRiskPts": 288.47,
+          "avgPts": 177.15
+        },
+        "short": {
+          "n": 1,
+          "win": 0.0,
+          "avg": -1.005,
+          "sum": -1.0,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 1,
+          "time": 0,
+          "maxLoseRun": 1,
+          "avgRiskPts": 249.33,
+          "avgPts": -250.63
+        },
+        "long": {
+          "n": 2,
+          "win": 100.0,
+          "avg": 1.269,
+          "sum": 2.5,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 2,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.04,
+          "avgPts": 391.04
+        },
+        "months": {
+          "2026-07": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 1.804,
+            "sum": 1.8,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 308.49,
+            "avgPts": 556.37
+          },
+          "2026-10": {
+            "n": 1,
+            "win": 100.0,
+            "avg": 0.734,
+            "sum": 0.7,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 0,
+            "time": 1,
+            "maxLoseRun": 0,
+            "avgRiskPts": 307.58,
+            "avgPts": 225.7
+          },
+          "2026-12": {
+            "n": 1,
+            "win": 0.0,
+            "avg": -1.005,
+            "sum": -1.0,
+            "pf": 0.0,
+            "tp": 0,
+            "sl": 1,
+            "time": 0,
+            "maxLoseRun": 1,
+            "avgRiskPts": 249.33,
+            "avgPts": -250.63
+          }
+        },
+        "train": {
+          "n": 1,
+          "win": 100.0,
+          "avg": 1.804,
+          "sum": 1.8,
+          "pf": 0.0,
+          "tp": 0,
+          "sl": 0,
+          "time": 1,
+          "maxLoseRun": 0,
+          "avgRiskPts": 308.49,
+          "avgPts": 556.37
+        },
+        "test": {
+          "n": 2,
+          "win": 50.0,
+          "avg": -0.136,
+          "sum": -0.3,
+          "pf": 0.73,
+          "tp": 0,
+          "sl": 1,
+          "time": 1,
+          "maxLoseRun": 1,
+          "avgRiskPts": 278.45,
+          "avgPts": -12.46
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "bos_base (all day)": {
+      "BTCUSD": {
+        "n": 941,
+        "win": 41.1,
+        "avg": -0.088,
+        "sum": -82.7,
+        "pf": 0.83,
+        "tp": 130,
+        "sl": 363,
+        "time": 448,
+        "maxLoseRun": 8,
+        "avgRiskPts": 324.32,
+        "avgPts": -20.63
+      },
+      "NSDQ": {
+        "n": 641,
+        "win": 41.5,
+        "avg": -0.065,
+        "sum": -41.9,
+        "pf": 0.87,
+        "tp": 81,
+        "sl": 265,
+        "time": 295,
+        "maxLoseRun": 8,
+        "avgRiskPts": 96.5,
+        "avgPts": -4.88
+      }
+    },
+    "bos_signal in London 07:00-12:30": {
+      "BTCUSD": {
+        "n": 200,
+        "win": 37.5,
+        "avg": -0.103,
+        "sum": -20.6,
+        "pf": 0.81,
+        "tp": 32,
+        "sl": 83,
+        "time": 85,
+        "maxLoseRun": 12,
+        "avgRiskPts": 265.94,
+        "avgPts": -22.41
+      },
+      "NSDQ": {
+        "n": 144,
+        "win": 41.0,
+        "avg": -0.099,
+        "sum": -14.2,
+        "pf": 0.82,
+        "tp": 19,
+        "sl": 68,
+        "time": 57,
+        "maxLoseRun": 10,
+        "avgRiskPts": 69.92,
+        "avgPts": -3.16
+      }
+    },
+    "bos_signal in NY AM 13:00-17:00": {
+      "BTCUSD": {
+        "n": 162,
+        "win": 41.4,
+        "avg": -0.069,
+        "sum": -11.2,
+        "pf": 0.86,
+        "tp": 24,
+        "sl": 64,
+        "time": 74,
+        "maxLoseRun": 5,
+        "avgRiskPts": 457.08,
+        "avgPts": -43.14
+      },
+      "NSDQ": {
+        "n": 120,
+        "win": 40.0,
+        "avg": -0.114,
+        "sum": -13.7,
+        "pf": 0.76,
+        "tp": 11,
+        "sl": 48,
+        "time": 61,
+        "maxLoseRun": 10,
+        "avgRiskPts": 156.69,
+        "avgPts": -12.46
+      }
+    },
+    "bos_sweep takes PDH/PDL": {
+      "BTCUSD": {
+        "n": 240,
+        "win": 46.2,
+        "avg": -0.021,
+        "sum": -5.2,
+        "pf": 0.95,
+        "tp": 25,
+        "sl": 74,
+        "time": 141,
+        "maxLoseRun": 9,
+        "avgRiskPts": 441.84,
+        "avgPts": 5.75
+      },
+      "NSDQ": {
+        "n": 224,
+        "win": 38.4,
+        "avg": -0.151,
+        "sum": -33.8,
+        "pf": 0.71,
+        "tp": 23,
+        "sl": 101,
+        "time": 100,
+        "maxLoseRun": 9,
+        "avgRiskPts": 95.35,
+        "avgPts": -6.38
+      }
+    },
+    "bos_leg >= 1.0 ATR": {
+      "BTCUSD": {
+        "n": 932,
+        "win": 41.3,
+        "avg": -0.086,
+        "sum": -79.9,
+        "pf": 0.83,
+        "tp": 127,
+        "sl": 357,
+        "time": 448,
+        "maxLoseRun": 8,
+        "avgRiskPts": 325.44,
+        "avgPts": -19.93
+      },
+      "NSDQ": {
+        "n": 629,
+        "win": 41.0,
+        "avg": -0.074,
+        "sum": -46.7,
+        "pf": 0.85,
+        "tp": 78,
+        "sl": 262,
+        "time": 289,
+        "maxLoseRun": 8,
+        "avgRiskPts": 97.38,
+        "avgPts": -5.19
+      }
+    },
+    "bos_leg >= 2.0 ATR": {
+      "BTCUSD": {
+        "n": 619,
+        "win": 41.5,
+        "avg": -0.085,
+        "sum": -52.6,
+        "pf": 0.82,
+        "tp": 68,
+        "sl": 211,
+        "time": 340,
+        "maxLoseRun": 13,
+        "avgRiskPts": 370.66,
+        "avgPts": -15.45
+      },
+      "NSDQ": {
+        "n": 389,
+        "win": 42.4,
+        "avg": -0.095,
+        "sum": -37.1,
+        "pf": 0.79,
+        "tp": 32,
+        "sl": 148,
+        "time": 209,
+        "maxLoseRun": 12,
+        "avgRiskPts": 116.19,
+        "avgPts": -7.72
+      }
+    },
+    "bos_London + sweep takes PDH/PDL": {
+      "BTCUSD": {
+        "n": 39,
+        "win": 30.8,
+        "avg": -0.318,
+        "sum": -12.4,
+        "pf": 0.45,
+        "tp": 3,
+        "sl": 18,
+        "time": 18,
+        "maxLoseRun": 10,
+        "avgRiskPts": 339.61,
+        "avgPts": -68.11
+      },
+      "NSDQ": {
+        "n": 60,
+        "win": 31.7,
+        "avg": -0.298,
+        "sum": -17.9,
+        "pf": 0.52,
+        "tp": 5,
+        "sl": 33,
+        "time": 22,
+        "maxLoseRun": 7,
+        "avgRiskPts": 69.59,
+        "avgPts": -18.31
+      }
+    },
+    "bos_London + leg >= 1.0 ATR": {
+      "BTCUSD": {
+        "n": 200,
+        "win": 37.5,
+        "avg": -0.103,
+        "sum": -20.6,
+        "pf": 0.81,
+        "tp": 32,
+        "sl": 83,
+        "time": 85,
+        "maxLoseRun": 12,
+        "avgRiskPts": 265.94,
+        "avgPts": -22.41
+      },
+      "NSDQ": {
+        "n": 143,
+        "win": 40.6,
+        "avg": -0.107,
+        "sum": -15.4,
+        "pf": 0.8,
+        "tp": 19,
+        "sl": 68,
+        "time": 56,
+        "maxLoseRun": 10,
+        "avgRiskPts": 70.17,
+        "avgPts": -3.46
+      }
+    },
+    "fvg_base (all day)": {
+      "BTCUSD": {
+        "n": 442,
+        "win": 37.1,
+        "avg": -0.173,
+        "sum": -76.3,
+        "pf": 0.73,
+        "tp": 81,
+        "sl": 229,
+        "time": 132,
+        "maxLoseRun": 10,
+        "avgRiskPts": 221.06,
+        "avgPts": -35.93
+      },
+      "NSDQ": {
+        "n": 273,
+        "win": 38.5,
+        "avg": -0.063,
+        "sum": -17.3,
+        "pf": 0.89,
+        "tp": 56,
+        "sl": 149,
+        "time": 68,
+        "maxLoseRun": 7,
+        "avgRiskPts": 66.72,
+        "avgPts": -6.27
+      }
+    },
+    "fvg_signal in London 07:00-12:30": {
+      "BTCUSD": {
+        "n": 86,
+        "win": 31.4,
+        "avg": -0.222,
+        "sum": -19.1,
+        "pf": 0.68,
+        "tp": 19,
+        "sl": 48,
+        "time": 19,
+        "maxLoseRun": 13,
+        "avgRiskPts": 176.12,
+        "avgPts": -53.27
+      },
+      "NSDQ": {
+        "n": 68,
+        "win": 38.2,
+        "avg": -0.057,
+        "sum": -3.9,
+        "pf": 0.91,
+        "tp": 15,
+        "sl": 40,
+        "time": 13,
+        "maxLoseRun": 7,
+        "avgRiskPts": 48.47,
+        "avgPts": -4.23
+      }
+    },
+    "fvg_signal in NY AM 13:00-17:00": {
+      "BTCUSD": {
+        "n": 71,
+        "win": 31.0,
+        "avg": -0.272,
+        "sum": -19.3,
+        "pf": 0.59,
+        "tp": 9,
+        "sl": 39,
+        "time": 23,
+        "maxLoseRun": 6,
+        "avgRiskPts": 302.73,
+        "avgPts": -58.77
+      },
+      "NSDQ": {
+        "n": 36,
+        "win": 50.0,
+        "avg": 0.009,
+        "sum": 0.3,
+        "pf": 1.02,
+        "tp": 4,
+        "sl": 15,
+        "time": 17,
+        "maxLoseRun": 5,
+        "avgRiskPts": 125.45,
+        "avgPts": 2.63
+      }
+    },
+    "fvg_sweep takes PDH/PDL": {
+      "BTCUSD": {
+        "n": 109,
+        "win": 40.4,
+        "avg": -0.076,
+        "sum": -8.3,
+        "pf": 0.87,
+        "tp": 20,
+        "sl": 52,
+        "time": 37,
+        "maxLoseRun": 7,
+        "avgRiskPts": 282.86,
+        "avgPts": -17.21
+      },
+      "NSDQ": {
+        "n": 86,
+        "win": 27.9,
+        "avg": -0.409,
+        "sum": -35.2,
+        "pf": 0.44,
+        "tp": 10,
+        "sl": 60,
+        "time": 16,
+        "maxLoseRun": 14,
+        "avgRiskPts": 64.47,
+        "avgPts": -21.59
+      }
+    },
+    "fvg_leg >= 1.0 ATR": {
+      "BTCUSD": {
+        "n": 437,
+        "win": 37.5,
+        "avg": -0.16,
+        "sum": -70.0,
+        "pf": 0.75,
+        "tp": 81,
+        "sl": 224,
+        "time": 132,
+        "maxLoseRun": 10,
+        "avgRiskPts": 222.19,
+        "avgPts": -34.71
+      },
+      "NSDQ": {
+        "n": 270,
+        "win": 38.5,
+        "avg": -0.064,
+        "sum": -17.2,
+        "pf": 0.89,
+        "tp": 55,
+        "sl": 147,
+        "time": 68,
+        "maxLoseRun": 7,
+        "avgRiskPts": 66.99,
+        "avgPts": -6.49
+      }
+    },
+    "fvg_leg >= 2.0 ATR": {
+      "BTCUSD": {
+        "n": 309,
+        "win": 36.6,
+        "avg": -0.187,
+        "sum": -57.7,
+        "pf": 0.69,
+        "tp": 48,
+        "sl": 152,
+        "time": 109,
+        "maxLoseRun": 9,
+        "avgRiskPts": 246.51,
+        "avgPts": -47.54
+      },
+      "NSDQ": {
+        "n": 169,
+        "win": 40.8,
+        "avg": -0.05,
+        "sum": -8.4,
+        "pf": 0.91,
+        "tp": 30,
+        "sl": 86,
+        "time": 53,
+        "maxLoseRun": 5,
+        "avgRiskPts": 79.53,
+        "avgPts": -8.36
+      }
+    },
+    "fvg_London + sweep takes PDH/PDL": {
+      "BTCUSD": {
+        "n": 23,
+        "win": 43.5,
+        "avg": -0.038,
+        "sum": -0.9,
+        "pf": 0.93,
+        "tp": 5,
+        "sl": 11,
+        "time": 7,
+        "maxLoseRun": 4,
+        "avgRiskPts": 191.61,
+        "avgPts": -2.41
+      },
+      "NSDQ": {
+        "n": 27,
+        "win": 11.1,
+        "avg": -0.692,
+        "sum": -18.7,
+        "pf": 0.22,
+        "tp": 1,
+        "sl": 22,
+        "time": 4,
+        "maxLoseRun": 14,
+        "avgRiskPts": 51.42,
+        "avgPts": -36.32
+      }
+    },
+    "fvg_London + leg >= 1.0 ATR": {
+      "BTCUSD": {
+        "n": 86,
+        "win": 31.4,
+        "avg": -0.222,
+        "sum": -19.1,
+        "pf": 0.68,
+        "tp": 19,
+        "sl": 48,
+        "time": 19,
+        "maxLoseRun": 13,
+        "avgRiskPts": 176.12,
+        "avgPts": -53.27
+      },
+      "NSDQ": {
+        "n": 68,
+        "win": 38.2,
+        "avg": -0.057,
+        "sum": -3.9,
+        "pf": 0.91,
+        "tp": 15,
+        "sl": 40,
+        "time": 13,
+        "maxLoseRun": 7,
+        "avgRiskPts": 48.47,
+        "avgPts": -4.23
+      }
+    },
+    "ob_base (all day)": {
+      "BTCUSD": {
+        "n": 572,
+        "win": 39.0,
+        "avg": -0.114,
+        "sum": -65.5,
+        "pf": 0.81,
+        "tp": 124,
+        "sl": 285,
+        "time": 163,
+        "maxLoseRun": 14,
+        "avgRiskPts": 231.51,
+        "avgPts": -33.84
+      },
+      "NSDQ": {
+        "n": 422,
+        "win": 39.3,
+        "avg": -0.057,
+        "sum": -23.9,
+        "pf": 0.9,
+        "tp": 82,
+        "sl": 221,
+        "time": 119,
+        "maxLoseRun": 9,
+        "avgRiskPts": 65.71,
+        "avgPts": -7.55
+      }
+    },
+    "ob_signal in London 07:00-12:30": {
+      "BTCUSD": {
+        "n": 113,
+        "win": 39.8,
+        "avg": -0.059,
+        "sum": -6.7,
+        "pf": 0.91,
+        "tp": 30,
+        "sl": 60,
+        "time": 23,
+        "maxLoseRun": 13,
+        "avgRiskPts": 188.0,
+        "avgPts": -30.08
+      },
+      "NSDQ": {
+        "n": 99,
+        "win": 35.4,
+        "avg": -0.042,
+        "sum": -4.1,
+        "pf": 0.93,
+        "tp": 25,
+        "sl": 59,
+        "time": 15,
+        "maxLoseRun": 9,
+        "avgRiskPts": 42.37,
+        "avgPts": -0.69
+      }
+    },
+    "ob_signal in NY AM 13:00-17:00": {
+      "BTCUSD": {
+        "n": 101,
+        "win": 36.6,
+        "avg": -0.173,
+        "sum": -17.4,
+        "pf": 0.71,
+        "tp": 17,
+        "sl": 49,
+        "time": 35,
+        "maxLoseRun": 10,
+        "avgRiskPts": 352.13,
+        "avgPts": -65.63
+      },
+      "NSDQ": {
+        "n": 77,
+        "win": 37.7,
+        "avg": -0.191,
+        "sum": -14.7,
+        "pf": 0.65,
+        "tp": 8,
+        "sl": 39,
+        "time": 30,
+        "maxLoseRun": 6,
+        "avgRiskPts": 115.85,
+        "avgPts": -25.68
+      }
+    },
+    "ob_sweep takes PDH/PDL": {
+      "BTCUSD": {
+        "n": 137,
+        "win": 40.9,
+        "avg": -0.111,
+        "sum": -15.3,
+        "pf": 0.79,
+        "tp": 23,
+        "sl": 61,
+        "time": 53,
+        "maxLoseRun": 10,
+        "avgRiskPts": 300.49,
+        "avgPts": -38.78
+      },
+      "NSDQ": {
+        "n": 133,
+        "win": 36.1,
+        "avg": -0.119,
+        "sum": -15.8,
+        "pf": 0.81,
+        "tp": 28,
+        "sl": 79,
+        "time": 26,
+        "maxLoseRun": 8,
+        "avgRiskPts": 60.29,
+        "avgPts": -9.88
+      }
+    },
+    "ob_leg >= 1.0 ATR": {
+      "BTCUSD": {
+        "n": 566,
+        "win": 39.0,
+        "avg": -0.113,
+        "sum": -63.7,
+        "pf": 0.81,
+        "tp": 122,
+        "sl": 281,
+        "time": 163,
+        "maxLoseRun": 14,
+        "avgRiskPts": 232.54,
+        "avgPts": -33.07
+      },
+      "NSDQ": {
+        "n": 414,
+        "win": 39.1,
+        "avg": -0.064,
+        "sum": -26.4,
+        "pf": 0.89,
+        "tp": 79,
+        "sl": 218,
+        "time": 117,
+        "maxLoseRun": 9,
+        "avgRiskPts": 66.28,
+        "avgPts": -7.62
+      }
+    },
+    "ob_leg >= 2.0 ATR": {
+      "BTCUSD": {
+        "n": 356,
+        "win": 41.9,
+        "avg": -0.055,
+        "sum": -19.7,
+        "pf": 0.9,
+        "tp": 66,
+        "sl": 154,
+        "time": 136,
+        "maxLoseRun": 11,
+        "avgRiskPts": 270.86,
+        "avgPts": -20.55
+      },
+      "NSDQ": {
+        "n": 235,
+        "win": 43.0,
+        "avg": -0.062,
+        "sum": -14.5,
+        "pf": 0.88,
+        "tp": 37,
+        "sl": 115,
+        "time": 83,
+        "maxLoseRun": 13,
+        "avgRiskPts": 81.38,
+        "avgPts": -9.0
+      }
+    },
+    "ob_London + sweep takes PDH/PDL": {
+      "BTCUSD": {
+        "n": 28,
+        "win": 28.6,
+        "avg": -0.476,
+        "sum": -13.3,
+        "pf": 0.38,
+        "tp": 3,
+        "sl": 18,
+        "time": 7,
+        "maxLoseRun": 6,
+        "avgRiskPts": 211.21,
+        "avgPts": -77.72
+      },
+      "NSDQ": {
+        "n": 38,
+        "win": 23.7,
+        "avg": -0.283,
+        "sum": -10.7,
+        "pf": 0.62,
+        "tp": 9,
+        "sl": 27,
+        "time": 2,
+        "maxLoseRun": 7,
+        "avgRiskPts": 41.97,
+        "avgPts": -14.03
+      }
+    },
+    "ob_London + leg >= 1.0 ATR": {
+      "BTCUSD": {
+        "n": 113,
+        "win": 39.8,
+        "avg": -0.059,
+        "sum": -6.7,
+        "pf": 0.91,
+        "tp": 30,
+        "sl": 60,
+        "time": 23,
+        "maxLoseRun": 13,
+        "avgRiskPts": 188.0,
+        "avgPts": -30.08
+      },
+      "NSDQ": {
+        "n": 98,
+        "win": 34.7,
+        "avg": -0.062,
+        "sum": -6.0,
+        "pf": 0.9,
+        "tp": 24,
+        "sl": 59,
+        "time": 15,
+        "maxLoseRun": 9,
+        "avgRiskPts": 42.62,
+        "avgPts": -1.04
+      }
+    },
+    "grid_bos_k2_w6_h12": {
+      "BTCUSD": {
+        "n": 747,
+        "win": 42.7,
+        "avg": -0.091,
+        "sum": -67.6,
+        "pf": 0.78,
+        "tp": 65,
+        "sl": 212,
+        "time": 470,
+        "maxLoseRun": 8,
+        "avgRiskPts": 306.1,
+        "avgPts": -25.4
+      },
+      "NSDQ": {
+        "n": 510,
+        "win": 43.3,
+        "avg": -0.066,
+        "sum": -33.4,
+        "pf": 0.83,
+        "tp": 22,
+        "sl": 144,
+        "time": 344,
+        "maxLoseRun": 11,
+        "avgRiskPts": 94.17,
+        "avgPts": -6.43
+      }
+    },
+    "grid_bos_k2_w6_h24": {
+      "BTCUSD": {
+        "n": 685,
+        "win": 41.8,
+        "avg": -0.081,
+        "sum": -55.3,
+        "pf": 0.85,
+        "tp": 108,
+        "sl": 286,
+        "time": 291,
+        "maxLoseRun": 11,
+        "avgRiskPts": 307.59,
+        "avgPts": -15.19
+      },
+      "NSDQ": {
+        "n": 465,
+        "win": 40.2,
+        "avg": -0.088,
+        "sum": -40.8,
+        "pf": 0.83,
+        "tp": 56,
+        "sl": 204,
+        "time": 205,
+        "maxLoseRun": 9,
+        "avgRiskPts": 93.63,
+        "avgPts": -8.57
+      }
+    },
+    "grid_bos_k2_w6_h48": {
+      "BTCUSD": {
+        "n": 617,
+        "win": 39.7,
+        "avg": -0.076,
+        "sum": -46.8,
+        "pf": 0.88,
+        "tp": 143,
+        "sl": 325,
+        "time": 149,
+        "maxLoseRun": 10,
+        "avgRiskPts": 311.43,
+        "avgPts": -11.48
+      },
+      "NSDQ": {
+        "n": 415,
+        "win": 37.6,
+        "avg": -0.094,
+        "sum": -39.0,
+        "pf": 0.84,
+        "tp": 79,
+        "sl": 226,
+        "time": 110,
+        "maxLoseRun": 11,
+        "avgRiskPts": 95.73,
+        "avgPts": -11.4
+      }
+    },
+    "grid_bos_k2_w12_h12": {
+      "BTCUSD": {
+        "n": 1111,
+        "win": 42.8,
+        "avg": -0.103,
+        "sum": -114.2,
+        "pf": 0.74,
+        "tp": 77,
+        "sl": 281,
+        "time": 753,
+        "maxLoseRun": 9,
+        "avgRiskPts": 322.25,
+        "avgPts": -28.23
+      },
+      "NSDQ": {
+        "n": 738,
+        "win": 44.4,
+        "avg": -0.055,
+        "sum": -40.8,
+        "pf": 0.85,
+        "tp": 32,
+        "sl": 194,
+        "time": 512,
+        "maxLoseRun": 9,
+        "avgRiskPts": 96.34,
+        "avgPts": -4.27
+      }
+    },
+    "grid_bos_k2_w12_h24": {
+      "BTCUSD": {
+        "n": 941,
+        "win": 41.1,
+        "avg": -0.088,
+        "sum": -82.7,
+        "pf": 0.83,
+        "tp": 130,
+        "sl": 363,
+        "time": 448,
+        "maxLoseRun": 8,
+        "avgRiskPts": 324.32,
+        "avgPts": -20.63
+      },
+      "NSDQ": {
+        "n": 641,
+        "win": 41.5,
+        "avg": -0.065,
+        "sum": -41.9,
+        "pf": 0.87,
+        "tp": 81,
+        "sl": 265,
+        "time": 295,
+        "maxLoseRun": 8,
+        "avgRiskPts": 96.5,
+        "avgPts": -4.88
+      }
+    },
+    "grid_bos_k2_w12_h48": {
+      "BTCUSD": {
+        "n": 794,
+        "win": 40.3,
+        "avg": -0.078,
+        "sum": -61.9,
+        "pf": 0.87,
+        "tp": 165,
+        "sl": 399,
+        "time": 230,
+        "maxLoseRun": 9,
+        "avgRiskPts": 332.06,
+        "avgPts": -19.57
+      },
+      "NSDQ": {
+        "n": 542,
+        "win": 40.8,
+        "avg": -0.024,
+        "sum": -13.1,
+        "pf": 0.96,
+        "tp": 108,
+        "sl": 279,
+        "time": 155,
+        "maxLoseRun": 9,
+        "avgRiskPts": 98.61,
+        "avgPts": -3.92
+      }
+    },
+    "grid_bos_k2_w18_h12": {
+      "BTCUSD": {
+        "n": 1216,
+        "win": 43.0,
+        "avg": -0.097,
+        "sum": -118.1,
+        "pf": 0.75,
+        "tp": 82,
+        "sl": 297,
+        "time": 837,
+        "maxLoseRun": 10,
+        "avgRiskPts": 336.02,
+        "avgPts": -29.73
+      },
+      "NSDQ": {
+        "n": 823,
+        "win": 44.2,
+        "avg": -0.044,
+        "sum": -36.4,
+        "pf": 0.88,
+        "tp": 35,
+        "sl": 203,
+        "time": 585,
+        "maxLoseRun": 10,
+        "avgRiskPts": 97.93,
+        "avgPts": -3.67
+      }
+    },
+    "grid_bos_k2_w18_h24": {
+      "BTCUSD": {
+        "n": 1016,
+        "win": 41.3,
+        "avg": -0.093,
+        "sum": -94.2,
+        "pf": 0.81,
+        "tp": 131,
+        "sl": 377,
+        "time": 508,
+        "maxLoseRun": 9,
+        "avgRiskPts": 338.38,
+        "avgPts": -24.63
+      },
+      "NSDQ": {
+        "n": 705,
+        "win": 42.6,
+        "avg": -0.037,
+        "sum": -25.8,
+        "pf": 0.92,
+        "tp": 87,
+        "sl": 274,
+        "time": 344,
+        "maxLoseRun": 9,
+        "avgRiskPts": 98.42,
+        "avgPts": -2.7
+      }
+    },
+    "grid_bos_k2_w18_h48": {
+      "BTCUSD": {
+        "n": 833,
+        "win": 40.2,
+        "avg": -0.089,
+        "sum": -74.2,
+        "pf": 0.85,
+        "tp": 165,
+        "sl": 413,
+        "time": 255,
+        "maxLoseRun": 12,
+        "avgRiskPts": 350.56,
+        "avgPts": -27.15
+      },
+      "NSDQ": {
+        "n": 580,
+        "win": 40.9,
+        "avg": -0.008,
+        "sum": -4.4,
+        "pf": 0.99,
+        "tp": 119,
+        "sl": 291,
+        "time": 170,
+        "maxLoseRun": 9,
+        "avgRiskPts": 99.82,
+        "avgPts": -2.99
+      }
+    },
+    "grid_bos_k3_w6_h12": {
+      "BTCUSD": {
+        "n": 416,
+        "win": 43.5,
+        "avg": -0.069,
+        "sum": -28.9,
+        "pf": 0.82,
+        "tp": 34,
+        "sl": 101,
+        "time": 281,
+        "maxLoseRun": 11,
+        "avgRiskPts": 351.1,
+        "avgPts": -22.34
+      },
+      "NSDQ": {
+        "n": 277,
+        "win": 42.2,
+        "avg": -0.105,
+        "sum": -29.2,
+        "pf": 0.72,
+        "tp": 5,
+        "sl": 73,
+        "time": 199,
+        "maxLoseRun": 7,
+        "avgRiskPts": 106.73,
+        "avgPts": -10.61
+      }
+    },
+    "grid_bos_k3_w6_h24": {
+      "BTCUSD": {
+        "n": 393,
+        "win": 43.0,
+        "avg": -0.07,
+        "sum": -27.4,
+        "pf": 0.86,
+        "tp": 56,
+        "sl": 150,
+        "time": 187,
+        "maxLoseRun": 9,
+        "avgRiskPts": 352.81,
+        "avgPts": -13.56
+      },
+      "NSDQ": {
+        "n": 264,
+        "win": 37.9,
+        "avg": -0.121,
+        "sum": -32.0,
+        "pf": 0.76,
+        "tp": 25,
+        "sl": 109,
+        "time": 130,
+        "maxLoseRun": 10,
+        "avgRiskPts": 105.35,
+        "avgPts": -12.62
+      }
+    },
+    "grid_bos_k3_w6_h48": {
+      "BTCUSD": {
+        "n": 368,
+        "win": 40.2,
+        "avg": -0.051,
+        "sum": -18.8,
+        "pf": 0.91,
+        "tp": 82,
+        "sl": 189,
+        "time": 97,
+        "maxLoseRun": 8,
+        "avgRiskPts": 351.95,
+        "avgPts": -7.68
+      },
+      "NSDQ": {
+        "n": 246,
+        "win": 35.0,
+        "avg": -0.153,
+        "sum": -37.7,
+        "pf": 0.74,
+        "tp": 38,
+        "sl": 132,
+        "time": 76,
+        "maxLoseRun": 9,
+        "avgRiskPts": 107.18,
+        "avgPts": -16.24
+      }
+    },
+    "grid_bos_k3_w12_h12": {
+      "BTCUSD": {
+        "n": 701,
+        "win": 43.2,
+        "avg": -0.085,
+        "sum": -59.6,
+        "pf": 0.77,
+        "tp": 43,
+        "sl": 150,
+        "time": 508,
+        "maxLoseRun": 11,
+        "avgRiskPts": 364.73,
+        "avgPts": -25.74
+      },
+      "NSDQ": {
+        "n": 463,
+        "win": 44.3,
+        "avg": -0.069,
+        "sum": -32.1,
+        "pf": 0.8,
+        "tp": 11,
+        "sl": 103,
+        "time": 349,
+        "maxLoseRun": 9,
+        "avgRiskPts": 106.0,
+        "avgPts": -6.47
+      }
+    },
+    "grid_bos_k3_w12_h24": {
+      "BTCUSD": {
+        "n": 635,
+        "win": 42.8,
+        "avg": -0.074,
+        "sum": -47.2,
+        "pf": 0.84,
+        "tp": 73,
+        "sl": 216,
+        "time": 346,
+        "maxLoseRun": 13,
+        "avgRiskPts": 367.68,
+        "avgPts": -11.59
+      },
+      "NSDQ": {
+        "n": 422,
+        "win": 40.3,
+        "avg": -0.106,
+        "sum": -44.7,
+        "pf": 0.77,
+        "tp": 36,
+        "sl": 159,
+        "time": 227,
+        "maxLoseRun": 13,
+        "avgRiskPts": 106.13,
+        "avgPts": -8.26
+      }
+    },
+    "grid_bos_k3_w12_h48": {
+      "BTCUSD": {
+        "n": 556,
+        "win": 41.4,
+        "avg": -0.058,
+        "sum": -32.4,
+        "pf": 0.9,
+        "tp": 108,
+        "sl": 261,
+        "time": 187,
+        "maxLoseRun": 12,
+        "avgRiskPts": 370.44,
+        "avgPts": -10.89
+      },
+      "NSDQ": {
+        "n": 363,
+        "win": 38.8,
+        "avg": -0.088,
+        "sum": -32.0,
+        "pf": 0.84,
+        "tp": 53,
+        "sl": 180,
+        "time": 130,
+        "maxLoseRun": 8,
+        "avgRiskPts": 108.8,
+        "avgPts": -8.28
+      }
+    },
+    "grid_bos_k3_w18_h12": {
+      "BTCUSD": {
+        "n": 830,
+        "win": 43.9,
+        "avg": -0.065,
+        "sum": -54.2,
+        "pf": 0.81,
+        "tp": 51,
+        "sl": 157,
+        "time": 622,
+        "maxLoseRun": 13,
+        "avgRiskPts": 383.55,
+        "avgPts": -24.78
+      },
+      "NSDQ": {
+        "n": 543,
+        "win": 42.7,
+        "avg": -0.067,
+        "sum": -36.6,
+        "pf": 0.8,
+        "tp": 16,
+        "sl": 119,
+        "time": 408,
+        "maxLoseRun": 11,
+        "avgRiskPts": 109.52,
+        "avgPts": -7.43
+      }
+    },
+    "grid_bos_k3_w18_h24": {
+      "BTCUSD": {
+        "n": 729,
+        "win": 44.4,
+        "avg": -0.039,
+        "sum": -28.4,
+        "pf": 0.91,
+        "tp": 85,
+        "sl": 230,
+        "time": 414,
+        "maxLoseRun": 12,
+        "avgRiskPts": 386.17,
+        "avgPts": -6.36
+      },
+      "NSDQ": {
+        "n": 488,
+        "win": 41.6,
+        "avg": -0.067,
+        "sum": -32.8,
+        "pf": 0.85,
+        "tp": 45,
+        "sl": 171,
+        "time": 272,
+        "maxLoseRun": 14,
+        "avgRiskPts": 110.19,
+        "avgPts": -7.15
+      }
+    },
+    "grid_bos_k3_w18_h48": {
+      "BTCUSD": {
+        "n": 622,
+        "win": 42.0,
+        "avg": -0.056,
+        "sum": -34.9,
+        "pf": 0.9,
+        "tp": 115,
+        "sl": 282,
+        "time": 225,
+        "maxLoseRun": 14,
+        "avgRiskPts": 393.83,
+        "avgPts": -16.44
+      },
+      "NSDQ": {
+        "n": 415,
+        "win": 39.3,
+        "avg": -0.063,
+        "sum": -26.2,
+        "pf": 0.88,
+        "tp": 62,
+        "sl": 199,
+        "time": 154,
+        "maxLoseRun": 10,
+        "avgRiskPts": 112.83,
+        "avgPts": -8.2
+      }
+    },
+    "grid_fvg_k2_w6_h12": {
+      "BTCUSD": {
+        "n": 292,
+        "win": 39.0,
+        "avg": -0.198,
+        "sum": -57.9,
+        "pf": 0.66,
+        "tp": 38,
+        "sl": 134,
+        "time": 120,
+        "maxLoseRun": 8,
+        "avgRiskPts": 204.84,
+        "avgPts": -40.95
+      },
+      "NSDQ": {
+        "n": 178,
+        "win": 39.3,
+        "avg": -0.08,
+        "sum": -14.2,
+        "pf": 0.85,
+        "tp": 26,
+        "sl": 78,
+        "time": 74,
+        "maxLoseRun": 14,
+        "avgRiskPts": 65.55,
+        "avgPts": -7.04
+      }
+    },
+    "grid_fvg_k2_w6_h24": {
+      "BTCUSD": {
+        "n": 285,
+        "win": 34.4,
+        "avg": -0.234,
+        "sum": -66.7,
+        "pf": 0.66,
+        "tp": 52,
+        "sl": 159,
+        "time": 74,
+        "maxLoseRun": 8,
+        "avgRiskPts": 204.85,
+        "avgPts": -45.58
+      },
+      "NSDQ": {
+        "n": 171,
+        "win": 39.2,
+        "avg": -0.02,
+        "sum": -3.4,
+        "pf": 0.97,
+        "tp": 40,
+        "sl": 93,
+        "time": 38,
+        "maxLoseRun": 8,
+        "avgRiskPts": 65.15,
+        "avgPts": -5.52
+      }
+    },
+    "grid_fvg_k2_w6_h48": {
+      "BTCUSD": {
+        "n": 277,
+        "win": 32.1,
+        "avg": -0.222,
+        "sum": -61.5,
+        "pf": 0.7,
+        "tp": 71,
+        "sl": 174,
+        "time": 32,
+        "maxLoseRun": 13,
+        "avgRiskPts": 206.55,
+        "avgPts": -34.04
+      },
+      "NSDQ": {
+        "n": 165,
+        "win": 36.4,
+        "avg": -0.061,
+        "sum": -10.1,
+        "pf": 0.9,
+        "tp": 44,
+        "sl": 101,
+        "time": 20,
+        "maxLoseRun": 14,
+        "avgRiskPts": 65.51,
+        "avgPts": -5.15
+      }
+    },
+    "grid_fvg_k2_w12_h12": {
+      "BTCUSD": {
+        "n": 458,
+        "win": 40.4,
+        "avg": -0.163,
+        "sum": -74.7,
+        "pf": 0.7,
+        "tp": 58,
+        "sl": 190,
+        "time": 210,
+        "maxLoseRun": 11,
+        "avgRiskPts": 220.72,
+        "avgPts": -31.39
+      },
+      "NSDQ": {
+        "n": 284,
+        "win": 39.4,
+        "avg": -0.083,
+        "sum": -23.6,
+        "pf": 0.83,
+        "tp": 37,
+        "sl": 117,
+        "time": 130,
+        "maxLoseRun": 10,
+        "avgRiskPts": 67.2,
+        "avgPts": -5.98
+      }
+    },
+    "grid_fvg_k2_w12_h24": {
+      "BTCUSD": {
+        "n": 442,
+        "win": 37.1,
+        "avg": -0.173,
+        "sum": -76.3,
+        "pf": 0.73,
+        "tp": 81,
+        "sl": 229,
+        "time": 132,
+        "maxLoseRun": 10,
+        "avgRiskPts": 221.06,
+        "avgPts": -35.93
+      },
+      "NSDQ": {
+        "n": 273,
+        "win": 38.5,
+        "avg": -0.063,
+        "sum": -17.3,
+        "pf": 0.89,
+        "tp": 56,
+        "sl": 149,
+        "time": 68,
+        "maxLoseRun": 7,
+        "avgRiskPts": 66.72,
+        "avgPts": -6.27
+      }
+    },
+    "grid_fvg_k2_w12_h48": {
+      "BTCUSD": {
+        "n": 417,
+        "win": 35.3,
+        "avg": -0.135,
+        "sum": -56.4,
+        "pf": 0.81,
+        "tp": 111,
+        "sl": 248,
+        "time": 58,
+        "maxLoseRun": 10,
+        "avgRiskPts": 225.73,
+        "avgPts": -22.68
+      },
+      "NSDQ": {
+        "n": 259,
+        "win": 37.1,
+        "avg": -0.062,
+        "sum": -16.1,
+        "pf": 0.9,
+        "tp": 63,
+        "sl": 155,
+        "time": 41,
+        "maxLoseRun": 8,
+        "avgRiskPts": 67.3,
+        "avgPts": -4.94
+      }
+    },
+    "grid_fvg_k2_w18_h12": {
+      "BTCUSD": {
+        "n": 521,
+        "win": 41.5,
+        "avg": -0.155,
+        "sum": -80.9,
+        "pf": 0.7,
+        "tp": 60,
+        "sl": 207,
+        "time": 254,
+        "maxLoseRun": 10,
+        "avgRiskPts": 231.13,
+        "avgPts": -33.37
+      },
+      "NSDQ": {
+        "n": 327,
+        "win": 40.1,
+        "avg": -0.056,
+        "sum": -18.5,
+        "pf": 0.88,
+        "tp": 43,
+        "sl": 124,
+        "time": 160,
+        "maxLoseRun": 8,
+        "avgRiskPts": 67.54,
+        "avgPts": -4.4
+      }
+    },
+    "grid_fvg_k2_w18_h24": {
+      "BTCUSD": {
+        "n": 493,
+        "win": 38.1,
+        "avg": -0.152,
+        "sum": -74.8,
+        "pf": 0.75,
+        "tp": 90,
+        "sl": 248,
+        "time": 155,
+        "maxLoseRun": 10,
+        "avgRiskPts": 231.24,
+        "avgPts": -34.6
+      },
+      "NSDQ": {
+        "n": 308,
+        "win": 40.9,
+        "avg": -0.015,
+        "sum": -4.6,
+        "pf": 0.97,
+        "tp": 67,
+        "sl": 162,
+        "time": 79,
+        "maxLoseRun": 7,
+        "avgRiskPts": 67.26,
+        "avgPts": -3.86
+      }
+    },
+    "grid_fvg_k2_w18_h48": {
+      "BTCUSD": {
+        "n": 461,
+        "win": 36.2,
+        "avg": -0.115,
+        "sum": -53.2,
+        "pf": 0.83,
+        "tp": 123,
+        "sl": 267,
+        "time": 71,
+        "maxLoseRun": 9,
+        "avgRiskPts": 236.93,
+        "avgPts": -22.05
+      },
+      "NSDQ": {
+        "n": 293,
+        "win": 39.2,
+        "avg": -0.009,
+        "sum": -2.7,
+        "pf": 0.98,
+        "tp": 75,
+        "sl": 169,
+        "time": 49,
+        "maxLoseRun": 7,
+        "avgRiskPts": 67.87,
+        "avgPts": -1.99
+      }
+    },
+    "grid_fvg_k3_w6_h12": {
+      "BTCUSD": {
+        "n": 172,
+        "win": 40.1,
+        "avg": -0.211,
+        "sum": -36.3,
+        "pf": 0.62,
+        "tp": 17,
+        "sl": 74,
+        "time": 81,
+        "maxLoseRun": 10,
+        "avgRiskPts": 230.58,
+        "avgPts": -46.87
+      },
+      "NSDQ": {
+        "n": 101,
+        "win": 38.6,
+        "avg": -0.083,
+        "sum": -8.3,
+        "pf": 0.83,
+        "tp": 12,
+        "sl": 39,
+        "time": 50,
+        "maxLoseRun": 7,
+        "avgRiskPts": 77.13,
+        "avgPts": -3.76
+      }
+    },
+    "grid_fvg_k3_w6_h24": {
+      "BTCUSD": {
+        "n": 170,
+        "win": 34.7,
+        "avg": -0.238,
+        "sum": -40.4,
+        "pf": 0.63,
+        "tp": 26,
+        "sl": 90,
+        "time": 54,
+        "maxLoseRun": 12,
+        "avgRiskPts": 232.48,
+        "avgPts": -50.61
+      },
+      "NSDQ": {
+        "n": 99,
+        "win": 41.4,
+        "avg": -0.023,
+        "sum": -2.2,
+        "pf": 0.96,
+        "tp": 20,
+        "sl": 51,
+        "time": 28,
+        "maxLoseRun": 9,
+        "avgRiskPts": 76.77,
+        "avgPts": -1.67
+      }
+    },
+    "grid_fvg_k3_w6_h48": {
+      "BTCUSD": {
+        "n": 167,
+        "win": 31.1,
+        "avg": -0.269,
+        "sum": -44.9,
+        "pf": 0.63,
+        "tp": 35,
+        "sl": 107,
+        "time": 25,
+        "maxLoseRun": 12,
+        "avgRiskPts": 233.79,
+        "avgPts": -44.51
+      },
+      "NSDQ": {
+        "n": 95,
+        "win": 35.8,
+        "avg": -0.066,
+        "sum": -6.3,
+        "pf": 0.9,
+        "tp": 24,
+        "sl": 57,
+        "time": 14,
+        "maxLoseRun": 8,
+        "avgRiskPts": 77.23,
+        "avgPts": -3.54
+      }
+    },
+    "grid_fvg_k3_w12_h12": {
+      "BTCUSD": {
+        "n": 313,
+        "win": 41.2,
+        "avg": -0.168,
+        "sum": -52.6,
+        "pf": 0.66,
+        "tp": 32,
+        "sl": 118,
+        "time": 163,
+        "maxLoseRun": 12,
+        "avgRiskPts": 244.64,
+        "avgPts": -38.51
+      },
+      "NSDQ": {
+        "n": 199,
+        "win": 41.2,
+        "avg": -0.045,
+        "sum": -8.9,
+        "pf": 0.9,
+        "tp": 21,
+        "sl": 73,
+        "time": 105,
+        "maxLoseRun": 9,
+        "avgRiskPts": 75.32,
+        "avgPts": -1.44
+      }
+    },
+    "grid_fvg_k3_w12_h24": {
+      "BTCUSD": {
+        "n": 303,
+        "win": 37.6,
+        "avg": -0.162,
+        "sum": -49.2,
+        "pf": 0.72,
+        "tp": 49,
+        "sl": 145,
+        "time": 109,
+        "maxLoseRun": 13,
+        "avgRiskPts": 246.32,
+        "avgPts": -42.15
+      },
+      "NSDQ": {
+        "n": 191,
+        "win": 41.9,
+        "avg": -0.043,
+        "sum": -8.2,
+        "pf": 0.92,
+        "tp": 34,
+        "sl": 95,
+        "time": 62,
+        "maxLoseRun": 7,
+        "avgRiskPts": 74.69,
+        "avgPts": -1.93
+      }
+    },
+    "grid_fvg_k3_w12_h48": {
+      "BTCUSD": {
+        "n": 292,
+        "win": 35.3,
+        "avg": -0.155,
+        "sum": -45.1,
+        "pf": 0.77,
+        "tp": 68,
+        "sl": 172,
+        "time": 52,
+        "maxLoseRun": 12,
+        "avgRiskPts": 248.65,
+        "avgPts": -37.09
+      },
+      "NSDQ": {
+        "n": 181,
+        "win": 37.6,
+        "avg": -0.059,
+        "sum": -10.7,
+        "pf": 0.9,
+        "tp": 41,
+        "sl": 105,
+        "time": 35,
+        "maxLoseRun": 12,
+        "avgRiskPts": 75.29,
+        "avgPts": -1.42
+      }
+    },
+    "grid_fvg_k3_w18_h12": {
+      "BTCUSD": {
+        "n": 388,
+        "win": 44.1,
+        "avg": -0.119,
+        "sum": -46.1,
+        "pf": 0.74,
+        "tp": 37,
+        "sl": 132,
+        "time": 219,
+        "maxLoseRun": 13,
+        "avgRiskPts": 257.78,
+        "avgPts": -30.25
+      },
+      "NSDQ": {
+        "n": 250,
+        "win": 39.6,
+        "avg": -0.089,
+        "sum": -22.3,
+        "pf": 0.8,
+        "tp": 23,
+        "sl": 90,
+        "time": 137,
+        "maxLoseRun": 12,
+        "avgRiskPts": 80.07,
+        "avgPts": -6.07
+      }
+    },
+    "grid_fvg_k3_w18_h24": {
+      "BTCUSD": {
+        "n": 368,
+        "win": 39.1,
+        "avg": -0.123,
+        "sum": -45.1,
+        "pf": 0.78,
+        "tp": 60,
+        "sl": 168,
+        "time": 140,
+        "maxLoseRun": 13,
+        "avgRiskPts": 258.12,
+        "avgPts": -36.72
+      },
+      "NSDQ": {
+        "n": 241,
+        "win": 42.7,
+        "avg": -0.056,
+        "sum": -13.4,
+        "pf": 0.9,
+        "tp": 42,
+        "sl": 119,
+        "time": 80,
+        "maxLoseRun": 8,
+        "avgRiskPts": 79.51,
+        "avgPts": -6.35
+      }
+    },
+    "grid_fvg_k3_w18_h48": {
+      "BTCUSD": {
+        "n": 347,
+        "win": 36.6,
+        "avg": -0.133,
+        "sum": -46.1,
+        "pf": 0.8,
+        "tp": 80,
+        "sl": 197,
+        "time": 70,
+        "maxLoseRun": 12,
+        "avgRiskPts": 262.07,
+        "avgPts": -38.11
+      },
+      "NSDQ": {
+        "n": 228,
+        "win": 38.6,
+        "avg": -0.037,
+        "sum": -8.5,
+        "pf": 0.94,
+        "tp": 52,
+        "sl": 129,
+        "time": 47,
+        "maxLoseRun": 10,
+        "avgRiskPts": 80.32,
+        "avgPts": -3.85
+      }
+    },
+    "grid_ob_k2_w6_h12": {
+      "BTCUSD": {
+        "n": 361,
+        "win": 43.5,
+        "avg": -0.058,
+        "sum": -20.8,
+        "pf": 0.9,
+        "tp": 74,
+        "sl": 162,
+        "time": 125,
+        "maxLoseRun": 11,
+        "avgRiskPts": 189.31,
+        "avgPts": -11.93
+      },
+      "NSDQ": {
+        "n": 288,
+        "win": 42.7,
+        "avg": -0.021,
+        "sum": -6.1,
+        "pf": 0.96,
+        "tp": 49,
+        "sl": 124,
+        "time": 115,
+        "maxLoseRun": 10,
+        "avgRiskPts": 63.3,
+        "avgPts": -6.93
+      }
+    },
+    "grid_ob_k2_w6_h24": {
+      "BTCUSD": {
+        "n": 347,
+        "win": 40.3,
+        "avg": -0.074,
+        "sum": -25.8,
+        "pf": 0.88,
+        "tp": 95,
+        "sl": 182,
+        "time": 70,
+        "maxLoseRun": 9,
+        "avgRiskPts": 189.89,
+        "avgPts": -17.52
+      },
+      "NSDQ": {
+        "n": 274,
+        "win": 40.1,
+        "avg": -0.02,
+        "sum": -5.6,
+        "pf": 0.96,
+        "tp": 60,
+        "sl": 146,
+        "time": 68,
+        "maxLoseRun": 8,
+        "avgRiskPts": 63.89,
+        "avgPts": -7.31
+      }
+    },
+    "grid_ob_k2_w6_h48": {
+      "BTCUSD": {
+        "n": 343,
+        "win": 37.3,
+        "avg": -0.1,
+        "sum": -34.3,
+        "pf": 0.86,
+        "tp": 106,
+        "sl": 204,
+        "time": 33,
+        "maxLoseRun": 9,
+        "avgRiskPts": 191.15,
+        "avgPts": -23.63
+      },
+      "NSDQ": {
+        "n": 265,
+        "win": 38.5,
+        "avg": 0.024,
+        "sum": 6.3,
+        "pf": 1.04,
+        "tp": 79,
+        "sl": 153,
+        "time": 33,
+        "maxLoseRun": 9,
+        "avgRiskPts": 63.3,
+        "avgPts": -7.85
+      }
+    },
+    "grid_ob_k2_w12_h12": {
+      "BTCUSD": {
+        "n": 613,
+        "win": 41.9,
+        "avg": -0.116,
+        "sum": -71.3,
+        "pf": 0.78,
+        "tp": 88,
+        "sl": 247,
+        "time": 278,
+        "maxLoseRun": 12,
+        "avgRiskPts": 228.54,
+        "avgPts": -27.52
+      },
+      "NSDQ": {
+        "n": 452,
+        "win": 40.9,
+        "avg": -0.071,
+        "sum": -32.1,
+        "pf": 0.86,
+        "tp": 64,
+        "sl": 186,
+        "time": 202,
+        "maxLoseRun": 11,
+        "avgRiskPts": 65.32,
+        "avgPts": -6.48
+      }
+    },
+    "grid_ob_k2_w12_h24": {
+      "BTCUSD": {
+        "n": 572,
+        "win": 39.0,
+        "avg": -0.114,
+        "sum": -65.5,
+        "pf": 0.81,
+        "tp": 124,
+        "sl": 285,
+        "time": 163,
+        "maxLoseRun": 14,
+        "avgRiskPts": 231.51,
+        "avgPts": -33.84
+      },
+      "NSDQ": {
+        "n": 422,
+        "win": 39.3,
+        "avg": -0.057,
+        "sum": -23.9,
+        "pf": 0.9,
+        "tp": 82,
+        "sl": 221,
+        "time": 119,
+        "maxLoseRun": 9,
+        "avgRiskPts": 65.71,
+        "avgPts": -7.55
+      }
+    },
+    "grid_ob_k2_w12_h48": {
+      "BTCUSD": {
+        "n": 537,
+        "win": 37.4,
+        "avg": -0.113,
+        "sum": -60.6,
+        "pf": 0.83,
+        "tp": 146,
+        "sl": 308,
+        "time": 83,
+        "maxLoseRun": 12,
+        "avgRiskPts": 236.19,
+        "avgPts": -29.34
+      },
+      "NSDQ": {
+        "n": 396,
+        "win": 37.6,
+        "avg": -0.0,
+        "sum": -0.1,
+        "pf": 1.0,
+        "tp": 109,
+        "sl": 228,
+        "time": 59,
+        "maxLoseRun": 10,
+        "avgRiskPts": 65.92,
+        "avgPts": -6.43
+      }
+    },
+    "grid_ob_k2_w18_h12": {
+      "BTCUSD": {
+        "n": 689,
+        "win": 41.8,
+        "avg": -0.124,
+        "sum": -85.5,
+        "pf": 0.76,
+        "tp": 92,
+        "sl": 271,
+        "time": 326,
+        "maxLoseRun": 12,
+        "avgRiskPts": 243.27,
+        "avgPts": -30.4
+      },
+      "NSDQ": {
+        "n": 516,
+        "win": 41.5,
+        "avg": -0.047,
+        "sum": -24.2,
+        "pf": 0.9,
+        "tp": 68,
+        "sl": 194,
+        "time": 254,
+        "maxLoseRun": 9,
+        "avgRiskPts": 68.61,
+        "avgPts": -6.25
+      }
+    },
+    "grid_ob_k2_w18_h24": {
+      "BTCUSD": {
+        "n": 635,
+        "win": 39.4,
+        "avg": -0.117,
+        "sum": -74.3,
+        "pf": 0.8,
+        "tp": 128,
+        "sl": 310,
+        "time": 197,
+        "maxLoseRun": 13,
+        "avgRiskPts": 248.52,
+        "avgPts": -35.59
+      },
+      "NSDQ": {
+        "n": 471,
+        "win": 41.0,
+        "avg": -0.017,
+        "sum": -7.8,
+        "pf": 0.97,
+        "tp": 96,
+        "sl": 233,
+        "time": 142,
+        "maxLoseRun": 11,
+        "avgRiskPts": 69.18,
+        "avgPts": -6.52
+      }
+    },
+    "grid_ob_k2_w18_h48": {
+      "BTCUSD": {
+        "n": 585,
+        "win": 37.1,
+        "avg": -0.114,
+        "sum": -66.6,
+        "pf": 0.83,
+        "tp": 150,
+        "sl": 329,
+        "time": 106,
+        "maxLoseRun": 14,
+        "avgRiskPts": 255.56,
+        "avgPts": -29.78
+      },
+      "NSDQ": {
+        "n": 439,
+        "win": 39.0,
+        "avg": 0.025,
+        "sum": 10.8,
+        "pf": 1.04,
+        "tp": 120,
+        "sl": 244,
+        "time": 75,
+        "maxLoseRun": 12,
+        "avgRiskPts": 69.75,
+        "avgPts": -4.59
+      }
+    },
+    "grid_ob_k3_w6_h12": {
+      "BTCUSD": {
+        "n": 177,
+        "win": 42.4,
+        "avg": -0.133,
+        "sum": -23.6,
+        "pf": 0.76,
+        "tp": 28,
+        "sl": 76,
+        "time": 73,
+        "maxLoseRun": 7,
+        "avgRiskPts": 208.81,
+        "avgPts": -13.44
+      },
+      "NSDQ": {
+        "n": 145,
+        "win": 41.4,
+        "avg": -0.07,
+        "sum": -10.2,
+        "pf": 0.86,
+        "tp": 21,
+        "sl": 61,
+        "time": 63,
+        "maxLoseRun": 5,
+        "avgRiskPts": 67.03,
+        "avgPts": -10.78
+      }
+    },
+    "grid_ob_k3_w6_h24": {
+      "BTCUSD": {
+        "n": 172,
+        "win": 38.4,
+        "avg": -0.152,
+        "sum": -26.1,
+        "pf": 0.76,
+        "tp": 38,
+        "sl": 91,
+        "time": 43,
+        "maxLoseRun": 7,
+        "avgRiskPts": 209.99,
+        "avgPts": -25.0
+      },
+      "NSDQ": {
+        "n": 140,
+        "win": 39.3,
+        "avg": -0.043,
+        "sum": -6.1,
+        "pf": 0.92,
+        "tp": 30,
+        "sl": 74,
+        "time": 36,
+        "maxLoseRun": 7,
+        "avgRiskPts": 67.46,
+        "avgPts": -7.51
+      }
+    },
+    "grid_ob_k3_w6_h48": {
+      "BTCUSD": {
+        "n": 172,
+        "win": 34.3,
+        "avg": -0.203,
+        "sum": -34.9,
+        "pf": 0.72,
+        "tp": 43,
+        "sl": 106,
+        "time": 23,
+        "maxLoseRun": 8,
+        "avgRiskPts": 209.99,
+        "avgPts": -35.78
+      },
+      "NSDQ": {
+        "n": 137,
+        "win": 38.7,
+        "avg": 0.033,
+        "sum": 4.5,
+        "pf": 1.05,
+        "tp": 41,
+        "sl": 79,
+        "time": 17,
+        "maxLoseRun": 5,
+        "avgRiskPts": 67.01,
+        "avgPts": -2.48
+      }
+    },
+    "grid_ob_k3_w12_h12": {
+      "BTCUSD": {
+        "n": 366,
+        "win": 39.9,
+        "avg": -0.155,
+        "sum": -56.8,
+        "pf": 0.7,
+        "tp": 44,
+        "sl": 136,
+        "time": 186,
+        "maxLoseRun": 15,
+        "avgRiskPts": 247.52,
+        "avgPts": -31.34
+      },
+      "NSDQ": {
+        "n": 277,
+        "win": 41.9,
+        "avg": -0.052,
+        "sum": -14.3,
+        "pf": 0.89,
+        "tp": 34,
+        "sl": 100,
+        "time": 143,
+        "maxLoseRun": 9,
+        "avgRiskPts": 69.47,
+        "avgPts": -7.77
+      }
+    },
+    "grid_ob_k3_w12_h24": {
+      "BTCUSD": {
+        "n": 347,
+        "win": 38.0,
+        "avg": -0.145,
+        "sum": -50.2,
+        "pf": 0.76,
+        "tp": 64,
+        "sl": 165,
+        "time": 118,
+        "maxLoseRun": 13,
+        "avgRiskPts": 249.33,
+        "avgPts": -32.52
+      },
+      "NSDQ": {
+        "n": 266,
+        "win": 39.5,
+        "avg": -0.038,
+        "sum": -10.1,
+        "pf": 0.93,
+        "tp": 51,
+        "sl": 131,
+        "time": 84,
+        "maxLoseRun": 13,
+        "avgRiskPts": 70.09,
+        "avgPts": -6.73
+      }
+    },
+    "grid_ob_k3_w12_h48": {
+      "BTCUSD": {
+        "n": 330,
+        "win": 37.0,
+        "avg": -0.134,
+        "sum": -44.1,
+        "pf": 0.8,
+        "tp": 77,
+        "sl": 187,
+        "time": 66,
+        "maxLoseRun": 12,
+        "avgRiskPts": 252.53,
+        "avgPts": -31.55
+      },
+      "NSDQ": {
+        "n": 253,
+        "win": 39.1,
+        "avg": 0.049,
+        "sum": 12.3,
+        "pf": 1.08,
+        "tp": 72,
+        "sl": 138,
+        "time": 43,
+        "maxLoseRun": 9,
+        "avgRiskPts": 70.06,
+        "avgPts": -1.37
+      }
+    },
+    "grid_ob_k3_w18_h12": {
+      "BTCUSD": {
+        "n": 456,
+        "win": 41.4,
+        "avg": -0.13,
+        "sum": -59.1,
+        "pf": 0.73,
+        "tp": 49,
+        "sl": 152,
+        "time": 255,
+        "maxLoseRun": 14,
+        "avgRiskPts": 273.47,
+        "avgPts": -29.33
+      },
+      "NSDQ": {
+        "n": 336,
+        "win": 41.1,
+        "avg": -0.061,
+        "sum": -20.6,
+        "pf": 0.86,
+        "tp": 40,
+        "sl": 116,
+        "time": 180,
+        "maxLoseRun": 10,
+        "avgRiskPts": 74.77,
+        "avgPts": -9.65
+      }
+    },
+    "grid_ob_k3_w18_h24": {
+      "BTCUSD": {
+        "n": 425,
+        "win": 39.8,
+        "avg": -0.122,
+        "sum": -51.9,
+        "pf": 0.78,
+        "tp": 71,
+        "sl": 192,
+        "time": 162,
+        "maxLoseRun": 9,
+        "avgRiskPts": 276.45,
+        "avgPts": -31.45
+      },
+      "NSDQ": {
+        "n": 319,
+        "win": 40.4,
+        "avg": -0.048,
+        "sum": -15.2,
+        "pf": 0.91,
+        "tp": 57,
+        "sl": 150,
+        "time": 112,
+        "maxLoseRun": 8,
+        "avgRiskPts": 76.35,
+        "avgPts": -9.53
+      }
+    },
+    "grid_ob_k3_w18_h48": {
+      "BTCUSD": {
+        "n": 398,
+        "win": 36.9,
+        "avg": -0.128,
+        "sum": -51.1,
+        "pf": 0.8,
+        "tp": 84,
+        "sl": 218,
+        "time": 96,
+        "maxLoseRun": 9,
+        "avgRiskPts": 281.31,
+        "avgPts": -31.94
+      },
+      "NSDQ": {
+        "n": 301,
+        "win": 38.5,
+        "avg": 0.001,
+        "sum": 0.3,
+        "pf": 1.0,
+        "tp": 75,
+        "sl": 162,
+        "time": 64,
+        "maxLoseRun": 10,
+        "avgRiskPts": 76.9,
+        "avgPts": -7.04
+      }
+    }
+  },
+  "gross": {
+    "bos_tp1": {
+      "BTCUSD": {
+        "n": 976,
+        "win": 50.1,
+        "avg": 0.012,
+        "sum": 11.7,
+        "pf": 1.03,
+        "tp": 360,
+        "sl": 337,
+        "time": 279,
+        "maxLoseRun": 8,
+        "avgRiskPts": 326.49,
+        "avgPts": 3.67
+      },
+      "NSDQ": {
+        "n": 666,
+        "win": 47.3,
+        "avg": -0.04,
+        "sum": -26.8,
+        "pf": 0.91,
+        "tp": 224,
+        "sl": 247,
+        "time": 195,
+        "maxLoseRun": 8,
+        "avgRiskPts": 97.46,
+        "avgPts": -4.49
+      }
+    },
+    "bos_tp2": {
+      "BTCUSD": {
+        "n": 941,
+        "win": 43.6,
+        "avg": 0.007,
+        "sum": 6.7,
+        "pf": 1.02,
+        "tp": 130,
+        "sl": 363,
+        "time": 448,
+        "maxLoseRun": 8,
+        "avgRiskPts": 324.32,
+        "avgPts": -0.63
+      },
+      "NSDQ": {
+        "n": 641,
+        "win": 41.8,
+        "avg": -0.046,
+        "sum": -29.3,
+        "pf": 0.9,
+        "tp": 81,
+        "sl": 265,
+        "time": 295,
+        "maxLoseRun": 8,
+        "avgRiskPts": 96.5,
+        "avgPts": -3.58
+      }
+    },
+    "fvg_tp1": {
+      "BTCUSD": {
+        "n": 454,
+        "win": 50.7,
+        "avg": 0.025,
+        "sum": 11.3,
+        "pf": 1.06,
+        "tp": 205,
+        "sl": 189,
+        "time": 60,
+        "maxLoseRun": 8,
+        "avgRiskPts": 222.18,
+        "avgPts": -8.31
+      },
+      "NSDQ": {
+        "n": 278,
+        "win": 54.3,
+        "avg": 0.053,
+        "sum": 14.9,
+        "pf": 1.12,
+        "tp": 125,
+        "sl": 116,
+        "time": 37,
+        "maxLoseRun": 5,
+        "avgRiskPts": 66.42,
+        "avgPts": -0.94
+      }
+    },
+    "fvg_tp2": {
+      "BTCUSD": {
+        "n": 442,
+        "win": 39.1,
+        "avg": -0.037,
+        "sum": -16.3,
+        "pf": 0.93,
+        "tp": 81,
+        "sl": 229,
+        "time": 132,
+        "maxLoseRun": 9,
+        "avgRiskPts": 221.06,
+        "avgPts": -15.93
+      },
+      "NSDQ": {
+        "n": 273,
+        "win": 38.8,
+        "avg": -0.034,
+        "sum": -9.3,
+        "pf": 0.94,
+        "tp": 56,
+        "sl": 149,
+        "time": 68,
+        "maxLoseRun": 7,
+        "avgRiskPts": 66.72,
+        "avgPts": -4.97
+      }
+    },
+    "ob_tp1": {
+      "BTCUSD": {
+        "n": 599,
+        "win": 52.6,
+        "avg": 0.057,
+        "sum": 34.2,
+        "pf": 1.14,
+        "tp": 271,
+        "sl": 235,
+        "time": 93,
+        "maxLoseRun": 9,
+        "avgRiskPts": 229.08,
+        "avgPts": -1.66
+      },
+      "NSDQ": {
+        "n": 437,
+        "win": 53.5,
+        "avg": 0.046,
+        "sum": 20.2,
+        "pf": 1.11,
+        "tp": 192,
+        "sl": 179,
+        "time": 66,
+        "maxLoseRun": 5,
+        "avgRiskPts": 65.07,
+        "avgPts": -3.13
+      }
+    },
+    "ob_tp2": {
+      "BTCUSD": {
+        "n": 572,
+        "win": 40.6,
+        "avg": 0.032,
+        "sum": 18.2,
+        "pf": 1.06,
+        "tp": 124,
+        "sl": 285,
+        "time": 163,
+        "maxLoseRun": 14,
+        "avgRiskPts": 231.51,
+        "avgPts": -13.84
+      },
+      "NSDQ": {
+        "n": 422,
+        "win": 39.6,
+        "avg": -0.026,
+        "sum": -10.8,
+        "pf": 0.95,
+        "tp": 82,
+        "sl": 221,
+        "time": 119,
+        "maxLoseRun": 9,
+        "avgRiskPts": 65.71,
+        "avgPts": -6.25
+      }
+    }
+  },
+  "lead_nsdq_short_fvg_tp1": {
+    "base (spread 1.3)": {
+      "n": 156,
+      "win": 55.1,
+      "avg": 0.083,
+      "sum": 12.9,
+      "pf": 1.2,
+      "tp": 79,
+      "sl": 61,
+      "time": 16,
+      "maxLoseRun": 5,
+      "avgRiskPts": 60.56,
+      "avgPts": 2.02,
+      "train": {
+        "n": 85,
+        "win": 56.5,
+        "avg": 0.111,
+        "sum": 9.4,
+        "pf": 1.28,
+        "tp": 44,
+        "sl": 31,
+        "time": 10,
+        "maxLoseRun": 5,
+        "avgRiskPts": 53.44,
+        "avgPts": 5.09
+      },
+      "test": {
+        "n": 71,
+        "win": 53.5,
+        "avg": 0.049,
+        "sum": 3.5,
+        "pf": 1.11,
+        "tp": 35,
+        "sl": 30,
+        "time": 6,
+        "maxLoseRun": 3,
+        "avgRiskPts": 69.07,
+        "avgPts": -1.66
+      }
+    },
+    "full data window": {
+      "n": 181,
+      "win": 54.1,
+      "avg": 0.067,
+      "sum": 12.2,
+      "pf": 1.16,
+      "tp": 90,
+      "sl": 71,
+      "time": 20,
+      "maxLoseRun": 5,
+      "avgRiskPts": 59.12,
+      "avgPts": 1.23,
+      "train": {
+        "n": 110,
+        "win": 54.5,
+        "avg": 0.079,
+        "sum": 8.7,
+        "pf": 1.19,
+        "tp": 55,
+        "sl": 41,
+        "time": 14,
+        "maxLoseRun": 5,
+        "avgRiskPts": 52.69,
+        "avgPts": 3.1
+      },
+      "test": {
+        "n": 71,
+        "win": 53.5,
+        "avg": 0.049,
+        "sum": 3.5,
+        "pf": 1.11,
+        "tp": 35,
+        "sl": 30,
+        "time": 6,
+        "maxLoseRun": 3,
+        "avgRiskPts": 69.07,
+        "avgPts": -1.66
+      }
+    },
+    "cost x2 (spread 2.6)": {
+      "n": 156,
+      "win": 54.5,
+      "avg": 0.051,
+      "sum": 8.0,
+      "pf": 1.12,
+      "tp": 79,
+      "sl": 61,
+      "time": 16,
+      "maxLoseRun": 5,
+      "avgRiskPts": 60.56,
+      "avgPts": 0.72,
+      "train": {
+        "n": 85,
+        "win": 55.3,
+        "avg": 0.076,
+        "sum": 6.5,
+        "pf": 1.19,
+        "tp": 44,
+        "sl": 31,
+        "time": 10,
+        "maxLoseRun": 5,
+        "avgRiskPts": 53.44,
+        "avgPts": 3.79
+      },
+      "test": {
+        "n": 71,
+        "win": 53.5,
+        "avg": 0.022,
+        "sum": 1.5,
+        "pf": 1.05,
+        "tp": 35,
+        "sl": 30,
+        "time": 6,
+        "maxLoseRun": 3,
+        "avgRiskPts": 69.07,
+        "avgPts": -2.96
+      }
+    },
+    "hold 12": {
+      "n": 157,
+      "win": 58.6,
+      "avg": 0.113,
+      "sum": 17.7,
+      "pf": 1.32,
+      "tp": 69,
+      "sl": 47,
+      "time": 41,
+      "maxLoseRun": 5,
+      "avgRiskPts": 60.33,
+      "avgPts": 5.24,
+      "train": {
+        "n": 86,
+        "win": 58.1,
+        "avg": 0.12,
+        "sum": 10.4,
+        "pf": 1.34,
+        "tp": 39,
+        "sl": 25,
+        "time": 22,
+        "maxLoseRun": 5,
+        "avgRiskPts": 53.11,
+        "avgPts": 7.47
+      },
+      "test": {
+        "n": 71,
+        "win": 59.2,
+        "avg": 0.104,
+        "sum": 7.4,
+        "pf": 1.29,
+        "tp": 30,
+        "sl": 22,
+        "time": 19,
+        "maxLoseRun": 3,
+        "avgRiskPts": 69.07,
+        "avgPts": 2.55
+      }
+    },
+    "hold 48": {
+      "n": 154,
+      "win": 56.5,
+      "avg": 0.085,
+      "sum": 13.1,
+      "pf": 1.19,
+      "tp": 83,
+      "sl": 65,
+      "time": 6,
+      "maxLoseRun": 5,
+      "avgRiskPts": 60.84,
+      "avgPts": 3.42,
+      "train": {
+        "n": 83,
+        "win": 57.8,
+        "avg": 0.102,
+        "sum": 8.5,
+        "pf": 1.24,
+        "tp": 45,
+        "sl": 34,
+        "time": 4,
+        "maxLoseRun": 5,
+        "avgRiskPts": 53.8,
+        "avgPts": 5.2
+      },
+      "test": {
+        "n": 71,
+        "win": 54.9,
+        "avg": 0.065,
+        "sum": 4.6,
+        "pf": 1.14,
+        "tp": 38,
+        "sl": 31,
+        "time": 2,
+        "maxLoseRun": 3,
+        "avgRiskPts": 69.07,
+        "avgPts": 1.34
+      }
+    },
+    "pivot k=3": {
+      "n": 105,
+      "win": 52.4,
+      "avg": 0.019,
+      "sum": 2.0,
+      "pf": 1.04,
+      "tp": 47,
+      "sl": 42,
+      "time": 16,
+      "maxLoseRun": 6,
+      "avgRiskPts": 72.0,
+      "avgPts": 3.15,
+      "train": {
+        "n": 62,
+        "win": 46.8,
+        "avg": -0.089,
+        "sum": -5.5,
+        "pf": 0.82,
+        "tp": 25,
+        "sl": 28,
+        "time": 9,
+        "maxLoseRun": 6,
+        "avgRiskPts": 63.88,
+        "avgPts": -2.75
+      },
+      "test": {
+        "n": 43,
+        "win": 60.5,
+        "avg": 0.175,
+        "sum": 7.5,
+        "pf": 1.48,
+        "tp": 22,
+        "sl": 14,
+        "time": 7,
+        "maxLoseRun": 3,
+        "avgRiskPts": 83.71,
+        "avgPts": 11.66
+      }
+    },
+    "tp 1.5R": {
+      "n": 155,
+      "win": 42.6,
+      "avg": -0.039,
+      "sum": -6.1,
+      "pf": 0.93,
+      "tp": 48,
+      "sl": 79,
+      "time": 28,
+      "maxLoseRun": 5,
+      "avgRiskPts": 60.32,
+      "avgPts": -3.09,
+      "train": {
+        "n": 84,
+        "win": 46.4,
+        "avg": 0.047,
+        "sum": 4.0,
+        "pf": 1.09,
+        "tp": 29,
+        "sl": 39,
+        "time": 16,
+        "maxLoseRun": 5,
+        "avgRiskPts": 53.22,
+        "avgPts": 3.12
+      },
+      "test": {
+        "n": 71,
+        "win": 38.0,
+        "avg": -0.141,
+        "sum": -10.0,
+        "pf": 0.77,
+        "tp": 19,
+        "sl": 40,
+        "time": 12,
+        "maxLoseRun": 5,
+        "avgRiskPts": 68.72,
+        "avgPts": -10.44
+      }
+    },
+    "tp 2R": {
+      "n": 155,
+      "win": 35.5,
+      "avg": -0.107,
+      "sum": -16.6,
+      "pf": 0.82,
+      "tp": 30,
+      "sl": 87,
+      "time": 38,
+      "maxLoseRun": 8,
+      "avgRiskPts": 60.32,
+      "avgPts": -4.87,
+      "train": {
+        "n": 84,
+        "win": 40.5,
+        "avg": 0.036,
+        "sum": 3.0,
+        "pf": 1.07,
+        "tp": 20,
+        "sl": 42,
+        "time": 22,
+        "maxLoseRun": 5,
+        "avgRiskPts": 53.22,
+        "avgPts": 1.9
+      },
+      "test": {
+        "n": 71,
+        "win": 29.6,
+        "avg": -0.276,
+        "sum": -19.6,
+        "pf": 0.6,
+        "tp": 10,
+        "sl": 45,
+        "time": 16,
+        "maxLoseRun": 8,
+        "avgRiskPts": 68.72,
+        "avgPts": -12.88
+      }
+    }
+  }
+}

@@ -10,9 +10,9 @@ import java.util.List;
 /**
  * Builders and drawing helpers for the non-time chart types of the bottom
  * panel (v3.17): Renko (wicks), Range Bars and Point & Figure. All three are
- * made from the candles the card already has (High/Low Break: its 5-minute
- * rows; Pair Chart H1: hourly candles, H8: 8-hour candles, M1: 1-minute
- * candles), and drawn in the card colours: blue up, red down.
+ * made from the candles the card already has (Pair Chart H1: hourly candles,
+ * H8: 8-hour candles, M1: 1-minute candles), and drawn in the card colours:
+ * blue up, red down.
  *   - Renko (wicks): bricks of size S (price) from the candle closes, one
  *     brick per S the close moves past the last brick close. The wick of a
  *     brick is the high / low of the candle that made it where it goes past
@@ -30,10 +30,17 @@ import java.util.List;
  * None of these have a time axis. Not financial advice.
  */
 final class AltChartDraw {
-    private static final int C_UP = 0xFF2F7FE0;
-    private static final int C_DOWN = 0xFFE5484D;
+    // v3.66 webcard theme: same blue / rose as the candle charts.
+    // v3.69: set by ChartDraw.useTheme (dark violet theme or white theme).
+    private static int C_UP = 0xFF3B82F6;
+    private static int C_DOWN = 0xFFF43F5E;
 
     private AltChartDraw() {}
+
+    static void setTheme(boolean white) {
+        C_UP = white ? 0xFF2563EB : 0xFF3B82F6;
+        C_DOWN = white ? 0xFFE11D48 : 0xFFF43F5E;
+    }
 
     /** One Renko brick or one Range bar. */
     static final class Obj {

@@ -7,7 +7,8 @@
 // not use ntfy. The server keeps the Pair Chart alert list in /api/status
 // (type "pair": leg A on touch, leg B on return after a 25-pip sweep). A
 // leg B alert carries its leg A id in notifyId, so it updates the same Android
-// notification that leg A opened (phase 2 of notification 1).
+// notification that leg A opened (phase 2 of notification 1). Type "ai" is the
+// Pattern Agent alert when the Gemini quota runs out (one per quota-out episode).
 //
 // Run as a termux-services service (btmmhack-alertclient) or by hand:
 //   node termux-client.mjs          run forever, poll every ALERT_POLL_SEC
@@ -26,7 +27,7 @@ import { dirname, join } from "node:path";
 import { homedir } from "node:os";
 import { pathToFileURL } from "node:url";
 
-const VERSION = "1.3";
+const VERSION = "1.4";
 const DEFAULT_URL = "http://127.0.0.1:8787/api/status";
 const HOME = process.env.HOME || homedir();
 const HOME_DIR = join(HOME, "btmmhack-alerts");
@@ -83,14 +84,16 @@ function fmtNum(v, prec) {
 
 export function alertTitle(a) {
   // Pair Chart alerts carry their own title: "Pair Chart · GBPUSD H1".
-  // Old tracker / box / Asia alerts also carry a title (kept for old records).
-  if (a && (a.type === "pair" || a.type === "tracker" || a.type === "box" || a.type === "asia") && a.title) return String(a.title);
+  // Old tracker / box / Asia alerts, the Pattern Agent quota alert ("ai"),
+  // Market Reversal ("rev"), Master Pattern ("mp") and Trade Manager ("tm")
+  // alerts also carry a title.
+  if (a && (a.type === "pair" || a.type === "tracker" || a.type === "box" || a.type === "asia" || a.type === "ai" || a.type === "rev" || a.type === "mp" || a.type === "tm") && a.title) return String(a.title);
   const verb = a.kind === "retest" ? "back at" : "touched";
   return "BTMMHACK: " + (a.name || a.sym) + " " + verb + " last week " + sideDir(a);
 }
 
 export function alertBody(a) {
-  if (a && (a.type === "pair" || a.type === "tracker" || a.type === "box" || a.type === "asia") && a.body) return String(a.body);
+  if (a && (a.type === "pair" || a.type === "tracker" || a.type === "box" || a.type === "asia" || a.type === "ai" || a.type === "rev" || a.type === "mp" || a.type === "tm") && a.body) return String(a.body);
   const verb = a.kind === "retest" ? "returned to" : "touched";
   return (
     (a.name || a.sym) + " (" + a.sym + ") " + verb + " last week's " + sideDir(a) + " " +

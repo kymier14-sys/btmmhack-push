@@ -1,0 +1,407 @@
+[    0.0] though to beat the market maker trading
+[    1.3] theory is mainly spotting and trading
+[    3.1] traps trading traps will help you
+[    5.0] monetize of the uninformed Traders
+[    6.6] Misfortune and simultaneously take a
+[    8.1] trade alongside with the market makers
+[    9.8] in the direction they intended so these
+[   12.0] Market maker traps occur in the
+[   13.7] beginning and the end of the week the
+[   15.7] beginning and the end of the day and the
+[   17.7] beginning and the end of the session so
+[   20.7] let's start off by analyzing our weekly
+[   23.2] profile and we're going to build our
+[   25.3] approach from
+[   26.6] there let talk about the weekly Market
+[   28.8] maker cycle so again we know that traps
+[   31.8] occur in the beginning and the end of
+[   33.2] the week so if price wants to go bullish
+[   35.6] go on a bullish week then the initial
+[   38.2] trap would be bearish and vice versa if
+[   40.4] the week is bearish the initial trap
+[   42.0] would be
+[   42.9] bullish so here early on in the week on
+[   45.3] a Monday you see an aggressive drop and
+[   48.0] price expands what does that mean that
+[   49.8] means all the sellers been trapped
+[   51.3] anybody that wanted to sell and thought
+[   53.8] the market was in a selling profile got
+[   56.5] trapped and as the days go
+[   58.9] on
+[   61.0] these sellers have not been released yet
+[   62.8] price did not approach that area again
+[   64.4] did not release their stop losses so
+[   66.0] these sellers are trapped so as the end
+[   68.2] of the week comes which is Thursday and
+[   69.7] Friday you would see another trap which
+[   71.9] would be a
+[   75.6] reversal so let's talk about our weekly
+[   78.2] Market maker model so let's say this is
+[   81.6] a weekly candle you go on a weekly time
+[   83.4] frame and this is your weekly candle so
+[   85.6] each candle has a price opening which is
+[   88.6] where the price open it has has the
+[   90.6] bottom Wick which would be the low of
+[   92.8] the week has the body which is the
+[   94.9] expansion and it has the top Wick which
+[   98.4] is your high of the week again let me
+[  101.7] try and explain this in our weekly model
+[  105.4] so price opens up just how it opened up
+[  108.0] right here so price will open up and
+[  111.0] then drop what is this drop this Market
+[  114.4] maker trap here is our bottom Wick what
+[  117.6] is the purpose of this Wick the purpose
+[  119.2] of this Wick is to fake out all the
+[  121.1] sellers so everybody that thinks this is
+[  123.2] a bearish week they get trapped for
+[  126.8] price to later go through the expansion
+[  129.0] which is the body of your candle price
+[  131.2] will
+[  132.8] expand once later on in the week which
+[  135.9] would be your Thursday or
+[  137.7] Friday this Wick will occur which is
+[  141.7] your
+[  145.7] reversal for a price to finish out
+[  148.8] consolidating so price open right here
+[  152.9] which is this area here the expansion
+[  156.3] which is your body and price close which
+[  158.6] is right here this weekly model is the
+[  161.8] representation of your weekly candle
+[  164.1] again you have the trap in the bottom
+[  165.7] and you have the top reversal for your
+[  168.9] top
+[  169.9] Wick so a main overview of a btmm weekly
+[  173.6] cycle is if it's bearish you're looking
+[  176.5] at a
+[  178.8] m
+[  183.9] a
+[  186.5] a
+[  191.8] w this would be your bearish
+[  196.2] cycle now if it was
+[  198.8] bullish you're looking at a
+[  205.4] w
+[  208.7] v
+[  211.9] v
+[  216.1] m and stick to this guide to keep it
+[  219.4] simple so let's take a look at this
+[  221.3] example we understand that the Trap
+[  223.3] happens in the beginning of the week so
+[  225.2] the week starts off and it automatically
+[  227.5] tries to induce Traders into taking long
+[  229.7] positions so on Tuesday it can reverse
+[  232.6] with the m formation and then
+[  236.5] drops so then later on finish your week
+[  239.3] off
+[  240.2] with a W to finish off consolidating so
+[  244.2] what we're going to do next here is
+[  246.0] we're going to add more context and how
+[  247.7] we're going to add more context by using
+[  250.0] smart money Concepts and combining the
+[  252.2] both of
+[  257.9] them so now we're going to combine the
+[  260.4] weekly Market maker model and smart
+[  262.3] money Concepts so here this would be
+[  264.9] your macro time frame which would be
+[  266.8] your higher time frames of course on on
+[  269.3] the micro where you're looking for your
+[  271.0] weekly model you're looking at the 15
+[  273.0] minute or the 1 hour obviously for
+[  275.0] clarity but prior to this you want to
+[  277.6] look at your 4H hour your 6 hour your 8
+[  280.3] hour maybe even your 12-h hour and you
+[  283.3] want to identify your major swings which
+[  286.1] would be your Peak
+[  287.3] swings once you identify your swings
+[  289.6] what you're looking for is Major level
+[  292.2] of discount which would be your extreme
+[  293.5] of
+[  294.4] course and in this case let's
+[  298.6] say
+[  300.4] you have an order block right
+[  304.7] here and the only reason we would even
+[  307.3] be interested in taking this order block
+[  309.8] is because
+[  312.0] of the inducement you would want to see
+[  316.8] price open up take this level take the
+[  321.6] liquidity
+[  323.0] above this
+[  325.9] swing tap your order block which would
+[  329.3] be your trap this is where the M would
+[  334.6] occur and continue lower for the later
+[  338.6] of the week
+[  339.7] reversal this is exactly what you would
+[  341.6] want to see you would look for a
+[  345.2] significant order block which has to be
+[  347.6] not mitigated so again there's probably
+[  350.0] an order block here this order block is
+[  352.2] definitely mitigated so you would look
+[  354.1] for unmitigated order block and you want
+[  356.4] to see if there is a swing prior a post
+[  359.5] post that order block forming because
+[  362.1] that swing will be where the orders are
+[  364.3] resting and for a high probability
+[  366.9] weekly model you would want to see that
+[  368.7] liquidity
+[  371.3] taken Purge to occur once that Purge
+[  374.8] happens and you got to make sure this
+[  377.1] happens at the latest is on Tuesday the
+[  381.0] latest preferably if it happens on
+[  382.6] Monday Sunday Monday which is basically
+[  385.2] one day when it comes to FX because
+[  387.4] Sunday is half a day to Tuesday is the
+[  390.1] latest you would want to see that market
+[  392.0] maker trap happen right here you'd have
+[  393.9] your information here and then you want
+[  396.7] to see the
+[  398.4] market drop so now that the new week is
+[  401.6] going to start what you want to do is
+[  403.4] you want to go on the higher time frame
+[  405.2] so in this case we're going to go on the
+[  407.2] 4
+[  408.9] Hour going to look at the market from
+[  410.9] the 4
+[  412.8] Hour 6
+[  415.8] hour 8 hour just looking to see where I
+[  420.0] can see the clearest
+[  434.0] levels so we're going to do next
+[  437.7] is we're going to mark up
+[  440.7] any
+[  443.5] inefficiency that hasn't been mitigated
+[  445.9] so we're looking for an efficiencies
+[  447.2] that has not been mitigated so we have
+[  449.9] one right
+[  453.2] here have a higher time frame and
+[  455.3] efficiency right here and we have
+[  458.2] another one right
+[  462.8] here why am I choosing
+[  476.6] these so the reason I'm choosing these
+[  480.3] inefficiencies is because one they're at
+[  483.0] my extreme
+[  484.2] range as you can
+[  487.4] see these order blocks are in extreme
+[  491.4] zones that's one the second clue here
+[  494.3] is both of them have Micro swings so
+[  497.6] this one has a macro swing and this side
+[  500.7] has a macro swing what is a macro swing
+[  504.1] macro swing is our
+[  506.9] inducement which is basically any that
+[  509.6] purchase price over here for this small
+[  512.5] run their stop losses are right here so
+[  515.6] what we are trying to do is take their
+[  517.2] stop losses attack our extreme order
+[  520.7] block to expand and potentially this be
+[  524.7] the weekly
+[  528.9] trap on the other side anybody that sold
+[  532.2] price over here from taking
+[  535.5] this micro OB their stop losses would be
+[  539.0] right right
+[  540.1] here and the goal is of course to take
+[  542.4] their stop losses form our formation
+[  545.1] here drop down this would be our Purge
+[  548.0] and to continue the week and then later
+[  549.6] on maybe
+[  555.5] consolidate so now that we have our
+[  558.9] zones let's react to
+[  561.2] price again you you're not trying to
+[  563.6] anticipate anything you are just
+[  568.1] reacting
+[  584.5] where the price
+[  591.0] open price took out the liquidity level
+[  594.1] right here and it's heading for our OB
+[  599.5] so now Monday
+[  601.0] passed now what we're looking at is for
+[  603.9] price to reach our OB on Tuesday now if
+[  607.4] it reaches our OB on Wednesday this is
+[  609.8] not a part of our weekly cycle because
+[  611.4] we said the traps only occur in the
+[  613.3] beginning of the week or the end of the
+[  619.2] week and here is your
+[  622.6] reaction and if you zoom in go on the
+[  625.2] 15-minute time frame what do you see
+[  628.0] here
+[  632.3] you see your information and what is
+[  635.5] your information your information is
+[  642.4] inducement liquidity grab and down into
+[  645.8] your OB that's all it is so the same
+[  648.0] setup you're looking at on the macro
+[  649.6] time frames you're looking at the exact
+[  651.4] same setup on the
+[  652.9] micro why because price is
+[  657.1] fractal now you go back on 1 hour
+[  672.2] and again now it's Thursday so what are
+[  673.8] we looking for now we're looking for
+[  676.2] price to take this level here and
+[  679.2] continue
+[  688.0] lower
+[  689.6] okay price looks like he might not reach
+[  691.4] that level because a reaction already
+[  695.8] preserved and the week
+[  698.0] ends so
+[  702.6] again your reaction
+[  705.9] was the early of the week trap and the
+[  709.4] trap occurred in your unmitigated order
+[  711.5] block form by your
+[  714.3] Purge and if you want to look at it from
+[  718.0] extreme
+[  719.6] smart Money
+[  720.3] [Music]
+[  723.2] Rules going to 4 Hour what do you see
+[  727.7] now this is your
+[  736.7] perk and if you want to take it a step
+[  739.0] further you can say this is
+[  747.9] your
+[  751.4] climax this is your
+[  759.7] test and this is your
+[  766.7] Purge so these are the exact steps you
+[  769.1] want to follow to grab your weekly high
+[  772.6] or weekly
+[  777.8] low
+[  783.2] so let's talk about the intraday
+[  787.0] cycle price goes into an
+[  789.6] accumulation and this accumulation is
+[  791.7] occurred during the Asian session once
+[  794.6] price breaks out of that accumulation it
+[  798.0] induces Traders into taking short
+[  799.6] positions because breakout Traders think
+[  802.2] this is a breakout to the short side but
+[  804.1] price turns around and starts a bullish
+[  806.9] Trend during London
+[  809.9] to then later find a reversal which of
+[  812.7] course occurs during New
+[  815.9] York and this is basically it it's an
+[  818.2] accumulation manipulation distribution
+[  819.9] cycle which occurs on the intraday time
+[  822.0] frame and the most important thing is to
+[  824.0] pay attention to the initial base of
+[  826.9] this whole cycle which is your Asian
+[  829.2] session if your Asian session is not
+[  831.1] consolidating then this cycle is not
+[  834.2] existent so the main thing is the first
+[  836.6] step so you need to make sure that
+[  839.0] whenever you're looking for this cycle
+[  841.2] the Asian session did what it was
+[  842.6] supposed to do for so let's talk about
+[  845.4] the intraday Market maker cycle so here
+[  847.6] you have your Asian session where the
+[  849.6] accumulation occurred again if you look
+[  852.2] at the accumulation cycle this breakout
+[  855.2] right
+[  857.0] here would induce a lot of shorts so a
+[  859.9] lot of retail trailers would try selling
+[  862.0] here it would be sells here sells here
+[  864.1] maybe even sells here so what does the
+[  866.0] market
+[  867.7] do they drive price lower to trap all
+[  871.2] the sellers to go with their initial
+[  874.7] move and as you can see here price
+[  877.6] expanded and reversed during New
+[  882.7] York so the best strategy you can use
+[  885.6] when you're using the SMC and the btmm
+[  888.2] strategy is your London session
+[  892.3] trade and how you would trade it is you
+[  895.4] have your range which would be your a
+[  898.6] asan session
+[  899.8] accumulation so what you would want to
+[  901.6] see is you would want price
+[  904.1] to
+[  906.8] manipulate after the manipulation
+[  908.9] obviously forming your Purge which would
+[  917.1] be forming your
+[  927.0] Purge and you would want to see a break
+[  929.3] structure so basically price is taking
+[  931.1] out the lows and the highs of the Asian
+[  933.3] session as
+[  935.2] liquidation and once price does that
+[  937.5] you're looking instantly for a RTO which
+[  941.3] is anything inside of this range again
+[  944.2] take out the Asian session comp uh
+[  946.4] concept out of it and focus on The Purge
+[  949.1] and the breakup structure here so what
+[  951.1] you're looking for is a
+[  953.4] unmitigated order block so you'll find
+[  956.4] one
+[  957.6] here and you will take the trade here
+[  960.2] all the way until the start of New York
+[  962.4] session this will be your trade again if
+[  964.8] this trade occurs later in your London
+[  968.7] session maybe like the last 30 minutes
+[  971.2] or in New York session then this trade
+[  973.6] does not work the best time to take this
+[  976.1] setup is through your London session
+[  979.6] again to keep it
+[  982.4] simple manipulation which is taking out
+[  984.8] the liquidity on this
+[  986.6] side break of structure taking out the
+[  989.0] liquidity on this side which is an
+[  991.1] external to external change of character
+[  993.9] comes back inside of the range comes
+[  995.4] back inside of the range you need to
+[  996.7] look for a high quality validated order
+[  999.9] block or a high uh a high probability
+[ 1004.2] validated fair value Gap to take a trade
+[ 1007.9] and ride it all the way until New York
+[ 1012.0] session okay so here you have your Asian
+[ 1014.4] session we're on the five minute time
+[ 1016.8] frame and the trend here is bearish so
+[ 1020.3] what are we looking for if we know the
+[ 1021.6] trend is bearish we're looking for a
+[ 1023.5] opposite direction Purge we would look
+[ 1027.0] for a manipulation here for price to
+[ 1029.5] take this level here take the liquidity
+[ 1031.6] above the agent session once the
+[ 1034.1] liquidity is taken price to break
+[ 1037.5] structure and then we'll be looking for
+[ 1039.9] our PD arrays which could be our breaker
+[ 1042.8] order block or fair value
+[ 1047.4] Gap
+[ 1058.4] so now you have your liquidity
+[ 1062.8] taken now what you're looking for you're
+[ 1065.0] looking for your breakup
+[ 1076.6] structure again we're focused on major
+[ 1079.0] breakup structure so we would want to
+[ 1080.8] see this low get taken
+[ 1091.3] out so we have our breakup
+[ 1094.8] structure so and price came back inside
+[ 1097.3] the range so the first thing you want to
+[ 1098.5] look at is your time it's 5:45 so it's
+[ 1102.0] still not New York open we still have
+[ 1105.5] two hours so what are our entry points
+[ 1108.0] here we have a ob right
+[ 1118.0] here and we have our breaker right here
+[ 1121.8] which is the
+[ 1132.3] Shelf we have our breaker here which is
+[ 1134.7] our Shelf and we have our order block
+[ 1137.0] right here and if you look up right here
+[ 1139.4] we have an extreme
+[ 1142.8] OB which is your returnal origin so
+[ 1146.1] again the safest option of course is to
+[ 1149.9] trade the extreme OB but when you look
+[ 1152.0] at the time in this instant it's already
+[ 1155.0] 540 you can't expect price to come up
+[ 1157.6] all the way up here at 540 maybe if it
+[ 1160.6] was 5:00 or 445 then maybe you can
+[ 1164.9] anticipate this move right if it was
+[ 1167.8] early on
+[ 1168.9] you could probably anticipate this move
+[ 1170.8] but the fact that it's a little bit
+[ 1172.1] later on you might not get this entire
+[ 1174.1] move so this would be the safest
+[ 1175.3] approach then you have your OB which is
+[ 1178.4] right here unmitigated OB and then here
+[ 1181.6] you have your breaker so these are your
+[ 1183.5] three options so as a Trader you want to
+[ 1185.4] develop your trading strategy based on
+[ 1187.1] your personality so if you want to get
+[ 1189.3] in more trades you would take your first
+[ 1191.1] PD array which would be your breaker
+[ 1193.3] here which comes first if you want to
+[ 1195.3] play it safe and you don't really care
+[ 1197.6] about entering many traits per week then
+[ 1200.3] you can take the furthest which is the
+[ 1202.0] safest that can give you the smallest
+[ 1204.0] stop
+[ 1211.9] loss hope you guys enjoyed this lesson
+[ 1214.1] make sure you like share and subscribe
+[ 1215.5] make sure you guys follow me on
+[ 1216.5] Instagram and make sure you visit the
+[ 1225.0] website

@@ -53,6 +53,22 @@ The address is fixed. No public URL exists anymore.
   `7ea34c73...`; service restarted (pid 27409). Live check: phone log line
   `alerts are OFF on the dashboard: 34 alert(s) on server, no notifications`
   while OFF; back ON `--once` returned `notified:0 muted:0`.
+- **2026-12-28 (Asia range TYP bot; NSDQ 247utc bot stopped):** the NSDQ
+  `247utc` demo bot service `btmmhack-nsdqbot` was stopped with `sv down`
+  (state flat, 0 trades today, no order open; files stay in
+  `~/btmmhack-bot`). New service `btmmhack-asiabot`
+  (`$PREFIX/var/service/btmmhack-asiabot/run`: `exec python3
+  "$HOME/btmmhack-bot/scripts/asia_typ_demo_bot.py" --arm >>
+  "$HOME/btmmhack-bot/out/asia_bot_stdout.log" 2>&1`, log service with
+  `svlogger`, runs at boot through runsvdir, no `finish` file) runs the
+  Asia range TYP demo bot (`~/btmmhack-bot/scripts/asia_typ_demo_bot.py` =
+  `btmm_desk/scripts/asia_typ_demo_bot.py`, data
+  `~/btmmhack-bot/data/asia_5m_6m.json`, E8 key from
+  `~/btmmhack-server/env`, state/log under `~/btmmhack-bot`). Log:
+  `$PREFIX/var/log/sv/btmmhack-asiabot/current` and
+  `~/btmmhack-bot/out/asia_bot.log`; starts at 18:42:53 UTC. `sv` from the
+  ssh shell needs `SVDIR=$PREFIX/var/service`. It trades only the E8 SIM
+  demo account and leaves the manual BTCUSD positions alone.
 - **Cancelled 2026-12-23 (Pair Chart notification rebuild):** the NSDQ demo
   bot project is cancelled. Removed from the phone at 20:10 UTC:
   `btmmhack-nsdqbot`, `btmmhack-botstatus` (service dirs and their log dirs),
@@ -1962,3 +1978,812 @@ returns to the centre line. The video gives no fixed numbers.
   chart widgets redrew at 04:53:39 UTC (6 full cards chart.ok). Not seen
   on the phone: the new chips, MP chip tap, BOX tap, look B drawing and
   the "Boxes off" footer (no screenshots from Termux). Not financial advice.
+- Update 21:04 UTC (AI Desk overlay, build 1): spec 20:30 UTC
+  (`docs/superpowers/specs/2026-12-25-ai-desk-overlay-design.md`), go
+  20:55 UTC. Phone server: uploaded `phone_server.mjs` (backup
+  `.bak-pre-desk`), new `ai_desk.mjs` and `desk_page.mjs` to
+  `~/btmmhack-server/scripts/` (sha256 match, `node --check` ok),
+  `sv restart btmmhack-server` 21:03 UTC (pid 7848); `/api/desk/state` ok
+  (mode auto, 22 Gemini calls today, cap 400); `/desk` title ok; first look
+  logged 21:03:42 UTC: `desk tick: first look, seen now: 30 alert(s), 3
+  signal(s), asia 2026-12-25`. New routes: `GET /desk`, `GET
+  /api/desk/state`, `POST /api/desk/tap`, `POST /api/desk/ask` (loopback or
+  x-ui-key). App: v3.34 (versionCode 56), 212,619 B, sha256
+  `22732f4f46b17e1e…`: `AiDesk.java`, `AiDeskOverlay.java`,
+  `AiDeskService.java` (foreground service `specialUse`, channel
+  `ai_desk`, notification 43), `MainActivity` "AI Desk button" card,
+  `BootReceiver`, `Api` UA 3.34, manifest `SYSTEM_ALERT_WINDOW` +
+  `FOREGROUND_SERVICE_SPECIAL_USE`, `build.sh` 56 / 3.34, `AiDeskJvmTest`.
+  Old APK kept as `BTMMAdrWidget.apk.bak-v333` in both folders; new APK
+  copied to `~/storage/downloads/BTMMAdrWidget.apk` and
+  `~/btmmhack-adr-widget/BTMMAdrWidget.apk` (sha256 matches local),
+  `termux-open` installer opened 21:04 UTC. Not seen on the phone yet:
+  the overlay button, menu, panels, page opens, live strip (the user must
+  tap Update, open the app, tap "Show AI Desk button" and allow "Display
+  over other apps"). Not financial advice.
+- Update 21:30 UTC (AI Desk button v3.35 — edge panel drag): user ask
+  after using v3.34 on the phone. App only; server unchanged (pid 7848).
+  APK v3.35 (versionCode 57), 212,619 B, sha256 `c09fa7ca1c8a21af…`; old
+  APK kept as `BTMMAdrWidget.apk.bak-v334` in both phone folders; new APK
+  copied to `~/storage/downloads/BTMMAdrWidget.apk` and
+  `~/btmmhack-adr-widget/BTMMAdrWidget.apk` (sha256 matches local),
+  `termux-open` installer opened 21:30 UTC. Not seen on the phone yet:
+  the drag and the docked look (tap Update, then drag the button along
+  the edge or across to the other edge). Not financial advice.
+- Update 22:11 UTC (floating widget overlay, app v3.36): go 22:05 UTC.
+  App only; server unchanged (pid 7848). APK v3.36 (versionCode 58),
+  224,907 B, sha256 `1d81a787770d749c…`; old APK kept as
+  `BTMMAdrWidget.apk.bak-v335` in both phone folders; new APK copied to
+  `~/storage/downloads/BTMMAdrWidget.apk` and
+  `~/btmmhack-adr-widget/BTMMAdrWidget.apk` (sha256 matches local),
+  `termux-open` installer opened 22:11 UTC. Not seen on the phone yet:
+  the edge tab, the slide-out card, chip taps, drag-back (tap Update,
+  open the app, "Floating widget" card: pick kind + pair, tap "Show
+  floating widget"). Not financial advice.
+- Update 22:38 UTC (floating widget v3.37, versionCode 59): up to 6 tabs
+  + card fixes (from user feedback ~22:16 UTC). App only; server
+  unchanged (pid 7848). APK 229,003 B, sha256 `02ce926c66da997e…`; old
+  APK kept as `BTMMAdrWidget.apk.bak-v336` in both phone folders; new
+  APK copied to `~/storage/downloads/BTMMAdrWidget.apk` and
+  `~/btmmhack-adr-widget/BTMMAdrWidget.apk` (sha256 matches local),
+  `termux-open` installer opened 22:38 UTC. If the card still fails, the
+  server log shows `client ov.rv` / `client ov.open slot= rv=` / `client
+  ov.apply ... ok|FAIL` lines. Not financial advice.
+- Update 23:06 UTC (overlay widget dashboard v3.38, versionCode 60): new
+  in-app screen "Overlay widgets" (list + Add / Edit / Delete), cap
+  6 → 24 tabs, MainActivity card button, AI Desk DASHBOARDS row; app
+  only, server unchanged (pid 7848). APK 233,099 B, sha256
+  `cf00c4fe3daf0cc0…`; old APK kept as `.bak-v337` in both phone folders;
+  copies match; `termux-open` installer opened 23:06 UTC. Dashboard
+  actions log `client ov.dash add|del|kind ...` in the server log. Not
+  financial advice.
+- Update 23:34 UTC (free-floating card + auto-fit tabs + 1x/2x/3x size,
+  v3.39, versionCode 61): card stays where dropped (spot per tab
+  `ov_cx{i}` / `ov_cy{i}`), drag onto the tab closes, Edit "Reset card
+  position" + "Size: 1x / 2x / 3x", auto tabs fit their edge (`fitY`);
+  app only, server unchanged (pid 7848). APK 237,195 B, sha256
+  `134c4f5e6ca5d1f4…`; old APK kept as `.bak-v338` in both phone folders;
+  copies match; `termux-open` installer opened 23:34 UTC. Dashboard
+  actions log `client ov.dash scale|reset-pos ...` in the server log. Not
+  financial advice.
+- Update 00:12 UTC Dec 26 (AI Desk menu blank fix, v3.40, versionCode 62,
+  also brings v3.39): fresh AI Desk menu window per open + fallback card +
+  Diag desk.open / desk.laid / desk.card / desk.menu / desk.pos; Diag MAX
+  60 → 300 lines per app process (the log was blind after 23:44:35 UTC);
+  app only, server unchanged (pid 7848). APK 237,195 B, sha256
+  `ed3e052451f91be…`; old staged v3.39 APK kept as `.bak-v339` in both
+  phone folders; copies match; `termux-open` installer opened 00:12 UTC.
+  If the AI Desk card still fails the server log now shows `client
+  desk.open ...` / `client desk.laid BAD ...` / `client desk.card ...` /
+  `client desk.menu FAIL ...` lines. Not financial advice.
+- Update 00:49 UTC Dec 26 (floating card drag + card content fix, v3.41,
+  versionCode 63): `requestSlotRender` forces the opened slot's widget
+  card when the overlay has no RV for it (boot render dropped); built
+  placeholder card is draggable + refresh forces the render; RV updates
+  during a drag deferred (`rvPending`) and applied after the drop; CANCEL
+  during drag saves the spot; Diag `ov.rv req slot=<s>` / `ov.rv pending
+  slot=<s>` / `ov.drop slot=<s> <x>,<y> dp=<dx>,<dy>` / `ov.drop cancel`;
+  app only, server unchanged (pid 7848). APK 237,195 B, sha256
+  `80274da44d467fd2…`; backups `.bak-v340`; copies match; `termux-open`
+  installer opened 00:49 UTC. A drop should log `client ov.drop slot=0
+  ...`. Not financial advice.
+- Update 01:04 UTC Dec 26 (overlay card content + tab switch fix, v3.42,
+  versionCode 64): `deliver` posts the RemoteViews straight to the running
+  service (`inst.main` → `onRv`; Intent only fallback) and logs `ov.rv
+  skip slot=<s> run=<0|1> on=<0|1>` / `ov.rv null|FAIL`; dim tap on a tab
+  opens (switches to) that tab's card, elsewhere closes (`CardRoot.
+  onTouchEvent` + `tabAt`); app only, server unchanged (pid 7848). APK
+  241,291 B, sha256 `593e19ef92fcf30…`; backups `.bak-v341`; copies match;
+  `termux-open` installer opened 01:04 UTC. Opening a tab should log
+  `client ov.rv: req slot=<s>` then `client ov.rv: slot=<s>` and   `client ov.apply: slot=<s> ok ...`. Not financial advice.
+- Update 01:30 UTC Dec 26 (bulk add tabs + AI Desk button look, v3.43,
+  versionCode 65): Overlay widgets > Add widget > pair kind opens **Bulk
+  add tabs** (type buttons, pair list with ✓, Done); Diag `ov.dash: add
+  slot=<s> kind=<k>` per new tab then `ov.dash: bulk kind=<k> added=<n>
+  skipped=<m> slots=...`; AI Desk button: BTMM logo in white, "BTMM" /
+  "Desk" text, tiny breathing dot + radar ring (6 s cycle, 40 ms redraws
+  while attached); app only, server unchanged (pid 7848). APK 245,468 B,
+  sha256 `c53aec23aba4586…`; backups `.bak-v342`; copies match;
+  `termux-open` installer opened 01:30 UTC. Not financial advice.
+- Update 02:25 UTC Dec 26 (web pages redesign, server pages only): new
+  `ui_theme.mjs` + restyled page modules uploaded to
+  `~/btmmhack-server/scripts` (backups `*.bak-webred`, sha256 matched).
+  Restart needs SVDIR: `SVDIR=$PREFIX/var/service sv restart btmmhack-server`
+  -> 02:24:50 UTC, pid 26708. Check on the phone: `curl -s
+  http://127.0.0.1:8787/box | grep -c 'data-page="box"'` = 1, old
+  `#0b1220` gone. All 8 pages HTTP 200, APIs 200. Not financial advice.
+- Update 03:15 UTC Dec 26 (web steps + info icons + Pattern Agent stop
+  loss 27-30 pips, max 40): 10 files uploaded to
+  `~/btmmhack-server/scripts` (backups `*.bak-info`, sha256 matched):
+  `ui_theme.mjs`, the 8 page modules, `pattern_agent.mjs`. Restart:
+  `SVDIR=$PREFIX/var/service sv restart btmmhack-server` -> 03:14:34 UTC,
+  pid 16924. Check on the phone: each page has a `stepchip` ("Step 1 of
+  6" ... "Step 6 of 6", "Extra tool" on /box and /desk), `data-info`
+  buttons and `openInfo`; all 8 pages + APIs HTTP 200; tick ok. Popups and
+  the new flow not seen on the phone screen; no live AI scan yet
+  (`pattern_bot.pairs` empty). Not financial advice.
+
+## 2026-12-26 09:56 UTC — Kill-switch widget v3.44 (code 66): server live, APK on the phone
+
+- Server (`~/btmmhack-server/scripts`, backups `*.bak-kill`, sha256 match):
+  new `kill_switch.mjs`; changed `worker.mjs`, `pattern_agent.mjs`,
+  `ai_desk.mjs`, `local_ai.mjs`, `asia_report.mjs`, `phone_server.mjs`,
+  `pattern_page.mjs`, `desk_page.mjs`, `high_low_page.mjs`. Restart with
+  `SVDIR=$PREFIX/var/service sv restart btmmhack-server` (pid 23637).
+- Live check on the phone (Saturday, market closed): `GET /api/kill-switch`
+  -> ON, alerts 3/3, pairs 2, auto true. `POST /api/kill-switch
+  {"off":true}` -> 200, off true, alerts 0/3, paused true; `/api/status`
+  killOff true, killAt set, alertsOff true, switches all false;
+  `/api/pattern/bot` + `/api/desk/state` carry `kill`; `/api/alert-switches`,
+  `/api/pattern/analyze`, `/api/pattern/run`, `/api/desk/ask` -> 409 `Kill
+  switch is OFF: turn it ON on the home screen widget.`; `/pattern`,
+  `/desk` HTML carry the OFF banner; KV `kill_switch` snapshot saved. `POST
+  {"off":false}` -> alerts 3/3 restored, `alerts_off {off:false,at:0}`,
+  kill doc cleared (`onAt` set); `/api/status` killOff false. Log:
+  `kill switch: OFF (alerts 3/3 -> 0/3, snapshot saved, local job stopped)`
+  then `kill switch: ON (alerts restored 3/3)`. No AI call while OFF.
+- Tests: `alerts/kill-switch-test.mjs` 103/103; existing server suites all
+  pass; `alerts/widget-layout-test.mjs` 14 files 0 bad tags;
+  `KillSwitchJvmTest` 98/98 and 6 existing JVM tests pass.
+- App: `dist/BTMMAdrWidget.apk` 263,162 bytes, sha256
+  `a215659e1a3f335eb1e2e43c82a39d8aa010725bd52b0f90defd8995a552d94a`,
+  versionCode 66 / 3.44. Backups `BTMMAdrWidget-v3.43-code65.bak` in
+  `~/btmmhack-adr-widget/` and `~/storage/downloads/`; new APK copied to
+  both (hash match); `termux-open` installer opened 09:56 UTC (rc 0).
+  `cmd package list` still shows versionCode 65 until the user taps
+  Update.
+- On the phone: tap Update, then add the Kill Switch widget (4x2) to the
+  home screen. A drop should log `client kill.onUpdate` and
+  `client kill.ok<id>: ON 250x132` (or another size). Check: one OFF tap
+  shows "Tap OFF again to stop" for 5 s; two OFF taps turn everything OFF
+  (rows OFF / PAUSED / stopped); ON one tap restores. Not seen yet: the
+  card on the screen, a real widget tap. Not financial advice.
+
+## 2026-12-26 10:08 UTC — High/Low Break widget removed: app v3.45 (code 67), installer open
+
+- User (09:59 UTC): "get rid of the high and low brake widget as well as
+  send the update prompt to update the app". App only; server unchanged.
+- App: deleted `HlWidgetProvider.java`, `HlData.java`, `HlChartDraw.java`,
+  `res/xml/hl_widget_info.xml`, manifest receiver, strings
+  `hl_widget_label` / `hl_widget_desc`; overlay kind `hl` removed (4 kinds:
+  Pair Chart, Pattern Agent, News Releases, Trade Plan; old saved `hl`
+  reads as chart); `Api.currentHl`, `ChartData` compact `hl5` / `hlFrom`,
+  HL hooks (`ChartWidgetProvider`, `ChartConfigActivity`,
+  `AdrStatusService`, `BootReceiver`, `WidgetOverlayService`,
+  `OverlayDashboardActivity`) and `MainActivity` HL status / help text
+  removed. `build.sh` defaults 67 / 3.45; `Api.USER_AGENT` 3.45.
+- Tests: all 7 JVM tests pass (`WidgetOverlayJvmTest` updated for 4 kinds);
+  `alerts/widget-layout-test.mjs` 14 files 0 bad tags.
+- APK `dist/BTMMAdrWidget.apk` 250,802 bytes, sha256
+  `ac0a8874b13e93603f0727722d791b362c05b2defa64292b03d7e2dd48e36627`,
+  badging 67 / 3.45 (includes the v3.44 Kill Switch widget: installed app
+  was code 65).
+- Phone 10:08 UTC: backups `BTMMAdrWidget-v3.44-code66.bak` in
+  `~/btmmhack-adr-widget/` and `~/storage/downloads/`; new APK uploaded to
+  `~/btmmhack-adr-widget/BTMMAdrWidget.apk` and copied to
+  `~/storage/downloads/BTMMAdrWidget.apk` (sha256 match both);
+  `termux-open ~/btmmhack-adr-widget/BTMMAdrWidget.apk` rc 0 (update
+  prompt sent). `cmd package list` still shows versionCode 65 until the
+  user taps Update.
+- On the phone after Update: Android removes the home-screen High/Low
+  Break widget (id 311); the overlay has no HL tab (5 tabs, all Pair
+  Chart); the dashboard shows 4 kind buttons. Not seen yet: the install,
+  the home screen, the dashboard. Not financial advice.
+
+## 2026-12-26 10:30 UTC — 2x2 widgets for every widget + overlay tab trash bin: app v3.46 (code 68), installer open
+
+- User (10:09 UTC): shrink widgets down to a 2x2 square, including the peaks
+  dashboard and the prop firm trading plan, also for future widgets; and a
+  trash bin at the bottom of the screen while dragging an overlay tab.
+- Widgets: `minResizeWidth` / `minResizeHeight` 40 dp and
+  `resizeMode="horizontal|vertical"` on `adr_widget_info.xml`,
+  `dash_widget_info.xml`, `trade_plan_widget_info.xml`,
+  `kill_switch_widget_info.xml`. New mini cards shown below the old
+  full-card minimum: `widget_adr_mini.xml` + `widget_adr_mini_row.xml`,
+  `widget_dash_mini.xml` + `widget_dash_mini_row.xml`,
+  `widget_trade_plan_mini.xml` + `widget_trade_plan_mini_row.xml`,
+  `widget_kill_switch_mini.xml`; `buildMiniViews` in the four providers;
+  `sizeDp` in Adr and Dash providers; helpers `KillSwitch.isMini/miniScale`,
+  `TradePlan.isMini/miniScale/miniRows`, `Tracker.widgetIsMini/
+  widgetMiniScale`, `Dash.isMini/miniScale/groupCell`.
+- Future widgets: `alerts/widget-layout-test.mjs` checks every
+  `*_widget_info.xml` (minResize <= 110 dp, horizontal|vertical) and that
+  `widget_X_mini.xml` exists beside the `initialLayout` layout.
+- Overlay trash: `WidgetOverlay.trashBox` / `trashHit`,
+  `WidgetOverlayService` `TrashView` + `showTrash/hideTrash/updateTrashHot`,
+  drop calls `deleteSlot`; logs `ov.trash show` / `ov.trash drop slot=N
+  kind=...`; MainActivity help text notes the bin.
+- `build.sh` 68 / 3.46; `Api.USER_AGENT` 3.46. APK `dist/BTMMAdrWidget.apk`
+  263,658 bytes, sha256
+  `d803a95b2a386f64705fee36aa0ab4dc3679d279808c38358368535c4b198771`,
+  badging 68 / 3.46.
+- Tests: 7 JVM tests pass (`KillSwitchJvmTest` 109 checks); `widget-layout-test`
+  21 layouts 0 bad tags, 7 widget infos 0 bad. Server unchanged.
+- Phone 10:30 UTC: phone was on code 67. Backups
+  `BTMMAdrWidget-v3.45-code67.bak` in `~/btmmhack-adr-widget/` and
+  `~/storage/downloads/`; new APK in both (sha256 match); `termux-open
+  ~/btmmhack-adr-widget/BTMMAdrWidget.apk` rc 0 (update prompt sent).
+  `cmd package list` still shows versionCode 67 until the user taps Update.
+- After Update: drag any widget corner to 2x2 (mini card); drag a floating
+  tab and drop it on the red bin at the bottom to delete it. Not seen yet:
+  the install, the 2x2 cards, the bin in a real drag. Not financial advice.
+
+## 2026-12-26 11:02 UTC — widget pages open in the app's Private tabs folder, not Chrome: app v3.47 (code 69), installer open
+
+- User (10:55 UTC): widget taps open a new Chrome tab every time; wants
+  Incognito tabs in one tab group in Chrome, collect in one place, bulk
+  delete, folder created again after delete. Chrome for Android ignores the
+  incognito intent extra from other apps and keeps tab group intents internal
+  (Chromium IntentHandler, issue 511826446). App-only fix: an in-app private
+  folder.
+- `PrivateTabsActivity.java` (new): singleTask, excludeFromRecents; top bar
+  `Tabs · N` / title / `Clear all`; folder view = tab list (title, path,
+  `✕` close one, tap row open, empty card); page view = WebView (JS, DOM
+  storage on; cookies refused; http/https only; JS confirm kept). Clears
+  cookies, cache, history, WebStorage, form data on Clear all / last tab
+  closed / destroy. Folder list in prefs `ptabs_json`; empty folder removes
+  the key so the next tap creates the folder again. Logs `ptabs
+  open/nav/close/clear`.
+- `PrivateTabs.java` (new, pure): accept, path, pathLabel, defaultTitle,
+  cleanTitle, addOrFocus (one tab per URL), retarget + merge, remove, clear,
+  setTitle, JSON, MAX_TABS 50. Test `PrivateTabsJvmTest` 114 checks.
+- `OpenActivity` (removed CLEAR_TASK; starts PrivateTabsActivity, browser
+  fallback), `AiDeskService.openUrl`, `MainActivity` (`Open 3x ADR dashboard`
+  + new `Open private tabs (folder)` button), `AndroidManifest.xml`
+  (`PrivateTabsActivity`), help text.
+- `build.sh` 69 / 3.47; `Api.USER_AGENT` 3.47. APK 271,850 bytes, sha256
+  `f8620b67d5367ae3ed6f3045ff8e75e86ce0bff6b35576ca9f266662a2b3bf86`,
+  badging 69 / 3.47.
+- Tests: 8 JVM tests pass (new PrivateTabsJvmTest 114 checks);
+  `widget-layout-test` 21 layouts 0 bad, 7 widget infos 0 bad. Server
+  unchanged.
+- Phone 11:02 UTC: phone was on code 68 (installed). Backups
+  `BTMMAdrWidget-v3.46-code68.bak` in `~/btmmhack-adr-widget/` and
+  `~/storage/downloads/`; new APK in both (sha256 match); `termux-open
+  ~/btmmhack-adr-widget/BTMMAdrWidget.apk` rc 0 (update prompt sent).
+  `cmd package list` still shows versionCode 68 until the user taps Update.
+- After Update: tap a widget — the page opens in the app (no new Chrome tab).
+  Top bar `Tabs · N` shows the folder; `Clear all` deletes it; the next tap
+  starts it again. Not seen yet: the install, the private tabs screen, the
+  folder, Clear all. Not financial advice.
+
+## 2026-12-26 16:39 UTC — Master Pattern on more cards + alerts: 3 + 3 options (preview only, not built)
+
+- User (~16:20 UTC): item 3 of the "what's next" list = missing-list item 6:
+  Master Pattern on the mini Pair Chart cards and the Pattern Agent cards,
+  plus Master Pattern alerts. Drawing only: no app, server or phone change.
+- `btmm_desk/tools/mock_master_everywhere.py` ->
+  `shots/preview_master_pattern_everywhere_options.png` (1,352 x 2,259,
+  293,437 B, sha256 `627391d1…d070be`; PIL drawing, not a phone screenshot).
+- Mini Pair Chart card (MP on; follows that widget's MP chip): M1 grey box
+  + orange sensitive line + right-edge dot (suggested), M2 + leg dots, M3
+  box + right-edge dot only; no text, no price tag.
+- Pattern Agent card (table card since v3.24; no chart): P1 new MP cell
+  after RECORD (suggested), P2 MP strip between the table and NOTE, P3
+  orange MP pill in the header strip; value from the same MP rules on the
+  card's pair + time frame (last 72 closed candles).
+- Alerts (new `alerts/master_pattern.mjs`, type `mp`, phone alert): closed
+  candles of the watch-list pairs on H1 + M15 + H8; box confirmed once per
+  box + back at the sensitive level once per box after confirmation;
+  muted when alerts are OFF or the kill switch is OFF; test route
+  `POST /api/test-alert {"tool":"mp"}`; no arrows. Spec:
+  `docs/superpowers/specs/2026-12-26-master-pattern-everywhere-design.md`.
+- Waiting for you: pick M1 / M2 / M3, P1 / P2 / P3, both alert kinds or
+  only box confirmed. Then app v3.49 (code 71) + server alerts. Not
+  financial advice.
+
+## 2026-12-26 17:32 UTC — Market Reversal Alerts (item 15): rule + 3 options for the phone alerts (preview only, not built)
+
+- User 17:15 UTC: "do the market reversal alerts". Drawing only: no app,
+  server or phone change.
+- `btmm_desk/tools/mock_market_reversal_options.py` ->
+  `shots/preview_market_reversal_options.png` (1,352 x 2,071, 289,432 B,
+  sha256 `ae6d9629…f0148d`; PIL drawing, not a phone screenshot).
+- Rule (closed candles only): rectangle on the last opposite-colour candle
+  trails price as new highs / lows form; a close back through it = SHIFT
+  alert (block); price returns into the block and closes beyond the break
+  close = RE-TEST alert. Sample GBP/USD H1 chart with SHIFT SHORT, RE-TEST
+  SHORT, SHIFT LONG, RE-TEST LONG.
+- Options: A SHIFT + RE-TEST (recommended), B SHIFT only, C RE-TEST only.
+  In all: new `alerts/reversal_alerts.mjs`, phone alert type `rev`, title
+  `Market Reversal · GBPUSD H1`, watch-list pairs on H1 + M15 + H8, muted
+  when alerts are OFF or the kill switch is OFF, test route
+  `POST /api/test-alert {"tool":"rev"}`; server only (termux-client copy on
+  the phone updated + restarted), no chart drawing on the cards.
+- Waiting for you: pick A / B / C. Spec
+  `docs/superpowers/specs/2026-12-26-market-reversal-alerts-design.md`.
+  Not financial advice.
+
+## 2026-12-26 18:55 UTC — Market Reversal Alerts + Master Pattern everywhere: server live, app v3.49 (code 71), installer open
+
+- Picks (~18:15 UTC): Market Reversal A (SHIFT + RE-TEST, H1 + M15 + H8,
+  lookback 5); Master Pattern M3 mini card, P1 MP cell, both alert kinds,
+  one global MP switch (`chart_mp_on`) for all Pair Chart cards.
+- Server 18:55 UTC: new `reversal_alerts.mjs` + `master_pattern.mjs`,
+  `worker.mjs` (blocks 6c2 / 6c3), `phone_server.mjs` (test-alert tools
+  `rev`, `mp`), `high_low_page.mjs`, `termux-client.mjs`. Backups
+  `*.bak-v349` (`~/btmmhack-server/scripts/`, `~/btmmhack-alerts/`).
+  Uploaded 6 files, sha256 match, `node --check` ok; restarted
+  `btmmhack-server` (pid 9379) + `btmmhack-alertclient` (pid 9389).
+  `/health` ok (v2.2, tick ok 12.8 s, alerts 53). State has `revAlerts`
+  and `mpAlerts`. Test alerts 18:55:34 UTC: `rev` -> `test-TEST-H1-S/R-…`,
+  `mp` -> `test-TEST-H1-C/L-…`; alert client log shows all 4 pushed
+  (`Market Reversal · TEST H1`, `Master Pattern · TEST H1`); `seen.json`
+  has the 4 ids. Shade not seen from Termux.
+- App v3.49 (code 71), 280,120 B, sha256 `1f5218c5…4e3121b5`: M3 mini-card
+  drawing, global MP switch, Pattern Agent MP cell; build OK, all 9 JVM
+  tests pass, widget-layout 21 layouts 0 bad. Phone was code 70; backups
+  `BTMMAdrWidget-v3.48-code70.bak` in both folders; new APK sha match
+  both; `termux-open` rc 0 18:56 UTC; installed app still code 70 until
+  the user taps Update.
+- Not seen yet: the install, the M3 mini-card drawing, the MP cell, the
+  global MP chip, the test notifications. Not financial advice.
+
+## 2026-12-26 19:19 UTC — Mini Pair Chart cards draw candles: app v3.50 (code 72), installer open
+
+- User: "the mini chart cards must show candles and it must be optimized".
+  App only; server unchanged.
+- App v3.50 (code 72), 280,120 B, sha256 `47345e53…ba6aaa1`: the four mini
+  renderers draw candles (wick + body, blue up / red down), newest candle
+  slots only (2.6 dp per slot, 12 to 48 candles: 1x1 -> 25, 2x2 -> 48),
+  visible range only, gold band + MP box clipped to the visible window, two
+  reused paints, float rects only. New `MiniCandlesJvmTest`; build OK
+  (badging 72 / 3.50); all 10 JVM tests pass; widget-layout 21 files 0 bad.
+- Phone 19:19 UTC: the user had installed v3.49 (code 71). Backups
+  `BTMMAdrWidget-v3.49-code71.bak` (sha256 `1f5218c5…4e3121b5`) in both
+  folders; new APK sha match both; `termux-open` rc 0; installed app still
+  code 71 until the user taps Update.
+- Not seen yet: the install, the mini candles (H1 / M15 / H8 / M1). Not
+  financial advice.
+
+## 2026-12-26 19:40 UTC — Master Pattern box-count chip: app v3.51 (code 73), server master_pattern.mjs 6 boxes, installer open
+
+- User (~19:25 UTC): chip that cycles how many Master Pattern boxes are
+  shown, 1..6, the 7th tap back to 1 (oldest box first).
+- App v3.51 (code 73), 280,120 B, sha256 `b27324c5…347e48a5`: new `MP n`
+  chip right of MP on the Pair Chart full card (1 -> 2 -> ... -> 6 -> 1
+  boxes, oldest box first, one global pref `chart_mp_count`, all Pair Chart
+  full + mini cards); `MasterPattern.MAX_BOXES` 6; new helpers `firstBoxes`
+  / `nextBoxCount` / `boxCount`; `ChartDraw` `mpBoxes` argument for the full
+  and mini renderers; `MasterPatternJvmTest` sixBoxes checks; build OK
+  (badging 73 / 3.51); all 10 JVM tests pass; `master-pattern-test` and
+  widget-layout pass.
+- Server 19:38 UTC: `~/btmmhack-server/scripts/master_pattern.mjs` updated
+  to `MP_MAX_BOXES` 6 (sha256 `e202593d…7503c4b`, backup
+  `master_pattern.mjs.bak-v351`), `sv restart btmmhack-server` (pid 5758),
+  `/health` ok (v2.2, tick ok, stateAlerts 57), alert client pid 9389 still
+  running.
+- Phone 19:39 UTC: the user had installed v3.50 (code 72). Backups
+  `BTMMAdrWidget-v3.50-code72.bak` (sha256 `47345e53…ba6aaa1`) in both
+  folders; new APK sha match both; `termux-open` rc 0; installed app still
+  code 72 until the user taps Update.
+- Not seen yet: the install, the MP n chip. Not financial advice.
+
+## 2026-12-26 21:38 UTC — Peak Formations page (/tracker): four layout markups (preview only, not built)
+
+- User 20:05 UTC: "we can do better at organizing is the located more
+  presentable give me four markups of what we can do" + two phone
+  screenshots of `/tracker` (This week (ET) panel: paper results table cut
+  off at 3D MFE/MAE, values wrapped; Events and paper log: 38 long cards
+  repeating "BTCUSD (BTCUSD)").
+- `btmm_desk/tools/mock_peak_formations_options.py` (sha256
+  `1891997d…a6e2350a`) -> `shots/preview_peak_formations_options.png`
+  (1,150 x 4,148, 644,221 B, sha256 `94dcdc54…072f6bd0`; PIL drawing, not
+  a phone screenshot; live `/api/tracker` numbers of ~20:15 UTC: week
+  start 12-19 19:00 ET, band touches 3x..0.5x 0/0/0/1/4/15, peaks 2 /
+  level reaches 9 / Level III + ADR 1, 38 live events).
+- NOW + 4 options: A Fit & tidy (same page and order: 5-column band
+  table, cycle chips, one-line 3x ADR by pair, paper result cards with
+  "best +" / "worst -" rows for 2H EOD 1D 3D, symbol + type badges and
+  paper chips on events), B Scoreboard + day log (week tiles, band bars,
+  one paper row per group with tap for more, event filter chips, day
+  headers, compact rows), C Three tabs (Pairs | This week | Events 38),
+  D At a glance + open on tap (summary card, "This week details" closed,
+  3 newest events + Show all 38). Notes: what changes in all 4, open
+  points, suggested path (A first, then B additions).
+- No app, server or phone change. Waiting for the user: pick A, B, C, D
+  or a mix. Not financial advice.
+
+## 2026-12-27 03:52 UTC — Peak Formations page (/tracker): Option B (scoreboard + day log) live
+
+- User picked Option B ("option b") from the 2026-12-26 21:38 UTC
+  markups. `alerts/adr_tracker.mjs` page CSS + page script only; no API,
+  worker logic, app or widget change (`/api/tracker` stays v3).
+- Phone 03:47-03:50 UTC: tailscale up (new session); backup
+  `~/btmmhack-server/scripts/adr_tracker.mjs.bak-optionb` (old sha256
+  `dbe56d7a…607216`); uploaded `adr_tracker.mjs` sha256
+  `9ebca538…4e39c0` (matches local), `node --check` OK; `SVDIR=$PREFIX/
+  var/service sv restart btmmhack-server` (pid 22005, then pid 22355
+  after the last small edit); `/health` ok (v2.2, stateLastRun
+  1798343317, stateAlerts 64, selected 7); served `/tracker` HTML sha256
+  `3e84f66e…25730a7` matches local; `/api/tracker` ok v3, 38 events (32
+  live + 6 boot), 0 errors, fatal null; server.log "listening on
+  http://0.0.0.0:8787 (worker code v2.2)".
+- Local preview: temporary stub server on port 3000 in the workspace (not
+  part of the repo) serving the page + a live `/api/tracker` snapshot of
+  03:49 UTC; shown in the Browser panel. Browser check at 393 px and
+  1280 px: no overflow in the new parts (Market Maker table still scrolls
+  in its own box), chips, day groups (FRI DEC 25 2, THU DEC 24 7, WED
+  DEC 23 13, TUE DEC 22 16 = 38 rows), paper row tap (EOD / 1D / 3D +
+  Back to open), event row tap (full text), filter, 20 s refresh keep
+  open; console empty. Shots `shots/tracker_option_b_live_*.png` (live
+  snapshot) and `shots/tracker_option_b_stub_*.png` (sample data).
+- Not seen: the page on the phone screen itself. Not financial advice.
+
+## 2026-12-27 04:33 UTC — Trade Portfolio Dashboard (item 16): three layout markups (preview only, not built)
+
+- User 04:25 UTC: "let's start with number two" (TODO item 16, Trade
+  Portfolio Dashboard, MT4 utility product 132081).
+- Phone read 04:20 UTC (tailscale up, connect.sh curl loopback; no
+  change): `/api/trade-plan` active account SIM-MXVC10Y1F1FC (ACTIVE),
+  balance and equity $199,125, 0 open positions, 0 closed orders, last
+  sync ok (calls 4); `/api/pattern/trades` 0 trades.
+- `btmm_desk/tools/mock_trade_portfolio_options.py` (sha256
+  `f6604296…35acfd`) -> `shots/preview_trade_portfolio_options.png`
+  (1,150 x 3,202, 502,521 B, sha256 `907b3748…daefcb`; PIL drawing, not
+  a phone screenshot, example numbers marked EXAMPLE): A One scroll
+  (recommended), B Calendar heatmap, C Three tabs (Closed | Open |
+  Exposure), plus live-today, data-and-limits, open-points and pick
+  boxes.
+- No app, server or phone change. Waiting for the user: pick A, B, C or
+  a mix + open points (where it lives: new page /portfolio suggested;
+  exposure rule; Mon-Sun ET weeks; web menu only or also the app panel).
+  Not financial advice.
+
+## 2026-12-27 05:04 UTC — Trade Portfolio Dashboard (item 16): user picked B; design spec (not built)
+
+- User 05:04 UTC: "ill pick b. keep it on a new page. yes exposure is okay.
+  web menu" -> Option B calendar heatmap, new page `/portfolio`, exposure
+  rule as drafted, web menu only (no app change, no phone change).
+- Design spec:
+  `docs/superpowers/specs/2026-12-27-trade-portfolio-dashboard-design.md`
+  (page layout, data from `/api/trade-plan` + `/api/pattern/trades`, new
+  `alerts/portfolio_page.mjs` + route in `worker.mjs`, `ui_theme.mjs`
+  EXTRAS + accent, tests, deploy plan).
+- Not built. Waiting for the user's "go". Not financial advice.
+
+## 2026-12-27 05:24 UTC — Trade Portfolio Dashboard (item 16): Option B live on /portfolio
+
+- User "go" ~05:15 UTC after the 05:04 UTC spec. New
+  `alerts/portfolio_page.mjs` (sha256 `59a1b4bd…f2482c`), `/portfolio`
+  route in `alerts/worker.mjs` (sha256 `e72fb168…0892a8`), "Portfolio"
+  in `alerts/ui_theme.mjs` (sha256 `cb48b1e2…4f7b33`) Extra tools + `pie`
+  icon + amber -> rose accent. No app change, no server data change.
+- Tests: new `alerts/portfolio-test.mjs` 69 PASS; trade-plan-test,
+  phone-server-test, pattern-test, desk-test, tracker-test, box-test,
+  kill-switch-test, news-test pass; test-e2e 18 failures, same list
+  without the change (real-clock chart/alert checks; checked in a copy).
+- Preview: temp stub port 3000 (example data): shots
+  `shots/preview_portfolio_page_phone.png` (393 px),
+  `preview_portfolio_page_day.png` (day list open), `_360.png`,
+  `_wide.png` (1280 px); no overflow, console empty, day tap works, wide
+  menu shows Extra tools -> Portfolio (active). Live snapshot 05:25 UTC:
+  `preview_portfolio_page_live_empty.png` (empty states).
+- Phone 05:20-05:25 UTC: backups `worker.mjs.bak-portfolio` (old sha
+  `9592b8f6…e45ad59`), `ui_theme.mjs.bak-portfolio` (old sha
+  `4ca90c1d…39d1f2e`); uploaded `portfolio_page.mjs` (new), `worker.mjs`,
+  `ui_theme.mjs`; sha256 match local; `node --check` OK;
+  `SVDIR=$PREFIX/var/service sv restart btmmhack-server` (pid 4746,
+  00:24:54 ET = 05:24:54 UTC); `/health` ok v2.2; `GET /portfolio` 200
+  sha256 `bc88008c…e42ed` = local page (54,183 B); menu link on `/` and
+  `/trade-plan`; `/api/trade-plan` + `/api/pattern/trades` ok (0 open, 0
+  closed, 0 journal; balance $199,124.78, account SIM-MXVC10Y1F1FC
+  ACTIVE); log listening, no errors.
+- Not seen: the page in the phone's own browser. Not financial advice.
+
+## 2026-12-27 06:15 UTC — Trade Manager 4 Lite (item 17): three layout markups (preview only, not built)
+
+- User ~05:40 UTC: "Let's start on number three: Trade Manager 4 Lite
+  (item 17). Draw the layout markups first, then I'll pick." (TODO item
+  17, MT4 utility product 21108).
+- `btmm_desk/tools/mock_trade_manager_options.py` (sha256
+  `27a28c59…7ba251`) -> `shots/preview_trade_manager_options.png`
+  (1,150 x 3,141, 537,645 B, sha256 `c0664786…6688ac`; PIL drawing, not
+  a phone screenshot): A On-chart panel (recommended), B Ticket + alert
+  ladder, C Checklist + armed plans, plus what-can-be-copied,
+  data-and-limits, open-points and pick boxes. Example plan GBPUSD H1
+  (BUY 1.26800, SL 1.26600, TP 1.27200, 0.20 lots; BE +15 pips; trail
+  from +20 pips); balance $199,125 (live 05:25 UTC).
+- No app, server or phone change. E8 is read only: orders, close
+  buttons and max spread are not copied. Waiting for the user: pick A,
+  B, C or a mix + open points. Not financial advice.
+
+## 2026-12-27 16:10 UTC — Trade Manager 4 Lite (item 17): user picked Option C; design spec (not built)
+
+- User 16:00 UTC: "option c" -> Option C Checklist + armed plans. Open
+  points unanswered: spec uses my calls (plan typed by hand, prices +
+  lots by hand; rule values typed per plan, defaults +15 / +20 / +10
+  pips; live price trigger; web page only first, no app change).
+- Design spec: `docs/superpowers/specs/2026-12-27-trade-manager-design.md`
+  (new page `/trade-manager` in the web menu Extra tools; order checklist
+  6 rows; ticket form; armed plans price track + next alert line; phone
+  alert card; new KV key `trade_manager`; watcher in the 2-minute tick;
+  alerts only, no orders).
+- Not built. Waiting for the user's "go". Not financial advice.
+
+## 2026-12-27 16:50 UTC — Trade Manager 4 Lite (item 17): Option C live on the phone
+
+- Backups in `~/btmmhack-server/scripts/`: `worker.mjs.bak-trademanager`,
+  `ui_theme.mjs.bak-trademanager`, `phone_server.mjs.bak-trademanager`,
+  `high_low_page.mjs.bak-trademanager`; in `~/btmmhack-alerts/`:
+  `termux-client.mjs.bak-trademanager`.
+- Uploaded (new): `trade_manager.mjs`, `trade_manager_page.mjs`;
+  uploaded (changed): `worker.mjs`, `ui_theme.mjs`, `phone_server.mjs`,
+  `high_low_page.mjs`, `~/btmmhack-alerts/termux-client.mjs`. All 7
+  sha256 match the local files; `node --check` OK on the phone.
+- `SVDIR=$PREFIX/var/service sv restart btmmhack-server` and
+  `sv restart btmmhack-alertclient` at 16:50 UTC; server log "listening
+  on http://0.0.0.0:8787 (worker code v2.2)", tick ok, no errors.
+- Live checks 16:50-16:51 UTC: `GET /trade-manager` 200 with
+  `data-page="trade-manager"` and `id="ticketCard"`; `/` and the page
+  have `href="/trade-manager"`; `GET /api/trade-manager` ok v1 (linked,
+  balance $199,124.78, 5 watch pairs, 0 plans); `POST /api/test-alert
+  {"tool":"tm"}` -> `test-TEST-TM-be-1798390227`; alert client log
+  16:50:39 UTC: `ALERT test-TEST-TM-be-1798390227 | Trade Manager · TEST
+  | Break-even hit: price +15 pips (1.26950). Move SL to entry 1.26800.`
+- Not seen: the page in the phone's own browser (open Menu -> Trade
+  Manager or 127.0.0.1:8787/trade-manager on the phone). Not financial
+  advice.
+
+## 2026-12-27 19:15 UTC — AI Desk TRADE panel live (server + app v3.52)
+
+- Server: backups `worker.mjs.bak-tradepanel`, `ai_desk.mjs.bak-tradepanel`
+  in `~/btmmhack-server/scripts/`; uploaded new `trade_panel.mjs` and
+  changed `worker.mjs`, `ai_desk.mjs`; `node --check` OK; `SVDIR=$PREFIX/var/service
+  sv restart btmmhack-server` 19:12 UTC (listening on http://0.0.0.0:8787,
+  worker code v2.2). First live check hit an E8 401 on the limits call:
+  the worker route passed raw `e8Call` without `env`; wrapped it
+  (`tpE8 = (tool, args, callOpts) => e8Call(env, tool, args, callOpts)`),
+  re-uploaded `worker.mjs`, restarted, rechecked OK.
+- Live checks 19:12-19:13 UTC: non-loopback GET from the VM through the
+  tailnet with spoofed `x-btmm-local: 1` and `x-ui-key` -> 403
+  `Forbidden: only the trade panel on this phone can use this route.`;
+  loopback `GET /api/trade-panel` -> ok v1, account SIM-MXVC10Y1F1FC SIM
+  ACTIVE balance / equity 199,124.78, limits daily room 4.00% total room
+  5.56% breached false 0 positions; watch DOW / NSDQ / SP / XAUUSD closed
+  (`Opens Mon 01:05 EET`), BTCUSD open live bid 50,083.11 / ask 50,149.85;
+  enabled false, reason `Trading is OFF. Tap OFF to turn it on.`,
+  attempts []. `POST arm ON` -> 200 enabled true; `POST arm OFF` -> 200
+  enabled false; attempts 0 (no order placed). `POST /api/desk/tap
+  {k:"cat",which:"trade"}` -> 200 label `AI Desk menu · TRADE`;
+  `/api/desk/state` lastTap matches.
+- App: v3.52, versionCode 74, 308,792 B, sha256
+  `43b380b5e60751370545cc8bc506266724f28b195a64303467b27256f21044a1`,
+  v2 + v3 signature verified. Backups `BTMMAdrWidget.apk.bak-v351` in
+  `~/btmmhack-adr-widget/` and `~/storage/downloads/`; new APK copied to
+  both, sha256 match; `termux-open` installer sent 19:15 UTC. Installed
+  app is still the old version until the user taps Update.
+- Tests: `alerts/trade-panel-test.mjs` 162 PASS; existing server suites
+  pass; all 11 JVM tests pass (new `TradePanelJvmTest` 215 checks); APK
+  badging 74 / 3.52.
+- Not seen: the Update tap, the TRADE row / ticket / pod / keypad /
+  picker / confirm / result sheets on the phone screen, a real SIM fill.
+  No order was placed. Not financial advice.
+
+## 2026-12-27 19:40 UTC — TRADE panel click-through fix (app v3.53, code 75)
+
+- User report: a tap on the chart outside the trade panel closed the panel
+  and lost the order ticket. App fix only (`AiDeskService`): in trade mode
+  the overlay window wraps only the panel (`WRAP_CONTENT` x `WRAP_CONTENT`,
+  `FLAG_LAYOUT_IN_SCREEN | FLAG_NOT_TOUCH_MODAL`) at the card x / y;
+  `positionCard()` moves the window when the card size or clamp changes;
+  outside touches go to the chart or app below and the panel / ticket stay
+  open. `onMenuOutsideTap()` never closes or cancels the trade panel. AI
+  Desk / DASHBOARDS keep the dim and outside-tap close. Server unchanged
+  (no server restart).
+- Build: v3.53 / code 75, `Api.USER_AGENT` 3.53, `build.sh` 75 / 3.53;
+  APK 308,792 B, sha256
+  `481d689796e16bcfacc92e8e272b80406b4e963a032814ad737345d5215766ee`,
+  v2 + v3 signature verified. All 11 JVM tests pass; `widget-layout-test`
+  21 layouts 0 bad.
+- Phone: old APK backed up as `BTMMAdrWidget.apk.bak-v352` in
+  `~/btmmhack-adr-widget/` and `~/storage/downloads/`; new APK copied to
+  both, sha256 match `481d6897…15766ee`; `termux-open` installer sent
+  19:38 UTC (rc 0). Installed app is still v3.52 until the user taps
+  Update.
+- Not seen: the Update tap, click-through on the phone screen. No order
+  placed. Not financial advice.
+
+## 2026-12-27 20:00 UTC — Pages screen in the app (TODO item 12, app v3.54, code 76)
+
+- App only; server unchanged (no restart). User said "let's do item 12";
+  choice = a Pages screen inside the current app, not a second app. New
+  native `PagesActivity` ("Pages") from the new `Open Pages` button in
+  MainActivity: top bar Back + `Tabs · N`; intro card; "Trade setup · 6
+  steps" (1 News Releases `/news`, 2 Asia Report `/asia`, 3 High Low
+  Alerts `/`, 4 Peak Formations `/tracker`, 5 Pattern Agent `/pattern`,
+  6 Trade Plan `/trade-plan`); "Extra tools" (Box Sweeps `/box`, AI Desk
+  `/desk`, Portfolio `/portfolio`, Trade Manager `/trade-manager`). Each
+  row: badge, name, one short line, path, chevron. Tap opens the page in
+  the private tabs folder (`PrivateTabsActivity`), not Chrome.
+- New `Pages.java` + `PagesJvmTest` 183 checks; `PrivateTabs.defaultTitle`
+  now names `/portfolio` and `/trade-manager`; `PrivateTabsActivity.tabCount`;
+  manifest entry `PagesActivity` (`exported=false`, label `Pages`);
+  MainActivity help paragraph `PAGES SCREEN (v3.54)`; `build.sh` 76 / 3.54;
+  `Api.USER_AGENT` 3.54. Design:
+  `docs/superpowers/specs/2026-12-27-pages-screen-design.md`.
+- Build: v3.54 / code 76, APK 308,792 B, sha256
+  `36529965e90918fc65a4d1dd877967830f4f6536e0588cea2516eb2d0f152996`,
+  v2 + v3 signature verified. All 12 JVM tests pass; `widget-layout-test`
+  21 layouts 0 bad.
+- Phone: backups `BTMMAdrWidget.apk.bak-v353` in `~/btmmhack-adr-widget/`
+  and `~/storage/downloads/`; new APK copied to both, sha256 match
+  `36529965…d152996`; `termux-open` installer sent 19:58 UTC (rc 0).
+  Installed app is still v3.53 until the user taps Update.
+- Not seen: the Pages screen on the phone. No order placed. Not financial
+  advice.
+
+## 2026-12-27 22:20 UTC — High Low: 6-step link block removed (web only; server restart)
+
+- User: no links to other pages (the app tabs and the Pages screen already
+  select pages). Removed the "Find a trade setup in 6 steps" block from
+  `/`: `stepsBlock("home")` in `alerts/high_low_page.mjs`, and
+  `stepsBlock` / `stepsHelpHtml` + `.steps` / `.stepgrid` / `.stepcard`
+  CSS in `alerts/ui_theme.mjs`. "Step 3 of 6" chip, bottom next-step
+  card and Menu / sidebar links stay. No app change, no order.
+- Tests: `node --check` ok; `test.mjs`, `portfolio-test`,
+  `trade-manager-test`, `phone-server-test`, `desk-test`, `news-test`,
+  `asia-report-test`, `tracker-test`, `box-test`, `trade-plan-test` pass.
+- Phone 22:20 UTC: backups `ui_theme.mjs.bak-stepblock` +
+  `high_low_page.mjs.bak-stepblock`; uploaded both (sha256 match,
+  `node --check` ok); `sv restart btmmhack-server` pid 20903; live `/`
+  200 = local render with the block gone; all 10 pages 200. Not seen on
+  the phone screen. Not financial advice.
+
+## 2026-12-28 04:15 UTC — AI Desk Build 2 live (server v2.3, app v3.55, code 77)
+
+- User: build all six Build 2 inputs; every first choice (A) is default and
+  a real Settings screen changes the app. Settings: Answer card (A) vs
+  `/desk` page (B); Default question + Change (A) vs default only (B); LIVE
+  Phone speech + Google TTS (A) vs Gemini Live API voice (B); Tap vibration
+  On (A) vs Off (B). Opened from MainActivity `Open Settings` and the AI
+  Desk panel `SETTINGS` pill.
+- App: all six tiles live (`screen`, `camera`, `gallery`, `file`, `voice`,
+  `live` tap keys); `DeskCaptureActivity` + `DeskPreviewActivity` (max
+  1280 px JPEG, 6 MB files, default question + CHANGE, CANCEL / SEND,
+  answer card or `/desk`), `DeskLiveActivity` (Google speech + TTS or
+  microphone PCM16 16 kHz -> `/api/desk/live` -> AudioTrack PCM 24 kHz),
+  `DeskFileProvider`, `DeskSettings`, `SettingsActivity`; manifest
+  `RECORD_AUDIO`, `FOREGROUND_SERVICE_MEDIA_PROJECTION`, service type
+  `specialUse|mediaProjection`, translucent activities + provider; build
+  77 / 3.55, UA 3.55.
+- Server v2.3: `/api/desk/ask` attachments (Gemini only, 6 MB, images/PDF
+  inline_data, text/CSV 100k chars, default questions, no bytes stored or
+  logged), `/api/desk/live` Gemini Live WebSocket route, 10 MB desk body
+  limit (413 JSON), tap keys + desk page copy; `pattern_agent.askGemini`
+  optional `extraParts`.
+- Checks: `desk-test`, `phone-server-test`, `pattern-test`,
+  `widget-layout-test` pass; all 13 JVM tests pass (new
+  `DeskSettingsJvmTest`). Build OK, v2 + v3 signed, APK 341,560 B sha256
+  `065ebbd9f9bd71d02fbbcf225a0cdb0b95b0291183a17d1dd81f8a4d82d4ac84`.
+- Phone 04:15 UTC: backups `*.bak-desk2` for `ai_desk.mjs`,
+  `pattern_agent.mjs`, `phone_server.mjs`, `desk_page.mjs`; uploaded 4
+  files, sha256 match, `node --check` ok; `sv restart btmmhack-server` pid
+  29127; `/health` ok v2.3, `/api/desk/state` ok, `/desk` 200, GET
+  `/api/desk/live` 405, empty live/ask POST 400 JSON with no model call.
+  APK backup `.bak-v354`, new APK in both phone paths sha256 match,
+  `termux-open` rc 0. Design:
+  `docs/superpowers/specs/2026-12-27-ai-desk-build2-design.md`.
+- Not seen: Update tap, Settings screen, six input flows, preview/answer
+  cards, `/desk` page mode, LIVE A/B, real Gemini Live call, phone screen
+  capture. No order placed. Not financial advice.
+
+## 2026-12-28 04:40 UTC — AI Desk Build 2 review fixes (app v3.56, code 78; server v2.3)
+
+- Fresh-eyes review fixes: Gemini Live setup sends
+  `generationConfig.responseModalities:["AUDIO"]`; capture activity saves
+  state and `configChanges`; desk Capture/Preview/Live activities use
+  task affinity `com.btmmhack.adrwidget.desk` so translucent cards sit over
+  the app in use; LIVE mode A falls back to ANSWER with TAP TO TALK when
+  Google TTS fails; question setting applies to SCREEN/CAMERA/GALLERY/FILE
+  while VOICE keeps CHANGE; file read/base64 off the UI thread; 10 MB desk
+  body limit only for loopback or valid `x-ui-key`; 24 h temp cleanup and
+  partial JPEG cleanup; `DeskFileProvider` `query` + open mode; dead-code
+  and import cleanup. Build 78 / 3.56, UA 3.56.
+- Checks: `desk-test` (new non-loopback live 300 KB without key -> 413,
+  with key -> 200), `phone-server-test`, `pattern-test`,
+  `widget-layout-test`, all 13 JVM tests pass; build OK, v2 + v3 signed,
+  APK 341,560 B sha256
+  `e6b370ae32c9c8f53a49dd29e8a855e6ae0d7115e4b6eecffcb33ca7bde6f18b`.
+- Phone 04:40 UTC: backups `.bak-desk2fix` for `ai_desk.mjs` and
+  `phone_server.mjs`; uploaded both, sha256 match, `node --check` ok;
+  `sv restart btmmhack-server` pid 11330; `/health` ok v2.3; `/desk` 200;
+  GET `/api/desk/live` 405; empty live POST 400 JSON. Phone had app code
+  77 installed; backup `.bak-v355`; new APK in both phone paths sha256
+  match; `termux-open` rc 0 04:38 UTC.
+- Not seen: code 78 install, Settings, six tools, LIVE A/B, real Gemini
+  Live call, phone screen capture and task placement. Not financial
+  advice.
+
+## 2026-12-28 07:54 UTC — TRADE panel Build 2 + Floating overlay Build 2 live (server v2.4, app v3.57, code 79)
+
+- User picked scope 2A (TRADE panel Build 2) and 3A (Floating overlay
+  Build 2) and asked to work on items 1, 2 and 3 together (AI Desk phone
+  test, TRADE panel, Floating overlay). Specs:
+  `docs/superpowers/specs/2026-12-28-trade-panel-build2-design.md`,
+  `docs/superpowers/specs/2026-12-28-overlay-build2-design.md`.
+- TRADE panel Build 2: ticket type chips MARKET / LIMIT / STOP + PRICE
+  chip; LIMIT / STOP SL / TP checks and confirm / math use the order
+  price; ORDERS pod (working entries + SL / TP orders, CANCEL per row);
+  POSITIONS pod (P/L per row, CLOSE, CLOSE ALL); action confirm / sending
+  / result sheets with CHECK ORDER on unknown; closing cancels the
+  `sl-` / `tp-` orders; server `cancel`, `close`, `close_all` actions,
+  `orderType` / `price` on `order`, view `working` / `positions` /
+  `actions` (15 s cache), KV `actions[]` audit, shared busy lock; no
+  modify tool exists in E8, so no SL / TP change; netting account, so no
+  partial close.
+- Floating overlay Build 2: 4th card size Mini (150 x 160 dp, existing
+  mini card layouts), `normalizeScale` 0..3 (bad -> 2), `nextScale` cycle
+  Mini -> 1x -> 2x -> 3x, `scaleName(0)` = Mini; `cardSizePx` width floor
+  120 dp. Swipe a tab toward the screen center (mostly sideways, 24 dp+)
+  to open its card; first move mostly vertical keeps the drag / trash /
+  dock behavior; Edit > Edge switches the tab edge.
+- Build: v3.57 / code 79, `Api.USER_AGENT` 3.57, `build.sh` 79 / 3.57;
+  APK 357,944 B, sha256
+  `28d026a04097e847ad049c1e1fd88948b3de9d7bba37b644d435368b1a54d3f1`,
+  v2 + v3 signature verified. MainActivity help adds the TRADE panel
+  build 2 and overlay Mini / swipe paragraphs. Checks: `trade-panel-test`
+  314 PASS, all 17 server test files pass, all 13 JVM tests pass
+  (`TradePanelJvmTest` 360 checks, `WidgetOverlayJvmTest` PASS).
+- Phone 07:53 UTC: backups `trade_panel.mjs.bak-trade2`,
+  `phone_server.mjs.bak-trade2`; uploaded both (sha256 match,
+  `1d689fde…0c12f` and `74fc4699…4e18`), `node --check` ok; `sv restart
+  btmmhack-server` pid 22775; `/health` ok v2.4; live loopback
+  `GET /api/trade-panel` ok: enabled true, 17 working orders (BTCUSD SL
+  STOP 50400 VALIDATED; 8 other symbols SL / TP PENDING), 1 position
+  (BTCUSD SELL 0.20, entry 50128.71, mark 47856.04, +454.53), 0 actions,
+  no errors. Phone had app code 78 installed (v3.56); APK backups
+  `.bak-v356` in both phone folders; new APK copied to
+  `~/btmmhack-adr-widget/BTMMAdrWidget.apk` and
+  `~/storage/downloads/BTMMAdrWidget.apk` (sha256 match);
+  `termux-open` rc 0.
+- AI Desk Build 2 phone test: log 01:42-01:45 ET shows 4 desk asks (incl.
+  `Read this screen...` with a 124138 B screen picture) that returned
+  Gemini answers, no WARN / ERROR lines; user said "worked so far". No
+  new desk tap since 01:46 ET.
+- Not seen: the Update tap, new trade screens (type chips, PRICE keypad,
+  ORDERS, POSITIONS, action sheets), Mini cards, swipe-to-open, dark
+  horizontal-drag replacement on the phone screen; no order, cancel or
+  close placed by the assistant. Not financial advice.
+
+## 2026-12-28 ~17:10 UTC — NSDQ demo bot rebuilt (247utc, 24/7, no 100 filter)
+
+- User: "take away the timing window that's supposed to trade at 9:00 a.m.
+  and take away the 100 level as well so I can trade 24/7 with less
+  restrictions". The old bot was cancelled and removed 2026-12-23. Four
+  tested rule versions were shown; the user picked "24/7, no 100 filter (as
+  asked)". Warning shown: the live rule lost 1,372 trades / -5,006.7 pts /
+  PF 0.77 over 6 months (tested rule 1,352 trades / -4,532.3 pts / PF
+  0.79); E8 SIM demo forward test only.
+- New `btmm_desk/scripts/nsdq_demo_bot.py` (rebuilt from scratch, one
+  strategy `247utc`, E8 SIM demo `SIM-MXVC10Y1F1FC` hard-coded): 90-minute
+  UTC boxes, prior clean box High/Low, first closed 5m breakout in the next
+  box (slots 0..16), SL 80 / TP 20, time exit at box close, same risk
+  guards and trip wire, `--arm` needed. Spec:
+  `docs/superpowers/specs/2026-12-28-nsdq-bot-247-design.md`.
+- Phone 17:06-17:08 UTC: uploaded script (86,109 B, sha256 `422f382c…ad66f`)
+  and `data/nsdq_5m_6m.json` to `~/btmmhack-bot` (sha256 match); phone
+  `--selftest` PASS (84 checks; tested 1,352 / -4,532.3 / PF 0.79 and live
+  1,372 / -5,006.7 / PF 0.77 match); `--check` CHECK OK at 17:06:55 UTC
+  (ACTIVE, $199,408.41, equity $199,115.84, daily room 4.00 pp, total room
+  5.56 pp, 0 NSDQ positions, 0 working orders, market open); `--canary
+  --arm` CANARY OK at 17:07:10 UTC (BUY 0.01 NSDQ market, order 62d9ebdb
+  FILLED 27816.24, closed flat, P&L -$0.0485, 0 protectives left).
+  Service `btmmhack-nsdqbot` created
+  (`$PREFIX/var/service/btmmhack-nsdqbot/run`: `--strategy 247utc --arm`,
+  stdout `~/btmmhack-bot/out/bot_stdout.log`, svlogger
+  `$PREFIX/var/log/sv/btmmhack-nsdqbot/current`), started 17:07:49 UTC. Log
+  `~/btmmhack-bot/out/nsdq_bot.log`: `BOT START strategy=247utc
+  mode=ARMED DEMO account=SIM-MXVC10Y1F1FC (2c8a3632) risk=0.10% sl=80
+  tp=20 boxes=90m UTC no window no 100 filter`. Key read from
+  `~/btmmhack-server/env`. **Loop fix 17:14:56 UTC:** the first build slept
+  to the next 5m boundary after the first pass and did not process the bar
+  that had just closed; the flat wait now processes the last closed bar
+  3 s after its close and otherwise sleeps to the next close + 3 s. Fixed
+  script sha256 `12758d25…761c` (matches workspace), selftest 84 pass,
+  `sv restart` pid 25151. Live 17:20:23 UTC: service running 328 s; state
+  `lastBarT` 17:05 -> 17:10 -> 17:15 at 17:15:03 and 17:20:03 UTC,
+  `lastScanBox` 333051 (16:30-18:00 box), `mode=armed`, flat, not
+  disabled, no signal yet. No app or phone server change.
+- Not seen: a live 247utc signal and trade on the phone yet. Not financial
+  advice.

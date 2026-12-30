@@ -190,6 +190,42 @@ precision; only the screen display changes.
   `client boot: android.intent.action.MY_PACKAGE_REPLACED`, `client
   tp.onUpdate: n=1`, `client svc.tick: ok`. Not financial advice.
 
+## 2026-12-30 — Risk % control in the page Controls (server + page only)
+
+Request: "there should be a wave to where you can adjust the risk percentage
+just like how you can change the take profit targets in a specific area
+where it says controls within the trade plan web page". The risk % is the
+percent each ladder step adds (the sheet CHANGE cell, 0.5 = 0.005).
+
+- **State / server (`trade_plan.mjs`):** `RISK_PCT_DEFAULT` 0.5,
+  `RISK_PCT_MIN` 0.01, `RISK_PCT_MAX` 100; `normRiskPct(v)` (0.01..100,
+  4 dp); state `riskPct` (percent units); `normalizeState` keeps a valid
+  value, else 0.5. `ladderFor(base, tps, stepPct)` and `progressOf(ladder,
+  base, value, stepPct)` take the step fraction. `applyTradePlanSettings`
+  accepts `{ riskPct }` (error "riskPct must be a number from 0.01 to
+  100"); `changed` is set only when the value differs. View adds `riskPct`;
+  `plan.stepPct` = `riskPct / 100`, so the widget CHANGE cell
+  (`TradePlan.changeLine`) and `baseOf` follow it with no app change. Base,
+  ladder start and the closed log never change when the percent changes.
+- **Page:** in the Controls card, next to the TP pips inputs: `Risk %`
+  number input (`id="riskPct"`, 0.01..100, step 0.01) and `Save risk`
+  button (`id="saveRisk"`), plus a note line. The Plan card adds a
+  `Risk % per step` cell; "What this means" explains the control; the page
+  script uses `plan.stepPct` for the base fallback and keeps the input in
+  sync when it is not focused. `worker.mjs`: settings bad-body text
+  mentions `{ riskPct }` (same route, no new route).
+- **Checks:** `node alerts/trade-plan-test.mjs` (ladder 1% / 20%,
+  `normRiskPct`, state / settings, view step 2 and live step 3 at 1%,
+  riskPct 20 -> step 1 target 600000, route GET / settings / 400, page
+  controls), `phone-server-test`, `portfolio-test`, `widget-layout-test`
+  25 / 8 0 bad. Deployed `trade_plan.mjs` + `worker.mjs` (`.bak-v382`
+  backups, hash match, `sv restart` pid 2240, health v2.7 tick ok); live
+  `GET /api/trade-plan`: `riskPct` 0.5, `plan.stepPct` 0.005, ladder step 1
+  target 200120.4038, step 1, liveStep 1; live page HTML has the Risk %
+  input and Save risk button; `POST /api/trade-plan/settings
+  {riskPct:0.5}` 200 ok, `{riskPct:0}` 400. Not seen: the page in a
+  browser; the Save risk tap on the phone. No app change, no orders.
+
 ## Out of scope
 
 - The decorative emoji column, the deposit bar graphics, the other sheet

@@ -17,6 +17,9 @@
 //
 // Not financial advice. Research UI only.
 
+import { THEME_CSS, shellTop, SHELL_JS, helpBtn, infoPanel, stepChip, stepNextCard } from "./ui_theme.mjs";
+import { UI_FX_CSS, UI_FX_JS } from "./ui_fx.mjs";
+
 export const TRADE_PLAN_KEY = "tradePlan";
 export const TRADE_PLAN_VERSION = 1;
 export const PLAN = {
@@ -57,8 +60,22 @@ export function tpLabelsFor(tps) {
   }
   return PLAN.tpLabels.slice();
 }
+// Risk % per step (the sheet CHANGE cell): the percent each ladder step adds
+// to the starting balance. Stored in state.riskPct in percent units (0.5 =
+// the sheet 0.005); ladder maths uses the fraction (stepPct). Editable on
+// the page Controls with a Save risk button, like the TP pips.
+export const RISK_PCT_DEFAULT = PLAN.stepPct * 100;
+export const RISK_PCT_MIN = 0.01;
+export const RISK_PCT_MAX = 100;
 export const SYNC_EVERY_SEC = 600;
 export const SYNC_MIN_GAP_SEC = 20;
+// v3.82 live equity: one e8_account_info call at most every 30 s (the page
+// and the widget poll GET /api/trade-plan, which calls refreshLiveEquity).
+// Keeps balance, equity and the floating P&L fresh between the 10-minute
+// full syncs. 1 call / 30 s = 2,880 calls a day while the page or widget is
+// open (E8 budget: under 10,000 a day).
+export const LIVE_EQUITY_EVERY_SEC = 30;
+export const LIVE_EQUITY_TIMEOUT_MS = 8000;
 export const CLOSED_MAX = 200;
 export const ORDERS_PAGE_SIZE = 100;
 export const ORDERS_MAX_PAGES = 3;
@@ -142,16 +159,18 @@ export function listFrom(payload, keys = ["accounts", "orders", "positions", "it
 // ---------- ladder maths ----------
 
 /**
- * The 17-step ladder for a starting balance and 3 TP pips. Numbers use the
+ * The 17-step ladder for a starting balance, 3 TP pips and a step percent
+ * (stepPct is the fraction: 0.005 = +0.5% per step). Numbers use the
  * sheet precision: target 4 decimals, profit 6, lots 10 (all from the
  * unrounded values). Sheet column layout: month mark (1MONTH on step 8,
  * 2MONTH on step 17), step, balance (target), profit, lots TP1 / TP2 / TP3.
  */
-export function ladderFor(base, tps = PLAN.tp) {
+export function ladderFor(base, tps = PLAN.tp, stepPct = PLAN.stepPct) {
   const out = [];
   let prev = base;
+  const step = num(stepPct) !== null && num(stepPct) > 0 ? num(stepPct) : PLAN.stepPct;
   for (let n = 1; n <= PLAN.steps; n++) {
-    const target = base * Math.pow(1 + PLAN.stepPct, n);
+    const target = base * Math.pow(1 + step, n);
     const profit = target - prev;
     out.push({
       n,
@@ -172,6 +191,35 @@ export function stepOf(ladder, balance) {
     if (balance < row.target - 1e-4) return row.n;
   }
   return null;
+}
+
+/**
+ * Progress of one money level on the ladder (closed balance or live equity):
+ * { step, complete, frac, pct, steps, remaining }. frac is the filled part of
+ * the current step (0..1); steps is the ladder position as a float
+ * (5.4 = 5 full steps and 40% of step 6) for the overall bar.
+ */
+export function progressOf(ladder, base, value, stepPct = PLAN.stepPct) {
+  const v = num(value);
+  const rows = Array.isArray(ladder) ? ladder : [];
+  if (v === null || !rows.length) return null;
+  const sp = num(stepPct) !== null && num(stepPct) > 0 ? num(stepPct) : PLAN.stepPct;
+  const b = num(base) !== null && num(base) > 0 ? num(base) : rows[0].target / (1 + sp);
+  const s = stepOf(rows, v);
+  if (s === null) {
+    return { step: rows.length, complete: true, frac: 1, pct: 100, steps: rows.length, remaining: 0 };
+  }
+  const start = s === 1 ? b : rows[s - 2].target;
+  const end = rows[s - 1].target;
+  const f = end > start ? Math.max(0, Math.min(1, (v - start) / (end - start))) : 0;
+  return {
+    step: s,
+    complete: false,
+    frac: round4(f),
+    pct: Math.min(100, Math.max(0, Math.round(f * 100))),
+    steps: round4(s - 1 + f),
+    remaining: Math.max(0, round2(end - v)),
+  };
 }
 
 export function resultOf(pnl) {
@@ -329,6 +377,7 @@ export function emptyTradePlanState() {
     accounts: [],
     accountsAt: 0,
     tps: PLAN.tp.slice(),
+    riskPct: RISK_PCT_DEFAULT,
     auto: { lastAt: 0, lastOk: null, lastErr: null, lastMs: 0, calls: 0 },
     perAccount: {},
     updatedAt: 0,
@@ -346,6 +395,13 @@ export function normTps(v) {
   return out;
 }
 
+/** Risk % per step: a number from 0.01 to 100 (percent units), 4 decimals. */
+export function normRiskPct(v) {
+  const n = num(v);
+  if (n === null || n < RISK_PCT_MIN || n > RISK_PCT_MAX) return null;
+  return round4(n);
+}
+
 /** Turn a raw KV value into a valid state object (never null). */
 export function normalizeState(raw) {
   const st = emptyTradePlanState();
@@ -355,6 +411,7 @@ export function normalizeState(raw) {
   st.accounts = Array.isArray(raw.accounts) ? raw.accounts : [];
   st.accountsAt = Number(raw.accountsAt) || 0;
   st.tps = normTps(raw.tps) || PLAN.tp.slice();
+  st.riskPct = normRiskPct(raw.riskPct) || RISK_PCT_DEFAULT;
   if (raw.auto && typeof raw.auto === "object") {
     st.auto = {
       lastAt: Number(raw.auto.lastAt) || 0,
@@ -400,6 +457,14 @@ export function applyTradePlanSettings(st, body) {
     if (!t) return { ok: false, err: "tps must be three numbers from 1 to 100000" };
     if (t.some((x, i) => x !== st.tps[i])) {
       st.tps = t;
+      out.changed = true;
+    }
+  }
+  if (body.riskPct !== undefined) {
+    const r = normRiskPct(body.riskPct);
+    if (r === null) return { ok: false, err: "riskPct must be a number from 0.01 to 100" };
+    if (r !== (normRiskPct(st.riskPct) || RISK_PCT_DEFAULT)) {
+      st.riskPct = r;
       out.changed = true;
     }
   }
@@ -520,6 +585,9 @@ export async function syncTradePlan(env, now, e8Call, opts = {}) {
     acc.syncAt = nowSec;
     acc.syncOk = true;
     acc.syncErr = null;
+    acc.eqAt = nowSec;
+    acc.eqTryAt = nowSec;
+    acc.eqErr = null;
     st.perAccount[id] = acc;
     const a = acctOf(st, id);
     if (a) {
@@ -535,6 +603,69 @@ export async function syncTradePlan(env, now, e8Call, opts = {}) {
   }
 }
 
+/**
+ * Live equity refresh (v3.82, read only): one e8_account_info call for the
+ * active account, at most once every LIVE_EQUITY_EVERY_SEC (30 s). Updates the
+ * balance, equity and floating P&L (equity - balance) of the stored snapshot
+ * so the live step and the wave follow open trades between the 10-minute full
+ * syncs. The ladder base and targets never change here. opts.force bypasses
+ * the 30 s gate. Returns { ok, skipped?, reason?, err?, state, view, calls }.
+ */
+export async function refreshLiveEquity(env, now, e8Call, opts = {}) {
+  const nowSec = now || Math.floor(Date.now() / 1000);
+  const st = await readTradePlan(env);
+  const acc = activeAccount(st);
+  if (!st.activeAccountId || !acc) {
+    return { ok: true, skipped: true, reason: "no account", state: st, view: tradePlanView(st, nowSec), calls: 0 };
+  }
+  const lastTry = Math.max(Number(acc.eqTryAt) || 0, Number(acc.eqAt) || 0);
+  if (!opts.force && lastTry && nowSec - lastTry >= 0 && nowSec - lastTry < LIVE_EQUITY_EVERY_SEC) {
+    return { ok: true, skipped: true, reason: "not due", state: st, view: tradePlanView(st, nowSec), calls: 0 };
+  }
+  if (!env.E8_API_KEY) {
+    return { ok: false, skipped: true, reason: "no E8 key", err: "no E8 key", state: st, view: tradePlanView(st, nowSec), calls: 0 };
+  }
+  let calls = 0;
+  acc.eqTryAt = nowSec;
+  try {
+    calls++;
+    const raw = await e8Call(env, "e8_account_info", { accountId: st.activeAccountId }, { timeoutMs: LIVE_EQUITY_TIMEOUT_MS });
+    const info = normAccountInfo(raw);
+    if (info.balance === null) throw new Error("E8 account info has no balance");
+    const snap = acc.snap && typeof acc.snap === "object" ? acc.snap : {};
+    const equity = info.equity !== null ? info.equity : info.balance;
+    snap.balance = info.balance;
+    snap.equity = equity;
+    snap.openPnl = round2(equity - info.balance); // live floating P&L
+    snap.eqAt = nowSec;
+    if (info.currency) snap.currency = info.currency;
+    if (info.marginUsed !== null) snap.marginUsed = info.marginUsed;
+    if (info.freeMargin !== null) snap.freeMargin = info.freeMargin;
+    acc.snap = snap;
+    acc.eqAt = nowSec;
+    acc.eqErr = null;
+    const a = acctOf(st, st.activeAccountId);
+    if (a) {
+      a.balance = info.balance;
+      a.equity = equity;
+      if (snap.currency) a.currency = snap.currency;
+    }
+    st.updatedAt = nowSec;
+    try {
+      await env.ALERTS.put(TRADE_PLAN_KEY, JSON.stringify(st));
+    } catch (_) {}
+    return { ok: true, state: st, view: tradePlanView(st, nowSec), calls };
+  } catch (e) {
+    const msg = String((e && e.message) || e);
+    acc.eqErr = msg;
+    st.updatedAt = nowSec;
+    try {
+      await env.ALERTS.put(TRADE_PLAN_KEY, JSON.stringify(st));
+    } catch (_) {}
+    return { ok: false, err: msg, state: st, view: tradePlanView(st, nowSec), calls };
+  }
+}
+
 // ---------- view ----------
 
 export function tradePlanView(state, now) {
@@ -544,7 +675,9 @@ export function tradePlanView(state, now) {
   const snap = acc && acc.snap && typeof acc.snap === "object" ? acc.snap : null;
   const balance = snap && num(snap.balance) !== null ? num(snap.balance) : null;
   const base = acc && num(acc.base) !== null && num(acc.base) > 0 ? num(acc.base) : PLAN.start;
-  const ladder = ladderFor(base, st.tps);
+  const riskPct = normRiskPct(st.riskPct) || RISK_PCT_DEFAULT;
+  const stepPct = riskPct / 100;
+  const ladder = ladderFor(base, st.tps, stepPct);
   const closed = acc && Array.isArray(acc.closed) ? acc.closed : [];
   let step = 1;
   let complete = false;
@@ -559,6 +692,10 @@ export function tradePlanView(state, now) {
   const nextTarget = current.target;
   const remaining = complete ? 0 : balance !== null ? Math.max(0, round2(nextTarget - balance)) : null;
   const open = snap && Array.isArray(snap.open) ? snap.open : [];
+  const equity = snap && num(snap.equity) !== null ? num(snap.equity) : balance;
+  const livePnl = equity !== null && balance !== null ? round2(equity - balance) : null;
+  const closedProg = progressOf(ladder, base, balance, stepPct);
+  const liveProg = progressOf(ladder, base, equity, stepPct);
   const currency = (snap && snap.currency) || (acc && acc.id ? (acctOf(st, acc.id) || {}).currency || "" : "");
   const accounts = (st.accounts || []).map((a) => ({
     id: a.id,
@@ -577,7 +714,7 @@ export function tradePlanView(state, now) {
       sub: acc ? subFor(base, currency) : "",
       source: PLAN.source,
       steps: PLAN.steps,
-      stepPct: PLAN.stepPct,
+      stepPct,
       monthStep: PLAN.monthStep,
       month2Step: PLAN.month2Step,
       tpLabels: tpLabelsFor(st.tps),
@@ -585,12 +722,14 @@ export function tradePlanView(state, now) {
     activeAccountId: st.activeAccountId || null,
     accounts,
     tps: st.tps.slice(),
+    riskPct,
     presets: TP_PRESETS.map((x) => x.slice()),
     linked: !!acc,
     base,
     since: acc ? acc.since || 0 : 0,
     balance,
-    equity: snap && num(snap.equity) !== null ? num(snap.equity) : balance,
+    equity,
+    livePnl,
     currency,
     step,
     steps: PLAN.steps,
@@ -605,6 +744,14 @@ export function tradePlanView(state, now) {
     open,
     openCount: open.length,
     openPnl: snap && num(snap.openPnl) !== null ? num(snap.openPnl) : round2(open.reduce((s, p) => s + (num(p.pnl) || 0), 0)),
+    liveStep: liveProg ? liveProg.step : step,
+    liveComplete: liveProg ? !!liveProg.complete : false,
+    liveFrac: liveProg ? liveProg.frac : 0,
+    livePct: liveProg ? liveProg.pct : 0,
+    liveRemaining: liveProg ? liveProg.remaining : null,
+    liveSteps: liveProg ? liveProg.steps : 0,
+    closedFrac: closedProg ? (closedProg.complete ? 1 : closedProg.frac) : 0,
+    closedSteps: closedProg ? closedProg.steps : 0,
     closed,
     auto: {
       everySec: SYNC_EVERY_SEC,
@@ -616,6 +763,9 @@ export function tradePlanView(state, now) {
       syncAt: acc ? acc.syncAt || 0 : 0,
       syncOk: acc ? acc.syncOk : null,
       syncErr: acc ? acc.syncErr || null : null,
+      eqAt: acc ? acc.eqAt || 0 : 0,
+      eqErr: acc ? acc.eqErr || null : null,
+      liveEverySec: LIVE_EQUITY_EVERY_SEC,
     },
     updatedAt: st.updatedAt,
   };
@@ -643,102 +793,116 @@ export const TRADE_PLAN_PAGE_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0D0B18">
 <title>BTMMHACK - Trade Plan</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #0b1220; color: #e6edf6; font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-  header { padding: 13px 14px 10px; border-bottom: 1px solid #1d2b44; position: sticky; top: 0; background: #0b1220ee; backdrop-filter: blur(6px); z-index: 5; }
-  h1 { margin: 0; font-size: 18px; letter-spacing: .3px; }
-  h1 span { color: #4da3ff; }
-  .sub { color: #8aa0bd; font-size: 12px; margin-top: 3px; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-  a.btn { background: #17325a; color: #e6edf6; border: 1px solid #2b4e82; border-radius: 8px; padding: 6px 10px; font-size: 12px; text-decoration: none; }
-  button { background: #17325a; color: #e6edf6; border: 1px solid #2b4e82; border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
-  button.on { background: #1f5aa8; border-color: #4da3ff; color: #fff; font-weight: 700; }
-  button.warn { background: #4a1d1d; border-color: #a33c3c; }
-  button:disabled { opacity: .5; cursor: default; }
-  input[type=number] { width: 74px; background: #0c1627; color: #e6edf6; border: 1px solid #2b4e82; border-radius: 8px; padding: 5px 7px; font-size: 12px; }
-  .pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .4px; padding: 3px 9px; border-radius: 999px; border: 1px solid #2b4e82; background: #0c1627; color: #8aa0bd; }
-  .pill.green { color: #7ee2a8; border-color: #2e9e57; }
-  .pill.amber { color: #ffd84d; border-color: #a97f12; }
-  .pill.red { color: #ffb1bf; border-color: #7f1d2d; }
-  .pill.gray { color: #8aa0bd; border-color: #2b4e82; }
-  main { padding: 10px 10px 40px; max-width: 1080px; margin: 0 auto; }
-  .banner { border-radius: 10px; padding: 9px 11px; margin: 8px 0; font-size: 13px; }
-  .banner.err { background: #3b1219; border: 1px solid #7f1d2d; color: #ffc9d2; }
-  .banner.ok { background: #10233d; border: 1px solid #1e3a61; color: #b8d4f5; }
-  .banner.warn { background: #2a2108; border: 1px solid #a97f12; color: #ffe9a3; }
-  .card { border: 1px solid #1d2b44; border-radius: 12px; background: #101a2d; padding: 12px 14px; margin-top: 10px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .4px; padding: 3px 9px; border-radius: 999px; background: #2A2440; color: var(--dim); white-space: nowrap; }
+  .pill.green { background: var(--good); color: #052E1C; }
+  .pill.amber { background: var(--warn); color: #1A1305; }
+  .pill.red { background: var(--bad); color: #fff; }
+  .pill.gray { background: #2A2440; color: var(--dim); }
+  input[type=number] { width: 74px; background: #110E22; color: var(--txt); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; font-size: 12px; font-family: inherit; }
+  button.warn { background: #3A1524; border-color: #7F1D3D; color: #FFD5DE; }
+  .banner { border-radius: 14px; padding: 9px 12px; margin: 10px 0 0; font-size: 13px; border: 1px solid var(--line); background: var(--card); }
+  .banner.err { background: #3B1226; border-color: #7F1D3D; color: #FFC9D6; }
+  .banner.ok { background: #12253B; border-color: #1E4A72; color: #BFE0FF; }
+  .banner.warn { background: #2A2108; border-color: #A97F12; color: #FFE9A3; }
   .big { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .3px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px 14px; margin-top: 8px; }
-  .k { color: #8aa0bd; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+  .k { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; }
   .v { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .v.pos { color: #7ee2a8; }
-  .v.neg { color: #ff9fb0; }
-  .bar { height: 8px; border-radius: 999px; background: #0c1627; border: 1px solid #1d2b44; overflow: hidden; margin-top: 8px; }
-  .bar > i { display: block; height: 100%; background: linear-gradient(90deg, #1f5aa8, #4da3ff); }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: #8aa0bd; margin: 18px 0 0; }
-  .wrap { overflow-x: auto; border: 1px solid #1d2b44; border-radius: 12px; background: #101a2d; margin-top: 8px; }
+  .v.pos { color: var(--good); }
+  .v.neg { color: var(--bad); }
+  .bar { position: relative; height: 8px; border-radius: 999px; background: #110E22; border: 1px solid var(--line); overflow: hidden; margin-top: 8px; }
+  .bar > i { position: absolute; left: 0; top: 0; bottom: 0; display: block; border-radius: 999px; }
+  .bar > i.b-solid { z-index: 2; background: linear-gradient(90deg, #3B82F6, #22D3EE); }
+  .bar > i.b-wave { z-index: 1; background: linear-gradient(90deg, rgba(59,130,246,.50), rgba(34,211,238,.34)); }
+  /* Ladder (v3.82): grid rows with a closed fill, a live wave and check marks. */
+  .lad { min-width: 560px; }
+  .lhead, .lrow { display: grid; grid-template-columns: 60px 1.06fr .86fr .72fr .72fr .72fr 1.18fr; align-items: stretch; }
+  .lhead { border-bottom: 1px solid var(--line); }
+  .lhead > div { padding: 8px; font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--dim); font-weight: 700; white-space: nowrap; border-right: 1px solid #22314d; }
+  .lhead > div:last-child { border-right: 0; }
+  .lhead > div.r { text-align: right; }
+  .lrow { position: relative; border-top: 1px solid var(--line2); }
+  .lrow:first-child { border-top: 0; }
+  .lrow.current { background: linear-gradient(90deg, rgba(59,130,246,.09), rgba(59,130,246,.02)); }
+  .lrow > .lc { position: relative; z-index: 1; padding: 8px; font-size: 13px; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px; min-height: 34px; border-right: 1px solid #22314d; }
+  .lrow > .lc:last-child { border-right: 0; }
+  .lc.r { justify-content: flex-end; }
+  .lc.snum { font-weight: 800; color: var(--txt); white-space: nowrap; }
+  .lrow.done > .lc, .lrow.floating > .lc, .lrow.current > .lc { color: var(--txt); }
+  .lrow.future > .lc { color: var(--dim2); }
+  .lfill { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .lfill i { position: absolute; left: 0; top: 0; bottom: 0; display: block; }
+  .lf-solid { background: linear-gradient(90deg, rgba(59,130,246,.52), rgba(34,211,238,.36)); }
+  .lrow.done .lf-solid { background: linear-gradient(90deg, rgba(59,130,246,.30), rgba(34,211,238,.07)); }
+  .lrow.done .lfill::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #3B82F6, #22D3EE); z-index: 1; }
+  .lf-wave { background-image: linear-gradient(90deg, rgba(59,130,246,.22), rgba(34,211,238,.09)), linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.20) 50%, rgba(255,255,255,0) 62%); background-size: 100% 100%, 240% 100%; background-repeat: no-repeat; background-position: 0 0, 170% 0; animation: lwave 3.4s linear infinite; }
+  .lf-wave.part { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H97.5 C94 5 94 7 95.5 10 C97 13 99.5 16 97.5 20 H0 Z' fill='%23000'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H97.5 C94 5 94 7 95.5 10 C97 13 99.5 16 97.5 20 H0 Z' fill='%23000'/%3E%3C/svg%3E"); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; filter: drop-shadow(2px 0 5px rgba(125,211,252,.45)); }
+  .lf-sweep { opacity: 0; background: linear-gradient(100deg, rgba(255,255,255,0) 36%, rgba(255,255,255,.40) 50%, rgba(255,255,255,0) 64%); background-size: 60% 100%; background-repeat: no-repeat; background-position: -140% 0; }
+  .lrow.justdone .lf-sweep { animation: lsweep 1.05s ease-out 1; }
+  .lrow.justdone .chk { animation: chkpop .5s ease-out 1; }
+  .chk { width: 16px; height: 16px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; color: #fff; background: linear-gradient(135deg, #3B82F6, #22D3EE); box-shadow: 0 0 10px -2px rgba(34,211,238,.7); flex: none; }
+  .chk.fl { background: rgba(59,130,246,.14); color: #7DD3FC; box-shadow: inset 0 0 0 1.6px #38BDF8; }
+  .tri { color: #7DD3FC; font-size: 10px; line-height: 1; }
+  .mmark { color: var(--warn); font-size: 10px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; }
+  .pillx { display: inline-block; font-size: 9.5px; font-weight: 800; letter-spacing: .4px; padding: 2px 7px; border-radius: 999px; white-space: nowrap; background: rgba(59,130,246,.16); color: #93C5FD; box-shadow: inset 0 0 0 1px #3B82F6; }
+  @keyframes lwave { 0% { background-position: 0 0, 170% 0; } 100% { background-position: 0 0, -170% 0; } }
+  @keyframes lsweep { 0% { background-position: -140% 0; opacity: 1; } 100% { background-position: 240% 0; opacity: 0; } }
+  @keyframes chkpop { 0% { transform: scale(.35); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .lf-wave { animation: none; } .lrow.justdone .lf-sweep, .lrow.justdone .chk { animation: none; } }
+  .wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 16px; background: var(--card); margin-top: 8px; }
   table { width: 100%; border-collapse: collapse; min-width: 560px; }
-  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #8aa0bd; padding: 8px 8px; border-bottom: 1px solid #1d2b44; border-right: 1px solid #22314d; white-space: nowrap; }
-  td { padding: 7px 8px; border-top: 1px dashed #1b2a42; border-right: 1px solid #22314d; font-size: 13px; vertical-align: top; }
+  th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--dim); padding: 8px 8px; border-bottom: 1px solid var(--line); border-right: 1px solid #22314d; white-space: nowrap; }
+  td { padding: 8px 8px; border-top: 1px solid var(--line2); border-right: 1px solid #22314d; font-size: 13px; vertical-align: top; }
   td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
   td.t { white-space: nowrap; font-variant-numeric: tabular-nums; }
   th:last-child, td:last-child { border-right: 0; }
-  tr.now td { background: #12294a; border-right-color: #2f5a91; }
-  tr.done td { color: #7f95b3; }
-  .win { color: #7ee2a8; font-weight: 700; }
-  .loss { color: #ff9fb0; font-weight: 700; }
-  .flat { color: #ffd84d; font-weight: 700; }
-  .muted { color: #7f95b3; font-size: 12px; }
-  footer { color: #7f95b3; font-size: 12px; margin-top: 14px; line-height: 1.6; }
-  footer a { color: #8cc4ff; }
+  tr.now td { background: rgba(255,255,255,.06); }
+  tr.done td { color: var(--dim); }
+  .win { color: var(--good); font-weight: 700; }
+  .loss { color: var(--bad); font-weight: 700; }
+  .flat { color: var(--warn); font-weight: 700; }
+  .muted { color: var(--dim); font-size: 12px; }
+${THEME_CSS}
+${UI_FX_CSS}
 </style>
 </head>
-<body>
-<header>
-  <h1>BTMMHACK <span>&middot; Trade Plan</span></h1>
-  <div class="sub">PROP FUNDING TRADE PLAN from TradePlan.xlsx, scaled to the linked E8 account balance and synced every 10 minutes. Read only on the E8 side: no orders. Not financial advice.</div>
-  <div class="row">
-    <span id="state" class="pill gray">LOADING</span>
-    <span id="acctInfo" class="muted"></span>
-    <span id="autoInfo" class="muted"></span>
-  </div>
-  <div class="row">
-    <a class="btn" href="/">Weekly alerts</a>
-    <a class="btn" href="/tracker">ADR tracker</a>
-    <a class="btn" href="/news">News</a>
-    <a class="btn" href="/asia">Asia report</a>
-    <a class="btn" href="/box">Box sweeps</a>
-    <a class="btn" href="/api/trade-plan">JSON</a>
-  </div>
-</header>
+<body data-page="trade-plan">
+<div class="shell">${shellTop("trade-plan")}
 <main>
-  <div id="banner" class="banner ok">Loading trade plan...</div>
-  <div id="editNote" class="muted"></div>
+  <div class="pagehead">
+    <div>
+      ${stepChip("trade-plan")}
+      <h1>Trade Plan</h1>
+      <div class="sub">The plan, the ladder and the paper trades. Read only from your E8 account.</div>
+      ${helpBtn("what")}
+    </div>
+    <div class="actions">
+      <span id="state" class="pill gray">LOADING</span>
+      <a class="btn small ghost" href="/api/trade-plan">JSON</a>
+    </div>
+  </div>
+  <div class="row">
+    <span id="acctInfo" class="note"></span>
+    <span id="autoInfo" class="live"></span>
+  </div>
 
-  <h2>Account</h2>
-  <div class="row" id="accts"></div>
+  <div class="tiles" id="tptiles" style="margin-top:10px"></div>
+
+  <div id="banner" class="banner ok">Loading the trade plan...</div>
+  <div id="editNote" class="muted"></div>
 
   <h2>Plan</h2>
   <div class="card" id="card"><div class="muted">Loading...</div></div>
 
-  <h2>Controls</h2>
-  <div class="card">
-    <div class="row">
-      <button id="syncBtn">Sync now</button>
-      <span class="muted">|</span>
-      <span class="muted">TP pips</span>
-      <input id="tp0" type="number" min="1" max="100000" step="0.01">
-      <input id="tp1" type="number" min="1" max="100000" step="0.01">
-      <input id="tp2" type="number" min="1" max="100000" step="0.01">
-      <button id="saveTp">Save TP</button>
-      <span class="muted">|</span>
-      <button id="resetBtn" class="warn">Reset log</button>
-    </div>
-    <div id="msg" class="muted" style="margin-top:6px"></div>
-  </div>
+  <h2>Ladder</h2>
+  <div class="wrap"><div class="lad" role="table" aria-label="Trade Plan ladder">
+    <div class="lhead" role="row"><div>Step</div><div class="r">Target balance</div><div class="r">Profit</div><div class="r">Lots TP1</div><div class="r">Lots TP2</div><div class="r">Lots TP3</div><div>Mark</div></div>
+    <div id="ladderRows" role="rowgroup"></div>
+  </div></div>
+  <div class="muted" style="margin-top:6px">Solid fill = closed balance · wave = live equity (open P&amp;L) · blue check = step done · outlined check = live equity only (can drop back) · &#9664; = live progress in that row.</div>
 
   <h2>Open trades</h2>
   <div class="wrap"><table>
@@ -752,18 +916,33 @@ export const TRADE_PLAN_PAGE_HTML = `<!doctype html>
     <tbody id="closedRows"></tbody>
   </table></div>
 
-  <h2>Ladder</h2>
-  <div class="wrap"><table>
-    <thead><tr><th>Step</th><th class="r">Target balance</th><th class="r">Profit</th><th class="r">Lots TP1</th><th class="r">Lots TP2</th><th class="r">Lots TP3</th><th>Mark</th></tr></thead>
-    <tbody id="ladderRows"></tbody>
-  </table></div>
+  <h2>Account</h2>
+  <div class="card"><div class="row" id="accts" style="margin-top:0"></div><div class="note" style="margin-top:6px">Tap an account to use it for the plan.</div></div>
 
-  <footer>
-    Plan imported from TradePlan.xlsx, sheet "11", PROP FUNDING TRADE PLAN, $500,000 block: 17 steps, +0.5% per step, 1 MONTH at step 8, 2 MONTH at step 17, TP 50 / 375 / 250 pips (Forex / Index / N/A). Lots = step profit / (10 x TP pips).
-    The ladder starts from the account balance when the account was linked (or last reset). The step is the first ladder target above the real account balance.
-    The auto log is rebuilt from the E8 order history (FILLED and SETTLED orders with a realized P&amp;L); open trades and P&amp;L come from the E8 positions list. Sync runs every 10 minutes on the phone server and on Sync now. Research UI only; no orders. Not financial advice.
-  </footer>
+  <h2>Controls</h2>
+  <div class="card">
+    <div class="row">
+      <button id="syncBtn" class="primary">Sync now</button>
+      <span class="cap">TP pips</span>
+      <input id="tp0" type="number" min="1" max="100000" step="0.01" aria-label="Take profit 1 in pips">
+      <input id="tp1" type="number" min="1" max="100000" step="0.01" aria-label="Take profit 2 in pips">
+      <input id="tp2" type="number" min="1" max="100000" step="0.01" aria-label="Take profit 3 in pips">
+      <button id="saveTp">Save TP</button>
+      <span class="cap">Risk %</span>
+      <input id="riskPct" type="number" min="0.01" max="100" step="0.01" aria-label="Risk percent per step (0.5 = 0.5% per step)" title="Percent each ladder step adds to the starting balance. The sheet value is 0.5.">
+      <button id="saveRisk">Save risk</button>
+      <button id="resetBtn" class="warn">Reset log</button>
+    </div>
+    <div class="note" style="margin-top:6px">Risk % is the percent each ladder step adds (the sheet value is 0.5). TP pips set the lots; Risk % sets the targets, profits and lots. Both apply to every account.</div>
+    <div id="msg" class="note" style="margin-top:6px"></div>
+  </div>
+
+  ${stepNextCard("trade-plan")}
+  ${infoPanel("what", "What this means", "<ul><li><b>Plan:</b> a ladder of 17 steps. Each step adds the risk % to the starting balance (0.5% is the sheet value; change it in Controls).</li><li><b>Step:</b> the first target above your real account balance. When the balance reaches it, you move up one step.</li><li><b>Live step:</b> the first target above your equity (balance + open P&amp;L). It can move up and down while trades are open.</li><li><b>Ladder:</b> target balance, profit and the lots at each take profit (TP) size. A blue full row with a blue check is a done step (closed balance). A light wave row with an outlined check is live equity only, so it can drop back. The wave inside a row with &#9664; is where live progress is now.</li><li><b>Open trades:</b> trades that are open now. The numbers come from E8.</li><li><b>Closed trades:</b> finished trades. This log fills in by itself from your E8 order history.</li><li><b>Controls:</b> TP pips change the lots columns. Risk % changes the percent each step adds, so the 17 targets, profits and lots change. Both are saved for every account.</li><li>Equity refreshes from E8 about every 30 seconds while this page or the widget is open; the full sync (positions, order history) runs every 10 minutes, or tap <b>Sync now</b>. The app only reads. It never sends orders.</li></ul>")}
+  <div class="foot">Research only. No orders. Not financial advice.</div>
 </main>
+</div>
+<script>${SHELL_JS}</script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -772,6 +951,8 @@ export const TRADE_PLAN_PAGE_HTML = `<!doctype html>
   var KEY = new URLSearchParams(location.search).get("key") || "";
   var V = null;
   var resetArmed = 0;
+  var doneSeen = {};
+  var ladderReady = false;
   function headers(post) {
     var h = { "Accept": "application/json" };
     if (post) h["Content-Type"] = "application/json";
@@ -804,11 +985,41 @@ export const TRADE_PLAN_PAGE_HTML = `<!doctype html>
     if (v === null || v === undefined || !isFinite(v)) return "\u2014";
     return String(Number(v.toFixed(2)));
   }
+  function pctNum(v) {
+    if (v === null || v === undefined || !isFinite(v)) return "\u2014";
+    return String(Number(Number(v).toFixed(4)));
+  }
   function etTime(sec) {
     if (!sec) return "\u2014";
     try {
       return new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(sec * 1000)) + " ET";
     } catch (e) { return String(sec); }
+  }
+  function etClock(sec) {
+    if (!sec) return "—";
+    try {
+      return new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date(sec * 1000)) + " ET";
+    } catch (e) { return String(sec); }
+  }
+  function pnlNow() {
+    if (!V) return null;
+    return (V.livePnl !== null && V.livePnl !== undefined) ? V.livePnl : V.openPnl;
+  }
+  function progFor(v) {
+    if (v === null || v === undefined || !isFinite(v) || !V.ladder || !V.ladder.length) return null;
+    var lad = V.ladder;
+    var base = (V.base !== null && V.base !== undefined && V.base > 0) ? V.base : lad[0].target / (1 + ((V.plan && V.plan.stepPct > 0) ? V.plan.stepPct : 0.005));
+    var s = null;
+    for (var i = 0; i < lad.length; i++) { if (v < lad[i].target - 1e-4) { s = lad[i].n; break; } }
+    if (s === null) return { step: lad.length, complete: true, frac: 1, pct: 100, steps: lad.length, remaining: 0 };
+    var start = s === 1 ? base : lad[s - 2].target;
+    var end = lad[s - 1].target;
+    var f = end > start ? Math.max(0, Math.min(1, (v - start) / (end - start))) : 0;
+    return { step: s, complete: false, frac: f, pct: Math.round(f * 100), steps: (s - 1) + f, remaining: Math.max(0, end - v) };
+  }
+  function livePillHtml(lp) {
+    if (!lp) return "";
+    return '<span class="pill" style="background:rgba(59,130,246,.18);color:#93C5FD;box-shadow:inset 0 0 0 1px #3B82F6">' + (lp.complete ? "LIVE DONE" : "LIVE " + lp.step + " · " + lp.pct + "%") + "</span>";
   }
   function pill(text, cls) { return '<span class="pill ' + (cls || "gray") + '">' + esc(text) + "</span>"; }
   function render() {
@@ -819,15 +1030,15 @@ export const TRADE_PLAN_PAGE_HTML = `<!doctype html>
     $("state").className = "pill " + (complete ? "green" : V.linked ? "amber" : "gray");
     var acct = null;
     for (var i = 0; i < V.accounts.length; i++) if (V.accounts[i].selected) acct = V.accounts[i];
-    $("acctInfo").textContent = acct ? (acct.name + " \u00b7 " + (acct.status || "?") + (acct.type ? " \u00b7 " + acct.type : "")) : "no account linked yet";
-    $("autoInfo").textContent = V.auto.lastAt ? ("sync " + etTime(V.auto.lastAt) + (V.auto.lastOk === false ? " FAILED" : " ok") + " \u00b7 " + V.auto.calls + " E8 calls") : "not synced yet";
+    $("acctInfo").textContent = acct ? (acct.name + " \u00b7 " + (acct.status || "?") + (acct.type ? " \u00b7 " + acct.type : "")) : "No account linked yet";
+    $("autoInfo").textContent = (V.auto.lastAt ? ("Synced " + etTime(V.auto.lastAt) + (V.auto.lastOk === false ? " - failed" : " - ok") + " · " + V.auto.calls + " E8 calls") : "Not synced yet") + (V.auto.eqAt ? (" · equity " + etClock(V.auto.eqAt)) : "") + (V.auto.eqErr ? (" · live error: " + V.auto.eqErr) : "");
     if (KEY) $("editNote").textContent = "";
-    else $("editNote").textContent = "Read-only here. Open this page on the phone (127.0.0.1:8787/trade-plan) or add ?key=YOUR_UI_KEY to the link to use the buttons.";
+    else $("editNote").textContent = "Read-only here. To use the buttons, open this page on the phone (127.0.0.1:8787/trade-plan) or add ?key=YOUR_UI_KEY to the link.";
 
     // Banner: sync error or state.
-    if (V.auto.lastErr) { $("banner").className = "banner err"; $("banner").textContent = "Sync error: " + V.auto.lastErr + " (showing the last good snapshot)"; }
-    else if (!V.linked) { $("banner").className = "banner warn"; $("banner").textContent = "No account linked yet. Tap Sync now to read the E8 accounts, or wait for the 10-minute sync."; }
-    else { $("banner").className = "banner ok"; $("banner").textContent = "Synced with E8. Balance " + money(V.balance, cur) + " \u00b7 equity " + money(V.equity, cur) + " \u00b7 " + V.openCount + " open."; }
+    if (V.auto.lastErr) { $("banner").className = "banner err"; $("banner").textContent = "Sync failed: " + V.auto.lastErr + ". You see the last good copy."; }
+    else if (!V.linked) { $("banner").className = "banner warn"; $("banner").textContent = "No account linked yet. Tap Sync now, or wait 10 minutes for the next sync."; }
+    else { $("banner").className = "banner ok"; $("banner").textContent = "Synced with E8. Balance " + money(V.balance, cur) + " · equity (live) " + money(V.equity, cur) + " · open P&L " + signed(pnlNow(), cur) + " · " + V.openCount + " open."; }
 
     // Accounts.
     var ah = "";
@@ -837,25 +1048,42 @@ export const TRADE_PLAN_PAGE_HTML = `<!doctype html>
     }
     $("accts").innerHTML = ah || '<span class="muted">No E8 accounts loaded yet.</span>';
 
-    // Plan card.
+    // Plan card (v3.82): closed balance step + live equity step, two-layer bar.
     var cr = V.current;
-    var pct = complete ? 100 : Math.max(0, Math.min(100, Math.round(((step - 1) / V.steps) * 100)));
+    var cp = progFor(V.balance);
+    var lp = progFor(V.equity);
+    var pnl = pnlNow();
+    var closedPct = cp ? Math.min(100, Math.round((cp.complete ? V.steps : cp.steps) / V.steps * 100)) : 0;
+    var livePct = lp ? Math.min(100, Math.round((lp.complete ? V.steps : lp.steps) / V.steps * 100)) : 0;
     var netCls = V.stats.net > 0 ? "pos" : V.stats.net < 0 ? "neg" : "";
+    // Top tiles: the same numbers as below, in short form.
+    var closedN = V.stats.count;
+    var wr = closedN > 0 ? Math.round((V.stats.wins / closedN) * 100) : null;
+    $("tptiles").innerHTML =
+      uiTile({ label: "Plan step", value: complete ? "Done" : String(step), sub: complete ? "All " + V.steps + " steps done" : "of " + V.steps + " steps" + (lp ? " · live " + (lp.complete ? "done" : lp.step + " (" + lp.pct + "%)") : ""), pct: closedPct }) +
+      uiTile({ label: "Balance", value: money(V.balance, cur), sub: "Equity (live) " + money(V.equity, cur) }) +
+      uiTile({ label: "Open trades", value: String(V.openCount), sub: "Open P&L " + signed(pnl, cur) }) +
+      (wr === null
+        ? uiTile({ label: "Win rate", value: "-", sub: "No closed trades yet" })
+        : uiTile({ label: "Win rate", value: wr + "%", sub: V.stats.wins + " win / " + V.stats.losses + " loss" + (V.stats.flats ? " / " + V.stats.flats + " flat" : ""), pct: wr }));
     $("card").innerHTML =
-      '<div class="row" style="margin-top:0">' + pill(V.plan.title + (V.plan.sub ? " \u00b7 " + V.plan.sub : ""), "amber") + pill(complete ? "PLAN COMPLETE" : "STEP " + step + " / " + V.steps, "gray") + '<span class="muted">' + esc(V.monthNote) + "</span></div>" +
+      '<div class="row" style="margin-top:0">' + pill(V.plan.title + (V.plan.sub ? " · " + V.plan.sub : ""), "amber") + pill(complete ? "PLAN COMPLETE" : "STEP " + step + " / " + V.steps, "gray") + livePillHtml(lp) + '<span class="muted">' + esc(V.monthNote) + "</span></div>" +
       '<div class="big" style="margin-top:8px">' + money(V.balance, cur) + '</div>' +
-      '<div class="muted">Account balance' + (V.base !== null ? " \u00b7 ladder base " + money(V.base, cur) + " \u00b7 linked " + etTime(V.since) : "") + "</div>" +
-      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="muted">Closed balance' + (V.base !== null ? " · ladder base " + money(V.base, cur) + " · linked " + etTime(V.since) : "") + "</div>" +
+      (lp ? '<div class="muted" style="margin-top:2px;color:#93C5FD">Live equity ' + money(V.equity, cur) + " · " + (lp.complete ? "all steps reached" : "step " + lp.step + " · " + lp.pct + "% · " + money(lp.remaining, cur) + " to target " + money(V.ladder[lp.step - 1].target, cur)) + "</div>" : "") +
+      '<div class="bar"><i class="b-wave" style="width:' + livePct + '%"></i><i class="b-solid" style="width:' + closedPct + '%"></i></div>' +
+      '<div class="muted" style="margin-top:4px">Solid = closed balance · Wave = live equity</div>' +
       '<div class="grid">' +
-        '<div><div class="k">Equity</div><div class="v">' + money(V.equity, cur) + "</div></div>" +
-        '<div><div class="k">Next target</div><div class="v">' + money(V.nextTarget, cur) + "</div></div>" +
-        '<div><div class="k">Need to reach it</div><div class="v">' + (V.remaining === null ? "\u2014" : "+" + money(V.remaining, cur)) + "</div></div>" +
-        '<div><div class="k">Step profit</div><div class="v">' + money(cr.profit, cur) + "</div></div>" +
-        '<div><div class="k">Open P&amp;L (' + V.openCount + ')</div><div class="v ' + (V.openPnl > 0 ? "pos" : V.openPnl < 0 ? "neg" : "") + '">' + signed(V.openPnl, cur) + "</div></div>" +
+        '<div><div class="k">Equity · live</div><div class="v">' + money(V.equity, cur) + "</div></div>" +
+        '<div><div class="k">Next target (balance)</div><div class="v">' + money(V.nextTarget, cur) + "</div></div>" +
+        '<div><div class="k">Still needed (balance)</div><div class="v">' + (V.remaining === null ? "—" : "+" + money(V.remaining, cur)) + "</div></div>" +
+        '<div><div class="k">Profit at this step</div><div class="v">' + money(cr.profit, cur) + "</div></div>" +
+        '<div><div class="k">Open P&amp;L (live, ' + V.openCount + ')</div><div class="v ' + (pnl > 0 ? "pos" : pnl < 0 ? "neg" : "") + '">' + signed(pnl, cur) + "</div></div>" +
         '<div><div class="k">Closed: ' + V.stats.wins + " W / " + V.stats.losses + " L" + (V.stats.flats ? " / " + V.stats.flats + " flat" : "") + '</div><div class="v ' + netCls + '">' + signed(V.stats.net, cur) + "</div></div>" +
       "</div>" +
       '<div class="grid">' +
-        '<div><div class="k">Lots at TP ' + esc(V.tps.join(" / ")) + " pips" + (V.plan.tpLabels.join("") ? " (" + esc(V.plan.tpLabels.join(" / ")) + ")" : "") + '</div><div class="v">' + cr.lots.map(lots).join(" \u00b7 ") + "</div></div>" +
+        '<div><div class="k">Lots to use at TP ' + esc(V.tps.join(" / ")) + " pips" + (V.plan.tpLabels.join("") ? " (" + esc(V.plan.tpLabels.join(" / ")) + ")" : "") + '</div><div class="v">' + cr.lots.map(lots).join(" · ") + "</div></div>" +
+        '<div><div class="k">Risk % per step</div><div class="v">' + pctNum(V.riskPct) + "%</div></div>" +
       "</div>";
 
     // TP inputs (only when not focused, so typing is not overwritten).
@@ -863,6 +1091,8 @@ export const TRADE_PLAN_PAGE_HTML = `<!doctype html>
       var inp = $("tp" + t);
       if (document.activeElement !== inp) inp.value = V.tps[t];
     }
+    var rinp = $("riskPct");
+    if (document.activeElement !== rinp) rinp.value = pctNum(V.riskPct);
 
     // Open trades.
     var oh = "";
@@ -870,7 +1100,7 @@ export const TRADE_PLAN_PAGE_HTML = `<!doctype html>
       var p = V.open[o];
       oh += "<tr><td>" + esc(p.sym) + "</td><td>" + esc(p.side) + '</td><td class="r">' + (p.lots === null ? "\u2014" : lots(p.lots)) + '</td><td class="r ' + (p.pnl > 0 ? "win" : p.pnl < 0 ? "loss" : "") + '">' + signed(p.pnl, cur) + "</td></tr>";
     }
-    $("openRows").innerHTML = oh || '<tr><td colspan="4" class="muted">No open trades.</td></tr>';
+    $("openRows").innerHTML = oh || '<tr><td colspan="4" class="muted">No open trades now.</td></tr>';
 
     // Closed trades.
     var ch = "";
@@ -879,21 +1109,48 @@ export const TRADE_PLAN_PAGE_HTML = `<!doctype html>
       var cls = q.result === "WIN" ? "win" : q.result === "LOSS" ? "loss" : "flat";
       ch += '<tr><td class="t">' + esc(etTime(q.at)) + "</td><td>" + esc(q.sym) + "</td><td>" + esc(q.side) + '</td><td class="r">' + (q.lots === null ? "\u2014" : lots(q.lots)) + '</td><td class="r ' + cls + '">' + signed(q.pnl, cur) + '</td><td class="' + cls + '">' + esc(q.result) + "</td></tr>";
     }
-    $("closedRows").innerHTML = ch || '<tr><td colspan="6" class="muted">No closed trades yet. Closed trades from the E8 account appear here by themselves.</td></tr>';
+    $("closedRows").innerHTML = ch || '<tr><td colspan="6" class="muted">No closed trades yet. Finished trades from your E8 account show here on their own.</td></tr>';
 
-    // Ladder.
+    // Ladder (v3.82): done = solid fill + blue check, floating = wave + outline check, current = live wave + marker.
+    var lad = V.ladder || [];
+    var base = (V.base !== null && V.base !== undefined && V.base > 0) ? V.base : (lad.length ? lad[0].target / (1 + ((V.plan && V.plan.stepPct > 0) ? V.plan.stepPct : 0.005)) : 0);
+    var lp2 = progFor(V.equity);
     var lh = "";
-    var curN = step;
-    for (var l = 0; l < V.ladder.length; l++) {
-      var r = V.ladder[l];
-      var isNow = !complete && r.n === curN;
-      var isDone = complete || r.n < curN || (V.balance !== null && V.balance >= r.target);
-      lh += '<tr class="' + (isNow ? "now" : isDone ? "done" : "") + '"><td>' + r.n + (isNow ? " \u25c0" : "") + '</td><td class="r">' + money(r.target, cur) + '</td><td class="r">' + money(r.profit, cur) + '</td><td class="r">' + lots(r.lots[0]) + '</td><td class="r">' + lots(r.lots[1]) + '</td><td class="r">' + lots(r.lots[2]) + "</td><td>" + (r.month ? esc(r.month) : "") + "</td></tr>";
+    for (var l = 0; l < lad.length; l++) {
+      var r = lad[l];
+      var start = l === 0 ? base : lad[l - 1].target;
+      var span = r.target - start;
+      var cFrac = (V.balance === null || V.balance === undefined || !(span > 0)) ? 0 : Math.max(0, Math.min(1, (V.balance - start) / span));
+      var wFrac = (V.equity === null || V.equity === undefined || !(span > 0)) ? 0 : Math.max(0, Math.min(1, (V.equity - start) / span));
+      var isDone = V.balance !== null && V.balance !== undefined && V.balance >= r.target - 1e-4;
+      var isFloat = !isDone && V.equity !== null && V.equity !== undefined && V.equity >= r.target - 1e-4;
+      var isCur = !isDone && !isFloat && lp2 && !lp2.complete && r.n === lp2.step;
+      var st = isDone ? "done" : isFloat ? "floating" : isCur ? "current" : "future";
+      var solidPct = isDone ? 100 : Math.max(0, Math.min(100, cFrac * 100));
+      var wavePct = isDone ? 0 : Math.max(0, Math.min(100, wFrac * 100));
+      var newly = isDone && ladderReady && !doneSeen[r.n];
+      if (isDone) doneSeen[r.n] = true; else delete doneSeen[r.n];
+      var mark = "";
+      if (isFloat) mark += '<span class="pillx">FLOATING</span>';
+      if (isCur) mark += '<span class="pillx">LIVE ' + (lp2 ? lp2.pct : 0) + "%</span>";
+      if (r.month) mark += '<span class="mmark">' + esc(r.month) + "</span>";
+      lh += '<div class="lrow ' + st + (newly ? " justdone" : "") + '" data-n="' + r.n + '">' +
+        '<div class="lfill"><i class="lf-wave' + (wavePct > 0.5 && wavePct < 99.5 ? " part" : "") + '" style="width:' + wavePct.toFixed(2) + '%"></i><i class="lf-solid" style="width:' + solidPct.toFixed(2) + '%"></i><i class="lf-sweep"></i></div>' +
+        '<div class="lc snum">' + (isDone ? '<span class="chk">&#10003;</span>' : isFloat ? '<span class="chk fl">&#10003;</span>' : isCur ? '<span class="tri">&#9664;</span>' : "") + "<span>" + r.n + "</span></div>" +
+        '<div class="lc r">' + money(r.target, cur) + "</div>" +
+        '<div class="lc r">' + money(r.profit, cur) + "</div>" +
+        '<div class="lc r">' + lots(r.lots[0]) + "</div>" +
+        '<div class="lc r">' + lots(r.lots[1]) + "</div>" +
+        '<div class="lc r">' + lots(r.lots[2]) + "</div>" +
+        '<div class="lc mark">' + mark + "</div>" +
+        "</div>";
+      if (newly) (function (nn) { setTimeout(function () { var el = document.querySelector('.lrow[data-n="' + nn + '"]'); if (el) el.classList.remove("justdone"); }, 1300); })(r.n);
     }
     $("ladderRows").innerHTML = lh;
-    $("resetBtn").textContent = resetArmed ? "Click again to reset" : "Reset log";
+    ladderReady = true;
+    $("resetBtn").textContent = resetArmed ? "Tap again to reset" : "Reset log";
   }
-  function msg(t, err) { $("msg").textContent = t || ""; $("msg").style.color = err ? "#ff9fb0" : "#7f95b3"; }
+  function msg(t, err) { $("msg").textContent = t || ""; $("msg").style.color = err ? "#FF8FA3" : "#A79FC8"; }
   function after(r, okText) {
     if (r && r.ok) { V = r; render(); msg(okText || ""); }
     else msg((r && r.error) || "failed", true);
@@ -909,7 +1166,7 @@ export const TRADE_PLAN_PAGE_HTML = `<!doctype html>
   $("syncBtn").addEventListener("click", function () {
     msg("Syncing with E8...");
     post("/api/trade-plan/sync", {}).then(function (r) {
-      if (r && r.ok) { V = r; render(); msg(V.auto.lastOk === false ? ("Sync failed: " + (V.auto.lastErr || "unknown")) : "Synced with E8."); if (V.auto.lastOk === false) $("msg").style.color = "#ff9fb0"; }
+      if (r && r.ok) { V = r; render(); msg(V.auto.lastOk === false ? ("Sync failed: " + (V.auto.lastErr || "unknown")) : "Synced with E8."); if (V.auto.lastOk === false) $("msg").style.color = "#FF8FA3"; }
       else msg((r && r.error) || "Sync failed", true);
     }).catch(function (e) { msg("Sync failed: " + e, true); });
   });
@@ -918,11 +1175,18 @@ export const TRADE_PLAN_PAGE_HTML = `<!doctype html>
     msg("Saving TP pips...");
     post("/api/trade-plan/settings", { tps: tps }).then(function (r) { after(r, "TP pips saved: " + tps.join(" / ") + "."); }).catch(function (e) { msg("Save failed: " + e, true); });
   });
+  $("saveRisk").addEventListener("click", function () {
+    var risk = Number($("riskPct").value);
+    msg("Saving risk %...");
+    post("/api/trade-plan/settings", { riskPct: risk }).then(function (r) {
+      after(r, r && r.ok ? ("Risk % saved: " + pctNum(r.riskPct) + "% per step. The ladder is rebuilt.") : "");
+    }).catch(function (e) { msg("Save failed: " + e, true); });
+  });
   $("resetBtn").addEventListener("click", function () {
     if (!resetArmed) {
       resetArmed = Date.now();
-      $("resetBtn").textContent = "Click again to reset";
-      msg("Reset clears the log and starts the ladder from the current balance. Click again within 6 s to confirm.");
+      $("resetBtn").textContent = "Tap again to reset";
+      msg("Reset clears the log and starts the ladder from the current balance. Tap again within 6 seconds to confirm.");
       setTimeout(function () { if (resetArmed && Date.now() - resetArmed >= 5800) { resetArmed = 0; if (V) render(); } }, 6000);
       return;
     }

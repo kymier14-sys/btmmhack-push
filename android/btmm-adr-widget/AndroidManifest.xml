@@ -8,6 +8,20 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="false"
@@ -35,7 +49,97 @@
             android:label="@string/chart_widget_label"
             android:theme="@android:style/Theme.Material.NoActionBar" />
 
-        <!-- Invisible trampoline for the widget table tap: vibrates, then opens the page. -->
+        <!-- Symbol picker for the MM Playbook widget (v3.60, one widget = one symbol: BTCUSD / NSDQ). -->
+        <activity
+            android:name=".MmPlaybookConfigActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/mm_playbook_widget_label"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
+        <!-- Pages screen (v3.54): all 10 web pages in one list; tap a page to open it in the private tabs folder. -->
+        <activity
+            android:name=".PagesActivity"
+            android:exported="false"
+            android:label="Pages" />
+
+        <!-- Overlay widget dashboard (v3.38): add, edit and delete the floating widget tabs (up to 24). -->
+        <activity
+            android:name=".OverlayDashboardActivity"
+            android:exported="false"
+            android:label="Overlay widgets" />
+
+        <!-- Private tabs folder (v3.47): widget, overlay card, AI Desk and alert pages open here instead of Chrome; nothing is saved. -->
+        <activity
+            android:name=".PrivateTabsActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="Private tabs"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.Material.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Settings (v3.55): one place for the app and AI Desk options; first choice is the default. -->
+        <activity
+            android:name=".SettingsActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="Settings" />
+
+        <!-- AI Desk Build 2 (v3.55): invisible picker trampoline for SCREEN, CAMERA, GALLERY, FILE and VOICE. -->
+        <activity
+            android:name=".DeskCaptureActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|uiMode|density|fontScale|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="com.btmmhack.adrwidget.desk"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- AI Desk Build 2 (v3.55): preview + answer card over the app (translucent, shows the keyboard for CHANGE). -->
+        <activity
+            android:name=".DeskPreviewActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="com.btmmhack.adrwidget.desk"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- AI Desk Build 2 (v3.55): LIVE card, phone speech + TTS (A, default) or Gemini Live voice (B). -->
+        <activity
+            android:name=".DeskLiveActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="com.btmmhack.adrwidget.desk"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- AI Desk Build 2 (v3.55): camera output URI for cache/desk (not exported; one-file URI grant). -->
+        <provider
+            android:name=".DeskFileProvider"
+            android:authorities="com.btmmhack.adrwidget.deskfiles"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- Lock screen card (v3.75; v3.76 transparent, top left, customizable): compact Pair Chart card over the lock screen, from a full-screen intent notification. -->
+        <activity
+            android:name=".LockCardActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:turnScreenOn="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- Lock screen card settings (v3.76): position, transparency, colors and content of the lock screen card, with a live preview. -->
+        <activity
+            android:name=".LockCardSettingsActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="Lock screen card" />
+
+        <!-- Invisible trampoline for the widget table tap: vibrates, then opens the page in the private tabs folder. -->
         <activity
             android:name=".OpenActivity"
             android:excludeFromRecents="true"
@@ -47,6 +151,26 @@
             android:name=".AdrStatusService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+
+        <!-- AI Desk overlay button (v3.34): the Option B sparkle pill + AI DESK / DASHBOARDS menu over other apps. -->
+        <service
+            android:name=".AiDeskService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse|mediaProjection">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="AI Desk floating button: quick menu over other apps; one screen capture after the Android screen prompt" />
+        </service>
+
+        <!-- Floating widget overlay (v3.36): a widget card that hides at the screen edge like an edge panel handle. -->
+        <service
+            android:name=".WidgetOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Floating widget overlay: widget card tab on the screen edge over other apps" />
+        </service>
 
         <receiver
             android:name=".AdrWidgetProvider"
@@ -85,18 +209,6 @@
         </receiver>
 
         <receiver
-            android:name=".HlWidgetProvider"
-            android:exported="true"
-            android:label="@string/hl_widget_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/hl_widget_info" />
-        </receiver>
-
-        <receiver
             android:name=".NewsWidgetProvider"
             android:exported="true"
             android:label="@string/news_widget_label">
@@ -121,15 +233,40 @@
         </receiver>
 
         <receiver
-            android:name=".PatternAgentWidgetProvider"
+            android:name=".KillSwitchWidgetProvider"
             android:exported="true"
-            android:label="@string/pattern_widget_label">
+            android:label="@string/kill_widget_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/pattern_widget_info" />
+                android:resource="@xml/kill_switch_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".MmPlaybookWidgetProvider"
+            android:exported="true"
+            android:label="@string/mm_playbook_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/mm_playbook_widget_info" />
+        </receiver>
+
+        <!-- Market Reversals dashboard widget (v3.77): the watch-list pairs x H1 / M15 / H8 Market Reversal state matrix. -->
+        <receiver
+            android:name=".ReversalsWidgetProvider"
+            android:exported="true"
+            android:label="@string/reversals_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/reversals_widget_info" />
         </receiver>
 
         <receiver

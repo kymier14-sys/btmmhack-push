@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- News Releases widget: high-priority economic releases (UTC time, currency,
      impact, forecast and previous value) from the ShowMyTrades public calendar,
-     cached by the Worker every 10 minutes (/api/news). White card in the look
+     cached by the Worker every 10 minutes (/api/news). Webcard violet card (v3.66) in the look
      of the Pair Chart card: header (logo, title, state chip, pink SYNC), the
      next release and its countdown, two blue toggle cells (impact filter and
      time window), the list of upcoming releases and a footer. The rows are
@@ -16,11 +16,11 @@
       android:id="@+id/widget_root"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:background="@drawable/widget_bg"
+      android:background="@drawable/widget_frame_bg"
       android:orientation="vertical"
       android:padding="4dp">
 
-      <!-- White card. -->
+      <!-- Webcard violet card (v3.66). -->
       <LinearLayout
           android:id="@+id/w_card"
           android:layout_width="match_parent"
@@ -54,7 +54,7 @@
                   android:paddingLeft="3dp"
                   android:singleLine="true"
                   android:text="BTMM &#183; NEWS"
-                  android:textColor="#16233A"
+                  android:textColor="#F1EEFF"
                   android:textSize="11.5sp"
                   android:textStyle="bold" />
 
@@ -62,7 +62,7 @@
                   android:id="@+id/w_state"
                   android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
-                  android:background="#55677C"
+                  android:background="@drawable/chip_off_bg"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:minWidth="34dp"
@@ -72,7 +72,7 @@
                   android:paddingBottom="1dp"
                   android:singleLine="true"
                   android:text="NO DATA"
-                  android:textColor="#F4F8FC"
+                  android:textColor="#F1EEFF"
                   android:textSize="7.2sp"
                   android:textStyle="bold" />
 
@@ -81,7 +81,7 @@
                   android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
                   android:layout_marginLeft="3dp"
-                  android:background="#E2549A"
+                  android:background="@drawable/chip_accent_bg"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:paddingLeft="5dp"
@@ -90,7 +90,7 @@
                   android:paddingBottom="2dp"
                   android:singleLine="true"
                   android:text="&#8635; SYNC"
-                  android:textColor="#141018"
+                  android:textColor="#FFFFFF"
                   android:textSize="7.2sp"
                   android:textStyle="bold" />
           </LinearLayout>
@@ -101,7 +101,7 @@
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
               android:layout_marginTop="2dp"
-              android:background="#EEF2F7"
+              android:background="#15112A"
               android:ellipsize="end"
               android:includeFontPadding="false"
               android:paddingLeft="3dp"
@@ -110,7 +110,7 @@
               android:paddingBottom="1dp"
               android:singleLine="true"
               android:text="NEXT &#8212;"
-              android:textColor="#16233A"
+              android:textColor="#F1EEFF"
               android:textSize="8.2sp"
               android:textStyle="bold" />
 
@@ -127,7 +127,7 @@
                   android:layout_height="wrap_content"
                   android:layout_marginRight="2dp"
                   android:layout_weight="1"
-                  android:background="#1F5AA8"
+                  android:background="@drawable/chip_blue_bg"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:paddingTop="1dp"
@@ -143,7 +143,7 @@
                   android:layout_width="0dp"
                   android:layout_height="wrap_content"
                   android:layout_weight="1"
-                  android:background="#1F5AA8"
+                  android:background="@drawable/chip_blue_bg"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:paddingTop="1dp"
@@ -173,7 +173,7 @@
               android:gravity="center"
               android:includeFontPadding="false"
               android:text="No news calendar yet&#10;Tap SYNC to refresh"
-              android:textColor="#5E6F85"
+              android:textColor="#A79FC8"
               android:textSize="8.6sp"
               android:visibility="gone" />
 
@@ -188,7 +188,7 @@
               android:paddingTop="2dp"
               android:singleLine="true"
               android:text="Economic calendar &#183; ShowMyTrades &#183; tap = /news"
-              android:textColor="#5E6F85"
+              android:textColor="#A79FC8"
               android:textSize="7.4sp" />
       </LinearLayout>
   </LinearLayout>

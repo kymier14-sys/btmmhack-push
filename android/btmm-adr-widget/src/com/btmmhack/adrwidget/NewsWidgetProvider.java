@@ -43,6 +43,11 @@ public class NewsWidgetProvider extends AppWidgetProvider {
     static final String ACTION_WIN = "com.btmmhack.adrwidget.NEWS_WIN";
     private static final String K_IMP = "news_imp_";
     private static final String K_WIN = "news_win_";
+
+    /** v3.70: drop the cached render signature of one overlay slot (show / edit / delete). */
+    static void forgetSlot(int id) {
+        WidgetRenderCache.forget("news", id);
+    }
     // Design size of the widget in dp: the 4x4 default (scale 1.0).
     private static final float BASE_W_DP = 270f;
     private static final float BASE_H_DP = 290f;
@@ -136,7 +141,8 @@ public class NewsWidgetProvider extends AppWidgetProvider {
         try {
             AppWidgetManager mgr = AppWidgetManager.getInstance(context);
             int[] ids = mgr.getAppWidgetIds(new ComponentName(context, NewsWidgetProvider.class));
-            renderIds(context, mgr, ids, null);
+            // Floating widget (v3.36): the overlay's virtual id joins the render list when it shows a News Releases card.
+            renderIds(context, mgr, WidgetOverlayService.withOverlay(context, WidgetOverlay.KIND_NEWS, ids), null);
         } catch (Exception ignored) {
             // Never crash from a widget refresh.
         }
@@ -150,12 +156,25 @@ public class NewsWidgetProvider extends AppWidgetProvider {
         } catch (Exception e) {
             return;
         }
+        SharedPreferences p = Api.prefs(context);
+        boolean white = WidgetTheme.isWhite(context);
+        String errSig = WidgetRenderCache.err(p.getString(Api.K_NEWS_ERR, null), p.getLong(Api.K_NEWS_TRY, 0L));
+        String dataSig = WidgetRenderCache.norm(p.getString(Api.K_NEWS_PAYLOAD, null));
+        // The countdown text changes with the clock, so refresh at most once a minute.
+        long minute = System.currentTimeMillis() / 60000L;
         boolean one = ids.length == 1;
         for (int id : ids) {
             try {
                 int[] sz = sizeDp(context, mgr, id, one ? options : null);
-                RemoteViews rv = buildViews(context, id, news, impOf(context, id), winOf(context, id), sz[0], sz[1]);
-                mgr.updateAppWidget(id, rv);
+                int imp = impOf(context, id);
+                int win = winOf(context, id);
+                String sig = "news|" + sz[0] + "x" + sz[1] + "|" + (white ? "w" : "d") + "|i" + imp + "|w" + win
+                        + "|" + news.state + "|m" + minute + "|" + errSig + "|" + dataSig;
+                if (WidgetRenderCache.isSame("news", id, sig)) continue;
+                RemoteViews rv = buildViews(context, id, news, imp, win, sz[0], sz[1]);
+                // Floating widget (v3.36): the overlay id goes to the overlay service instead of the launcher.
+                WidgetOverlayService.applyRemoteViews(context, mgr, id, rv);
+                WidgetRenderCache.remember("news", id, sig);
             } catch (Exception ignored) {
                 // Never crash from a widget refresh.
             }
@@ -164,6 +183,9 @@ public class NewsWidgetProvider extends AppWidgetProvider {
 
     /** Widget size in dp (portrait: MIN_WIDTH x MAX_HEIGHT; landscape: MAX_WIDTH x MIN_HEIGHT). */
     static int[] sizeDp(Context context, AppWidgetManager mgr, int appWidgetId, Bundle options) {
+        // Floating widget (v3.36 / v3.39): the overlay card has the size of News Releases and the slot's 1x / 2x / 3x size scale.
+        int ovSlot = WidgetOverlay.slotOf(appWidgetId);
+        if (ovSlot >= 0) return WidgetOverlayService.slotCardSizeDp(context, ovSlot);
         int wDp = 0;
         int hDp = 0;
         try {
@@ -221,6 +243,11 @@ public class NewsWidgetProvider extends AppWidgetProvider {
     private static RemoteViews buildMini(Context context, int appWidgetId, NewsData.News n, int imp, int win, int wDp, int hDp) {
         String pkg = context.getPackageName();
         RemoteViews rv = new RemoteViews(pkg, R.layout.widget_news_mini);
+        boolean white = WidgetTheme.isWhite(context); // v3.69 global theme
+        WidgetTheme.apply(rv, R.layout.widget_news_mini, white);
+        int dimCol = white ? WidgetTheme.DIM : 0xFFA79FC8;
+        int inkCol = white ? WidgetTheme.INK : 0xFFF1EEFF;
+        int redCol = white ? WidgetTheme.RED : 0xFFF43F5E;
         float sc = miniScaleFor(wDp, hDp);
         long nowSec = System.currentTimeMillis() / 1000L;
 
@@ -237,10 +264,10 @@ public class NewsWidgetProvider extends AppWidgetProvider {
             rv.setViewVisibility(R.id.m_ccy, View.GONE);
             rv.setViewVisibility(R.id.m_ev, View.GONE);
             rv.setTextViewText(R.id.m_when, "NEXT \u2014");
-            rv.setTextColor(R.id.m_when, 0xFF5E6F85);
+            rv.setTextColor(R.id.m_when, dimCol);
             rv.setTextViewText(R.id.m_count, n.fetchedAt > 0 && wDp >= 96
                     ? "No " + NewsData.IMP_LABELS[imp] + " in " + NewsData.WIN_LABELS[win] : "");
-            rv.setTextColor(R.id.m_count, 0xFF5E6F85);
+            rv.setTextColor(R.id.m_count, dimCol);
         } else {
             NewsData.Event e = vis.get(0);
             String wl = NewsData.whenLabel(e.t, nowSec);
@@ -251,9 +278,9 @@ public class NewsWidgetProvider extends AppWidgetProvider {
             // Zone label (EST / EDT) on the mini time: always on a today time ("01:00 EST"),
             // on a day-name time ("Thu 01:00 EST") only when the cell is wide enough.
             rv.setTextViewText(R.id.m_when, today || wDp >= 110 ? NewsData.whenLabelZ(e.t, nowSec) : wl);
-            rv.setTextColor(R.id.m_when, 0xFF16233A);
+            rv.setTextColor(R.id.m_when, inkCol);
             rv.setTextViewText(R.id.m_count, "in " + NewsData.countdown(e.t - nowSec));
-            rv.setTextColor(R.id.m_count, NewsData.near(vis, nowSec) ? 0xFFC0392B : 0xFF16233A);
+            rv.setTextColor(R.id.m_count, NewsData.near(vis, nowSec) ? redCol : inkCol);
             if (hDp >= MINI_EV_H_DP) {
                 rv.setViewVisibility(R.id.m_ev, View.VISIBLE);
                 rv.setTextViewText(R.id.m_ev, e.title);
@@ -290,6 +317,11 @@ public class NewsWidgetProvider extends AppWidgetProvider {
         if (isMini(wDp, hDp)) return buildMini(context, appWidgetId, n, imp, win, wDp, hDp);
         String pkg = context.getPackageName();
         RemoteViews rv = new RemoteViews(pkg, R.layout.widget_news);
+        boolean white = WidgetTheme.isWhite(context); // v3.69 global theme
+        WidgetTheme.apply(rv, R.layout.widget_news, white);
+        int dimCol = white ? WidgetTheme.DIM : 0xFFA79FC8;
+        int inkCol = white ? WidgetTheme.INK : 0xFFF1EEFF;
+        int redCol = white ? WidgetTheme.RED : 0xFFF43F5E;
         float sc = scaleFor(wDp, hDp);
         long nowSec = System.currentTimeMillis() / 1000L;
 
@@ -314,16 +346,17 @@ public class NewsWidgetProvider extends AppWidgetProvider {
                     : n.message);
             rv.setTextViewTextSize(R.id.w_msg, TypedValue.COMPLEX_UNIT_SP, 8.6f * sc);
             rv.setTextViewText(R.id.w_next, hasData ? "NEXT \u2014" : "");
-            rv.setTextColor(R.id.w_next, 0xFF5E6F85);
+            rv.setTextColor(R.id.w_next, dimCol);
         } else {
             rv.setViewVisibility(R.id.w_msg, View.GONE);
             rv.setViewVisibility(R.id.w_rows, View.VISIBLE);
             rv.setTextViewText(R.id.w_next, NewsData.nextLine(vis, imp, win, nowSec));
-            rv.setTextColor(R.id.w_next, NewsData.near(vis, nowSec) ? 0xFFC0392B : 0xFF16233A);
+            rv.setTextColor(R.id.w_next, NewsData.near(vis, nowSec) ? redCol : inkCol);
             int count = Math.min(rowCount(hDp, sc), vis.size());
             for (int i = 0; i < count; i++) {
                 NewsData.Event e = vis.get(i);
                 RemoteViews row = new RemoteViews(pkg, R.layout.widget_news_row);
+                WidgetTheme.apply(row, R.layout.widget_news_row, white);
                 row.setTextViewText(R.id.n_time, NewsData.whenLabelZ(e.t, nowSec));
                 row.setTextViewText(R.id.n_ccy, e.ccy);
                 row.setTextViewText(R.id.n_title, e.title);

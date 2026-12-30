@@ -1,0 +1,13 @@
+{
+  "entrypoint": "worker.mjs",
+  "compatibilityDate": "2026-12-29",
+  "modules": [
+    {
+      "name": "worker.mjs",
+      "type": "esm",
+      "path": "btmm_desk/out/mm_guide_site/worker.mjs"
+    }
+  ],
+  "assetsDirectory": "btmm_desk/out/mm_guide_site/public",
+  "spa": false
+}

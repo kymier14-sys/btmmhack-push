@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trade Plan widget mini card (v3.46): shown when the widget is smaller
+     than the full card minimum (TradePlan.isMini: width < 200 dp or height <
+     160 dp), so the widget goes down to a 2x2 square (110 x 110 dp). Shows
+     the sheet title + account chip, DEPOSIT, the TP row, the 2 ladder rows
+     around the current step (widget_trade_plan_mini_row.xml: STEP | BALANCE |
+     LOT TP1) and the SYNC / RESET buttons. Tap the card = open /trade-plan. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+      <LinearLayout
+          android:id="@+id/widget_root"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:background="@drawable/widget_bg"
+          android:orientation="vertical"
+          android:padding="3dp">
+
+          <LinearLayout
+              android:id="@+id/tp_card"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:padding="2dp">
+
+              <!-- Title + account chip (tap = next account, colour = sync state). -->
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal">
+
+                  <TextView
+                      android:id="@+id/w_tp_title"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:ellipsize="end"
+                      android:includeFontPadding="false"
+                      android:singleLine="true"
+                      android:text="PROP FUNDING"
+                      android:textColor="#FBBF24"
+                      android:textSize="7.4sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/w_tp_acct"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:background="@drawable/chip_off_bg"
+                      android:ellipsize="end"
+                      android:gravity="center"
+                      android:includeFontPadding="false"
+                      android:paddingLeft="3dp"
+                      android:paddingTop="1.5dp"
+                      android:paddingRight="3dp"
+                      android:paddingBottom="1.5dp"
+                      android:singleLine="true"
+                      android:text="NO ACCOUNT"
+                      android:textColor="#F1EEFF"
+                      android:textSize="6.4sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+
+              <!-- DEPOSIT cell. -->
+              <TextView
+                  android:id="@+id/w_tp_dep"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="1.5dp"
+                  android:ellipsize="end"
+                  android:includeFontPadding="false"
+                  android:singleLine="true"
+                  android:text="DEPOSIT &#8212;"
+                  android:textColor="#F1EEFF"
+                  android:textSize="6.4sp"
+                  android:textStyle="bold" />
+
+              <!-- TP row (tap = next TP preset). -->
+              <TextView
+                  android:id="@+id/w_tp_tp"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="1.5dp"
+                  android:background="@drawable/chip_blue_bg"
+                  android:ellipsize="end"
+                  android:gravity="center"
+                  android:includeFontPadding="false"
+                  android:paddingLeft="2dp"
+                  android:paddingTop="1.5dp"
+                  android:paddingRight="2dp"
+                  android:paddingBottom="1.5dp"
+                  android:singleLine="true"
+                  android:text="TP 50 | 375 | 250"
+                  android:textColor="#F1EEFF"
+                  android:textSize="6sp"
+                  android:textStyle="bold" />
+
+              <!-- Sync / error message line. -->
+              <TextView
+                  android:id="@+id/w_tp_msg"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="1dp"
+                  android:ellipsize="end"
+                  android:includeFontPadding="false"
+                  android:singleLine="true"
+                  android:text=""
+                  android:textSize="5.8sp"
+                  android:visibility="gone" />
+
+              <!-- Step rows around the current step. -->
+              <LinearLayout
+                  android:id="@+id/w_tp_rows"
+                  android:layout_width="match_parent"
+                  android:layout_height="0dp"
+                  android:layout_marginTop="1.5dp"
+                  android:layout_weight="1"
+                  android:orientation="vertical" />
+
+              <!-- Buttons: SYNC NOW | RESET LOG. -->
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="1.5dp"
+                  android:orientation="horizontal">
+
+                  <TextView
+                      android:id="@+id/w_tp_sync"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_marginRight="1.5dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/chip_accent_bg"
+                      android:gravity="center"
+                      android:includeFontPadding="false"
+                      android:paddingTop="2dp"
+                      android:paddingBottom="2dp"
+                      android:singleLine="true"
+                      android:text="SYNC"
+                      android:textColor="#FFFFFF"
+                      android:textSize="6sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/w_tp_reset"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1.15"
+                      android:background="@drawable/chip_amber_bg"
+                      android:ellipsize="end"
+                      android:gravity="center"
+                      android:includeFontPadding="false"
+                      android:paddingLeft="1dp"
+                      android:paddingTop="2dp"
+                      android:paddingRight="1dp"
+                      android:paddingBottom="2dp"
+                      android:singleLine="true"
+                      android:text="RESET"
+                      android:textColor="#0D0B18"
+                      android:textSize="6sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+          </LinearLayout>
+      </LinearLayout>
+</FrameLayout>

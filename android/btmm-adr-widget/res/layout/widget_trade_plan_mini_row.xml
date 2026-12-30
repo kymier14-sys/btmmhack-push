@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One step row of the Trade Plan mini card (v3.82): same fill layers as
+     widget_trade_plan_row.xml (r_wave live wave, r_solid closed fill), then
+     STEP (with r_mark check / marker) | BALANCE | LOT TP1, with thin sheet
+     lines. The root has weight 1 (height 0dp) like the full row, so the rows
+     share the rows box. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/r_root"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1">
+
+    <ImageView
+        android:id="@+id/r_wave"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/tp_fill_wave" />
+
+    <ImageView
+        android:id="@+id/r_solid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/tp_fill_solid" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/r_cells"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.62"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/r_mark"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:singleLine="true"
+                    android:paddingLeft="1.5dp"
+                    android:paddingTop="0.5dp"
+                    android:paddingRight="1.5dp"
+                    android:paddingBottom="0.5dp"
+                    android:text=""
+                    android:textColor="#FFFFFF"
+                    android:textSize="6.2sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/r_step"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="right"
+                    android:includeFontPadding="false"
+                    android:paddingLeft="1dp"
+                    android:paddingRight="1dp"
+                    android:singleLine="true"
+                    android:text="1"
+                    android:textColor="#F1EEFF"
+                    android:textSize="6.8sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/r_s1"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="#2C2547" />
+
+            <TextView
+                android:id="@+id/r_bal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.5"
+                android:gravity="right"
+                android:includeFontPadding="false"
+                android:paddingLeft="2dp"
+                android:paddingRight="2dp"
+                android:singleLine="true"
+                android:text="$502,500"
+                android:textColor="#F1EEFF"
+                android:textSize="6.8sp" />
+
+            <FrameLayout
+                android:id="@+id/r_s2"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="#2C2547" />
+
+            <TextView
+                android:id="@+id/r_l1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.85"
+                android:gravity="right"
+                android:includeFontPadding="false"
+                android:paddingLeft="2dp"
+                android:paddingRight="2dp"
+                android:singleLine="true"
+                android:text="5"
+                android:textColor="#F1EEFF"
+                android:textSize="6.8sp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/r_line"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#2C2547" />
+    </LinearLayout>
+</FrameLayout>

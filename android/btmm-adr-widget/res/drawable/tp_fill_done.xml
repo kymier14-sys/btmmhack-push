@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trade Plan done row fill (v3.82): soft blue -> cyan tint clipped by setImageLevel (10000 = full width). -->
+<clip xmlns:android="http://schemas.android.com/apk/res/android"
+    android:clipOrientation="horizontal"
+    android:gravity="left">
+    <shape android:shape="rectangle">
+        <gradient
+            android:angle="0"
+            android:startColor="#4D3B82F6"
+            android:endColor="#1222D3EE" />
+        <size
+            android:width="200dp"
+            android:height="24dp" />
+    </shape>
+</clip>

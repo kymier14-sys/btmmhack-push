@@ -14,15 +14,14 @@ import android.widget.TextView;
 import java.util.List;
 
 /**
- * Pair picker shown when a Pair Chart or High/Low Break widget is added to
- * the home screen (android:configure in chart_widget_info.xml and
- * hl_widget_info.xml). It lists the full E8 catalog (grouped: Forex, Indices,
- * Commodities, Crypto), one widget shows one pair. A tap saves the pair for
- * this widget id (the widget provider is read from the widget info), draws
- * the widget, sends the widget pair list to the phone server (the monitored
- * pairs follow the home screen widgets) and returns RESULT_OK; Back cancels
- * the widget add. A 13th different pair is blocked: the E8 plan allows 12
- * monitored pairs.
+ * Pair picker shown when a Pair Chart widget is added to the home screen
+ * (android:configure in chart_widget_info.xml) and when a floating pair tab
+ * (Pair Chart or MM Cycle Guide) picks its pair. It lists the full E8 catalog
+ * (grouped: Forex, Indices, Commodities, Crypto); one widget shows one pair.
+ * A tap saves the pair for this widget id, draws the widget, sends the widget
+ * pair lists to the phone server and returns RESULT_OK; Back cancels the
+ * widget add. A 13th different Pair Chart pair is blocked: the E8 plan allows
+ * 12 monitored pairs. The MM Cycle Guide has no pair limit.
  */
 public class ChartConfigActivity extends Activity {
     private static final int COL_GROUP = 0xFF9FB0C4;
@@ -31,10 +30,8 @@ public class ChartConfigActivity extends Activity {
     private LinearLayout list;
     private TextView status;
     private boolean picked = false;
-    /** True when the picker was opened by a High/Low Break widget (else Pair Chart). */
-    private boolean hlWidget = false;
-    /** True when the picker was opened by a Pattern Agent widget. */
-    private boolean patWidget = false;
+    /** True when the picker was opened by an MM Cycle Guide floating tab (any E8 symbol, no pair limit). */
+    private boolean mmWidget = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,13 +48,25 @@ public class ChartConfigActivity extends Activity {
             return;
         }
         try {
-            android.appwidget.AppWidgetProviderInfo info = AppWidgetManager.getInstance(this).getAppWidgetInfo(appWidgetId);
-            hlWidget = info != null && info.provider != null && HlWidgetProvider.class.getName().equals(info.provider.getClassName());
-            patWidget = info != null && info.provider != null && PatternAgentWidgetProvider.class.getName().equals(info.provider.getClassName());
+            int ovSlot = WidgetOverlay.slotOf(appWidgetId);
+            if (ovSlot >= 0) {
+                // Floating widget tab (v3.36 / v3.37): a slot id is not a launcher widget, so the kind comes from prefs.
+                String k = WidgetOverlayService.kindOf(this, ovSlot);
+                mmWidget = WidgetOverlay.KIND_MM.equals(k);
+            } else {
+                android.appwidget.AppWidgetProviderInfo info = AppWidgetManager.getInstance(this).getAppWidgetInfo(appWidgetId);
+                mmWidget = info != null && info.provider != null && MmPlaybookWidgetProvider.class.getName().equals(info.provider.getClassName());
+            }
         } catch (Exception ignored) {
         }
         list = findViewById(R.id.cf_list);
         status = findViewById(R.id.cf_status);
+        if (mmWidget) {
+            TextView title = findViewById(R.id.cf_title);
+            title.setText("Pick a symbol for the MM Cycle Guide");
+            TextView sub = findViewById(R.id.cf_sub);
+            sub.setText("Any E8 pair works: full catalog grouped as Forex, Indices, Commodities and Crypto. The floating card shows the next-session playbook schematic from the MM Cycle Guide (15-minute bars). One card shows one symbol. Its picked symbols sync to the phone server automatically. Guide only: no orders. Not financial advice.");
+        }
         fill(ChartData.watchlistGroups());
         showCount();
         // Refresh the full E8 pair list in the background; the list updates when it arrives.
@@ -85,6 +94,10 @@ public class ChartConfigActivity extends Activity {
 
     /** Status line: pair count on the home screen, with the 12-pair limit note. */
     private void showCount() {
+        if (mmWidget) {
+            status.setText("Tap a pair. One tab shows one symbol. Full E8 catalog: no pair limit. Picked symbols sync to the phone server.");
+            return;
+        }
         int n = ChartWidgetProvider.widgetPairs(this).size();
         if (n >= ChartData.MAX_WIDGET_PAIRS) {
             status.setText("12 different pairs on the home screen (max). Pick one of them, or remove a chart widget first.");
@@ -126,25 +139,25 @@ public class ChartConfigActivity extends Activity {
 
     private void choose(String e8) {
         if (picked) return;
-        List<String> cur = ChartWidgetProvider.widgetPairs(this);
-        if (!cur.contains(e8) && cur.size() >= ChartData.MAX_WIDGET_PAIRS) {
-            status.setText("12 pairs max (E8 call limit). Remove a chart widget first.");
-            status.setTextColor(COL_FULL);
-            return;
+        if (!mmWidget) {
+            List<String> cur = ChartWidgetProvider.widgetPairs(this);
+            if (!cur.contains(e8) && cur.size() >= ChartData.MAX_WIDGET_PAIRS) {
+                status.setText("12 pairs max (E8 call limit). Remove a chart widget first.");
+                status.setTextColor(COL_FULL);
+                return;
+            }
         }
         picked = true;
         Haptic.tick(this);
-        if (hlWidget) {
-            HlWidgetProvider.setPair(this, appWidgetId, e8);
-            HlWidgetProvider.renderOne(this, appWidgetId);
-        } else if (patWidget) {
-            PatternAgentWidgetProvider.setPair(this, appWidgetId, e8);
-            PatternAgentWidgetProvider.renderOne(this, appWidgetId);
+        if (mmWidget) {
+            MmPlaybookWidgetProvider.setSymbol(this, appWidgetId, e8);
+            MmPlaybookWidgetProvider.renderOne(this, appWidgetId);
+            MmPlaybookWidgetProvider.refreshOnce(this);
         } else {
             ChartWidgetProvider.setPair(this, appWidgetId, e8);
             ChartWidgetProvider.renderOne(this, appWidgetId);
         }
-        // The monitored pairs on the phone server follow the home screen widgets.
+        // The phone server follows the Pair Chart widgets and the MM Cycle Guide symbols.
         ChartWidgetProvider.syncPairs(this);
         Intent res = new Intent();
         res.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);

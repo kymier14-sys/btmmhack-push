@@ -26,6 +26,11 @@ import java.util.TimeZone;
  * OFF shows its 2 cells grey. The arrow cells change the page; the CLEAR
  * chip and the 3 switch cells live in DashWidgetProvider.
  *
+ * v3.32: every 2 Page Dashboard widget shares one saved page (PREF_PAGE,
+ * like the global BOX switch on the Pair Chart cards): an arrow tap on one
+ * widget turns all of them to the same page. clampPage / flipPage hold the
+ * page logic.
+ *
  * Pure Java + org.json: no Android imports, so the logic can be checked on a
  * desktop JVM against live data.
  */
@@ -45,6 +50,8 @@ final class Dash {
     static final String[] SIDES = {"HIGH", "LOW"};
     /** SharedPreferences key: CLEAR chip (see-through look on / off), default off. */
     static final String PREF_CLEAR = "dash_clear_on";
+    /** SharedPreferences key: one saved page shared by every 2 Page Dashboard widget (v3.32). */
+    static final String PREF_PAGE = "dash_page";
     /** The 3 states of a level cell. */
     static final String ST_ARMED = "ARMED";
     static final String ST_FIRED = "FIRED";
@@ -89,7 +96,7 @@ final class Dash {
     static final int FG_SW = 0xFFF4F8FC;
     /** Footer text colour on page 1: normal on the dark card, dark slate on the wallpaper (CLEAR ON). */
     static final int FG_FOOTER = 0xFF9DB2CC;
-    static final int FG_FOOTER_CLEAR = 0xFF1F2D3D;
+    static final int FG_FOOTER_CLEAR = 0xFFF1EEFF; // v3.66 webcard theme: light footer text
 
     private Dash() {}
 
@@ -99,6 +106,17 @@ final class Dash {
 
     static String url(int page) {
         return BASE_URL + PATHS[((page % PAGES) + PAGES) % PAGES];
+    }
+
+    /** Page number clamped to a real page (0 or 1). */
+    static int clampPage(int page) {
+        return page < 0 || page >= PAGES ? 0 : page;
+    }
+
+    /** Page after an arrow tap: dir >= 0 = next, else previous. */
+    static int flipPage(int page, int dir) {
+        int p = clampPage(page);
+        return dir >= 0 ? (p + 1) % PAGES : (p + PAGES - 1) % PAGES;
     }
 
     private static String fmt(String pattern, long ms) {
@@ -427,6 +445,51 @@ final class Dash {
         b.append("\nResearch logger only. No orders. Not financial advice.");
         a.summaryLong = b.toString();
         return a;
+    }
+
+    // ---------- mini card (v3.46: 2x2 square and other small sizes) ----------
+
+    /** Mini card: below the full table minimum (240 x 230 dp). */
+    static final float MINI_UNDER_W_DP = 240f;
+    static final float MINI_UNDER_H_DP = 230f;
+    /** 2x2 reference size (dp) and scale limits of the mini card. */
+    static final float MINI_BASE_DP = 110f;
+    static final float MINI_SC_MIN = 0.75f;
+    static final float MINI_SC_MAX = 1.4f;
+    /** Rows shown in the mini card (both pages). */
+    static final int MINI_ROWS = 3;
+
+    static boolean isMini(int wDp, int hDp) {
+        return wDp < MINI_UNDER_W_DP || hDp < MINI_UNDER_H_DP;
+    }
+
+    /** Scale of the mini card: 1.0 at 2x2 (110 x 110 dp), clamp 0.75 - 1.4. */
+    static float miniScale(int wDp, int hDp) {
+        int w = wDp > 0 ? wDp : 110;
+        int h = hDp > 0 ? hDp : 110;
+        float sc = Math.min(w / MINI_BASE_DP, h / MINI_BASE_DP);
+        if (sc < MINI_SC_MIN) sc = MINI_SC_MIN;
+        if (sc > MINI_SC_MAX) sc = MINI_SC_MAX;
+        return sc;
+    }
+
+    /**
+     * v3.46: one summary cell for a level group of an alert row in the mini card
+     * (group 0 = week, 1 = month, 2 = Asia). It shows the strongest state of the
+     * HIGH and LOW cells of that group: FIRED (HIGH first) > BEYOND > ARMED >
+     * the off / no-state cell (HIGH). The colours of the chosen cell are kept.
+     */
+    static StateCell groupCell(AlertsRow r, int g) {
+        if (r == null || g < 0 || g >= 3) return new StateCell();
+        StateCell hi = r.cells[g * 2];
+        StateCell lo = r.cells[g * 2 + 1];
+        if (ST_FIRED.equals(hi.text)) return hi;
+        if (ST_FIRED.equals(lo.text)) return lo;
+        if (ST_BEYOND.equals(hi.text)) return hi;
+        if (ST_BEYOND.equals(lo.text)) return lo;
+        if (ST_ARMED.equals(hi.text)) return hi;
+        if (ST_ARMED.equals(lo.text)) return lo;
+        return hi;
     }
 
     /** Footer of the PEAKS page (same numbers as the 3x ADR widget footer). */

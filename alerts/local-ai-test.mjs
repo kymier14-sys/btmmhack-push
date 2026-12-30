@@ -16,6 +16,9 @@ import {
   LOCAL_LOW_FREE_MB,
   GEMINI_PROBE_GAP_SEC,
   GEMINI_FAIL_STREAK,
+  GEMINI_DAY_CAP,
+  geminiDayCalls,
+  geminiDayCapped,
   isGeminiQuotaError,
   localModelName,
   localModelLabel,
@@ -106,7 +109,7 @@ function memKV(init) {
   const kv = memKV();
   const env = { ALERTS: kv };
   let s = await readAiState(env);
-  eq("state: fresh -> defaults", [s.quotaOut, s.failStreak, s.geminiCalls, s.lastGeminiOkAt, s.lastLocalAt, s.lastLocalOk], [false, 0, 0, 0, 0, false]);
+  eq("state: fresh -> defaults", [s.quotaOut, s.failStreak, s.geminiCalls, s.lastGeminiOkAt, s.lastLocalAt, s.lastLocalOk, s.quotaAlertAt], [false, 0, 0, 0, 0, false, 0]);
   s = await noteGeminiFail(env, NOW, "Gemini HTTP 503 busy");
   s = await noteGeminiFail(env, NOW + 1, "Gemini HTTP 429 Too Many Requests");
   eq("state: 2 non-quota failures -> not out, streak 2", [s.quotaOut, s.failStreak, s.lastGeminiErr, s.lastGeminiErrAt], [false, 2, "Gemini HTTP 429 Too Many Requests", NOW + 1]);
@@ -127,6 +130,13 @@ function memKV(init) {
   s = await markGeminiProbe(env, s, QAT + GEMINI_PROBE_GAP_SEC);
   eq("state: probe marked -> next probe 30 min later, still out", [s.probeAt, geminiProbeDue(s, QAT + GEMINI_PROBE_GAP_SEC + 1799), geminiProbeDue(s, QAT + GEMINI_PROBE_GAP_SEC + 1800), s.quotaOut], [QAT + GEMINI_PROBE_GAP_SEC, false, true, true]);
   eq("state: not out -> never due", geminiProbeDue(emptyAiState(), NOW), false);
+  // quotaAt is the start of the quota-out episode: repeated failures while out keep it (one phone alert per episode)
+  await env.ALERTS.put(AI_STATE_KEY, JSON.stringify({ quotaOut: true, quotaAt: QAT, quotaErr: "first" }));
+  let qs = await noteGeminiFail(env, QAT + 3600, "Gemini HTTP 429 RESOURCE_EXHAUSTED quota");
+  eq("state: quota error while already out keeps quotaAt, updates quotaErr", [qs.quotaOut, qs.quotaAt, qs.quotaErr.includes("RESOURCE_EXHAUSTED")], [true, QAT, true]);
+  qs = await noteGeminiFail(env, QAT + 3700, "Gemini HTTP 503 busy");
+  eq("state: non-quota error while out keeps quotaAt and quotaOut (streak 2)", [qs.quotaOut, qs.quotaAt, qs.failStreak], [true, QAT, 2]);
+  eq("state: quotaAlertAt kept and normalized", [qs.quotaAlertAt, normalizeAiState({ quotaAlertAt: "77" }).quotaAlertAt], [0, 77]);
   // KV errors are swallowed: the backup never breaks the tick.
   const badEnv = { ALERTS: { async get() { throw new Error("kv down"); }, async put() { throw new Error("kv down"); } } };
   eq("state: KV read error -> empty state", (await readAiState(badEnv)).quotaOut, false);
@@ -141,9 +151,25 @@ function memKV(init) {
   eq("model: env LOCAL_AI_MODEL known / unknown -> default 0.8B", [localModelName({ LOCAL_AI_MODEL: "qwen3.5-0.8b" }), localModelName({ LOCAL_AI_MODEL: "qwen3-1.7b" }), localModelName({}, { localModel: "bogus" })], ["qwen3.5-0.8b", "qwen3.5-0.8b", "qwen3.5-0.8b"]);
   eq("model: label with localModel opt", localModelLabel({}, { localModel: "qwen3.5-0.8b" }), "local:qwen3.5-0.8b");
   const today = new Date().toISOString().slice(0, 10);
-  const view = aiStateView({ quotaOut: true, quotaAt: 10, quotaErr: "e", failStreak: 2, day: today, geminiCalls: 7, lastLocalAt: 20, lastLocalOk: true, lastLocalMs: 1234, probeAt: 30 }, {});
-  ok("view: quota fields, calls today, local job and model label", view.quotaOut === true && view.quotaAt === 10 && view.failStreak === 2 && view.geminiCallsToday === 7 && view.lastLocalAt === 20 && view.lastLocalOk === true && view.lastLocalMs === 1234 && view.probeAt === 30 && view.localModel === "local:qwen3.5-0.8b");
+  const view = aiStateView({ quotaOut: true, quotaAt: 10, quotaAlertAt: 11, quotaErr: "e", failStreak: 2, day: today, geminiCalls: 7, lastLocalAt: 20, lastLocalOk: true, lastLocalMs: 1234, probeAt: 30 }, {});
+  ok("view: quota fields, calls today, local job and model label", view.quotaOut === true && view.quotaAt === 10 && view.quotaAlertAt === 11 && view.failStreak === 2 && view.geminiCallsToday === 7 && view.lastLocalAt === 20 && view.lastLocalOk === true && view.lastLocalMs === 1234 && view.probeAt === 30 && view.localModel === "local:qwen3.5-0.8b");
   eq("view: other day -> calls today 0", aiStateView({ day: "2020-01-01", geminiCalls: 9 }, {}).geminiCallsToday, 0);
+  ok("view: 9 calls on another day -> not capped", aiStateView({ day: "2020-01-01", geminiCalls: 9 }, {}).geminiCapped === false);
+}
+
+// ---------- 4b. daily Gemini call soft cap ----------
+{
+  eq("cap: default 400 calls per UTC day", GEMINI_DAY_CAP, 400);
+  const D = Date.UTC(2026, 11, 25, 12, 0, 0) / 1000;
+  eq("cap: no state -> 0 calls, not capped", [geminiDayCalls(null, D), geminiDayCapped(null, D)], [0, false]);
+  eq("cap: 399 calls today -> not capped; 400 or more -> capped", [geminiDayCapped({ day: "2026-12-25", geminiCalls: 399 }, D), geminiDayCapped({ day: "2026-12-25", geminiCalls: 400 }, D), geminiDayCapped({ day: "2026-12-25", geminiCalls: 401 }, D)], [false, true, true]);
+  eq("cap: count from another UTC day does not count (midnight UTC reset)", [geminiDayCalls({ day: "2026-12-24", geminiCalls: 400 }, D), geminiDayCapped({ day: "2026-12-24", geminiCalls: 400 }, D), geminiDayCapped({ day: "2026-12-26", geminiCalls: 400 }, D + 86400)], [0, false, true]);
+  eq("cap: custom cap respected", [geminiDayCapped({ day: "2026-12-25", geminiCalls: 10 }, D, 10), geminiDayCapped({ day: "2026-12-25", geminiCalls: 9 }, D, 10)], [true, false]);
+  const today = new Date().toISOString().slice(0, 10);
+  const vc = aiStateView({ day: today, geminiCalls: GEMINI_DAY_CAP }, {});
+  ok("view: cap fields show 400 / 400 and capped", vc.geminiCap === 400 && vc.geminiCapped === true && vc.geminiCallsToday === 400);
+  const vu = aiStateView({ day: today, geminiCalls: 10 }, {});
+  ok("view: under the cap -> geminiCapped false, geminiCap 400", vu.geminiCap === 400 && vu.geminiCapped === false && vu.geminiCallsToday === 10);
 }
 
 // ---------- 5. askLocal: request shape and reply parsing ----------

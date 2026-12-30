@@ -19,7 +19,7 @@ import java.util.Set;
 final class Diag {
     private static final Set<String> SEEN = new HashSet<String>();
     private static int count = 0;
-    private static final int MAX = 60;
+    private static final int MAX = 300; // v3.40: 300 unique lines per app process (was 60: the v3.38 process hit the cap and went blind)
 
     private Diag() {}
 

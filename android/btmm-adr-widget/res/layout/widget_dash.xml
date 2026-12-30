@@ -38,12 +38,12 @@
               android:layout_height="match_parent"
               android:layout_marginRight="2dp"
               android:layout_weight="0.68"
-              android:background="#1F5AA8"
+              android:background="@drawable/chip_blue_bg"
               android:gravity="center"
               android:includeFontPadding="false"
               android:singleLine="true"
               android:text="&#8249;"
-              android:textColor="#F4F8FC"
+              android:textColor="#F1EEFF"
               android:textSize="14sp"
               android:textStyle="bold" />
 
@@ -53,7 +53,7 @@
               android:layout_height="match_parent"
               android:layout_marginRight="2dp"
               android:layout_weight="0.9"
-              android:background="#E2549A"
+              android:background="@drawable/chip_accent_bg"
               android:ellipsize="end"
               android:gravity="center"
               android:includeFontPadding="false"
@@ -61,7 +61,7 @@
               android:paddingRight="1dp"
               android:singleLine="true"
               android:text="&#8635; SYNC"
-              android:textColor="#141018"
+              android:textColor="#FFFFFF"
               android:textSize="7.8sp"
               android:textStyle="bold" />
 
@@ -71,7 +71,7 @@
               android:layout_height="match_parent"
               android:layout_marginRight="2dp"
               android:layout_weight="3"
-              android:background="#CFA93C"
+              android:background="@drawable/chip_amber_bg"
               android:gravity="center_vertical"
               android:orientation="horizontal"
               android:paddingLeft="2dp"
@@ -99,7 +99,7 @@
                   android:paddingLeft="2dp"
                   android:singleLine="true"
                   android:text="BTMM &#183; HIGH LOW"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="9.2sp"
                   android:textStyle="bold" />
           </LinearLayout>
@@ -110,12 +110,12 @@
               android:layout_height="match_parent"
               android:layout_marginRight="2dp"
               android:layout_weight="0.68"
-              android:background="#1F5AA8"
+              android:background="@drawable/chip_blue_bg"
               android:gravity="center"
               android:includeFontPadding="false"
               android:singleLine="true"
               android:text="&#8250;"
-              android:textColor="#F4F8FC"
+              android:textColor="#F1EEFF"
               android:textSize="14sp"
               android:textStyle="bold" />
 
@@ -124,7 +124,7 @@
               android:layout_width="wrap_content"
               android:layout_height="match_parent"
               android:layout_marginRight="2dp"
-              android:background="#55677C"
+              android:background="@drawable/chip_off_bg"
               android:gravity="center"
               android:includeFontPadding="false"
               android:minWidth="46dp"
@@ -132,7 +132,7 @@
               android:paddingRight="4dp"
               android:singleLine="true"
               android:text="NO DATA"
-              android:textColor="#F4F8FC"
+              android:textColor="#F1EEFF"
               android:textSize="8.5sp"
               android:textStyle="bold" />
       </LinearLayout>
@@ -159,13 +159,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="1"
-                  android:background="#2E9E44"
+                  android:background="@drawable/chip_good_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:singleLine="true"
                   android:text="LAST WEEK  ON"
-                  android:textColor="#F4F8FC"
+                  android:textColor="#F1EEFF"
                   android:textSize="7.2sp"
                   android:textStyle="bold" />
               <TextView
@@ -174,13 +174,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="1"
-                  android:background="#2E9E44"
+                  android:background="@drawable/chip_good_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:singleLine="true"
                   android:text="LAST MONTH  ON"
-                  android:textColor="#F4F8FC"
+                  android:textColor="#F1EEFF"
                   android:textSize="7.2sp"
                   android:textStyle="bold" />
               <TextView
@@ -188,13 +188,13 @@
                   android:layout_width="0dp"
                   android:layout_height="match_parent"
                   android:layout_weight="1"
-                  android:background="#2E9E44"
+                  android:background="@drawable/chip_good_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:singleLine="true"
                   android:text="ASIA 15M  ON"
-                  android:textColor="#F4F8FC"
+                  android:textColor="#F1EEFF"
                   android:textSize="7.2sp"
                   android:textStyle="bold" />
           </LinearLayout>
@@ -213,13 +213,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="1.25"
-                  android:background="#CFA93C"
+                  android:background="@drawable/chip_amber_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:maxLines="2"
                   android:text="SYMBOL"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="6.5sp"
                   android:textStyle="bold" />
               <TextView
@@ -228,13 +228,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="2"
-                  android:background="#CFA93C"
+                  android:background="@drawable/chip_amber_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:maxLines="2"
                   android:text="LAST WEEK"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="6.5sp"
                   android:textStyle="bold" />
               <TextView
@@ -243,13 +243,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="2"
-                  android:background="#CFA93C"
+                  android:background="@drawable/chip_amber_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:maxLines="2"
                   android:text="LAST MONTH"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="6.5sp"
                   android:textStyle="bold" />
               <TextView
@@ -257,13 +257,13 @@
                   android:layout_width="0dp"
                   android:layout_height="match_parent"
                   android:layout_weight="2"
-                  android:background="#CFA93C"
+                  android:background="@drawable/chip_amber_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:maxLines="2"
                   android:text="ASIA 15M"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="6.5sp"
                   android:textStyle="bold" />
           </LinearLayout>
@@ -287,7 +287,7 @@
               android:gravity="center"
               android:includeFontPadding="false"
               android:text="High Low Alerts&#10;&#8249; and &#8250; change the page&#10;Tap SYNC to refresh"
-              android:textColor="#9FB0C4"
+              android:textColor="#A79FC8"
               android:textSize="9sp" />
       </LinearLayout>
 
@@ -314,13 +314,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="1.45"
-                  android:background="#CFA93C"
+                  android:background="@drawable/chip_amber_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:maxLines="2"
                   android:text="SYMBOL"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="7sp"
                   android:textStyle="bold" />
               <TextView
@@ -329,13 +329,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="1.4"
-                  android:background="#CFA93C"
+                  android:background="@drawable/chip_amber_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:maxLines="2"
                   android:text="PF H/L"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="7sp"
                   android:textStyle="bold" />
               <TextView
@@ -344,13 +344,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="1.6"
-                  android:background="#CFA93C"
+                  android:background="@drawable/chip_amber_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:maxLines="2"
                   android:text="STATUS"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="7sp"
                   android:textStyle="bold" />
               <TextView
@@ -359,13 +359,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="1.7"
-                  android:background="#CFA93C"
+                  android:background="@drawable/chip_amber_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:maxLines="2"
                   android:text="REAL TIME"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="7sp"
                   android:textStyle="bold" />
               <TextView
@@ -374,13 +374,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="0.95"
-                  android:background="#CFA93C"
+                  android:background="@drawable/chip_amber_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:maxLines="2"
                   android:text="ADR&#10;PIPS"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="7sp"
                   android:textStyle="bold" />
               <TextView
@@ -389,13 +389,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="1.1"
-                  android:background="#CFA93C"
+                  android:background="@drawable/chip_amber_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:maxLines="2"
                   android:text="DR"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="7sp"
                   android:textStyle="bold" />
               <TextView
@@ -404,13 +404,13 @@
                   android:layout_height="match_parent"
                   android:layout_marginRight="2dp"
                   android:layout_weight="1.8"
-                  android:background="#CFA93C"
+                  android:background="@drawable/chip_amber_bg"
                   android:ellipsize="end"
                   android:gravity="center"
                   android:includeFontPadding="false"
                   android:maxLines="2"
                   android:text="3x ADR&#10;LADDER"
-                  android:textColor="#12161D"
+                  android:textColor="#0D0B18"
                   android:textSize="7sp"
                   android:textStyle="bold" />
           </LinearLayout>
@@ -434,7 +434,7 @@
               android:gravity="center"
               android:includeFontPadding="false"
               android:text="Live 3x ADR pairs table&#10;Tap SYNC to refresh"
-              android:textColor="#9FB0C4"
+              android:textColor="#A79FC8"
               android:textSize="9sp" />
       </LinearLayout>
 
@@ -456,7 +456,7 @@
               android:paddingTop="3dp"
               android:singleLine="true"
               android:text="Page 1/2 &#183; tap = /"
-              android:textColor="#9DB2CC"
+              android:textColor="#8E86AC"
               android:textSize="8sp" />
 
           <TextView
@@ -464,7 +464,7 @@
               android:layout_width="wrap_content"
               android:layout_height="wrap_content"
               android:layout_marginLeft="2dp"
-              android:background="#55677C"
+              android:background="@drawable/chip_off_bg"
               android:gravity="center"
               android:includeFontPadding="false"
               android:paddingLeft="5dp"
@@ -473,7 +473,7 @@
               android:paddingBottom="2dp"
               android:singleLine="true"
               android:text="CLEAR OFF"
-              android:textColor="#F4F8FC"
+              android:textColor="#F1EEFF"
               android:textSize="6.8sp"
               android:textStyle="bold" />
       </LinearLayout>

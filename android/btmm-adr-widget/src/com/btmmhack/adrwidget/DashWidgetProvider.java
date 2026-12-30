@@ -25,9 +25,10 @@ import org.json.JSONObject;
  *                              6 state cells (ARMED / FIRED / BEYOND)
  *   page 2 PEAKS    (/tracker) Peak Formations tracker: the all-pairs 3x ADR table
  * The deep blue arrow cells in the top bar (left = previous page, right = next
- * page) switch the page of that widget instance; the page number is saved per
- * widget id. Tapping the table opens the matching web page; tap SYNC to
- * refresh both APIs now.
+ * page) switch the page of every 2 Page Dashboard widget: v3.32 keeps one
+ * shared page (Dash.PREF_PAGE), like the global BOX switch on the Pair Chart
+ * cards, so an arrow tap turns all copies to the same page. Tapping the table
+ * opens the matching web page; tap SYNC to refresh both APIs now.
  *
  * v3.30 (user picks): page 1 has the "Option 1" layout (switch row + state
  * matrix), the bottom row is "layout C" (footer text left, one compact CLEAR
@@ -58,7 +59,8 @@ public class DashWidgetProvider extends AppWidgetProvider {
     static final String ACTION_CLEAR = "com.btmmhack.adrwidget.DASH_CLEAR";
     static final String ACTION_SWITCH = "com.btmmhack.adrwidget.DASH_SWITCH";
     static final String EXTRA_GRP = "grp";
-    private static final String K_PAGE = "dash_page_";
+    // Old per-widget page keys (v3.31 and before); only removed when a widget is deleted.
+    private static final String K_PAGE_LEGACY = "dash_page_";
     // Design size of the widget in dp: the 4x5 default (scale 1.0).
     private static final float BASE_W_DP = 270f;
     private static final float BASE_H_DP = 320f;
@@ -89,7 +91,7 @@ public class DashWidgetProvider extends AppWidgetProvider {
     public void onDeleted(Context context, int[] appWidgetIds) {
         if (appWidgetIds == null) return;
         SharedPreferences.Editor e = Api.prefs(context).edit();
-        for (int id : appWidgetIds) e.remove(K_PAGE + id);
+        for (int id : appWidgetIds) e.remove(K_PAGE_LEGACY + id);
         e.apply();
     }
 
@@ -125,15 +127,12 @@ public class DashWidgetProvider extends AppWidgetProvider {
             return;
         }
         if (ACTION_PREV.equals(action) || ACTION_NEXT.equals(action)) {
-            int id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
-            if (id == AppWidgetManager.INVALID_APPWIDGET_ID) return;
             Haptic.tick(context);
-            int page = pageOf(context, id);
-            page = ACTION_NEXT.equals(action) ? (page + 1) % Dash.PAGES : (page + Dash.PAGES - 1) % Dash.PAGES;
-            Api.prefs(context).edit().putInt(K_PAGE + id, page).apply();
+            // v3.32: all 2 Page Dashboard widgets share one saved page.
+            int page = Dash.flipPage(pageOf(context), ACTION_NEXT.equals(action) ? 1 : -1);
+            Api.prefs(context).edit().putInt(Dash.PREF_PAGE, page).apply();
             try {
-                AppWidgetManager mgr = AppWidgetManager.getInstance(context);
-                renderIds(context, mgr, new int[]{id}, null);
+                renderAll(context);
             } catch (Exception ignored) {
                 // Never crash from a widget tap.
             }
@@ -185,9 +184,9 @@ public class DashWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    static int pageOf(Context context, int appWidgetId) {
-        int p = Api.prefs(context).getInt(K_PAGE + appWidgetId, 0);
-        return p < 0 || p >= Dash.PAGES ? 0 : p;
+    /** Page shown by every 2 Page Dashboard widget (one shared page, v3.32). */
+    static int pageOf(Context context) {
+        return Dash.clampPage(Api.prefs(context).getInt(Dash.PREF_PAGE, 0));
     }
 
     /**
@@ -205,11 +204,25 @@ public class DashWidgetProvider extends AppWidgetProvider {
         } catch (Exception e) {
             return;
         }
+        SharedPreferences p = Api.prefs(context);
+        boolean white = WidgetTheme.isWhite(context);
+        String errSig = WidgetRenderCache.err(p.getString(Api.K_AL_ERR, null), p.getLong(Api.K_AL_TRY, 0L))
+                + "|" + WidgetRenderCache.err(p.getString(Api.K_LAST_ERR, null), p.getLong(Api.K_LAST_TRY, 0L));
+        String dataSig = WidgetRenderCache.norm(p.getString(Api.K_AL_PAYLOAD, null)) + "\n"
+                + WidgetRenderCache.norm(p.getString(Api.K_PAYLOAD, null));
+        int page = pageOf(context);
+        boolean clear = p.getBoolean(Dash.PREF_CLEAR, false);
         boolean one = ids.length == 1;
         for (int id : ids) {
             try {
+                int[] sz = sizeDp(context, mgr, id, one ? options : null);
+                // v3.70: skip the rebuild when nothing shown on the card changed.
+                String sig = "dash|" + sz[0] + "x" + sz[1] + "|" + (white ? "w" : "d") + "|p" + page + "|c" + (clear ? "1" : "0")
+                        + "|" + alerts.state + "|" + tracker.state + "|" + errSig + "|" + dataSig;
+                if (WidgetRenderCache.isSame("dash", id, sig)) continue;
                 RemoteViews rv = buildViews(context, mgr, id, tracker, alerts, one ? options : null);
                 mgr.updateAppWidget(id, rv);
+                WidgetRenderCache.remember("dash", id, sig);
             } catch (Exception ignored) {
                 // Never crash from a widget refresh.
             }
@@ -221,7 +234,8 @@ public class DashWidgetProvider extends AppWidgetProvider {
      * 1.0 at the base 4x5 size (270 x 320 dp). The smaller of the width and
      * height ratios is used, so text fits both ways.
      */
-    static float scaleFor(Context context, AppWidgetManager mgr, int appWidgetId, Bundle options) {
+    /** Widget size in dp (portrait: MIN_WIDTH x MAX_HEIGHT; landscape: MAX_WIDTH x MIN_HEIGHT). */
+    static int[] sizeDp(Context context, AppWidgetManager mgr, int appWidgetId, Bundle options) {
         int wDp = 0;
         int hDp = 0;
         try {
@@ -243,19 +257,164 @@ public class DashWidgetProvider extends AppWidgetProvider {
         }
         if (wDp <= 0) wDp = 270;
         if (hDp <= 0) hDp = 320;
-        float sc = Math.min(wDp / BASE_W_DP, hDp / BASE_H_DP);
+        return new int[]{wDp, hDp};
+    }
+
+    static float scaleFor(Context context, AppWidgetManager mgr, int appWidgetId, Bundle options) {
+        int[] sz = sizeDp(context, mgr, appWidgetId, options);
+        float sc = Math.min(sz[0] / BASE_W_DP, sz[1] / BASE_H_DP);
         if (sc < 0.6f) sc = 0.6f;
         if (sc > 2.4f) sc = 2.4f;
         return sc;
     }
 
+    /**
+     * v3.46 mini card: 2x2 square and other small sizes (Dash.isMini: below
+     * 240 x 230 dp). Top bar (prev arrow, gold title, next arrow, state cell),
+     * page 1 HIGH LOW with SYMBOL | WK | MO | ASIA rows (strongest state of
+     * the HIGH and LOW cells of each group), page 2 PEAKS with SYMBOL | PF |
+     * DR rows, footer and the CLEAR chip on page 1.
+     */
+    private static RemoteViews buildMiniViews(Context context, AppWidgetManager mgr, int appWidgetId,
+                                              Tracker t, Dash.Alerts al, int page, int wDp, int hDp) {
+        String pkg = context.getPackageName();
+        RemoteViews rv = new RemoteViews(pkg, R.layout.widget_dash_mini);
+        boolean white = WidgetTheme.isWhite(context); // v3.69 global theme
+        WidgetTheme.apply(rv, R.layout.widget_dash_mini, white);
+        float msc = Dash.miniScale(wDp, hDp);
+        float density = context.getResources().getDisplayMetrics().density;
+        boolean alertsPage = page == Dash.PAGE_ALERTS;
+        boolean clearOn = al.clearOn;
+
+        String state;
+        int stateBg;
+        int stateColor;
+        String footer;
+        if (page == Dash.PAGE_TRACKER) {
+            state = t.state;
+            stateBg = t.stateBg;
+            stateColor = t.stateTextColor;
+            footer = Dash.trackerFooter(t);
+        } else {
+            state = al.state;
+            stateBg = al.stateBg;
+            stateColor = al.stateColor;
+            footer = al.footer;
+        }
+
+        rv.setTextViewText(R.id.w_title, Dash.title(page));
+        rv.setTextViewText(R.id.w_state, state);
+        rv.setInt(R.id.w_state, "setBackgroundColor", stateBg);
+        rv.setTextColor(R.id.w_state, stateColor);
+        rv.setTextViewText(R.id.w_footer, footer);
+        rv.setTextColor(R.id.w_footer, white ? WidgetTheme.DIM : (alertsPage && clearOn ? Dash.FG_FOOTER_CLEAR : Dash.FG_FOOTER));
+
+        rv.setViewVisibility(R.id.a_head, alertsPage ? View.VISIBLE : View.GONE);
+        rv.setViewVisibility(R.id.t_head, alertsPage ? View.GONE : View.VISIBLE);
+
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
+
+        // CLEAR chip (bottom row, page 1 only): green ON, grey OFF.
+        rv.setViewVisibility(R.id.w_clear, alertsPage ? View.VISIBLE : View.GONE);
+        rv.setTextViewText(R.id.w_clear, clearOn ? "CLEAR ON" : "CLEAR OFF");
+        rv.setInt(R.id.w_clear, "setBackgroundColor", clearOn ? Dash.BG_SW_ON : Dash.BG_SW_OFF);
+        rv.setTextColor(R.id.w_clear, Dash.FG_SW);
+        Intent ci = new Intent(context, DashWidgetProvider.class);
+        ci.setAction(ACTION_CLEAR);
+        ci.setData(Uri.parse("btmmdash://clear/" + appWidgetId));
+        rv.setOnClickPendingIntent(R.id.w_clear, PendingIntent.getBroadcast(context, appWidgetId * 10 + 4, ci, flags));
+
+        rv.removeAllViews(R.id.a_rows);
+        rv.removeAllViews(R.id.t_rows);
+
+        if (alertsPage) {
+            rv.setViewVisibility(R.id.t_rows, View.GONE);
+            rv.setViewVisibility(R.id.t_msg, View.GONE);
+            if (al.rows.isEmpty()) {
+                rv.setViewVisibility(R.id.a_rows, View.GONE);
+                rv.setViewVisibility(R.id.a_msg, View.VISIBLE);
+                rv.setTextViewText(R.id.a_msg, al.message.replace('\n', ' '));
+            } else {
+                rv.setViewVisibility(R.id.a_msg, View.GONE);
+                rv.setViewVisibility(R.id.a_rows, View.VISIBLE);
+                int n = Math.min(Dash.MINI_ROWS, al.rows.size());
+                for (int i = 0; i < n; i++) {
+                    Dash.AlertsRow r = al.rows.get(i);
+                    RemoteViews row = new RemoteViews(pkg, R.layout.widget_dash_mini_row);
+                    WidgetTheme.setCell(row, R.id.a_sym, r.sym, r.symBg, r.symColor, white);
+                    int[] gids = {R.id.a_w, R.id.a_m, R.id.a_a};
+                    for (int g = 0; g < 3; g++) {
+                        Dash.StateCell c = Dash.groupCell(r, g);
+                        WidgetTheme.setCell(row, gids[g], c.text, c.bg, c.fg, white);
+                    }
+                    size(row, R.id.a_sym, 6.8f, msc);
+                    for (int id : gids) size(row, id, 5.8f, msc);
+                    rv.addView(R.id.a_rows, row);
+                }
+            }
+        } else {
+            rv.setViewVisibility(R.id.a_rows, View.GONE);
+            rv.setViewVisibility(R.id.a_msg, View.GONE);
+            if (t.rows.isEmpty()) {
+                rv.setViewVisibility(R.id.t_rows, View.GONE);
+                rv.setViewVisibility(R.id.t_msg, View.VISIBLE);
+                rv.setTextViewText(R.id.t_msg, t.message.replace('\n', ' '));
+            } else {
+                rv.setViewVisibility(R.id.t_msg, View.GONE);
+                rv.setViewVisibility(R.id.t_rows, View.VISIBLE);
+                int n = Math.min(Dash.MINI_ROWS, t.rows.size());
+                for (int i = 0; i < n; i++) {
+                    Tracker.Row r = t.rows.get(i);
+                    RemoteViews row = new RemoteViews(pkg, R.layout.widget_adr_mini_row);
+                    WidgetTheme.setCell(row, R.id.c_sym, r.sym, r.symBg, r.symColor, white);
+                    WidgetTheme.setCell(row, R.id.c_pf, r.pf, r.pfBg, r.pfColor, white);
+                    WidgetTheme.setCell(row, R.id.c_dr, r.dr, r.drBg, r.drColor, white);
+                    size(row, R.id.c_sym, 7.4f, msc);
+                    size(row, R.id.c_pf, 6.6f, msc);
+                    size(row, R.id.c_dr, 6.6f, msc);
+                    rv.addView(R.id.t_rows, row);
+                }
+            }
+        }
+
+        size(rv, R.id.w_prev, 9.5f, msc);
+        size(rv, R.id.w_next, 9.5f, msc);
+        size(rv, R.id.w_title, 7.2f, msc);
+        size(rv, R.id.w_state, 6.4f, msc);
+        size(rv, R.id.w_footer, 6.0f, msc);
+        size(rv, R.id.w_clear, 5.6f, msc);
+        size(rv, R.id.h_a_sym, 5.6f, msc);
+        size(rv, R.id.h_a_w, 5.6f, msc);
+        size(rv, R.id.h_a_m, 5.6f, msc);
+        size(rv, R.id.h_a_a, 5.6f, msc);
+        size(rv, R.id.h_t_sym, 5.6f, msc);
+        size(rv, R.id.h_t_pf, 5.6f, msc);
+        size(rv, R.id.h_t_dr, 5.6f, msc);
+        size(rv, R.id.a_msg, 6.8f, msc);
+        size(rv, R.id.t_msg, 6.8f, msc);
+        int pad = Math.max(2, Math.round(3f * msc * density));
+        rv.setViewPadding(R.id.widget_root, pad, pad, pad, pad);
+        int chipX = Math.max(2, Math.round(3f * msc * density));
+        int chipY = Math.max(1, Math.round(1.2f * msc * density));
+        rv.setViewPadding(R.id.w_clear, chipX, chipY, chipX, chipY);
+
+        rv.setOnClickPendingIntent(R.id.widget_root, OpenActivity.pending(context, appWidgetId * 10, Dash.url(page)));
+        rv.setOnClickPendingIntent(R.id.w_prev, pageIntent(context, appWidgetId, ACTION_PREV, appWidgetId * 10 + 1, flags));
+        rv.setOnClickPendingIntent(R.id.w_next, pageIntent(context, appWidgetId, ACTION_NEXT, appWidgetId * 10 + 2, flags));
+        return rv;
+    }
+
     private static RemoteViews buildViews(Context context, AppWidgetManager mgr, int appWidgetId,
                                           Tracker t, Dash.Alerts al, Bundle options) {
         String pkg = context.getPackageName();
-        RemoteViews rv = new RemoteViews(pkg, R.layout.widget_dash);
-        float sc = scaleFor(context, mgr, appWidgetId, options);
-        int page = pageOf(context, appWidgetId);
+        int page = pageOf(context);
         boolean alertsPage = page == Dash.PAGE_ALERTS;
+        int[] sz = sizeDp(context, mgr, appWidgetId, options);
+        if (Dash.isMini(sz[0], sz[1])) return buildMiniViews(context, mgr, appWidgetId, t, al, page, sz[0], sz[1]);
+        RemoteViews rv = new RemoteViews(pkg, R.layout.widget_dash);
+        boolean white = WidgetTheme.isWhite(context); // v3.69 global theme
+        WidgetTheme.apply(rv, R.layout.widget_dash, white);
+        float sc = scaleFor(context, mgr, appWidgetId, options);
         boolean clearOn = al.clearOn;
 
         String state;
@@ -277,7 +436,7 @@ public class DashWidgetProvider extends AppWidgetProvider {
         // CLEAR ON on page 1: no dark card, the phone wallpaper shows through the
         // ARMED cells and the gaps. Page 2 and CLEAR OFF keep the dark card.
         if (alertsPage && clearOn) rv.setInt(R.id.widget_root, "setBackgroundColor", 0x00000000);
-        else rv.setInt(R.id.widget_root, "setBackgroundResource", R.drawable.widget_bg);
+        else rv.setInt(R.id.widget_root, "setBackgroundResource", WidgetTheme.widgetBg(white));
 
         rv.setTextViewText(R.id.w_title, Dash.title(page));
         rv.setTextViewText(R.id.w_state, state);
@@ -328,10 +487,10 @@ public class DashWidgetProvider extends AppWidgetProvider {
                 for (int i = 0; i < al.rows.size(); i++) {
                     Dash.AlertsRow r = al.rows.get(i);
                     RemoteViews row = new RemoteViews(pkg, R.layout.widget_dash_row_a);
-                    setCell(row, R.id.a_sym, r.sym, r.symBg, r.symColor);
+                    WidgetTheme.setCell(row, R.id.a_sym, r.sym, r.symBg, r.symColor, white);
                     for (int c = 0; c < STATE_IDS.length; c++) {
                         Dash.StateCell cell = r.cells[c];
-                        setCell(row, STATE_IDS[c], cell.text, cell.bg, cell.fg);
+                        WidgetTheme.setCell(row, STATE_IDS[c], cell.text, cell.bg, cell.fg, white);
                     }
                     sizeAlertRow(row, sc);
                     rv.addView(R.id.a_rows, row);
@@ -349,13 +508,13 @@ public class DashWidgetProvider extends AppWidgetProvider {
                 for (int i = 0; i < t.rows.size(); i++) {
                     Tracker.Row r = t.rows.get(i);
                     RemoteViews row = new RemoteViews(pkg, R.layout.widget_adr_row);
-                    setCell(row, R.id.c_sym, r.sym, r.symBg, r.symColor);
-                    setCell(row, R.id.c_pf, r.pf, r.pfBg, r.pfColor);
-                    setCell(row, R.id.c_status, r.status, r.statusBg, r.statusColor);
-                    setCell(row, R.id.c_rt, r.rt, r.rtBg, r.rtColor);
-                    setCell(row, R.id.c_adr, r.adr, r.adrBg, r.adrColor);
-                    setCell(row, R.id.c_dr, r.dr, r.drBg, r.drColor);
-                    setCell(row, R.id.c_lad, r.lad, r.ladBg, r.ladColor);
+                    WidgetTheme.setCell(row, R.id.c_sym, r.sym, r.symBg, r.symColor, white);
+                    WidgetTheme.setCell(row, R.id.c_pf, r.pf, r.pfBg, r.pfColor, white);
+                    WidgetTheme.setCell(row, R.id.c_status, r.status, r.statusBg, r.statusColor, white);
+                    WidgetTheme.setCell(row, R.id.c_rt, r.rt, r.rtBg, r.rtColor, white);
+                    WidgetTheme.setCell(row, R.id.c_adr, r.adr, r.adrBg, r.adrColor, white);
+                    WidgetTheme.setCell(row, R.id.c_dr, r.dr, r.drBg, r.drColor, white);
+                    WidgetTheme.setCell(row, R.id.c_lad, r.lad, r.ladBg, r.ladColor, white);
                     sizeTrackerRow(row, sc);
                     rv.addView(R.id.t_rows, row);
                 }
@@ -367,7 +526,7 @@ public class DashWidgetProvider extends AppWidgetProvider {
         // Tapping the table vibrates, then opens the web page of the current page.
         rv.setOnClickPendingIntent(R.id.widget_root, OpenActivity.pending(context, appWidgetId * 10, Dash.url(page)));
 
-        // Arrow cells change the page of this widget instance.
+        // Arrow cells change the shared page of every 2 Page Dashboard widget.
         rv.setOnClickPendingIntent(R.id.w_prev, pageIntent(context, appWidgetId, ACTION_PREV, appWidgetId * 10 + 1, flags));
         rv.setOnClickPendingIntent(R.id.w_next, pageIntent(context, appWidgetId, ACTION_NEXT, appWidgetId * 10 + 2, flags));
 

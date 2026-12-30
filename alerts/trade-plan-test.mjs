@@ -59,6 +59,11 @@ function fakeKV(init = {}) {
   eq("ladder: scaled to the demo balance (row 1)", [A[0].target, A[0].profit, A[0].lots], [200120.4038, 995.623899, [1.991247799, 0.2654997065, 0.3982495598]]);
   // Other TP presets: step 1 at 50/100/500 pips -> 5 / 2.5 / 0.5 lots
   eq("ladder: TP preset [50,100,500] step 1 lots", tp.ladderFor(500000, [50, 100, 500])[0].lots, [5, 2.5, 0.5]);
+  // Risk % per step (stepPct fraction): 1% -> step 1 target 505000, profit 5000, lots 10 / 1.3333333333 / 2.
+  const R1 = tp.ladderFor(500000, [50, 375, 250], 0.01);
+  eq("ladder: risk 1% per step", [R1[0].target, R1[0].profit, R1[0].lots, R1[16].target], [505000, 5000, [10, 1.3333333333, 2], Math.round(500000 * Math.pow(1.01, 17) * 1e4) / 1e4]);
+  const R20 = tp.ladderFor(500000, [50, 375, 250], 0.2);
+  eq("ladder: risk 20% per step (sheet $40k block value)", [R20[0].target, R20[0].profit, R20[0].lots], [600000, 100000, [200, 26.6666666667, 40]]);
   // stepOf: first target above the balance
   eq("stepOf: at base -> step 1", tp.stepOf(L, 500000), 1);
   eq("stepOf: just below target 1 -> step 1", tp.stepOf(L, 502499.99), 1);
@@ -77,6 +82,7 @@ function fakeKV(init = {}) {
 // ---------- 2. helpers + normalisers ----------
 {
   eq("tpLabelsFor: labels follow the active TP preset", [tp.tpLabelsFor([50, 375, 250]), tp.tpLabelsFor([50, 100, 500]), tp.tpLabelsFor([50, 100, 1500]), tp.tpLabelsFor([500, 1000, 1500]), tp.tpLabelsFor([25, 40, 60])], [["Forex", "Index", "N/A"], ["15M-TP", "4H-TP", "D1-TP"], ["", "", ""], ["", "", ""], ["Forex", "Index", "N/A"]]);
+  eq("normRiskPct: 0.01..100, 4 dp, junk -> null", [tp.normRiskPct(0.5), tp.normRiskPct("0.1555"), tp.normRiskPct("1"), tp.normRiskPct(0.004), tp.normRiskPct(100), tp.normRiskPct(100.01), tp.normRiskPct("abc"), tp.normRiskPct(null), tp.normRiskPct(0)], [0.5, 0.1555, 1, null, 100, null, null, null, null]);
   eq("subFor: plan title shows the account balance (not the sheet $500K)", [tp.subFor(503000, "USD"), tp.subFor(199124.78, ""), tp.subFor(1000, "EUR"), tp.subFor(0, "USD"), tp.subFor(null, "USD")], ["$503,000", "$199,125", "\u20ac1,000", "", ""]);
   eq("num: strings and junk", [tp.num("500,000.50"), tp.num("$1,200"), tp.num(""), tp.num(null), tp.num("abc"), tp.num(7)], [500000.5, 1200, null, null, null, 7]);
   eq("toSec: seconds, ms, ISO, junk", [tp.toSec(1790000000), tp.toSec(1790000000000), tp.toSec("2026-12-23T12:00:00Z"), tp.toSec("nope"), tp.toSec(0)], [1790000000, 1790000000, Math.floor(Date.UTC(2026, 11, 23, 12) / 1000), 0, 0]);
@@ -116,11 +122,16 @@ function fakeKV(init = {}) {
 {
   const st = tp.emptyTradePlanState();
   eq("empty state", [st.v, st.activeAccountId, st.tps, st.accounts, st.perAccount, st.auto.lastAt], [1, null, [50, 375, 250], [], {}, 0]);
+  eq("empty state: risk % per step default 0.5", st.riskPct, 0.5);
   st.accounts = [{ id: "SIM-1", name: "Sim 1", status: "ACTIVE" }, { id: "LIVE-2", name: "Live 2", status: "ACTIVE" }];
   eq("settings: bad tps", [tp.applyTradePlanSettings(st, { tps: [50, 100] }).ok, tp.applyTradePlanSettings(st, { tps: [0, 100, 100] }).ok, tp.applyTradePlanSettings(st, { tps: ["a", 1, 1] }).ok, tp.applyTradePlanSettings(st, null).ok], [false, false, false, false]);
   const r1 = tp.applyTradePlanSettings(st, { tps: [50, 100, 500] });
   eq("settings: tps saved, no sync needed", [r1.ok, r1.changed, r1.needSync, st.tps], [true, true, false, [50, 100, 500]]);
   eq("settings: same tps again -> unchanged", [tp.applyTradePlanSettings(st, { tps: [50, 100, 500] }).changed], [false]);
+  eq("settings: bad riskPct", [tp.applyTradePlanSettings(st, { riskPct: 0 }).ok, tp.applyTradePlanSettings(st, { riskPct: 101 }).ok, tp.applyTradePlanSettings(st, { riskPct: "a" }).ok, tp.applyTradePlanSettings(st, { riskPct: null }).ok], [false, false, false, false]);
+  const rk = tp.applyTradePlanSettings(st, { riskPct: 1 });
+  eq("settings: riskPct saved, no sync needed, tps kept", [rk.ok, rk.changed, rk.needSync, st.riskPct, st.tps], [true, true, false, 1, [50, 100, 500]]);
+  eq("settings: same riskPct again -> unchanged", [tp.applyTradePlanSettings(st, { riskPct: 1 }).changed], [false]);
   eq("settings: unknown account", tp.applyTradePlanSettings(st, { accountId: "nope" }).ok, false);
   const r2 = tp.applyTradePlanSettings(st, { accountId: "SIM-1" });
   eq("settings: first account -> needSync", [r2.ok, r2.changed, r2.needSync, st.activeAccountId], [true, true, true, "SIM-1"]);
@@ -130,6 +141,7 @@ function fakeKV(init = {}) {
   const rr = tp.resetTradePlanState(st, T0 + 100);
   eq("reset: base = current balance, since = now, closed = []", [rr.ok, st.perAccount["SIM-1"].base, st.perAccount["SIM-1"].since, st.perAccount["SIM-1"].closed], [true, 507000, T0 + 100, []]);
   eq("normalizeState: wrong version -> empty; junk -> empty", [tp.normalizeState({ v: 99, tps: [1, 2, 3] }).tps, tp.normalizeState("x").activeAccountId], [[50, 375, 250], null]);
+  eq("normalizeState: riskPct default / kept / bad -> default", [tp.normalizeState({ v: 1 }).riskPct, tp.normalizeState({ v: 1, riskPct: 20 }).riskPct, tp.normalizeState({ v: 1, riskPct: 0.004 }).riskPct], [0.5, 20, 0.5]);
 }
 
 // ---------- 4. syncTradePlan with a fake e8Call ----------
@@ -213,6 +225,108 @@ function fakeKV(init = {}) {
   eq("tradePlanSummary: not linked -> null", tp.tradePlanSummary(tp.emptyTradePlanState()), null);
 }
 
+// ---------- 4b. progressOf + live view fields (v3.82) ----------
+{
+  const L = tp.ladderFor(500000, [50, 375, 250]);
+  eq("progressOf: null value -> null", tp.progressOf(L, 500000, null), null);
+  eq("progressOf: empty ladder -> null", tp.progressOf([], 500000, 510000), null);
+  eq("progressOf: at base -> step 1, 0%", tp.progressOf(L, 500000, 500000), { step: 1, complete: false, frac: 0, pct: 0, steps: 0, remaining: 2500 });
+  eq("progressOf: exactly target 1 -> step 2, 0%", tp.progressOf(L, 500000, 502500), { step: 2, complete: false, frac: 0, pct: 0, steps: 1, remaining: 2512.5 });
+  const p4 = tp.progressOf(L, 500000, 507900);
+  eq("progressOf: balance 507900 -> step 4, 14%", [p4.step, p4.pct, p4.frac, p4.steps, p4.remaining], [4, 14, 0.1428, 3.1428, 2175.25]);
+  const p6 = tp.progressOf(L, 500000, 513650);
+  eq("progressOf: equity 513650 -> step 6, 40%", [p6.step, p6.pct, p6.frac, p6.steps, p6.remaining], [6, 40, 0.3997, 5.3997, 1538.75]);
+  eq("progressOf: above last target -> complete", tp.progressOf(L, 500000, 550000), { step: 17, complete: true, frac: 1, pct: 100, steps: 17, remaining: 0 });
+  eq("progressOf: below base clamps to 0%", tp.progressOf(L, 500000, 480000).pct, 0);
+  eq("progressOf: null base uses the step % (1% ladder)", tp.progressOf(tp.ladderFor(500000, [50, 375, 250], 0.01), null, 507900, 0.01).step, 2);
+  // View with base 500000, balance 507900, equity 513650: steps 1-3 done, 4-5 floating, 6 current.
+  const st = tp.emptyTradePlanState();
+  st.activeAccountId = "A";
+  st.accounts = [{ id: "A", name: "A", status: "ACTIVE" }];
+  st.accountsAt = T0;
+  st.perAccount.A = { id: "A", base: 500000, since: T0, closed: [], snap: { balance: 507900, equity: 513650, open: [], openPnl: 5750 } };
+  const v = tp.tradePlanView(st, T0);
+  eq("view: live fields", [v.step, v.liveStep, v.liveComplete, v.livePct, v.liveFrac, v.livePnl, v.liveRemaining, v.liveSteps, v.closedFrac, v.closedSteps], [4, 6, false, 40, 0.3997, 5750, 1538.75, 5.3997, 0.1428, 3.1428]);
+  eq("view: auto live fields", [v.auto.liveEverySec, v.auto.eqAt, v.auto.eqErr], [30, 0, null]);
+  const st2 = tp.emptyTradePlanState();
+  st2.activeAccountId = "A";
+  st2.accounts = [{ id: "A", name: "A", status: "ACTIVE" }];
+  st2.accountsAt = T0;
+  st2.perAccount.A = { id: "A", base: 500000, since: T0, closed: [], snap: { balance: 507900, equity: 550000, open: [], openPnl: 42100 } };
+  const v2 = tp.tradePlanView(st2, T0);
+  eq("view: live complete (equity above the last target)", [v2.step, v2.complete, v2.liveStep, v2.liveComplete, v2.livePct, v2.liveFrac, v2.liveRemaining, v2.closedFrac], [4, false, 17, true, 100, 1, 0, 0.1428]);
+  const v0 = tp.tradePlanView(tp.emptyTradePlanState(), T0);
+  eq("view: no account -> liveStep falls back to step", [v0.liveStep, v0.livePct, v0.livePnl, v0.liveRemaining], [1, 0, null, null]);
+  // Risk % per step 1: the ladder, the closed step and the live step all follow it.
+  const stR = tp.emptyTradePlanState();
+  stR.activeAccountId = "A";
+  stR.accounts = [{ id: "A", name: "A", status: "ACTIVE" }];
+  stR.accountsAt = T0;
+  stR.riskPct = 1;
+  stR.perAccount.A = { id: "A", base: 500000, since: T0, closed: [], snap: { balance: 507900, equity: 513650, open: [], openPnl: 5750 } };
+  const vr = tp.tradePlanView(stR, T0);
+  eq("view: riskPct 1 -> plan.stepPct 0.01, ladder step 1 target 505000, lots", [vr.riskPct, vr.plan.stepPct, vr.ladder[0].target, vr.ladder[0].lots], [1, 0.01, 505000, [10, 1.3333333333, 2]]);
+  eq("view: riskPct 1 -> closed step 2, live step 3, fills on the 1% ladder", [vr.step, vr.complete, vr.liveStep, vr.livePct, vr.liveFrac, vr.liveRemaining, vr.liveSteps, vr.closedFrac, vr.closedSteps], [2, false, 3, 71, 0.7058, 1500.5, 2.7058, 0.5743, 1.5743]);
+  stR.riskPct = 20;
+  const vr20 = tp.tradePlanView(stR, T0);
+  eq("view: riskPct 20 -> step 1 target 600000, balance is step 1, equity step 1 at 14%", [vr20.riskPct, vr20.plan.stepPct, vr20.ladder[0].target, vr20.step, vr20.liveStep, vr20.livePct], [20, 0.2, 600000, 1, 1, 14]);
+}
+
+// ---------- 4c. refreshLiveEquity (v3.82: one e8_account_info call at most every 30 s) ----------
+{
+  const kv = fakeKV();
+  const st = tp.emptyTradePlanState();
+  st.activeAccountId = "A";
+  st.accounts = [{ id: "A", name: "A", status: "ACTIVE" }];
+  st.accountsAt = T0 - 100;
+  st.auto.lastAt = T0 - 60;
+  st.auto.lastOk = true;
+  st.auto.calls = 5;
+  st.perAccount.A = { id: "A", base: 500000, since: T0 - 3600, closed: [], snap: { at: T0 - 60, balance: 507900, equity: 507900, open: [{ sym: "EURUSD", side: "BUY", lots: 0.5, pnl: 0 }], openPnl: 0, openCount: 1, currency: "USD" }, syncAt: T0 - 60, syncOk: true, syncErr: null, eqAt: T0 - 60, eqTryAt: T0 - 60, eqErr: null };
+  await kv.put("tradePlan", JSON.stringify(st));
+  const env = { ALERTS: kv, E8_API_KEY: "test-key" };
+  const calls = [];
+  let logFail = false;
+  const e8 = async (e, tool, args, opts) => {
+    calls.push(tool + (args && args.accountId ? ":" + args.accountId : "") + (opts && opts.timeoutMs ? ":t" + opts.timeoutMs : ""));
+    if (logFail) throw new Error("E8 timeout");
+    return { account: { balance: 507900, equity: 513650, currency: "USD", marginUsed: 1200, freeMargin: 500000 } };
+  };
+  // 20 s after the full sync (which also set eqTryAt): not due, no call.
+  let r = await tp.refreshLiveEquity(env, T0 - 40, e8, {});
+  eq("live: within 30 s -> skipped 'not due', 0 calls", [r.ok, r.skipped, r.reason, r.calls, calls.length], [true, true, "not due", 0, 0]);
+  // Due: exactly one e8_account_info call with the 8 s timeout; equity, live P&L, live step update.
+  r = await tp.refreshLiveEquity(env, T0, e8, {});
+  eq("live: due -> 1 account info call with 8 s timeout", [r.ok, r.calls, calls], [true, 1, ["e8_account_info:A:t8000"]]);
+  eq("live: view after refresh (equity 513650, livePnl 5750, liveStep 6)", [r.view.balance, r.view.equity, r.view.livePnl, r.view.step, r.view.liveStep, r.view.livePct, r.view.liveRemaining, r.view.auto.eqAt, r.view.auto.eqErr], [507900, 513650, 5750, 4, 6, 40, 1538.75, T0, null]);
+  const stAfter = await tp.readTradePlan(env);
+  eq("live: snapshot updated (equity, openPnl = equity - balance, eqAt)", [stAfter.perAccount.A.snap.equity, stAfter.perAccount.A.snap.openPnl, stAfter.perAccount.A.snap.eqAt, stAfter.perAccount.A.eqAt, stAfter.perAccount.A.eqTryAt], [513650, 5750, T0, T0, T0]);
+  eq("live: ladder base and since unchanged", [stAfter.perAccount.A.base, stAfter.perAccount.A.since], [500000, T0 - 3600]);
+  eq("live: full sync clock (syncAt) unchanged", stAfter.perAccount.A.syncAt, T0 - 60);
+  // Throttle: 10 s later 0 calls; force bypasses the gate.
+  r = await tp.refreshLiveEquity(env, T0 + 10, e8, {});
+  eq("live: 10 s later -> skipped, still 1 call", [r.skipped, r.reason, r.calls, calls.length], [true, "not due", 0, 1]);
+  r = await tp.refreshLiveEquity(env, T0 + 10, e8, { force: true });
+  eq("live: force -> 1 call", [r.ok, r.calls, calls.length, r.view.auto.eqAt], [true, 1, 2, T0 + 10]);
+  // Failure: error saved, last good snapshot kept, eqErr shown, retry waits 30 s.
+  logFail = true;
+  r = await tp.refreshLiveEquity(env, T0 + 60, e8, {});
+  eq("live: E8 error -> ok false, err saved, view kept", [r.ok, r.err, r.view.equity, r.view.liveStep, r.view.auto.eqErr, r.view.auto.eqAt], [false, "E8 timeout", 513650, 6, "E8 timeout", T0 + 10]);
+  const stErr = await tp.readTradePlan(env);
+  eq("live: failed try recorded in eqTryAt (eqAt kept)", [stErr.perAccount.A.eqTryAt, stErr.perAccount.A.eqAt], [T0 + 60, T0 + 10]);
+  logFail = false;
+  r = await tp.refreshLiveEquity(env, T0 + 80, e8, {});
+  eq("live: 20 s after a failed try -> skipped 'not due'", [r.skipped, r.reason, calls.length], [true, "not due", 3]);
+  r = await tp.refreshLiveEquity(env, T0 + 90, e8, {});
+  eq("live: 30 s after a failed try -> retry ok, error cleared", [r.ok, r.calls, r.view.auto.eqErr, calls.length], [true, 1, null, 4]);
+  // No E8 key: skipped, no call.
+  r = await tp.refreshLiveEquity({ ALERTS: kv }, T0 + 500, e8, {});
+  eq("live: no E8 key -> skipped, no call", [r.ok, r.reason, r.calls, calls.length], [false, "no E8 key", 0, 4]);
+  // No account: skipped, no call.
+  r = await tp.refreshLiveEquity({ ALERTS: fakeKV(), E8_API_KEY: "test-key" }, T0, e8, {});
+  eq("live: no account -> skipped, no call", [r.ok, r.reason, r.calls, r.view.liveStep, calls.length], [true, "no account", 0, 1, 4]);
+}
+
 // ---------- 5. worker routes (fake KV + fake E8 HTTP) ----------
 const realFetch = globalThis.fetch;
 let mcpHandler = null;
@@ -249,8 +363,9 @@ globalThis.fetch = async (url, init) => {
   let res = await call("/trade-plan");
   let text = await res.text();
   ok("route: GET /trade-plan -> html page", res.status === 200 && (res.headers.get("content-type") || "").includes("text/html") && text.includes("BTMMHACK") && text.includes("Trade Plan") && text.includes("/api/trade-plan") && text.includes("Not financial advice."));
-  ok("route: page has the 5 controls + tables", ["syncBtn", "tp0", "tp1", "tp2", "saveTp", "resetBtn", "openRows", "closedRows", "ladderRows", "accts"].every((id) => text.includes('id="' + id + '"')));
-  ok("route: page script parses (no template-literal escape bug)", (() => { const m = text.match(/<script>\n([\s\S]*?)<\/script>/); if (!m) return false; try { new Function(m[1]); return true; } catch (e) { console.log("page script error: " + e.message); return false; } })());
+  ok("route: page has the controls (Sync, TP pips, Risk %, Reset) + tables", ["syncBtn", "tp0", "tp1", "tp2", "saveTp", "riskPct", "saveRisk", "resetBtn", "openRows", "closedRows", "ladderRows", "accts", "tptiles"].every((id) => text.includes('id="' + id + '"')) && text.includes("Risk % per step") && text.includes("Save risk") && text.includes("Risk % is the percent each ladder step adds"));
+  ok("route: all page scripts parse (no template-literal escape bug)", (() => { const ms = [...text.matchAll(/<script>([\s\S]*?)<\/script>/g)]; if (ms.length < 2) return false; for (const m of ms) { try { new Function(m[1]); } catch (e) { console.log("page script error: " + e.message); return false; } } return true; })());
+  ok("route: page uses the shared theme shell + per-page accent (trade-plan green -> lime)", text.includes('data-page="trade-plan"') && text.includes('class="sidenav"') && text.includes('id="navBtn"') && text.includes("--a1:#22C55E") && text.includes("--a2:#A3E635") && text.includes("What this means") && !text.includes("#0b1220"));
   ok("route: page cells have vertical lines and whole-dollar money text", text.includes("border-right: 1px solid #22314d") && text.includes("toLocaleString(\"en-US\")") && !text.includes("minimumFractionDigits: 2"));
   res = await call("/");
   text = await res.text();
@@ -259,7 +374,7 @@ globalThis.fetch = async (url, init) => {
   // GET view before any sync
   res = await call("/api/trade-plan");
   let j = await res.json();
-  eq("route: GET /api/trade-plan (empty; sheet title, no deposit yet)", [res.status, j.ok, j.v, j.linked, j.balance, j.step, j.steps, j.activeAccountId, j.tps, j.ladder.length, j.nextTarget, j.plan.title, j.plan.sub, j.plan.tpLabels, j.ladder[7].mark], [200, true, 1, false, null, 1, 17, null, [50, 375, 250], 17, 502500, "PROP FUNDING TRADE PLAN", "", ["Forex", "Index", "N/A"], "1MONTH"]);
+  eq("route: GET /api/trade-plan (empty; sheet title, no deposit yet, risk 0.5%)", [res.status, j.ok, j.v, j.linked, j.balance, j.step, j.steps, j.activeAccountId, j.tps, j.riskPct, j.plan.stepPct, j.ladder.length, j.nextTarget, j.plan.title, j.plan.sub, j.plan.tpLabels, j.ladder[7].mark], [200, true, 1, false, null, 1, 17, null, [50, 375, 250], 0.5, 0.005, 17, 502500, "PROP FUNDING TRADE PLAN", "", ["Forex", "Index", "N/A"], "1MONTH"]);
 
   // POST auth: no key, no loopback header -> 403
   for (const p of ["/api/trade-plan/sync", "/api/trade-plan/settings", "/api/trade-plan/reset"]) {
@@ -282,7 +397,7 @@ globalThis.fetch = async (url, init) => {
   eq("route: POST sync (local) -> linked SIM-A, 5 E8 calls, title = $503,000", [res.status, j.ok, j.sync.ok, j.sync.skipped, j.activeAccountId, j.linked, j.balance, j.base, j.step, j.auto.lastOk, j.auto.calls, mcpCalls.length, j.plan.sub], [200, true, true, false, "SIM-A", true, 503000, 503000, 1, true, 5, 5, "$503,000"]);
 
   // settings: bad bodies -> 400
-  for (const [body, name] of [["{bad json", "bad json"], ["[]", "array"], [JSON.stringify({ tps: [1, 2] }), "2 tps"], [JSON.stringify({ accountId: "NOPE" }), "unknown account"]]) {
+  for (const [body, name] of [["{bad json", "bad json"], ["[]", "array"], [JSON.stringify({ tps: [1, 2] }), "2 tps"], [JSON.stringify({ accountId: "NOPE" }), "unknown account"], [JSON.stringify({ riskPct: 0 }), "risk 0"], [JSON.stringify({ riskPct: 100.5 }), "risk over 100"]]) {
     res = await call("/api/trade-plan/settings", { method: "POST", headers: { "content-type": "application/json", "x-btmm-local": "1" }, body });
     eq("route: settings " + name + " -> 400", [res.status, (await res.json()).ok], [400, false]);
   }
@@ -291,6 +406,14 @@ globalThis.fetch = async (url, init) => {
   res = await call("/api/trade-plan/settings", { method: "POST", headers: { "content-type": "application/json", "x-ui-key": "ui-key-test" }, body: JSON.stringify({ tps: [50, 100, 500] }) });
   j = await res.json();
   eq("route: settings tps -> saved, ladder rebuilt, no E8 call", [res.status, j.ok, j.tps, j.ladder[0].lots, mcpCalls.length], [200, true, [50, 100, 500], [5.03, 2.515, 0.503], 0]);
+  // settings: Risk % change via x-ui-key -> ladder rebuilt, no sync; back to 0.5 after.
+  mcpCalls = [];
+  res = await call("/api/trade-plan/settings", { method: "POST", headers: { "content-type": "application/json", "x-ui-key": "ui-key-test" }, body: JSON.stringify({ riskPct: 1 }) });
+  j = await res.json();
+  eq("route: settings riskPct 1 -> saved, ladder rebuilt, no E8 call", [res.status, j.ok, j.riskPct, j.plan.stepPct, j.ladder[0].target, j.tps, mcpCalls.length], [200, true, 1, 0.01, 508030, [50, 100, 500], 0]);
+  res = await call("/api/trade-plan/settings", { method: "POST", headers: { "content-type": "application/json", "x-ui-key": "ui-key-test" }, body: JSON.stringify({ riskPct: 0.5 }) });
+  j = await res.json();
+  eq("route: settings riskPct back to 0.5 -> ladder restored", [res.status, j.ok, j.riskPct, j.plan.stepPct, j.ladder[0].target], [200, true, 0.5, 0.005, 505515]);
   // settings: switch account -> syncs LIVE-B (ignores the 20 s gap)
   mcpCalls = [];
   res = await call("/api/trade-plan/settings", { method: "POST", headers: { "content-type": "application/json", "x-btmm-local": "1" }, body: JSON.stringify({ accountId: "LIVE-B" }) });
@@ -330,6 +453,47 @@ globalThis.fetch = async (url, init) => {
   const sj2 = await sres2.json();
   eq("route: sync 429 -> HTTP 200, sync.ok false, rate limit text", [sres2.status, sj2.ok, sj2.sync.ok, String(sj2.sync.err || "").includes("429")], [200, true, false, true]);
   eq("route: 404 for unknown trade-plan action", (await worker.fetch(new Request("http://phone.local/api/trade-plan/nope", { method: "POST", headers: { "content-type": "application/json", "x-ui-key": "ui-key-test" }, body: "{}" }), envErr, { waitUntil() {} })).status, 404);
+}
+
+// ---------- 6. worker GET /api/trade-plan triggers live equity (at most every 30 s) ----------
+{
+  const nowS = Math.floor(Date.now() / 1000);
+  mcpCalls = [];
+  mcpHandler = async (tool, args) => {
+    if (tool === "e8_account_info") return { balance: 507900, equity: 513650, currency: "USD" };
+    return { orders: [], positions: [] };
+  };
+  const st = tp.emptyTradePlanState();
+  st.activeAccountId = "A";
+  st.accounts = [{ id: "A", name: "A", status: "ACTIVE" }];
+  st.accountsAt = nowS - 1000;
+  st.auto.lastAt = nowS - 120;
+  st.auto.lastOk = true;
+  st.auto.calls = 5;
+  st.perAccount.A = { id: "A", base: 500000, since: nowS - 86400, closed: [], snap: { at: nowS - 120, balance: 507537.56, equity: 507537.56, open: [], openPnl: 0, openCount: 0, currency: "USD" }, syncAt: nowS - 120, syncOk: true, syncErr: null, eqAt: nowS - 120, eqTryAt: nowS - 120, eqErr: null };
+  const kv = fakeKV({ tradePlan: JSON.stringify(st) });
+  const env = { ALERTS: kv, E8_API_KEY: "test-key", UI_KEY: "ui-key-test" };
+  const call = (path) => worker.fetch(new Request("http://phone.local" + path), env, { waitUntil() {} });
+  let res = await call("/api/trade-plan");
+  let j = await res.json();
+  eq("route: GET trade plan with old equity -> 1 account info call, live fields", [res.status, mcpCalls, j.balance, j.equity, j.livePnl, j.step, j.liveStep, j.livePct, j.auto.eqAt >= nowS, j.auto.liveEverySec], [200, ["e8_account_info:A"], 507900, 513650, 5750, 4, 6, 40, true, 30]);
+  const savedEqAt = JSON.parse(kv.map.get("tradePlan")).perAccount.A.eqAt;
+  mcpCalls = [];
+  res = await call("/api/trade-plan");
+  j = await res.json();
+  eq("route: second GET within 30 s -> no E8 call, live values still served", [res.status, mcpCalls.length, j.equity, j.liveStep, j.auto.eqAt], [200, 0, 513650, 6, savedEqAt]);
+  // E8 failure on the live call: the page still loads, the view is kept and eqErr is set.
+  const st2 = JSON.parse(kv.map.get("tradePlan"));
+  st2.perAccount.A.eqAt = nowS - 100;
+  st2.perAccount.A.eqTryAt = nowS - 100;
+  await kv.put("tradePlan", JSON.stringify(st2));
+  mcpHandler = async () => {
+    throw new Error("E8 down");
+  };
+  mcpCalls = [];
+  res = await call("/api/trade-plan");
+  j = await res.json();
+  eq("route: live refresh fails -> HTTP 200, view kept, eqErr set", [res.status, mcpCalls.length, j.balance, j.equity, j.liveStep, String(j.auto.eqErr || "").includes("E8 down")], [200, 1, 507900, 513650, 6, true]);
 }
 
 globalThis.fetch = realFetch;

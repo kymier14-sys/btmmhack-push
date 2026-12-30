@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MM Playbook widget. Default drop size 4x4 (270 x 290 dp). It can be resized
+     down to 1x1 cell: minResize 40 x 40 dp lets every launcher pick any cell
+     count from 1x1 up. The provider switches to the mini card
+     (widget_mm_playbook_mini.xml) below 162 x 174 dp and uses the full card
+     above. The symbol (BTCUSD / NSDQ) is picked in MmPlaybookConfigActivity
+     when the widget is added. A tap opens the full guide (/mm-guide). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.btmmhack.adrwidget.MmPlaybookConfigActivity"
+    android:description="@string/mm_playbook_widget_desc"
+    android:initialLayout="@layout/widget_mm_playbook"
+    android:minWidth="270dp"
+    android:minHeight="290dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewLayout="@layout/widget_mm_playbook"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

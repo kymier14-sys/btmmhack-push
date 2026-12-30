@@ -4,8 +4,12 @@ Isolated module. Nothing here touches the alerts project (`alerts/`, `termux-lin
 
 Role: BTMM quantitative analyst, developer, risk gatekeeper and post-trade
 auditor. The sole trader (the user) makes every decision and places every trade
-manually. The former NSDQ demo bot (`scripts/nsdq_demo_bot.py`) was cancelled
-on 2026-12-23 and removed: no bot runs and nothing here places orders. No live
+manually. Exception: the Asia range TYP demo bot (`scripts/asia_typ_demo_bot.py`,
+strategy `asiatyp`, 2026-12-28) places orders on the named E8 SIM demo account
+only (see "Asia range TYP demo bot: strategy asiatyp" below). The NSDQ demo
+bot (`nsdq_demo_bot.py`, strategy `247utc`) was stopped on 2026-12-28 because
+its backtest LOST money; its files stay on the phone for history. The Asia
+rule tests only a thin edge (see the warning in the asiatyp section). No live
 or funded account orders. Not financial advice.
 
 > **Data correction (2026-12-22).** Earlier backtests, the daily plan and the
@@ -111,10 +115,30 @@ btmm_desk/
                                             -> out/nsdq_timing_window_*
                        nsdq_box_30min.py    NSDQ dedicated 8:00-9:00 NY box + horizontal lines,
                                             30-minute intervals test (6m) -> out/nsdq_box_30min_*
-                       nsdq_demo_bot.py     NSDQ 5m demo bot (E8 SIM demo only): 8:00-9:00 NY box
-                                            + 30-min intervals (default) and 3 other tested rules;
-                                            dry run, guards, trip wire, live demo orders -> trades/
-                                            nsdq_bot_* + out/nsdq_bot.log
+                       nsdq_demo_bot.py     NSDQ 5m demo bot (E8 SIM demo only), rebuilt 2026-12-28:
+                                            strategy 247utc (90-min UTC boxes, 24/7, no 100 filter);
+                                            STOPPED 2026-12-28 (backtest lost money); files kept
+                       asia_typ_demo_bot.py Asia range TYP demo bot (E8 SIM demo only), 2026-12-28:
+                                            strategy asiatyp (step-2 Asia box 00:00-07:00 UTC,
+                                            TYP1/TYP2/TYP3 shorts, 5 symbols); dry run, guards,
+                                            trip wire, SIM demo orders -> trades/asia_bot[_dryrun]_*
+                                            + out/asia_bot.log
+                       asia_typ_study.py    asiatyp 6-month study (imports the bot rule) ->
+                                            out/asia_typ_report.md, asia_typ_summary.json,
+                                            data/asia_5m_6m.json
+                       mm_model_study.py    market maker model (MMXM type 1) study on BTCUSD + NSDQ
+                                            5m: sweep -> break of structure -> FVG/OB entry;
+                                            ETM London Asia-range cycle -> out/mm_model/report.md,
+                                            results_tables.md, summary.json
+                       mm_cycle_guide.mjs   MM Cycle Guide + Backtest (no bot): 15m candles + Asia box
+                                            + PDF rails + line schematic overlay, guide panel,
+                                            next-session playbook, Template 101, BACKTEST tab
+                                            (ENTER LONG / ENTER SHORT / EXIT marks, saved on
+                                            the phone server KV mm_backtest) ->
+                                            out/mm_cycle_guide/{index.html, data.json,
+                                            guide_report.md} + alerts/mm_guide_page.mjs;
+                                            --fetch (E8 1m, read-only, 40d), --selftest
+                                            (26 checks), --diag
                        gemini.py            ask Gemini for a second opinion
                        adr_peak_study.mjs   6-month ADR ladder + Peak Formation study, same rules as the
                                             live tracker -> out/adr_peak_study.{md,json}, adr_peak_events.csv,
@@ -335,8 +359,9 @@ btmm_desk/
 ## Daily routine automation and $500K account plan (2026-12-22)
 
 - Role limit: the daily plan and paper forward test place no orders and use
-  the E8 key read-only. Since 2026-12-22 a separate NSDQ demo bot may place
-  orders on the named E8 SIM demo account only (see the demo bot section).
+  the E8 key read-only. The Asia range TYP demo bot (2026-12-28, strategy
+  asiatyp) may place orders on the named E8 SIM demo account only (see the
+  asiatyp section).
 - `daily_routine.py`: refreshes E8 data (read-only) when stale, builds the
   session map (yesterday's 3DC tag, expected phase today, ADR(14), ADR bands,
   gap band<->Large Quarter Point), scans today's 15m signals for the 5 tested
@@ -3372,3 +3397,1127 @@ returns to the centre line. The video gives no fixed numbers.
   chart widgets redrew at 04:53:39 UTC (6 full cards chart.ok). Not seen
   on the phone: the new chips, MP chip tap, BOX tap, look B drawing and
   the "Boxes off" footer (no screenshots from Termux). Not financial advice.
+- 2026-12-25 21:04 UTC: AI Desk overlay build 1 (app v3.34, versionCode
+  56, 212,619 B, sha256 22732f4f46b17e1e…; phone server restarted 21:03
+  UTC). The Option B gradient sparkle pill floats over other apps; tap =
+  category menu (Option 2: AI DESK, DASHBOARDS); AI DESK opens the Option B
+  panel (ASK pill + mic -> /desk chat page, CHART -> /desk?mode=chart,
+  SCREEN / VOICE / LIVE / CAMERA / GALLERY / FILE dimmed "soon" -> toast
+  "Next build"); DASHBOARDS opens the list of 7 pages (High Low Alerts,
+  Peak Formations, Pattern Agent, Trade Plan, News Releases, Asia Report,
+  Box Record). Live strip shows the last tap + last desk line from
+  GET /api/desk/state. Server: alerts/ai_desk.mjs (tap log KV ai_desk_taps
+  last 2,000; feed KV ai_desk last 30; tick line on big changes; ASK with
+  15/hour, 60 desk calls/day, 400/day Gemini cap shared, Auto -> local
+  backup), alerts/desk_page.mjs (/desk), alerts/desk-test.mjs 125 PASS.
+  App: AiDesk.java, AiDeskOverlay.java, AiDeskService.java (specialUse
+  foreground service; overlay permission), MainActivity "AI Desk button"
+  card, BootReceiver, manifest SYSTEM_ALERT_WINDOW; AiDeskJvmTest and the
+  other JVM tests pass. Phone: server modules live, APK in both folders
+  (sha256 matches), installer opened 21:04 UTC. Not seen on the phone
+  yet: the button, menu, panels, page opens, live strip (the user must
+  tap Update, open the app, tap "Show AI Desk button" and allow "Display
+  over other apps"). Build 2 not built: SCREEN, CAMERA / GALLERY / FILE,
+  VOICE, LIVE. Not financial advice.
+- 2026-12-25 21:30 UTC: AI Desk button v3.35 (versionCode 57, 212,619 B,
+  sha256 c09fa7ca1c8a21af…) — edge panel drag. After the user tried v3.34
+  on the phone (19 taps, CHART read by Gemini), the ask: drag the button
+  to the side like an edge panel handle. Now: press and drag at once (no
+  long-press wait); on release it docks flush on the left or right edge
+  and keeps the height; square corners at the screen edge and round inner
+  corners; alpha 0.55 after 3 s; gesture exclusion rect so the back
+  gesture does not take the handle; vibration at drag start and dock; tap
+  still opens the menu. Server unchanged. APK backup .bak-v334 in both
+  phone folders, new APK copied to both (sha256 match), installer opened
+  21:30 UTC. Not seen on the phone yet: the drag and the docked look (tap
+  Update, then drag the button along the edge or to the other side). Not
+  financial advice.
+- 2026-12-25 22:11 UTC: floating widget overlay (app v3.36, versionCode
+  58, 224,907 B, sha256 1d81a787770d749c…) — edge tab + slide-out widget
+  card (go 22:05 UTC; user pick 21:52 UTC "option one"). New
+  `WidgetOverlay.java` + `WidgetOverlayService.java` (specialUse
+  foreground service, notification 44): a white 28x56 dp tab sits flush
+  on the left or right edge; tap = the widget card (Pair Chart,
+  High/Low Break, Pattern Agent, News Releases or Trade Plan) opens over
+  the current app with a 25 % dim; tap outside, Back, or drag the card
+  back closes it; the tab drags like the AI Desk button (press + drag at
+  once, dock nearest edge, see-through after 3 s). The card is the real
+  widget RemoteViews rendered for virtual widget id 990001 (provider
+  hooks in the 5 providers; the overlay pair joins the phone server watch
+  lists while on). MainActivity "Floating widget" card: kind cycle, pair
+  picker, Show / Hide. Server unchanged (pid 7848). Build ok;
+  WidgetOverlayJvmTest (64 checks) + 5 JVM tests pass. APK backup
+  .bak-v335 in both phone folders, copies match, installer opened 22:11
+  UTC. Not seen on the phone yet: tab, card, chips, drag-back (tap
+  Update, open the app, pick kind + pair, tap "Show floating widget").
+  Not financial advice.
+- 2026-12-25 22:38 UTC: floating widget v3.37 (versionCode 59, 229,003 B,
+  sha256 02ce926c66da997e…) — up to 6 tabs + card fixes. User feedback
+  after v3.36: tapping the tab showed only a gray box; wants multiple
+  chart tabs. Now: slots 0..5 (ids 990001..990006), one edge tab per
+  active slot with its own side / y; the "Floating widget" card has Tab:
+  N of 6, Add another tab (copies kind + pair, selects the next free
+  slot), Show this tab, Hide this tab; a kind switch copies the pair
+  across Pair Chart / High/Low Break / Pattern Agent; all active slot
+  pairs join the watch lists. The card shows built-in cards ("Loading
+  ...", "Pick a pair ...", "Widget card failed to draw ... Tap to
+  retry") instead of an empty dim, plus Diag lines ov.show / ov.rv /
+  ov.open / ov.apply ok|FAIL / ov.fail. Server unchanged (pid 7848).
+  Build ok; WidgetOverlayJvmTest (+24 checks) + 5 JVM tests pass; backup
+  .bak-v336 in both phone folders, copies match, installer opened 22:38
+  UTC. Not seen on the phone yet: multi-tab flow, built-in cards,
+  whether the widget card draws. Not financial advice.
+- 2026-12-25 22:52 UTC: v3.37 confirmed working on the phone (17:43:58 ET
+  `ov.open: slot=0 rv=yes`, `ov.apply: slot=0 ok kids=1 840x814`; chip
+  taps on the overlay card 17:44:07 / 08 ET) — the gray box is gone. User
+  request 22:45 UTC: "dedicated widget dashboard for the overlay" (hard
+  to add and delete tabs; cap of six). Design written (no code yet): app
+  screen `OverlayDashboardActivity` with the tab list + Add / Edit /
+  Delete, cap 6 → 24, MainActivity card → one button, AI Desk
+  DASHBOARDS row "Overlay widgets", `forgetSlot` fix. App only, v3.38.
+  Spec: `docs/superpowers/specs/2026-12-25-overlay-widget-dashboard-design.md`.
+  Not financial advice.
+- 2026-12-25 23:06 UTC: overlay widget dashboard v3.38 (versionCode 60,
+  233,099 B, sha256 cf00c4fe3daf0cc0…) — new screen "Overlay widgets"
+  (`OverlayDashboardActivity`): list of the floating tabs, Edit (kind /
+  pair / edge), Delete (one tap), "＋ Add widget" (kind → same pair
+  picker); cap 6 → 24 tabs, new tabs auto-stack on their edge;
+  MainActivity "Floating widget" card = state line + "Open overlay widget
+  dashboard"; AI Desk DASHBOARDS has an eighth row "Overlay widgets" that
+  opens the screen; `forgetSlot` fix for hide → show. Server unchanged
+  (pid 7848). Build ok; WidgetOverlayJvmTest + AiDeskJvmTest updated, all
+  6 JVM tests pass; backup .bak-v337 in both phone folders, copies match,
+  installer opened 23:06 UTC. Not seen on the phone yet. Not financial
+  advice.
+- 2026-12-25 23:26 UTC: user 23:20 UTC asks for a truly floating overlay
+  card (it snaps back after a drag), tabs that auto-adjust to the screen
+  size when pairs are added, and a 1x / 2x / 3x size scale. Log: v3.38
+  dashboard worked (add Trade Plan tab, card drawn 840x1155 at 18:15 ET;
+  at 18:16:45 ET kind → Pair Chart with no pair → `ov.show: n=0`, tab off
+  screen until a pair is picked). Design written (no code yet):
+  `docs/superpowers/specs/2026-12-25-free-floating-card-sizes-design.md` —
+  card stays where dropped with a saved spot per tab, close by dim tap /
+  Back / drag onto the tab, auto-fit `fitY` tabs per edge, `ov_scale{i}`
+  1x small / 2x medium (today) / 3x large in dashboard Edit. App only,
+  v3.39. Not financial advice.
+- 2026-12-25 23:34 UTC: free-floating card + auto-fit tabs + 1x/2x/3x
+  size live (v3.39, versionCode 61, 237,195 B, sha256 134c4f5e6ca5d1f4…) —
+  card stays where dropped and keeps its spot per tab (`ov_cx{i}`,
+  `ov_cy{i}`), drag onto the tab closes it, Edit has "Reset card
+  position" and "Size: 1x small / 2x medium / 3x large" (`ov_scale{i}`);
+  auto tabs fit their edge (`fitY`: 72 dp stack, then touching, then
+  even spread; about 12 per edge); providers' `sizeDp` uses
+  `slotCardSizeDp`. Server unchanged (pid 7848). Build ok;
+  WidgetOverlayJvmTest +60 checks, all 6 JVM tests pass; backup
+  .bak-v338 in both phone folders, copies match, installer opened 23:34
+  UTC. Not seen on the phone yet. Not financial advice.
+- 2026-12-26 00:12 UTC: AI Desk menu blank fix v3.40 (versionCode 62,
+  237,195 B, sha256 ed3e052451f91be…) — also brings v3.39. Phone was on
+  v3.38; user reported the AI Desk overlay shows only a dark see-through
+  screen (no AI DESK / DASHBOARDS card); the tap log shows button → close
+  1 s later ten times since the v3.38 install; bytecode diff shows the
+  menu code unchanged since v3.37 (only onPage / buildDashPanel /
+  isAppPage) → suspected reused menu view re-added to WindowManager. Fix:
+  fresh MenuRoot + cardHolder every open, closeMenu nulls them, fallback
+  card ("AI Desk menu failed / is empty ... Tap to close"), Diag desk.open
+  / desk.laid BAD / desk.card FAIL|EMPTY / desk.menu FAIL / desk.pos
+  FAIL, Diag MAX 60 → 300. Server unchanged (pid 7848). Build ok; all 6
+  JVM tests pass; backup .bak-v339 in both phone folders, copies match,
+  installer opened 00:12 UTC. Not seen on the phone yet: whether the card
+  comes back. Not financial advice.
+- 2026-12-26 00:49 UTC: floating card drag + card content fix v3.41
+  (versionCode 63, 237,195 B, sha256 80274da44d467fd2…) — user video
+  (from v3.38) "when I drag it and it doesn't stay anywhere". On v3.40 the
+  AI Desk menu card came back (`desk.open: cat kids=1 525x416@450,849` at
+  19:37:51 ET), but `ov.open: slot=0 rv=no` at 19:37:53 ET and nothing
+  after: the boot widget render came before the overlay service ran → RV
+  dropped; `renderAll` skips an unchanged signature → card stuck on the
+  built "Loading ..." placeholder (no drag listener). Fix: force render
+  of the slot's widget card when it has no RV, draggable placeholder, RV
+  updates during a drag deferred and applied after the drop, CANCEL
+  during drag saves the spot, Diag `ov.rv req|pending`, `ov.drop slot=<s>
+  x,y dp=dx,dy`, `ov.drop cancel`. App only; server unchanged (pid 7848).
+  Build ok; all 6 JVM tests pass; backups `.bak-v340`, copies match,
+  installer opened 00:49 UTC. Not seen on the phone yet. Not financial
+  advice.
+- 2026-12-26 01:04 UTC: overlay card content + tab switch fix v3.42
+  (versionCode 64, 241,291 B, sha256 593e19ef92fcf30…) — user: drag "was
+  perfect" but touching another tab "cancels out that tab / closes that
+  pair". Log on v3.41: slot 0 placeholder drags and stays, but `ov.rv:
+  req slot=0` never became `ov.rv: slot=0` / `ov.apply` (silent failure on
+  the Intent/RemoteViews path); slot 1 added at 00:54:08 worked; 00:54:20
+  `del slot=1`, `del slot=0` (no overlay tab on now). Also the card's dim
+  window is above the older tab windows → tapping another tab closed the
+  card. Fix: `deliver` posts the RV straight to the running service
+  (`inst.main` → `onRv`), Intent only fallback, silent paths log `ov.rv
+  skip|FAIL|null`; dim tap on a tab opens that tab's card, elsewhere
+  closes. Adding a tab does not resize or minimize other cards. App only;
+  server unchanged (pid 7848). Build ok; all 6 JVM tests pass; backups
+  `.bak-v341`, copies match, installer opened 01:04 UTC. Not seen on the
+  phone yet. Not financial advice.
+- 2026-12-26 01:30 UTC: bulk add tabs + AI Desk button look v3.43
+  (versionCode 65, 245,468 B, sha256 c53aec23aba4586…) — both designs
+  built in one APK after "go for both": Overlay widgets > Add widget >
+  pair kind opens Bulk add tabs (3 type buttons, pair list with ✓, Done —
+  add N tabs, `WidgetOverlay.bulkPlan`, Diag `ov.dash: bulk ...`); AI Desk
+  button: BTMM logo in white (ic_desk_logo_white.xml, no badge), text
+  "BTMM" / "Desk", tiny white dot + faint radar ring, cycle 6 s, redraw
+  40 ms while attached. App only; server unchanged (pid 7848). Build ok;
+  all 6 JVM tests pass (new bulkPlan cases); backups `.bak-v342`, copies
+  match, installer opened 01:30 UTC. Not seen on the phone yet. Not
+  financial advice.
+- 2026-12-26 02:25 UTC: web pages redesign (server pages only) — one dark
+  violet theme + app shell (sidebar wide / top bar + Menu on phones) for
+  `/`, `/tracker`, `/asia`, `/box`, `/news`, `/pattern`, `/trade-plan`,
+  `/desk`; new `alerts/ui_theme.mjs`; per-page accent, 4 stat tiles (ring
+  charts), 8th grade words, "What this means" card. No API or data change.
+  Phone files uploaded (backups `*.bak-webred`), server restarted 02:24:50
+  UTC -> pid 26708; all 8 pages HTTP 200, APIs 200. Look not seen on the
+  phone yet. Not financial advice.
+- 2026-12-26 03:14 UTC: 6-step trade setup flow + click-for-info icons on
+  the 8 server pages ("What this means" pill and round info buttons open
+  one popup; legends moved into hidden panels), steps 1 News, 2 Asia
+  Report, 3 High Low, 4 Tracker, 5 Pattern Agent, 6 Trade Plan; Box Sweeps
+  and AI Desk are extra tools; step chip + next-step card on each page; 6
+  step map on home. Pattern Agent stop loss rule: 27-30 pips from live,
+  hard max 40 (brief fields, both prompts, answer check; wider -> bias
+  NONE). Spec
+  `docs/superpowers/specs/2026-12-26-web-steps-info-icons-sl-design.md`.
+  Tests pass; phone files uploaded (backups `*.bak-info`), server restarted
+  03:14:34 UTC -> pid 16924; pages + APIs HTTP 200. Popups not seen on the
+  phone; no live AI scan with the new rule yet. Not financial advice.
+- 2026-12-26 09:00 UTC: OFF / ON kill-switch widget mockups (TODO item 14,
+  drawing only, nothing built). `btmm_desk/tools/mock_kill_switch_options.py`
+  -> `shots/preview_kill_switch_widget_options.png` (1602x1816, sha256
+  938efe9950d69ec996505edc01e08c309e29971f638dc9dd3e9c3d57392c64a4).
+  3 looks for one home screen widget with two large buttons (OFF red, ON
+  green), each on a fake home screen (270x224 dp crop) in two states (ON,
+  after tap OFF): A dark control bar 4x1 250x76 dp; B white status card 4x2
+  250x132 dp with rows ALERTS 3/3 ON/OFF, PATTERN AUTOS ON/PAUSED, LOCAL AI
+  idle/stopped; C two big round buttons 2x2 164x164 dp. State button has a
+  white ring + check. Draft OFF list (alerts 3 switches, Pattern auto scans
+  + slow local auto, running local job; no order closing; one shared state)
+  and open points on the sheet. Live phone state read 08:55 UTC for the
+  examples: alerts_switches all true, alerts_off false, pattern pairs NSDQ +
+  BTCUSD, tfs M15+H1+H8, side SHORT, localFilter true, aiMode auto, localAuto
+  false. Waiting for the user pick. Not financial advice.
+- 2026-12-26 09:40 UTC: OFF / ON kill-switch widget design (TODO item 14,
+  spec only, nothing built). User picks 09:15 UTC: option B white status
+  card (4×2, 250×132 dp); ON restores the alert switch mix from a snapshot;
+  OFF confirm = two taps (5 s prompt), ON one tap; OFF also pauses the AI
+  Desk 2-minute line, the weekly coach review and the Asia report AI job;
+  manual AI taps blocked while OFF; home screen widget only. Spec
+  docs/superpowers/specs/2026-12-26-kill-switch-widget-design.md; preview
+  shots/preview_kill_switch_widget_options.png. Waiting for go. Not
+  financial advice.
+- 2026-12-26 09:56 UTC: OFF / ON kill-switch widget built and deployed
+  (TODO item 14, app v3.44 code 66, phone server pid 23637). New
+  alerts/kill_switch.mjs + GET/POST /api/kill-switch (POST loopback only);
+  OFF snapshots the alert switch mix, sets the 3 alert switches off, stops
+  a local model job, gates every AI path (409 "Kill switch is OFF: turn it
+  ON on the home screen widget."), pages /pattern /desk show an OFF banner
+  and disable AI buttons, home switch cards disabled; ON restores the
+  snapshot. Live check on the phone passed (OFF -> gates -> ON restored
+  3/3, KV + log correct). Tests: kill-switch-test.mjs 103, existing server
+  suites, KillSwitchJvmTest 98, 6 JVM tests, widget-layout-test 14/0. APK
+  sha256 a215659e…552d94a in both phone folders, backups .bak-v343-code65,
+  installer opened; installed app still code 65 until the user taps
+  Update. Spec + build log
+  docs/superpowers/specs/2026-12-26-kill-switch-widget-design.md. Not seen
+  yet: the card on the screen, a real widget tap. Not financial advice.
+- 2026-12-26 10:08 UTC: High/Low Break widget removed from the app (TODO
+  item 19, app v3.45 code 67; server unchanged). Deleted HlWidgetProvider,
+  HlData, HlChartDraw, hl_widget_info.xml + manifest receiver + strings;
+  overlay KIND_HL removed (4 kinds; old "hl" tab reads as Pair Chart);
+  Api.currentHl, ChartData hl5/hlFrom compact fields, HL hooks and help
+  text removed; AltChartDraw stays. Tests: 7 JVM tests (WidgetOverlayJvmTest
+  updated), widget-layout-test 14/0. APK sha256 ac0a8874…e36627 in both
+  phone folders, backups BTMMAdrWidget-v3.44-code66.bak, installer opened
+  10:08 UTC; installed app still code 65 until the user taps Update. Spec
+  docs/superpowers/specs/2026-12-26-remove-hl-break-widget-design.md. Not
+  seen yet: the install, the home screen after the update. Not financial
+  advice.
+- 2026-12-26 10:30 UTC: every widget resizes down to a 2x2 square + overlay
+  tab drag-to-trash (TODO item 20, app v3.46 code 68; server unchanged).
+  minResize 40dp on adr / dash / trade_plan / kill_switch infos; new mini
+  cards widget_adr_mini, widget_dash_mini, widget_trade_plan_mini,
+  widget_kill_switch_mini (+ row layouts) below the old full-card minimum;
+  helpers KillSwitch.isMini, TradePlan.isMini, Tracker.widgetIsMini,
+  Dash.isMini/groupCell; widget-layout-test now checks every widget info
+  (minResize <= 110dp, horizontal|vertical, widget_X_mini.xml beside
+  widget_X.xml). Overlay: red trash bin at bottom center while a tab is
+  dragged; drop on it deletes the tab (deleteSlot); logs ov.trash. Tests: 7
+  JVM tests (KillSwitch 109), widget-layout 21 files 0 bad + 7 infos 0 bad.
+  APK sha256 d803a95b…c4b198771 in both phone folders, backups
+  BTMMAdrWidget-v3.45-code67.bak, installer opened 10:30 UTC; installed app
+  still code 67 until the user taps Update. Spec
+  docs/superpowers/specs/2026-12-26-widget-2x2-and-overlay-trash-design.md.
+  Not seen yet: the install, the 2x2 cards, the trash bin in a real drag. Not
+  financial advice.
+- 2026-12-26 11:02 UTC: widget / overlay / AI Desk pages open in the app's
+  Private tabs folder instead of Chrome (TODO item 21, app v3.47 code 69;
+  server unchanged). Chrome cannot open Incognito tabs or Chrome tab groups
+  from other apps, so `PrivateTabsActivity` (WebView + folder list, one tab
+  per URL, nothing saved, cleared when leaving or Clear all, folder re-created
+  on next tap) handles every page entry (OpenActivity, AiDeskService,
+  MainActivity buttons). Model PrivateTabs, test PrivateTabsJvmTest 114
+  checks; all 8 JVM tests pass; widget-layout 21 files 0 bad + 7 infos 0 bad.
+  APK sha256 f8620b67…a2b3bf86 in both phone folders, backups
+  BTMMAdrWidget-v3.46-code68.bak, installer opened 11:02 UTC; installed app
+  still code 68 until the user taps Update. Spec
+  docs/superpowers/specs/2026-12-26-private-tabs-folder-design.md. Not seen
+  yet: the install, the private tabs screen, Clear all. Not financial advice.
+- 2026-12-26 14:47 UTC: overlay DASHBOARDS panel Option B — grouped tiles
+  (TODO item 22, app v3.48 code 70; server unchanged). User picked Option B
+  from the 12:54 UTC preview. `AiDeskOverlay.buildDashPanel` + `dashTile`:
+  dark 250 dp card, BACK + DASHBOARDS + `8 tools`, 3 groups with 8.2 sp
+  labels TRADING (4 tiles) / BRIEFING (2) / RECORDS & TOOLS (2), 2 columns
+  of 54 dp tiles, each a 24 dp colored badge (2-letter code; 4-square icon
+  for Overlay widgets) + name 10 sp; no paths / dots / chevrons; about
+  250 x 393 dp (was 499 dp). Pure helpers in `AiDesk` (`DASH_IDS`,
+  `DASH_CODES`, `DASH_GROUP_NAMES`, `DASH_GROUPS`, `dash*`), help paragraph
+  `DASHBOARDS PANEL (v3.48)`. Tests: all 8 JVM tests pass (AiDeskJvmTest
+  +35 checks); widget-layout 21 files 0 bad + 7 infos 0 bad. APK sha256
+  260b5282…3a06fe3 in both phone folders, backups
+  BTMMAdrWidget-v3.47-code69.bak, installer opened 14:47 UTC; installed app
+  still code 69 until the user taps Update. Spec
+  docs/superpowers/specs/2026-12-26-overlay-dash-grouped-tiles-design.md.
+  Not seen yet: the install, the grouped tiles card on the phone. Not
+  financial advice.
+- 2026-12-26 16:39 UTC: Master Pattern on more cards + Master Pattern
+  alerts — options preview (TODO item 6, drawing only, not built). User
+  picked item 3 of the "what's next" list. New
+  `btmm_desk/tools/mock_master_everywhere.py` (sha256 9c95533c…ab954) ->
+  `shots/preview_master_pattern_everywhere_options.png` (1,352 x 2,259,
+  293,437 B, sha256 627391d1…d070be). Mini Pair Chart card: M1 grey box +
+  orange sensitive line + right-edge dot (suggested), M2 + leg dots, M3
+  box + right-edge dot only (at 160 x 166 dp and 1x1); MP follows that
+  widget's MP chip. Pattern Agent card (table card since v3.24, no
+  chart): P1 new MP cell after RECORD (suggested), P2 MP strip above
+  NOTE, P3 orange MP pill in the header; value from the same MP rules on
+  the card's pair + time frame (last 72 closed candles). Alerts (new
+  alerts/master_pattern.mjs, type mp): watch-list pairs on H1 + M15 + H8,
+  closed candles only; box confirmed once per box + back at the sensitive
+  level once per box after confirmation; muted when alerts are OFF / kill
+  switch OFF; test-alert tool mp; no arrows. Spec
+  docs/superpowers/specs/2026-12-26-master-pattern-everywhere-design.md.
+  Waiting for the picks (M, P, alert kinds) and the go. Not financial
+  advice.
+- 2026-12-26 17:32 UTC: Market Reversal Alerts (TODO item 15) — rule + 3
+  options preview (drawing only, not built). User 17:15 UTC: "do the
+  market reversal alerts". New `btmm_desk/tools/mock_market_reversal_options.py`
+  (sha256 8284fa2e…2a55a5) -> `shots/preview_market_reversal_options.png`
+  (1,352 x 2,071, 289,432 B, sha256 ae6d9629…f0148d). Rule on one sample
+  GBP/USD H1 chart (61 bars): rectangle trails on the last opposite-colour
+  candle; close through it = SHIFT (block + alert); return into the block
+  + close beyond the break close = RE-TEST; mirror LONG case. Options:
+  A SHIFT + RE-TEST (recommended), B SHIFT only, C RE-TEST only. In all:
+  phone alert type rev, watch-list pairs on H1 + M15 + H8, closed candles
+  only, muted when alerts are OFF / kill switch OFF, test-alert tool rev;
+  server only, no chart drawing on the cards. Spec
+  docs/superpowers/specs/2026-12-26-market-reversal-alerts-design.md.
+  Waiting for the pick (A, B or C) and the go. Not financial advice.
+- 2026-12-26 18:55 UTC: Market Reversal Alerts + Master Pattern on more
+  cards and alerts built (TODO items 15 and 6; app v3.49 code 71, server
+  code v2.2). Picks: A SHIFT + RE-TEST (H1 + M15 + H8, lookback 5), M3
+  mini card (grey box + orange right-edge dot), P1 Pattern Agent MP cell,
+  both MP alert kinds, one global MP switch for all Pair Chart cards
+  (`chart_mp_on`). Server: new `alerts/reversal_alerts.mjs` (type `rev`,
+  state `st.revAlerts`) and `alerts/master_pattern.mjs` (type `mp`, state
+  `st.mpAlerts`), worker blocks 6c2 / 6c3, test-alert tools `rev` and
+  `mp`, termux-client + `/` page accept both; tests:
+  `reversal-alerts-test.mjs` 51 PASS, `master-pattern-test.mjs` 51 PASS,
+  `phone-server-test.mjs` 90 PASS; all other server tests pass except two
+  existing `test-e2e.mjs` checks (real-clock H8 bucket; "exactly one
+  script block"). Phone deploy 18:55 UTC: 6 files shas match, services
+  restarted, `/health` ok, state has `revAlerts` + `mpAlerts`, test
+  alerts `rev` / `mp` pushed (client log, 4 alerts). App: build OK (71 /
+  3.49), all 9 JVM tests pass, widget-layout 21 layouts 0 bad; APK 280,120
+  B sha256 `1f5218c5…4e3121b5`; backups `BTMMAdrWidget-v3.48-code70.bak`,
+  installer opened 18:56 UTC, installed app still code 70. Not seen yet:
+  the install, M3 mini cards, MP cell, global MP chip, test notifications.
+  Not financial advice.
+- 2026-12-26 19:19 UTC: mini Pair Chart cards draw candles (app v3.50,
+  code 72; server unchanged; TODO item 6 follow-up). User: "the mini chart
+  cards must show candles and it must be optimized". The four mini renderers
+  (H1, M15, H8, M1) now draw wicks + bodies, blue up / red down, instead of
+  the close line. Optimized: newest candle slots only (target 2.6 dp per
+  slot, 12 to 48 candles: 1x1 -> 25, 2x2 -> 48), visible range only, gold
+  band and MP box clipped to the visible window, two reused paints, float
+  rects only (no Path / RectF per candle). New `ChartDraw.miniCandleSlots`
+  / `miniFirstSlot`, new `test/MiniCandlesJvmTest.java`; build OK (72 /
+  3.50); all 10 JVM tests pass; widget-layout 21 files 0 bad. APK 280,120 B,
+  sha256 `47345e53…ba6aaa1`; phone was code 71 (user installed v3.49),
+  backups `BTMMAdrWidget-v3.49-code71.bak`, installer opened 19:19 UTC,
+  installed app still code 71 until Update. Not seen yet: the install, the
+  mini candles. Not financial advice.
+- 2026-12-26 19:40 UTC: Master Pattern box-count chip MP 1..MP 6 (app
+  v3.51, code 73; TODO item 6 follow-up; server `master_pattern.mjs` now
+  keeps 6 boxes). New chip right of MP on the Pair Chart full card: each
+  tap cycles 1 -> 2 -> ... -> 6 -> 1 boxes drawn, oldest box first (MP 1 =
+  the oldest box only, MP 6 = up to six boxes oldest to newest, the tap
+  after 6 goes back to 1); one global pref `chart_mp_count` (default 1) for
+  all Pair Chart cards (full + mini); mini cards draw the first n boxes
+  that touch the visible window. `MasterPattern.MAX_BOXES` 6; new helpers
+  `firstBoxes` / `nextBoxCount` / `boxCount`; `ChartDraw` `mpBoxes`
+  argument; chip `w_mpn` in `widget_chart.xml`; help + RULES + strings; build
+  OK (73 / 3.51); all 10 JVM tests pass (`MasterPatternJvmTest` sixBoxes);
+  `master-pattern-test` passes; widget-layout 21 files 0 bad. APK 280,120 B,
+  sha256 `b27324c5…347e48a5`. Server 19:38 UTC: `master_pattern.mjs` sha256
+  `e202593d…7503c4b` (backup `.bak-v351`), restarted (pid 5758), `/health`
+  ok. Phone was code 72; backups `BTMMAdrWidget-v3.50-code72.bak`, installer
+  opened 19:39 UTC, installed app still code 72 until Update. Not seen yet:
+  the install, the MP n chip. Not financial advice.
+- 2026-12-26 21:38 UTC: Peak Formations page four layout markups (preview
+  only, `/tracker`; TODO waiting on you). New
+  `btmm_desk/tools/mock_peak_formations_options.py` (sha256
+  `1891997d…a6e2350a`, drawing only, live `/api/tracker` numbers) ->
+  `shots/preview_peak_formations_options.png` (1,150 x 4,148, 644,221 B,
+  sha256 `94dcdc54…072f6bd0`): NOW + A Fit & tidy / B Scoreboard + day log
+  / C Three tabs / D At a glance + open on tap, plus what changes in all
+  4, open points and suggested path. No app, server or phone change.
+  Waiting for the user pick. Not financial advice.
+- 2026-12-27 03:52 UTC: Peak Formations page (/tracker) Option B
+  (scoreboard + day log) built from the 21:38 UTC markups (user: "option
+  b") and live on the phone server. `alerts/adr_tracker.mjs` page CSS +
+  script only (sha256 `9ebca538…4e39c0`, backup `.bak-optionb`,
+  restarted pid 22355); week tiles, band bars, tap-for-more paper rows,
+  event filter chips + ET day groups + compact rows; `/api/tracker`
+  unchanged (v3). `alerts/tracker-test.mjs` page block (15 checks) pass
+  (84 PASS); browser check on a local snapshot of live data at 393 px
+  and 1280 px. Not seen on the phone screen yet. Not financial advice.
+- 2026-12-27 04:33 UTC: Trade Portfolio Dashboard (TODO item 16) three
+  layout markups (preview only; user: "let's start with number two").
+  New `btmm_desk/tools/mock_trade_portfolio_options.py` (sha256
+  `f6604296…35acfd`, drawing only) ->
+  `shots/preview_trade_portfolio_options.png` (1,150 x 3,202, 502,521 B,
+  sha256 `907b3748…daefcb`): phone crops at 393 dp with example numbers
+  (live 04:20 UTC: account SIM-MXVC10Y1F1FC, balance and equity
+  $199,125, 0 open, 0 closed, journal 0) + live-today /
+  data-and-limits / open-points boxes. A One scroll (recommended: 4
+  tiles, day + week bars, open rows with heat chips, exposure bars,
+  journal line), B Calendar heatmap (weeks x days grid, open heat tiles,
+  exposure bars), C Three tabs (Closed | Open | Exposure). Data: E8
+  read-only sync on /trade-plan + /pattern journal; no close buttons, no
+  "D" outline (no entry price). No app, server or phone change. Waiting
+  for the user pick. Not financial advice.
+- 2026-12-27 05:04 UTC: Trade Portfolio Dashboard (item 16) — user picked
+  Option B (calendar heatmap), new page `/portfolio`, exposure rule as
+  drafted, web menu only. Design spec written
+  (`docs/superpowers/specs/2026-12-27-trade-portfolio-dashboard-design.md`);
+  not built, waiting for "go". Not financial advice.
+- 2026-12-27 05:24 UTC: Trade Portfolio Dashboard (item 16) — Option B
+  calendar heatmap live on `/portfolio` (new `alerts/portfolio_page.mjs`,
+  route in `worker.mjs`, "Portfolio" in the web menu via `ui_theme.mjs`;
+  no app change). `alerts/portfolio-test.mjs` 69 PASS; phone deployed
+  05:24 UTC; live data empty (balance $199,125, 0 open/closed/journal).
+  Preview shots `shots/preview_portfolio_page_phone.png`,
+  `_day.png`, `_360.png`, `_wide.png`, `_live_empty.png`. Not seen in
+  the phone browser. Not financial advice.
+- 2026-12-27 06:15 UTC: Trade Manager 4 Lite (TODO item 17) three
+  layout markups (preview only; user: "Let's start on number three:
+  Trade Manager 4 Lite (item 17). Draw the layout markups first, then
+  I'll pick."). New `btmm_desk/tools/mock_trade_manager_options.py`
+  (sha256 `27a28c59…7ba251`, drawing only) ->
+  `shots/preview_trade_manager_options.png` (1,150 x 3,141, 537,645 B,
+  sha256 `c0664786…6688ac`): phone crops at 393 dp, example plan GBPUSD
+  H1 (BUY 1.26800, SL 1.26600, TP 1.27200, 0.20 lots, BE +15 pips,
+  trail from +20 pips; balance $199,125 live 05:25 UTC) +
+  what-can-be-copied / data-and-limits / open-points boxes. A On-chart
+  panel (recommended: chart lines, 3 tiles, lots / risk / R:R strip, 3
+  stop-move switches), B Ticket + alert ladder (ticket fields,
+  5-alert ladder), C Checklist + armed plans (6 checks, plan price
+  track). Copied: plan lines typed by hand, break-even / trailing as
+  phone alerts, order checklist; not copied: orders, close buttons,
+  max spread (E8 read only). No app, server or phone change. Waiting
+  for the user pick. Not financial advice.
+- 2026-12-27 16:10 UTC: Trade Manager 4 Lite (TODO item 17) — user picked
+  Option C (checklist + armed plans; message "option c"). Open points
+  unanswered, so my calls: plan typed by hand (prices + lots by hand),
+  rule values typed per plan (defaults break-even +15 pips, trail from
+  +20 pips, 10-pip steps), live price trigger, web page only first.
+  Design spec written
+  (`docs/superpowers/specs/2026-12-27-trade-manager-design.md`); not
+  built, waiting for "go". No app, server or phone change. Not financial
+  advice.
+- 2026-12-27 16:50 UTC: Trade Manager 4 Lite (TODO item 17) — Option C
+  built and live on the phone (`/trade-manager`): order checklist (6
+  rows), typed ticket (pair, side, entry, SL, TP, lots, 3 switches, rule
+  values), armed plans on an SL -> TP price track with next alert line,
+  phone alert card. Alerts only: no orders, no close buttons, no spread
+  check. New `alerts/trade_manager.mjs` + `alerts/trade_manager_page.mjs`,
+  KV key `trade_manager`, watcher in the 2-minute tick, test alert tool
+  `tm`. `alerts/trade-manager-test.mjs` 188 PASS. No app change, no new
+  E8 calls. Shots: `shots/preview_trade_manager_page_phone_full.png`,
+  `_phone_ticket.png`, `_phone_empty.png`, `_phone_done.png`,
+  `_wide.png`. Not financial advice.
+- 2026-12-27 19:15 UTC: AI Desk TRADE panel — manual market orders on the
+  E8 SIM account live (server + app v3.52, code 74; TODO item 23). Third
+  row TRADE in the AI Desk overlay menu opens a compact 176 dp floating
+  ticket (solid bid / spread / ask blocks, red SELL / green BUY, chips,
+  no outer card, no dim), order details pod + keypad, pair picker, arm
+  confirm, confirm / sending and result sheets (FILLED / ACCEPTED / NOT
+  PLACED / UNKNOWN with CHECK ORDER). Market orders only (no pending, no
+  cancel / close), SIM only, trading switch OFF by default, SL optional,
+  lots 0.01..5.00, daily room >= 2.00%, market open, fresh quote, confirm
+  tap for every order, one `e8_order_place` call max, `clientOrderId`
+  duplicate checks, no auto-retry, loopback-only `/api/trade-panel`.
+  Server module `alerts/trade_panel.mjs`; app files `TradePanel.java`,
+  `TradePanelOverlay.java`, `AiDeskService` / `AiDeskOverlay` / `Api`
+  changes; `alerts/trade-panel-test.mjs` 162 PASS; all 11 JVM tests pass
+  (new `TradePanelJvmTest` 215 checks); APK sha256 `43b380b5…f21044a1`.
+  Live phone 19:12 UTC: SIM-MXVC10Y1F1FC room 4.00%, BTCUSD open with a
+  live quote, other watch pairs closed, arm ON / OFF 200, 0 attempts (no
+  order placed). Not seen: the phone screen panels and a real SIM fill.
+  Not financial advice.
+- 2026-12-27 19:40 UTC: AI Desk TRADE panel click-through fix (app v3.53,
+  code 75; server unchanged). User report: a chart tap outside the panel
+  closed it and lost the order ticket. In `MODE_TRADE` the overlay window
+  now wraps only the panel (`WRAP_CONTENT` + `FLAG_NOT_TOUCH_MODAL`) at the
+  card position; `positionCard()` moves it with the card; outside touches
+  pass to the chart or app below and the ticket / sub-screens stay open.
+  Close with the x chip. AI Desk / DASHBOARDS keep the dim and outside-tap
+  close. All 11 JVM tests pass; APK sha256
+  `481d689796e16bcfacc92e8e272b80406b4e963a032814ad737345d5215766ee`;
+  backups `.bak-v352`; new APK matches on the phone; installer opened
+  19:38 UTC. Not seen: the update tap and click-through on the phone
+  screen. Not financial advice.
+- 2026-12-27 20:00 UTC: Pages screen in the app (TODO item 12, app v3.54,
+  code 76; server unchanged). User said "let's do item 12"; choice = a
+  Pages screen in the current app. New native `PagesActivity` opened from
+  `Open Pages` in MainActivity: Back, `Tabs · N`, intro card, "Trade
+  setup · 6 steps" (News Releases, Asia Report, High Low Alerts, Peak
+  Formations, Pattern Agent, Trade Plan) and "Extra tools" (Box Sweeps,
+  AI Desk, Portfolio, Trade Manager). Each row: badge, name, one short
+  line, path, chevron. Tap opens the page in the private tabs folder. New
+  `Pages.java` + `PagesJvmTest` 183 checks; PrivateTabs titles for
+  `/portfolio` and `/trade-manager`; `tabCount`; manifest entry; help
+  paragraph; `build.sh` 76 / 3.54; UA 3.54. Build OK; all 12 JVM tests
+  pass (`PrivateTabsJvmTest` 114, `TradePanelJvmTest` 215);
+  `widget-layout-test` OK. APK sha256
+  `36529965e90918fc65a4d1dd877967830f4f6536e0588cea2516eb2d0f152996`;
+  backups `.bak-v353`; copies match on the phone; installer sent. Not
+  seen: the Pages screen on the phone. Not financial advice.
+- 2026-12-27 22:20 UTC: High Low Alerts: "Find a trade setup in 6 steps"
+  link block removed (web only; server restarted). User: no links to
+  other pages (tabs and the Pages screen already select pages). Removed
+  `stepsBlock("home")` from `alerts/high_low_page.mjs` and the unused
+  `stepsBlock` / `stepsHelpHtml` + `.steps` / `.stepgrid` / `.stepcard`
+  CSS from `alerts/ui_theme.mjs`. Step chip, bottom next-step card and
+  Menu / sidebar links stay. Tests pass; phone backups
+  `.bak-stepblock`; live `/` 200 with the block gone, all 10 pages 200.
+  Not seen on the phone screen. Not financial advice.
+- 2026-12-28 04:15 UTC: AI Desk Build 2 built + deployed (server v2.3,
+  app v3.55 code 77). All six inputs live and all option pairs in the new
+  Settings screen, A first = default: Answer card over the app (A) vs
+  `/desk` page (B); Default question + Change (A) vs default only (B);
+  LIVE Phone speech + Google TTS (A) vs Gemini Live API voice (B); Tap
+  vibration On (A) vs Off (B). New app files `DeskSettings`,
+  `SettingsActivity`, `DeskCaptureActivity`, `DeskPreviewActivity`,
+  `DeskLiveActivity`, `DeskMedia`, `DeskFileProvider`; `AiDeskOverlay`
+  SETTINGS pill, `AiDeskService.onInput/onSettings/captureScreen`;
+  permissions `RECORD_AUDIO` + `FOREGROUND_SERVICE_MEDIA_PROJECTION`.
+  Server: attachments 6 MB, pictures to Gemini only, text/CSV 100k chars,
+  Live WebSocket route `/api/desk/live`, 10 MB desk body limit, v2.3.
+  `desk-test`, `phone-server-test`, `pattern-test`, `widget-layout-test`,
+  all 13 JVM tests pass (`DeskSettingsJvmTest` new); APK 341,560 B sha256
+  `065ebbd9f9bd71d02fbbcf225a0cdb0b95b0291183a17d1dd81f8a4d82d4ac84`;
+  phone server restarted pid 29127, `/health` v2.3, `/desk` 200; APK
+  copies match on phone, installer sent. Not seen: Update tap, Settings,
+  all six input flows, preview/answer cards, LIVE A/B. Spec:
+  `docs/superpowers/specs/2026-12-27-ai-desk-build2-design.md`. Not
+  financial advice.
+- 2026-12-28 04:40 UTC: AI Desk Build 2 fresh-eyes review fixes (app
+  v3.56 code 78, server v2.3). Fixed Gemini Live setup shape
+  (`generationConfig.responseModalities`), capture activity re-create
+  state, desk task affinity (cards over the current app, not the BTMMHACK
+  task), LIVE mode A TTS-failure fallback, question setting scope (VOICE
+  keeps CHANGE), worker-thread file read/base64, auth-gated 10 MB desk
+  body limit, 24 h temp cleanup + partial JPEG cleanup, DeskFileProvider
+  `query` and open mode, and dead-code cleanup. `desk-test`,
+  `phone-server-test`, `pattern-test`, `widget-layout-test` and all 13
+  JVM tests pass; APK 341,560 B sha256
+  `e6b370ae32c9c8f53a49dd29e8a855e6ae0d7115e4b6eecffcb33ca7bde6f18b`
+  (backup `.bak-v355`; phone had code 77; code 78 copies match, installer
+  sent 04:38 UTC); phone server restarted pid 11330 (backups
+  `.bak-desk2fix`), `/health` v2.3, `/desk` 200. Not seen: code 78
+  install, Settings and the six tools on the phone. Not financial advice.
+- 2026-12-28 07:54 UTC: TRADE panel Build 2 (2A) + Floating overlay Build
+  2 (3A) live (server v2.4, app v3.57, code 79). TRADE panel: LIMIT / STOP
+  entries with a price (SL / TP checked against the order price), ORDERS
+  list (working entries, SL, TP) with CANCEL, POSITIONS list with CLOSE
+  (whole netting position) and CLOSE ALL, confirm sheet for every action,
+  closing cancels the `sl-` / `tp-` protective orders, CHECK ORDER reads
+  E8 only, no auto-retry; server `trade_panel.mjs` actions `cancel`,
+  `close`, `close_all`, `orderType` / `price` on `order`, view `working` /
+  `positions` / `actions` (15 s cache), KV `actions[]`. Overlay: Mini card
+  size (150 x 160 dp, mini layouts) as the 4th size, swipe a tab toward
+  the screen center (24 dp) to open its card; vertical drag and Edit >
+  Edge stay. `trade-panel-test` 314 PASS, all 17 server suites and all 13
+  JVM tests pass (`TradePanelJvmTest` 360 checks); APK 357,944 B sha256
+  `28d026a04097e847ad049c1e1fd88948b3de9d7bba37b644d435368b1a54d3f1`.
+  Phone 07:53 UTC: backups `.bak-trade2` (`trade_panel.mjs`,
+  `phone_server.mjs`), server restarted pid 22775, `/health` v2.4, live
+  view enabled with 17 working SL / TP orders and 1 position (BTCUSD SELL
+  0.20, +454.53); APK backup `.bak-v356`, copies match, installer opened.
+  Not seen: Update tap, new trade screens, Mini size and swipe on the
+  phone screen; no order, cancel or close placed. Not financial advice.
+
+## NSDQ demo bot rebuilt: strategy 247utc - 24/7, no 100 filter (2026-12-28 ~17:10 UTC)
+
+- **Request:** user: "take away the timing window that's supposed to trade at
+  9:00 a.m. and take away the 100 level as well so I can trade 24/7 with
+  less restrictions". The old bot was cancelled on 2026-12-23 and its code
+  was deleted. Four rule versions were tested on the same 6 months
+  (2026-06-22..2026-12-22, SL 80 / TP 20 / cost 2): old rule (near-100 +
+  13:30-20:00 UTC) +458.6 pts (n=95, PF 1.49); near-100 24/7 +613.1 pts
+  (n=294, PF 1.18); no filter NY session -2,707.4 pts (n=441); **no filter
+  24/7 -4,532.3 pts (n=1,352, PF 0.79)**. User pick: "24/7, no 100 filter
+  (as asked)".
+- **Strategy `247utc` (the only strategy; rebuilt from scratch):**
+  - Boxes: 90 minutes aligned to 00:00 UTC (16 per day: 00:00-01:30,
+    01:30-03:00, ...), all days. No session window. No round-100 filter.
+  - Clean box: 18 aligned 5-minute bars of that box, no gap. The PRIOR clean
+    box gives Box High and Box Low for the next box (known before it
+    starts).
+  - Signal: in the next box, closed 5m bars only; first close above Box
+    High = BUY, first close below Box Low = SELL. A missing 5m bar stops
+    the scan (the box must be aligned from its start). The signal bar must
+    close at least 5 minutes before the box ends (slots 0..16; the last bar
+    never signals). One trade per box. If the first signal of the box was
+    on an earlier bar the bot did not take, the rest of the box is skipped.
+  - Trade: market order right after the signal bar close (signal bar older
+    than 30 s is skipped) with attached SL 80 pts and TP 20 pts. The stop
+    is checked before the target inside a bar. Time exit at box close via
+    `e8_position_close`. Cost 2 pts in tests.
+- **Backtest warning (do not skip):** the live rule is slightly looser than
+  the tested rule (tested: the current box must be clean too; live: prior
+  box clean, bars aligned from the box start so far, a gap later in the box
+  does not cancel a signal already taken). Replay of the live rule on the
+  same data: **1,372 trades, 70.2% wins, -3.65 pts/trade, -5,006.7 pts, PF
+  0.77, TP/SL/box 933/198/241; train 761 trades -3.81 PF 0.76; test 611
+  trades -3.44 PF 0.79; all 7 months negative** (Jun -180.9, Jul -964.5,
+  Aug -1,569.9, Sep -186.2, Oct -456.0, Nov -704.0, Dec -944.5). Tested
+  rule: 1,352 trades, 70.7% wins, -3.35 pts/trade, -4,532.3 pts, PF 0.79,
+  TP/SL/box 926/192/234; train 758 -3.72 PF 0.77; test 594 -2.89 PF 0.82;
+  all 7 months negative. The rule wins ~70% of trades on the 20-pt target,
+  but the 80-pt stop makes the average negative. The bot runs on the E8 SIM
+  demo account for a forward test only, at the user's direction.
+- **Account:** E8 SIM demo `SIM-MXVC10Y1F1FC`, UUID
+  `2c8a3632-0d75-4c71-a952-797a3054561d`, hard-coded. No live / funded /
+  other account. E8 key: env `E8_API_KEY`, else `~/btmmhack-bot/e8_api_key`,
+  else `~/btmmhack-server/env`.
+- **Same risk guards as the old bot:** default 0.10% of balance per trade
+  (0.49 lots at $199,408; $196 risk at 80 pts), hard caps 0.25% / $500 /
+  1.00 lot (5 USD per point per lot, lot step 0.01), max 12 trades per UTC
+  day, no entry if an NSDQ position or working order is open, market
+  closed, daily room < 2.0 pp, total room < 3.0 pp, custom daily loss <=
+  -1.0% (equity vs dailyStartBalance), account not ACTIVE, or limits
+  breached. Trip wire: 3 losing trades in a row disables the bot until
+  `--reset-trip`. A flat scan once per box (positions + PENDING / VALIDATED
+  NSDQ orders) and an orphan NSDQ position / order disables the bot. One
+  instance (lock file). `--arm` is required for demo orders; without it the
+  bot is a dry run (simulated fills and exits from candles, `_dryrun`
+  files, no E8 writes).
+- **Orders:** `clientOrderId` `btmm-247utc-<box start epoch>` (passes the
+  TRADE panel id filter). Duplicate checked before placement (recent orders
+  + FILLED page 1). One E8 write per action, never retried. State is saved
+  before the place call. On a place timeout: one read-only lookup by
+  clientOrderId; order found -> adopted; not found -> bot disables itself.
+  A clear E8 rejection (e.g. market closed) clears the trade and keeps the
+  box done. After the place reply the order is confirmed once with
+  `e8_order_get`. In trade: poll every 8 s for the position; when it is
+  gone, read FILLED rows for the closing `realizedPnl`, cancel leftover
+  `sl-` / `tp-` orders, book the trade (CSV + state), result TIME / TP /
+  SL. At box end + 2 s while the position is still open: one
+  `e8_position_close`, then verify once flat; not confirmed after 30 s ->
+  disable. Startup reconciles an open state (placing / open / exiting)
+  before any new trade.
+- **Files:** state `trades/nsdq_bot_247utc_state.json` (armed) and
+  `trades/nsdq_bot_247utc_dryrun_state.json` (dry); trades
+  `trades/nsdq_bot_247utc_trades.csv` / `_dryrun_trades.csv`; log
+  `out/nsdq_bot.log`; lock `trades/nsdq_bot.lock`. Design:
+  `docs/superpowers/specs/2026-12-28-nsdq-bot-247-design.md`.
+- **Commands:** `--selftest`, `--check` (read-only E8 link + account),
+  `--strategy 247utc` (dry run), `--strategy 247utc --arm` (SIM demo
+  orders), `--status`, `--reset-trip`, `--canary --arm` (one 0.01-lot BUY
+  with brackets, closed at once).
+- **Checks done (workspace + phone, 2026-12-28):** `--selftest` PASS, 84
+  checks, 0 failed in both places; replay matched tested 1,352 / -4,532.3 /
+  PF 0.79 and live 1,372 / -5,006.7 / PF 0.77 exactly; fake-E8 scenarios:
+  BUY entry (one place call, brackets, state filled), same box skipped,
+  existing clientOrderId skipped, place timeout not found -> disabled,
+  timeout found -> adopted, rejection -> no retry, TP hit booked, time exit
+  (one close call, protectives cancelled, TIME), trip wire after 3 losses,
+  every guard (12 trades, daily room, total room, breached, not ACTIVE,
+  market closed, daily loss, position open, working order open, limits
+  error), orphan scans, startup reconcile, dry run (no E8 writes, TIME -8.0
+  pts / -$19.60 on 0.49 lots). Phone `--check` at 17:06:55 UTC: CHECK OK,
+  ACTIVE, balance $199,408.41, equity $199,115.84, daily room 4.00 pp,
+  total room 5.56 pp, breached false, NSDQ market open (last 27816.77), 0
+  NSDQ positions, 0 working orders, size 0.49 lots. Phone `--canary --arm`
+  17:07:10 UTC: BUY 0.01 NSDQ market SL 27736.17 TP 27836.17 (client
+  `btmm-canary-20261228-170710`), order 62d9ebdb FILLED 27816.24, flat
+  after close, P&L -$0.0485, 0 protectives left to cancel.
+- **Phone deploy (2026-12-28 17:07 UTC):** Termux service
+  `btmmhack-nsdqbot` (`$PREFIX/var/service/btmmhack-nsdqbot/run`:
+  `exec python3 "$HOME/btmmhack-bot/scripts/nsdq_demo_bot.py" --strategy
+  247utc --arm >> "$HOME/btmmhack-bot/out/bot_stdout.log" 2>&1`, svlogger
+  log, starts at boot through runsvdir) started 17:07:49 UTC. **Loop fix
+  17:14:56 UTC:** the first build slept to the next 5m boundary after the
+  first pass, so it did not process the bar that had just closed; the flat
+  wait is now "process the last closed bar 3 s after its close, else sleep
+  to the next close + 3 s". Fixed script re-uploaded (sha256
+  `12758d25b02b595e5b42abe6755a91ea69fa8eec7859c3094bd873ff85b9761c` =
+  workspace), selftest 84 pass, phone compile ok, `sv restart` pid 25151.
+  Live check 17:20:23 UTC: service running 328 s; state `lastBarT` moved
+  17:05 -> 17:10 -> 17:15 at 17:15:03 and 17:20:03 UTC, `lastScanBox`
+  333051 (16:30-18:00 box), `mode=armed`, flat, not disabled, no signal
+  yet. Files: `~/btmmhack-bot/scripts/nsdq_demo_bot.py` and
+  `~/btmmhack-bot/data/nsdq_5m_6m.json` (3,000,066 B, sha256 `c82fa076...`
+  = workspace). Log `~/btmmhack-bot/out/nsdq_bot.log`: `BOT START
+  strategy=247utc mode=ARMED DEMO account=SIM-MXVC10Y1F1FC (2c8a3632)
+  risk=0.10% sl=80 tp=20 boxes=90m UTC no window no 100 filter`. No app
+  change, no phone server change.
+- **Not seen / limits:** no live 247utc signal and trade on the phone yet.
+  No exchange holiday early-close calendar: on an early-close day a time
+  exit can fail because the market is closed; the bot then disables
+  itself for manual action (the attached SL / TP stays on the position).
+  No slippage model beyond E8 fills, no news filter. The NSDQ daily break
+  (23:55-01:05 UTC) makes the 22:30 and 00:00 boxes unclean. Simulated
+  past results do not promise future profit; this rule LOST in the 6-month
+  test. Not financial advice.
+
+**Stopped 2026-12-28 ~18:35 UTC:** the user scrapped the 247utc bot as
+unprofitable and asked for a bot on the step-2 Asia report section. On the
+phone the service `btmmhack-nsdqbot` was stopped with `sv down` (state was
+flat: 0 trades today, no open position, not disabled). The files, log and
+state stay in `~/btmmhack-bot` for history. No NSDQ orders or positions are
+open. The new bot is below.
+
+## Asia range TYP demo bot: strategy asiatyp (2026-12-28 ~18:45 UTC)
+
+- **Request:** user: "so didn't Liz just scrap this but if it's unprofitable
+  and let's focus on building a bot on the Asia's report section that we
+  have on step two because that's literally what I'm trying to focus on is
+  capturing a type 1 type 2 type 3 setup".
+- **Stopped first:** the NSDQ `247utc` demo bot service on the phone (`sv
+  down $PREFIX/var/service/btmmhack-nsdqbot`; it was flat, 0 trades today).
+- **Decision:** trade the step-2 Asia report box (Asia range 00:00-07:00
+  UTC, the `/asia` page box) and the three archive shapes: TYP1 single
+  sweep of the Asia high, TYP2 cluster at the high, TYP3 M bounce after a
+  fall to the low. Watchlist = the live watchlist in the phone KV
+  (`state.selected`): **DOW, NSDQ, SP, BTCUSD, XAUUSD**. SHORT only, UTC
+  weekdays only, one trade per symbol per UTC day, first signal wins.
+- **Rule `asiatyp`:**
+  - Asia box = High / Low of closed 5m bars 00:00-07:00 UTC; needs >= 68
+    of the 84 bars (80 %). Mid = (H+L)/2, R = H-L.
+  - Watch window: closed 5m bars 07:00-20:00 UTC of the same day.
+  - TYP1: a bar high >= H; the first later bar closing <= H (and > L)
+    within 8 bars with only one touch so far. Entry = that close. SL =
+    sweep high + 10 % of R. TP = L.
+  - TYP2: >= 2 bars with high >= H within 12 bars of the first touch,
+    then the first bar closing <= H (and > L). SL = cluster high + 10 %
+    of R. TP = L.
+  - TYP3: a bar high in the top 10 % of R below H, then a bar low in the
+    bottom 10 % of R above L, then a bar high >= mid (a later high >= H
+    cancels it), then a bar close < L. SL = bounce high (with the break
+    bar) + 10 % of R. TP = L - 50 % of R. A break bar already at/below TP
+    is skipped (day done).
+  - A close <= L before the TYP1/TYP2 entry ends their scan for the day.
+  - Entry at the signal bar close (the bot wakes 3 s after the close; a
+    signal bar older than 30 s is skipped; a signal found on an earlier
+    bar marks the symbol done for the day). Time exit = min(entry + 48
+    bars, 20:00 UTC).
+- **Backtest warning (do not skip):** E8 1m data walked minute by minute,
+  spread cost once from entry (DOW 3, NSDQ 1.3, SP 1, BTCUSD 20, XAUUSD
+  0.5 pts), 2026-06-22..2026-12-22: **401 trades, 34.9 % wins, +0.062 R per
+  trade, +24.7 R, PF 1.10, TP/SL/time 61/241/99, max losing run 17.** Train
+  (< 2026-10-01): 223 trades, -0.032 R, PF 0.95. Test: 178 trades,
+  +0.179 R, PF 1.31. TYP1 235 trades +0.091 R PF 1.13; TYP2 153 trades
+  +0.034 R PF 1.06; **TYP3 13 trades -0.134 R PF 0.57.** Symbols: DOW
+  +0.034, NSDQ +0.195, SP -0.079, BTCUSD +0.188, XAUUSD +0.008. Months:
+  Jun -0.124, Jul -0.245, Aug -0.079, Sep +0.300, Oct +0.327, Nov +0.194,
+  Dec -0.057 (4 of 7 positive). Cost x2: +0.025 R PF 1.04; cost x3:
+  -0.008 R PF 0.99. Full data 2026-05-18..2026-12-28: 484 trades, +0.104 R,
+  PF 1.17; TYP3 -0.099 (n=17). Conservative 5m replay of the main window:
+  401 trades, 34.2 % wins, +0.047 R, PF 1.08 (the `--selftest` numbers).
+  **The edge is thin, the first half is negative, and TYP3 lost money.**
+  TYP3 stays in the bot because the user asked for type 1, type 2 and
+  type 3. SIM demo forward test only. Report:
+  `out/asia_typ_report.md`; numbers: `out/asia_typ_summary.json`.
+- **Account:** E8 SIM demo `SIM-MXVC10Y1F1FC`, UUID
+  `2c8a3632-0d75-4c71-a952-797a3054561d`, hard-coded. No live / funded /
+  other account. E8 key: env `E8_API_KEY`, else `~/btmmhack-bot/e8_api_key`,
+  else `~/btmmhack-server/env`.
+- **Sizing:** 0.10 % of balance risk per trade ~ lots = floor(min(balance x
+  0.10 %, balance x 0.25 %, $500) / (stop distance x USD per point per
+  lot) / 0.01) x 0.01, cap 1.00 lot. USD per 1 price unit per 1.00 lot:
+  DOW 5, NSDQ 5, SP 20, BTCUSD 1, XAUUSD 100.
+- **Guards:** max 5 trades per UTC day (one per symbol), daily room >= 2.0
+  pp, total room >= 3.0 pp, custom daily loss <= -1.0 % (equity vs
+  dailyStartBalance), account ACTIVE and not breached, market open, no
+  position and no working order on that symbol, lots >= 0.01, one
+  instance (lock file), state saved before the place call, one E8 write
+  per action, never retried. Trip wire: 3 losing trades in a row disables
+  the bot until `--reset-trip`. `--arm` is required for demo orders;
+  without it the bot is a dry run (`_dryrun` files, simulated fills and
+  exits from candles, no E8 writes).
+- **Manual BTCUSD positions are safe:** the two open BTCUSD shorts (1 lot
+  each, not bot orders) are never touched. The entry gate skips any
+  symbol with an existing position or working order, so BTCUSD is skipped
+  while they are open. Positions on other symbols do not disable the bot.
+- **Orders:** `clientOrderId` `btmm-asia-<sym lowercase>-<day start epoch>`
+  (passes the TRADE panel id filter); an existing order with that id skips
+  the trade. SELL market order with `stopLoss` and `takeProfit` attached;
+  confirmed once with `e8_order_get`. On a place timeout: one read-only
+  lookup by clientOrderId; found -> adopted; not found -> bot disables
+  itself. A clear rejection clears the trade, keeps the symbol done.
+  In trade: poll every 15 s (one positions call for all symbols). When the
+  position is gone, read the FILLED rows for the closing `realizedPnl`
+  (result TP / SL from the filled `tp-` / `sl-` order), cancel leftover
+  `sl-` / `tp-` orders only when no position is left on that symbol, book
+  the trade (CSV + state), trip wire on a loss streak. At `timeExitT + 2 s`
+  while still open: one `e8_position_close` ONLY when the symbol has
+  exactly one position and it is the bot's short (same side and size);
+  otherwise the bot disables itself for a manual close. Startup reconcile
+  handles only the open trades of the state file; other E8 positions are
+  never touched.
+- **Files:** `scripts/asia_typ_demo_bot.py`, `scripts/asia_typ_study.py`,
+  `data/asia_5m_6m.json` (7.9 MB, 5m bars of the main window + spreads),
+  `out/asia_typ_report.md`, `out/asia_typ_summary.json`, state
+  `trades/asia_bot_state.json` (armed) / `trades/asia_bot_dryrun_state.json`
+  (dry), trades `trades/asia_bot_trades.csv` / `_dryrun_trades.csv`, log
+  `out/asia_bot.log`, lock `trades/asia_bot.lock`. Design:
+  `docs/superpowers/specs/2026-12-28-asia-typ-bot-design.md`.
+- **Commands:** `--selftest`, `--check` (read-only E8 link + account), no
+  flag (dry run), `--arm` (SIM demo orders), `--status`, `--reset-trip`,
+  `--canary --arm` (one 0.01-lot BUY with brackets on a free symbol, closed
+  at once).
+- **Checks done (workspace + phone, 2026-12-28):** `--selftest` PASS, 85
+  checks, 0 failed in both places (5m replay matched 401 / 34.2 % / +0.047 /
+  PF 1.08 and each type and symbol; TYP1/TYP2/TYP3 fixtures; sizing;
+  fake-E8: clean SELL entry on DOW, same day skipped, existing
+  clientOrderId skipped, second symbol enters while the first is open,
+  manual BTCUSD positions block only BTCUSD, place timeout not found ->
+  disabled, timeout found -> adopted, rejection -> no retry, TP hit booked,
+  SL hit, trip wire 3 losses -> disabled, time exit (one close call,
+  protectives cancelled, TIME), extra position on the symbol -> no close
+  call + disabled, manual positions on another symbol untouched, working
+  order / daily room / market closed / daily loss cap / not ACTIVE gates,
+  close error -> disabled, dry entry + dry TP, handle_bar (signal taken,
+  missed earlier bar -> done, weekend no fetch), startup reconcile). Phone
+  `--check` 18:42:24 UTC: CHECK OK, ACTIVE, balance $199,408.36, equity
+  $199,239.05, daily room 4.00 pp, total room 5.62 pp, breached false,
+  2 positions and 2 working orders on BTCUSD only (manual), all 5 markets
+  open, 0 working orders on DOW/NSDQ/SP/XAUUSD, Asia boxes 84 bars each
+  (DOW TYP1 signal at 16:50 UTC, before the bot started). Phone `--canary
+  --arm` 18:43:41 UTC: BUY 0.01 DOW market SL 50429.23 TP 50580.82 (client
+  `btmm-canary-20261228-184341`), order 0164b18f FILLED 50532.13, flat
+  after close, P&L -$0.0925, 0 protectives left to cancel.
+- **Phone deploy (2026-12-28 18:42:53 UTC):** uploaded
+  `~/btmmhack-bot/scripts/asia_typ_demo_bot.py` (sha256 `e3832ffa...5579`)
+  and `~/btmmhack-bot/data/asia_5m_6m.json` (sha256 `069bd920...a131`),
+  both match the workspace. Termux service `btmmhack-asiabot`
+  (`$PREFIX/var/service/btmmhack-asiabot/run`: `exec python3
+  "$HOME/btmmhack-bot/scripts/asia_typ_demo_bot.py" --arm >>
+  "$HOME/btmmhack-bot/out/asia_bot_stdout.log" 2>&1`, svlogger log,
+  starts at boot through runsvdir; no `finish` file: the bot sleeps while
+  disabled) pid 27172. Log `~/btmmhack-bot/out/asia_bot.log`: `BOT START
+  strategy=asiatyp mode=ARMED DEMO account=SIM-MXVC10Y1F1FC (2c8a3632)
+  symbols=DOW,NSDQ,SP,BTCUSD,XAUUSD risk=0.10% box=Asia 00:00-07:00 UTC
+  watch 07:00-20:00 UTC types=TYP1/TYP2/TYP3 hold=48 bars`. Live state
+  18:45:05 UTC: mode armed, `lastBarT` 18:40:00 (the 18:45:03 wake
+  processed the bar), done DOW (first setup 16:50 was an earlier bar:
+  skipped), tradesToday 0, open none, disabled none. Phone commands:
+  `SVDIR=$PREFIX/var/service sv status btmmhack-asiabot` (the bare `sv`
+  in the ssh shell has no SVDIR), `python3 scripts/asia_typ_demo_bot.py
+  --status` from `~/btmmhack-bot`.
+- **Not seen / limits:** no live asiatyp signal and order fill on the
+  phone yet. No exchange holiday early-close calendar (an early-close day
+  can make the time exit fail; the bot then disables itself for manual
+  action). No slippage model beyond E8 fills, no news filter; the fixed
+  windows and buffers are a simplified version of the Asia report text.
+  The edge is thin; TYP3 tested negative; cost x3 removes the edge. No
+  app change, no phone server change, no new route, no bot status widget
+  or FLATTEN (not rebuilt). Simulated past results do not promise future
+  profit. Not financial advice.
+
+## Market maker model (MMXM type 1) video study: BTCUSD + NSDQ (2026-12-28 ~19:35 UTC)
+
+- **Request:** user sent three YouTube links (search "Market maker type 1
+  model"): Steel NQ "How Market Maker Models Actually Work (In Depth Look at
+  MMXMs)" (`-H7kyB-X5HM`), Traders Reality "A Citadel Market Maker Explains
+  How Markets Really Work" (`323k5b7Ivas`), ETM FX "Beat The Smart Money
+  Market Maker Model | BTMM + SMC" (`B5B8I5HXQnY`): "study these video links
+  acquire the knowledge and back test on ... Bitcoin and NASDAQ with our
+  mindset and study knowledge please compare notes in your studies with the
+  PDF document as well".
+- **Transcripts:** YouTube blocks the VM IP. Fetched on the phone IP with
+  youtube-transcript-api (`~/pytools`) -> `out/mm_model/transcript_<id>.txt`
+  (49k / 23k / 17k chars).
+- **Knowledge:** Steel NQ: MMXM cycle (original consolidation -> manipulation
+  -> displacement leg -> low-risk -> first stage -> second stage -> smart
+  money reversal / AMD, flip of the curve). Traders Reality: market maker
+  inventory, stopping and vector candles, stop runs (BTC 66,427 -> 65,360),
+  no rules. ETM FX: BTMM traps; Asia accumulation -> London purge -> break of
+  structure (external-to-external CHoCH) -> return to range (RTO) -> OB /
+  breaker / FVG entry -> exit at NY open; late London or NY entries fail.
+  "Type 1" = the basic SMR reversal (purge + break of structure + PD array
+  entry); the videos do not use the label.
+- **Tests** (`scripts/mm_model_study.py`; 1m E8 data rolled to 5m, window
+  2026-06-22..2026-12-22, train < 2026-10-01, spread once: BTCUSD 20 pts,
+  NSDQ 1.3 pts):
+  - Model 1 (5m, all day, weekdays): wick sweep of latest swing high (pivot
+    2) closing back below -> close below latest swing low within 12 bars ->
+    entry `bos` / `fvg` / `ob`, SL = sweep extreme + 10% of leg, TP 1R or 2R
+    else exit 24 bars. 12 variants: BTCUSD -0.082..-0.173R (0 positive);
+    NSDQ -0.065..+0.024R (best fvg 1R, n=278, test +0.001). Gross (zero
+    spread) about flat at 1R (+0.01..+0.06R), negative at 2R. BTCUSD at
+    spread 66.9: -0.31..-0.49R at 2R. Grid 54 combos: 0/54 positive BTCUSD,
+    5/54 NSDQ, 0 both. Filters (London / NY AM signal, sweep takes PDH/PDL,
+    leg >= 1 or 2 ATR, combinations): 1 of 48 rows positive (+0.009R, n=36).
+  - Model 2 (ETM London cycle: Asia box 00:00-07:00 UTC, purge 07:00-12:30,
+    break of the other side, `bos` / `rto` entry, exit 13:00 or 20:00 UTC):
+    too rare: 3-5 trades per symbol in all 32 variants (BTCUSD 4-5, all in
+    train).
+  - Lead only (post-hoc): NSDQ shorts, FVG, 1R: n=156, +0.083R, PF 1.20,
+    train +0.111 / test +0.049, all months >= -0.01 except Jun n=5; fails
+    with pivot k=3 (+0.019) or 1.5R / 2R targets (-0.039 / -0.107). Not an
+    edge.
+- **PDF comparison:** the same AMD skeleton as Steve Mauro (intraday = 3-day
+  cycle: accumulation -> manipulation -> distribution; peak formation, 3
+  swipes, stop hunt, ADR levels, Levels I-III, NYC reversal, best hours 1-5
+  and 8-11 AM ET). Differences: the PDF uses indicators (TDI, EMA 50/200,
+  reversal candles) and fixed ADR / level stops; the videos use structure
+  only (break of structure, OB / FVG, displacement). Earlier PDF tests on
+  clean data are mostly negative (C3 1x ADR rejection -6.50 pips PF 0.64,
+  P4 the only flat pattern). Not tested: ADR levels as sweep targets,
+  TDI / EMA filters, weekly trap, 3-day cycle, OB / FVG quality grading.
+- **Verdict:** no edge at desk costs on BTCUSD or NSDQ. No bot built, no
+  orders, asiatyp bot and manual BTCUSD positions untouched. Report
+  `out/mm_model/report.md`, tables `out/mm_model/results_tables.md`, numbers
+  `out/mm_model/summary.json`. Not financial advice.
+
+## MM Cycle Guide: market maker cycle template overlay (2026-12-28 ~23:00 UTC)
+
+- **Request:** "what if we come up with a bat that tries to project or predict
+  the market maker cycle template with an overlay of a line schematic instead
+  of creating a bot to trade we just create things that guide us to leading
+  us to believable perceived market to trade". Guide tool only: no bot, no
+  orders. The asiatyp bot and the 2 manual BTCUSD positions are untouched.
+  Not deployed to the phone.
+- **Build:** `scripts/mm_cycle_guide.mjs` (engine + generator; `--fetch`
+  pulls 40 days of E8 1m data read-only, `--selftest` 27 checks, `--diag`)
+  and `scripts/mm_cycle_guide_page.html` (page template). Writes a
+  self-contained page `out/mm_cycle_guide/index.html` (data embedded, works
+  offline) + `data.json` + `guide_report.md`. Raw cache:
+  `data/mm_guide_BTCUSD.json` (57,581 bars), `data/mm_guide_NSDQ.json`
+  (36,700 bars), 2026-11-18 22:08 .. 2026-12-28 22:07 UTC.
+- **Template rules coded (2026-12-28 study + Mauro PDF):** Asia box
+  00:00-07:00 UTC (>= 23 of 28 fifteen-minute bars; "small" = <= 55% of
+  ADR(14)). Raid 07:00-12:30 UTC = edge breach + close back inside within
+  4 bars (15m bars, up to 60 min). Shift = 15m close beyond the opposite
+  box edge before 12:30 UTC. All bars are 15-minute bars only (changed
+  from 5m on 2026-12-29 02:15 UTC; see the last entry below).
+  RTO = return to the broken edge. Distribution 13:00-16:00 UTC. T1 = 1x box.
+  T2 = PDL/PDH or ADR band beyond T1. Stop = raid extreme +/- 10% of box.
+  Trap failed = close back beyond the raided edge. Time stop 16:00 UTC. The
+  page shows the last 20 valid sessions per symbol.
+- **Page:** 15m candles only + Asia box, PDH/PDL and ADR(14) +/-1x rails, numbered
+  line-schematic overlay (accumulation, raid, shift, RTO, distribution,
+  T1/T2; dashed = projected) with a replay slider and play button, guide
+  panel (state, what the crowd believes vs what the market maker likely
+  intends, checklist, levels), next-session playbook schematic (projected
+  box = last close +/- 0.225 x ADR(14), bear and bull levels), and
+  Template 101 (schematic + phase table + PDF/video notes). The page says
+  the full cycle is rare and the mechanical test had no edge at desk costs.
+- **Latest read (2026-12-28, 15m bars):** BTCUSD box 48,044.3-49,387.9
+  (56% ADR, wide); first edge breach below Asia low at 07:15, no raid ->
+  BREAKOUT, NO TRAP. NSDQ box 27,729.7-27,941.1 (29% ADR, small); first
+  edge breach below Asia low at 07:15, no raid -> BREAKOUT, NO TRAP. In the
+  40-day cache (15m bars): BTCUSD 1 full cycle in 40 valid sessions; NSDQ
+  1 in 27 (stopped).
+- **Next session (Tue 29 Dec) levels** (full text in `guide_report.md`):
+  BTCUSD projected box 48,138.1-49,208.2; bear raid 49,529.2 / stop
+  49,636.2 / shift 48,138.1 / T1 47,068.0 / T2 46,295.2; bull raid 47,817.1
+  / stop 47,710.1 / shift 49,208.2 / T1 50,278.3 / T2 51,051.0. NSDQ
+  projected box 27,771.9-28,100.1; bear raid 28,198.6 / stop 28,231.4 /
+  shift 27,771.9 / T1 27,443.7 / T2 27,206.7; bull raid 27,673.4 / stop
+  27,640.6 / shift 28,100.1 / T1 28,428.3 / T2 28,665.2.
+- **Checks:** `--selftest` 26 pass, 0 fail; generator OK; inline script
+  `node --check` OK; served on port 3000 and loaded in the cloud browser at
+  500 px width: no JS errors, no page overflow. Checked: symbol tab switch,
+  day select, replay slider states (accumulation -> raid set -> stopped on
+  NSDQ 14 Dec), prev/next buttons, overlay and level toggles, play/pause.
+  Not seen: desktop-width rendering, a visual review of the charts.
+- **Live site (2026-12-29 ~00:03 UTC):** public link
+  https://mm-cycle-guide-hdcmn3.freebuff.site (preview environment:
+  https://mm-cycle-guide-hdcmn3-preview.freebuff.site). Static copy of the
+  same page. Files: `deploy.json` (root manifest),
+  `out/mm_guide_site/worker.mjs` (serves `env.ASSETS`),
+  `out/mm_guide_site/public/index.html` (copy of the page),
+  `out/mm_cycle_guide/site.json` (site id + URLs). To update: regenerate the
+  page, copy it to `out/mm_guide_site/public/index.html`, then deploy
+  `deploy.json` to preview and production. Checked: production is published,
+  HTTP 200, bytes identical to the local page, loaded in the cloud browser
+  (title, canvas, 10 day chips, only console error is favicon 404). Not
+  checked: the link on the phone browser. Not financial advice.
+- **Widget chip + photo (2026-12-29 ~00:46 UTC):** the Pair Chart widget
+  full card now has a violet `MM` chip at the right end of the bottom panel
+  (after MP, MP n, BOX); a tap opens the live guide in the app's private
+  tabs folder (app v3.58, code 80; guide page, site and phone server are
+  unchanged). `out/mm_cycle_guide/example_photo.png` is replaced with a new
+  generated photo-style illustration of the short-cycle pattern without the
+  blue Asia zone highlight. APK built and staged on the phone; install
+  pending. See `alerts/README.md` for the app change. Not seen: the chip on
+  the phone. Not financial advice.
+- **BACKTEST tab + phone server marks (2026-12-29 ~01:22 UTC):** user
+  request: a separate place where you can replay and tell the bot "I would
+  have entered here" / "I would have exit here" because the rules miss
+  good setups; tie it into Pattern Agent and future bots later; the setup
+  is good but it is missing entry point. User picked **Backtest tab in the
+  guide** + **phone server + export**.
+  - Page (`scripts/mm_cycle_guide_page.html`, regenerated into
+    `out/mm_cycle_guide/index.html` 687,560 B sha256 `be83835f…1a8b6` and
+    `alerts/mm_guide_page.mjs` 707,191 B sha256 `22ddac7f…3ceada`): header
+    tabs `GUIDE` / `BACKTEST`. Backtest
+    view hides the guide panel, next-session playbook and Template 101; the
+    same replay chart, phase strip, day controls and slider stay. Panel:
+    `ENTER LONG`, `ENTER SHORT`, `EXIT & SAVE`, `CANCEL ENTRY`, open mark
+    card with unrealized points and guide state, marked-setup list (tap a
+    row to jump to that day/bar, 2-tap delete: first tap = `DELETE?`, second
+    tap within 3.5 s removes it; no native `confirm()` dialog because WebView
+    does not show it), sync line, `EXPORT JSON` box with
+    copy fallback. Marks draw on the chart (circle entry, diamond exit,
+    connector, pills). In Backtest view a new day starts at bar 0.
+  - Each trade stores: id, sym, day, side, entry/exit `{t, ts, clock, px,
+    bar}`, points, pct, result, barsHeld, minutesHeld, `rule` (guide state
+    at entry: key/state/title/badge/tone/plan/bias/mode/step/failed/status,
+    `agreed`, `missed`), `ctx` (box H/L/M/R, ADR, ADR %, smallBox, PDH/PDL,
+    dayOpen), `outcome` (day result + raid/shift/RTO/stop/T1/T2 times),
+    createdAt/updatedAt. `rule.agreed` = guide had an active cycle setup on
+    the marked side; `rule.missed` = RULE MISSED (no setup, opposite side,
+    trap failed, breakout, expired, too early). Server recomputes both.
+  - Phone server: `alerts/mm_backtest.mjs` (KV key `mm_backtest`,
+    `{v:1, updatedAt, trades:[…]}` max 1000; `readMmBacktest`, view, save /
+    delete, `isRuleAgreed`), `alerts/mm_guide_page.mjs` (generated page),
+    routes `GET /mm-guide` (`/mm-guide.html`) and `GET/POST /api/mm-backtest`
+    in `worker.mjs`; POST is loopback only (`x-btmm-local: 1` set by
+    `phone_server.mjs`) or `x-ui-key: UI_KEY`. Public static site has no
+    API: the page falls back to browser storage and retries the phone
+    server on reload.
+  - Guide generator (`scripts/mm_cycle_guide.mjs`) now also writes
+    `alerts/mm_guide_page.mjs`; `--selftest` 26 pass.
+  - Checks: `node alerts/mm-backtest-test.mjs` 95 checks PASS (math,
+    agreement recompute, validation, KV save/replace/delete, loopback 403,
+    x-ui-key 200/wrong 403, routes, page markup, no external URLs); inline
+    page script `node --check` OK. Cloud browser at 408x693 on the local
+    worker (phone_server loopback simulated): GUIDE/BACKTEST switch hides
+    guide/next/template; BTCUSD 28 Dec short 08:25→15:05 trap-failed entry
+    saved RULE MISSED (-612.05 pts) on KV; NSDQ 14 Dec short 10:30 RTO
+    entry saved RULE AGREED (-137.6 pts); reload reloads both; row tap
+    jumps to exit bar; 2-tap delete (first tap `DELETE?`, second tap removes
+    it on the server; checked with two clicks); export JSON box parses
+    (2 marks); offline fallback kept a mark in browser and uploaded it on
+    the next reload after a boot-read fix; no horizontal overflow; chart
+    marks and panel viewed in screenshots. Not seen: the page or marks on
+    the phone itself, the MM chip opening /mm-guide in the app, the
+    Android installer Update tap.
+  - Phone server 01:20 UTC: backups `worker.mjs.bak-mmbt-20261229`,
+    `phone_server.mjs.bak-mmbt-20261229`; uploaded `mm_backtest.mjs`
+    (sha256 `4bc44397…5c2a`), `mm_guide_page.mjs` (first
+    `3a489a94…b6089c`, updated to `22ddac7f…3ceada` for the 2-tap delete),
+    `worker.mjs` (`0910094c…3e01e`), `phone_server.mjs` comment only
+    (`d879a8c3…3dbf6`); hashes match, `node --check` OK; `sv restart
+    btmmhack-server` OK (pid 9550, then pid 13757 after the page update);
+    loopback `/mm-guide` 200 (687,560 B, sha256 matches local, `DELETE?`
+    present, no `confirm(`); API round trip on the phone: save test trade ->
+    count 1, 5 pts, rule missed true; delete -> count 0; KV `mm_backtest`
+    clean ({v:1, trades:0}); log lines `mm-backtest: saved/deleted`; tick ok.
+  - Public site redeployed preview then production twice (second time with
+    the 2-tap delete page; deployed_at 2026-12-29T01:28:13.504Z): 200,
+    687,560 B, sha256 matches local, `id="btPanel"` and `DELETE?` present,
+    no external URLs, no `confirm(`; `/api/mm-backtest` 404 on static host
+    (expected); production published (the first fetch after deploy briefly
+    served the cache; a recheck returned the new file).
+  - Not changed: bots, orders, the 2 open BTCUSD short positions, Trade
+    Panel, Pattern Agent code (reads KV `mm_backtest` later). Not financial
+    advice.
+- **15-minute bars only (2026-12-29 ~02:15 UTC):** user ask: "change it from
+  the 5 minute chart to the 15 minute chart solely". The whole guide now
+  uses closed 15m bars only (BAR = 900 s), resampled from the same cached
+  E8 1m data: engine, Asia box, raid/shift/RTO/targets, chart candles,
+  guide text, report, next-session panel and Backtest tab. No 5m chart or
+  rule is left.
+  - Rules scaled to 15m: Asia box needs 23 of 28 15m bars (old 68 of 84 5m
+    bars); raid window stays 4 bars (now up to 60 min after the breach
+    bar); shift deadline stays 12:30 UTC (15m close); previous-day minimum
+    7 bars (~105 min, old 20 x 5m); ADR full-day minimum 20 bars (5 h, old
+    60 x 5m); a day now holds up to 96 bars. One boundary bug fixed while
+    converting: the next day's 00:00 bucket is no longer counted in the
+    prior UTC day (was 97 bars; now max 96).
+  - New files/sizes: `out/mm_cycle_guide/index.html` 360,321 B sha256
+    `25f5443b…24c648`; `alerts/mm_guide_page.mjs` 379,914 B sha256
+    `1e0ef514…56f4c7db`; `data.json` 262,586 B; `guide_report.md`
+    regenerated. Earlier hashes in the entries above are the 5m builds.
+  - Checks: guide `--selftest` 27 pass (new 15m resample check; synthetic
+    days rebuilt on 15m closes); `alerts/mm-backtest-test.mjs` 96 checks
+    pass (new check: page has `"timeframe":"15m"`, `"barSec":900`, `15m
+    close`, and no 5m wording); inline page script and module `node --check`
+    OK. All 40 embedded days: 75-96 bars, every bar time a multiple of
+    900 s, Asia box never above 28 bars, no `5m` text in the rendered page.
+    Cloud browser at 408x693 on the local worker (port 3000): `E8 1m → 15m`
+    header, 15m bar tooltip, chart and candles viewed in screenshots; made a
+    Backtest mark on BTCUSD Thu 24 Dec, short entry 08:15 (bar 32) -> exit
+    09:15 (bar 36), 4 bars / 60 min, `RULE AGREED` (manipulation, plan
+    short), saved on KV; reload showed it; 2-tap delete (`DELETE?`) removed
+    it (count 0 on server); no horizontal overflow.
+  - Phone server 02:13 UTC: uploaded `mm_guide_page.mjs` (sha256
+    `1e0ef514…56f4c7db`, matches local, `node --check` OK), `sv restart
+    btmmhack-server` OK (pid 2920); loopback `/mm-guide` 200 (360,321 B,
+    sha256 matches local, `"timeframe":"15m"`, `"barSec":900`, no 5m
+    wording, `DELETE?` present, `confirm(` 0); KV `mm_backtest` still 0
+    marks; tick log line OK. `worker.mjs`, `mm_backtest.mjs` and
+    `phone_server.mjs` unchanged.
+  - Public site redeployed preview then production: preview 200, 360,321 B,
+    sha256 matches local; production 200 on recheck after a few seconds,
+    360,321 B, sha256 matches local, `"timeframe":"15m"` and `15-minute
+    chart only` present, published true (`deployed_at
+    2026-12-29T02:14:35.962Z`); `/api/mm-backtest` 404 on the static host
+    (expected). `site.json` updated.
+  - Not seen: the 15m page on the phone itself. Android app unchanged
+    (v3.59 APK still staged, installed app code 80 until Update). No bot,
+    order, position, Pattern Agent or Trade Panel change. Not financial
+    advice.
+- 2026-12-29 ~02:50 UTC: **MM Playbook widget payload**: `mm_cycle_guide.mjs`
+  writes `alerts/mm_playbook_data.mjs` (`MM_PLAYBOOK`) next to the guide
+  page; `buildPlaybook(data)` exports the compact next-session projection
+  per symbol (15m timeframe, barSec 900, no embedded day history) for
+  `GET /api/mm-playbook`. Regenerating the guide rewrote `index.html`
+  (360,321 B, sha256 `3abc81e6…06696e55`), `mm_guide_page.mjs` (379,914 B,
+  sha256 `ce3a30a7…2efd680`) and `mm_playbook_data.mjs` (1,602 B, sha256
+  `c98d377f…3c31cc15`); only generatedAt changed in the page. Phone module
+  uploaded and API verified; public site not redeployed. Android widget
+  v3.60 (see root README and `alerts/README.md`); not viewed on the phone.
+- 2026-12-29 ~03:10 UTC: **All-pair MM Playbook payload** (widget v3.61):
+  user ask "show all pairs like default" in the MM Playbook widget picker.
+  `mm_cycle_guide.mjs` now keeps `data/e8_catalog.json` (6,524 B, the
+  71-pair E8 catalog copy) and `data/mm_playbook_days.json` (214,478 B,
+  compact 15m daily summaries for the 69 non-guide pairs). New flag
+  `--fetch-playbook` fetches 26 days of 15m bars per non-guide pair from
+  E8 MCP (`resolution:"15"`), stores per-UTC-day open/high/low/close, bar
+  count and Asia 00:00-07:00 bar count/high/low; `latestForPlaybook()` and
+  `playbookDecimals()` compute the next session from the same guide rules
+  (ADR 14 prior days >= 20 bars, latest day >= 23 Asia bars). `buildNext`
+  now rounds by `symInfo.decimals` (FX 5/3, indices/commodities 2, crypto
+  by price size 2-6; BTCUSD/NSDQ keep 1). Symbols whose latest valid next
+  session is before today are skipped (ASX only: latest valid Asia box
+  23 Dec, next 24 Dec stale). `buildPlaybook(data, all)` writes 70 of 71
+  pairs into `alerts/mm_playbook_data.mjs` (36,488 B, sha256
+  `e0196f69…439a96f4`), BTCUSD/NSDQ `next` unchanged. Regenerating also
+  rewrote `index.html` (360,321 B, sha256 `2d94ca11…c86c594a`),
+  `mm_guide_page.mjs` (sha256 `518de2bf…03b84898`) and `data.json` with a
+  new generatedAt only. Guide `--selftest` 27 pass; phone server module
+  uploaded and `/api/mm-playbook` verified (70 pairs). Public site not
+  redeployed. Not viewed on the phone. Not financial advice.

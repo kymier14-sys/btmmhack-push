@@ -26,6 +26,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawn, execFile } from "node:child_process";
+import { readKillSwitch, KILL_AI_ERR } from "./kill_switch.mjs";
 
 export const AI_STATE_KEY = "ai_state";
 export const LOCAL_AI_V = 1;
@@ -42,10 +43,16 @@ export const LOCAL_CALL_TIMEOUT_MS = 600000; // 10 min per model call
 export const LOCAL_MAX_TOKENS = 600;
 export const GEMINI_PROBE_GAP_SEC = 1800; // try Gemini again 30 min after the quota went out
 export const GEMINI_FAIL_STREAK = 3; // failed Gemini calls in a row -> quota out
+export const GEMINI_DAY_CAP = 400; // daily soft cap: successful Gemini calls per UTC day (suggested 350-400)
 
 // One job at a time; the spawned llama-server process (null when none).
 let localBusy = false;
 let child = null;
+
+/** True while a local model job is running (kill-switch view: LOCAL AI running). */
+export function localJobBusy() {
+  return localBusy === true;
+}
 
 /** Gemini quota error: HTTP 429 with quota text (e.g. "You exceeded your current quota ... RESOURCE_EXHAUSTED"). */
 export function isGeminiQuotaError(err) {
@@ -89,6 +96,7 @@ export function emptyAiState() {
     v: LOCAL_AI_V,
     quotaOut: false,
     quotaAt: 0,
+    quotaAlertAt: 0,
     quotaErr: "",
     probeAt: 0,
     failStreak: 0,
@@ -110,6 +118,7 @@ export function normalizeAiState(raw) {
   const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
   s.quotaOut = raw.quotaOut === true;
   s.quotaAt = num(raw.quotaAt);
+  s.quotaAlertAt = num(raw.quotaAlertAt);
   s.quotaErr = String(raw.quotaErr == null ? "" : raw.quotaErr).slice(0, 200);
   s.probeAt = num(raw.probeAt);
   s.failStreak = num(raw.failStreak);
@@ -145,6 +154,17 @@ function utcDay(now) {
   return new Date(now * 1000).toISOString().slice(0, 10);
 }
 
+/** Successful Gemini calls counted for the UTC day of `now` (0 when the saved counter is from another day). */
+export function geminiDayCalls(ai, now) {
+  const s = normalizeAiState(ai);
+  return s.day === utcDay(now) ? s.geminiCalls : 0;
+}
+
+/** True when the daily soft cap of Gemini calls is reached for the UTC day of `now` (midnight UTC resets it). */
+export function geminiDayCapped(ai, now, cap = GEMINI_DAY_CAP) {
+  return geminiDayCalls(ai, now) >= cap;
+}
+
 /** Gemini answered: quota is not out, failure streak is 0, daily call counter + 1. */
 export async function noteGeminiOk(env, now) {
   const st = await readAiState(env);
@@ -163,6 +183,8 @@ export async function noteGeminiOk(env, now) {
 /**
  * Gemini call failed. A quota error (HTTP 429 with quota text) sets quotaOut
  * at once; GEMINI_FAIL_STREAK failed calls in a row (any error) also set it.
+ * quotaAt is the start of the quota-out episode: it is kept while quotaOut is
+ * already true, so one episode has one quotaAt (and one phone alert).
  */
 export async function noteGeminiFail(env, now, errMsg) {
   const st = await readAiState(env);
@@ -171,8 +193,8 @@ export async function noteGeminiFail(env, now, errMsg) {
   st.lastGeminiErr = e;
   st.failStreak = (st.failStreak || 0) + 1;
   if (isGeminiQuotaError(e)) {
+    if (!st.quotaOut) st.quotaAt = now;
     st.quotaOut = true;
-    st.quotaAt = now;
     st.quotaErr = e;
   } else if (!st.quotaOut && st.failStreak >= GEMINI_FAIL_STREAK) {
     st.quotaOut = true;
@@ -398,6 +420,8 @@ async function noteLocalJob(env, now, ok, ms, err) {
  * Returns { ok: true, text, ... } or { ok: false, error }.
  */
 export async function runLocalJob(env, now, system, user, opts = {}) {
+  // Kill switch OFF: no AI work at all (checked again right before the model call).
+  if ((await readKillSwitch(env)).off) return { ok: false, error: KILL_AI_ERR };
   if (localBusy) return { ok: false, error: "local model: busy with another job" };
   localBusy = true;
   const t0 = Date.now();
@@ -426,6 +450,11 @@ export async function runLocalJob(env, now, system, user, opts = {}) {
       await noteLocalJob(env, now, false, Date.now() - t0, error);
       return { ok: false, error };
     }
+    if ((await readKillSwitch(env)).off) {
+      // OFF was turned on while the server was loading: stop here.
+      await noteLocalJob(env, now, false, Date.now() - t0, KILL_AI_ERR);
+      return { ok: false, error: KILL_AI_ERR };
+    }
     const r = await askLocal(system, user, o);
     await noteLocalJob(env, now, !!r.ok, Date.now() - t0, r.ok ? "" : r.error);
     return r;
@@ -446,16 +475,20 @@ export async function runLocalJob(env, now, system, user, opts = {}) {
 /** Small view of the AI state for the dashboard (GET /api/pattern/bot -> ai). */
 export function aiStateView(ai, env) {
   const s = normalizeAiState(ai);
+  const nowSec = Math.floor(Date.now() / 1000);
   return {
     quotaOut: s.quotaOut,
     quotaAt: s.quotaAt,
+    quotaAlertAt: s.quotaAlertAt,
     quotaErr: s.quotaErr,
     probeAt: s.probeAt,
     failStreak: s.failStreak,
     lastGeminiOkAt: s.lastGeminiOkAt,
     lastGeminiErrAt: s.lastGeminiErrAt,
     lastGeminiErr: s.lastGeminiErr,
-    geminiCallsToday: s.day === new Date().toISOString().slice(0, 10) ? s.geminiCalls : 0,
+    geminiCallsToday: geminiDayCalls(s, nowSec),
+    geminiCap: GEMINI_DAY_CAP,
+    geminiCapped: geminiDayCapped(s, nowSec),
     lastLocalAt: s.lastLocalAt,
     lastLocalOk: s.lastLocalOk,
     lastLocalErr: s.lastLocalErr,

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trade Plan live-equity wave fill (v3.82): light blue -> cyan wave clipped by setImageLevel (0..10000). -->
+<clip xmlns:android="http://schemas.android.com/apk/res/android"
+    android:clipOrientation="horizontal"
+    android:gravity="left">
+    <shape android:shape="rectangle">
+        <gradient
+            android:angle="0"
+            android:startColor="#383B82F6"
+            android:centerColor="#4D56CCF0"
+            android:endColor="#1722D3EE" />
+        <size
+            android:width="200dp"
+            android:height="24dp" />
+    </shape>
+</clip>

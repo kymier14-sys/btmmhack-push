@@ -49,28 +49,113 @@ import java.util.List;
  * across the plot (it crossed the candles and boxes). v3.28: dot only, no
  * price number, no spread ("spread 0.6", from the E8 terminal bid/ask) and no
  * white plate: the plate hid the candles. Mini cards keep only the dot.
+ * Mini cards (v3.50) draw candles: the newest candle slots that fit at a
+ * readable slot width (MINI_CANDLE_DP dp), wick + body in the same blue /
+ * red as the full cards, with two reused paints and float rects (no Path,
+ * no RectF per candle).
  * RemoteViews can only show bitmaps, so the widget draws the chart itself.
  * The bitmap is capped in pixel count so it fits in the Binder transaction
  * that sends it to the launcher; the ImageView scales it to the widget size.
  */
 final class ChartDraw {
-    private static final int C_BG = 0xFFFFFFFF;
-    private static final int C_UP = 0xFF2F7FE0;
-    private static final int C_DOWN = 0xFFE5484D;
-    private static final int C_LAST = 0xFF1F6FEB;
-    private static final int C_BOX_FILL = 0x24E0A100; // gold, 14 % alpha
-    private static final int C_BOX_LINE = 0xFFC9941A;
-    private static final int C_BOX_TEXT = 0xFF8A6200;
-    private static final int C_AXIS = 0xFF6B7A90;
-    private static final int C_GRID = 0xFFE8EDF3;
-    /** Master Pattern look B (v3.29): thin grey box, orange sensitive level, grey 1 / 2 circles. */
-    private static final int C_MP_BOX = 0xFF788394;
-    private static final int C_MP_LINE = 0xFFF57C00;
-    private static final int C_MP_CIRC = 0xFF55677C;
+    // v3.66 webcard theme: dark violet chart, blue/rose candles, cyan live dot, web amber boxes.
+    // v3.69: palette fields are set per render (dark violet theme or white theme).
+    private static int C_BG = 0xFF15112A;
+    private static int C_UP = 0xFF3B82F6;
+    private static int C_DOWN = 0xFFF43F5E;
+    private static int C_LAST = 0xFF22D3EE;
+    private static int C_BOX_FILL = 0x26F59E0B; // web amber, 15 % alpha
+    private static int C_BOX_LINE = 0xFFF59E0B;
+    private static int C_BOX_TEXT = 0xFFFBBF24;
+    private static int C_AXIS = 0xFFA79FC8;
+    private static int C_GRID = 0xFF2C2547;
+    /** Master Pattern look B (v3.29, webcard palette v3.66): thin grey box, orange sensitive level, grey 1 / 2 circles. */
+    private static int C_MP_BOX = 0xFF8E86AC;
+    private static int C_MP_LINE = 0xFFFB923C;
+    private static int C_MP_CIRC = 0xFF8E86AC;
+    private static int C_PLATE = 0xCC15112A;
+    private static int C_LABEL = 0xFFF1EEFF;
+    private static int C_CIRC_TEXT = 0xFF0D0B18;
+    /** Market Reversal indicator (v3.78, MR chip): grey trailing rectangle, amber SHIFT block, red / blue SHIFT triangle, yellow RE-TEST dot. */
+    private static int C_REV_RECT = 0xFF8E86AC;
+    private static int C_REV_FILL = 0x30F59E0B;
+    private static int C_REV_LINE = 0xFFF59E0B;
+    private static int C_REV_BREAK = 0xFFE5E7EB;
+    private static int C_REV_SHORT = 0xFFF43F5E;
+    private static int C_REV_LONG = 0xFF3B82F6;
+    private static int C_REV_RETEST = 0xFFF2C94C;
+    /** E8 SIM order dots (v3.81): blue order / fill, red stop loss, green take profit. */
+    private static int C_ORD = 0xFF60A5FA;
+    private static int C_ORD_SL = 0xFFEF4444;
+    private static int C_ORD_TP = 0xFF22C55E;
     /** Empty slots between last week's candles and this week's candles (H1 card). */
     static final int GAP_SLOTS = 2;
+    /** Mini card candles (v3.50): target slot width of one candle in dp. */
+    static final float MINI_CANDLE_DP = 2.6f;
+    /** Mini card candles (v3.50): most candles shown (the newest). */
+    static final int MINI_CANDLE_MAX = 48;
+    /** Mini card candles (v3.50): fewest candle slots shown. */
+    static final int MINI_CANDLE_MIN = 12;
 
     private ChartDraw() {}
+
+    /** v3.69: selects the chart palette: dark violet theme or white theme. */
+    static void useTheme(boolean white) {
+        if (white) {
+            C_BG = 0xFFFFFFFF;
+            C_UP = 0xFF2563EB;
+            C_DOWN = 0xFFE11D48;
+            C_LAST = 0xFF0891B2;
+            C_BOX_FILL = 0x22F59E0B;
+            C_BOX_LINE = 0xFFD97706;
+            C_BOX_TEXT = 0xFFB45309;
+            C_AXIS = 0xFF6B6488;
+            C_GRID = 0xFFDDD6EE;
+            C_MP_BOX = 0xFF7C7498;
+            C_MP_LINE = 0xFFEA580C;
+            C_MP_CIRC = 0xFF7C7498;
+            C_PLATE = 0xF2FEF3C7;
+            C_LABEL = 0xFF1B1630;
+            C_CIRC_TEXT = 0xFFFFFFFF;
+            C_REV_RECT = 0xFF7C7498;
+            C_REV_FILL = 0x24F59E0B;
+            C_REV_LINE = 0xFFD97706;
+            C_REV_BREAK = 0xFF334155;
+            C_REV_SHORT = 0xFFE11D48;
+            C_REV_LONG = 0xFF2563EB;
+            C_REV_RETEST = 0xFFB45309;
+            C_ORD = 0xFF2563EB;
+            C_ORD_SL = 0xFFDC2626;
+            C_ORD_TP = 0xFF16A34A;
+        } else {
+            C_BG = 0xFF15112A;
+            C_UP = 0xFF3B82F6;
+            C_DOWN = 0xFFF43F5E;
+            C_LAST = 0xFF22D3EE;
+            C_BOX_FILL = 0x26F59E0B;
+            C_BOX_LINE = 0xFFF59E0B;
+            C_BOX_TEXT = 0xFFFBBF24;
+            C_AXIS = 0xFFA79FC8;
+            C_GRID = 0xFF2C2547;
+            C_MP_BOX = 0xFF8E86AC;
+            C_MP_LINE = 0xFFFB923C;
+            C_MP_CIRC = 0xFF8E86AC;
+            C_PLATE = 0xCC15112A;
+            C_LABEL = 0xFFF1EEFF;
+            C_CIRC_TEXT = 0xFF0D0B18;
+            C_REV_RECT = 0xFF8E86AC;
+            C_REV_FILL = 0x30F59E0B;
+            C_REV_LINE = 0xFFF59E0B;
+            C_REV_BREAK = 0xFFE5E7EB;
+            C_REV_SHORT = 0xFFF43F5E;
+            C_REV_LONG = 0xFF3B82F6;
+            C_REV_RETEST = 0xFFF2C94C;
+            C_ORD = 0xFF60A5FA;
+            C_ORD_SL = 0xFFEF4444;
+            C_ORD_TP = 0xFF22C55E;
+        }
+        AltChartDraw.setTheme(white);
+    }
 
     /**
      * Full card of one time frame: H1 last-week box card, H8 last-month box
@@ -84,51 +169,83 @@ final class ChartDraw {
      * @param dpW, dpH  chart area size in dp at the current scale (dpW sets px per dp)
      */
     static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH) {
-        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, true, false);
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, true, false, MasterPattern.MAX_BOXES);
     }
 
-    /** Candle card with the range-box switch and the Master Pattern switch (v3.29). */
+    /** Candle card with the range-box switch and the Master Pattern switch (v3.29): all kept boxes. */
     static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp) {
-        if (tf == ChartData.TF_H8) return renderH8(p, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp);
-        if (tf == ChartData.TF_M15) return renderM15(p, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp);
-        if (tf == ChartData.TF_M1) return renderM1(p, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp);
-        return renderH1(p, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp);
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp, MasterPattern.MAX_BOXES);
+    }
+
+    /**
+     * Candle card with the range-box switch, the Master Pattern switch (v3.29)
+     * and the Master Pattern box count (v3.51): mpBoxes = boxes drawn, 1..6,
+     * the oldest boxes first (1 = oldest box only, 6 = up to six boxes oldest
+     * to newest).
+     */
+    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp, int mpBoxes) {
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp, mpBoxes, 0, 0);
+    }
+
+    /** Full card with the v3.64 price zoom (0..4) and scroll pan (-100..100). */
+    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll) {
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp, mpBoxes, zoom, scroll, false);
+    }
+
+    /** v3.69: full card with the theme switch (white = white theme, false = dark violet theme). */
+    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll, boolean white) {
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp, mpBoxes, zoom, scroll, white, false);
+    }
+
+    /** v3.78: full card with the theme switch and the Market Reversal indicator chip (mr; candles only). */
+    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll, boolean white, boolean mr) {
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp, mpBoxes, zoom, scroll, white, mr, null);
+    }
+
+    /** v3.81: candle card with the theme, the MR chip and the E8 SIM order dots (ords; null = none). */
+    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll, boolean white, boolean mr, List<ChartOrders.Dot> ords) {
+        useTheme(white);
+        if (tf == ChartData.TF_H8) return renderH8(p, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp, mpBoxes, zoom, scroll, mr, ords);
+        if (tf == ChartData.TF_M15) return renderM15(p, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp, mpBoxes, zoom, scroll, mr, ords);
+        if (tf == ChartData.TF_M1) return renderM1(p, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp, mpBoxes, zoom, scroll, mr, ords);
+        return renderH1(p, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp, mpBoxes, zoom, scroll, mr, ords);
     }
 
     /** Full card of one time frame: candles (default) or another chart type of the bottom panel (v3.17). */
     static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, int type, int sizePips) {
-        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, type, sizePips, null, true, false);
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, type, sizePips, true, false, MasterPattern.MAX_BOXES);
     }
 
-    /** Full card with the range-box switch and the Master Pattern switch (v3.29). */
+    /** Full card with the range-box switch and the Master Pattern switch (v3.29): all kept boxes. */
     static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, int type, int sizePips, boolean boxes, boolean mp) {
-        if (ChartTypes.clamp(type) == ChartTypes.CANDLES) return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp);
-        return renderAlt(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, ChartTypes.clamp(type), sizePips, boxes);
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, type, sizePips, boxes, mp, MasterPattern.MAX_BOXES);
     }
 
-    /** Pattern Agent levels of the latest M15 bot signal (null = none). Read only by renderM15 of one draw. */
-    private static PatternData.Result patLevels = null;
-
-    /**
-     * Full card with the Pattern Agent M15 levels (v3.25): entry (blue), TP
-     * (green) and SL (red) dashed lines on the M15 card when levels is not
-     * null and the chart type is candles. Other time frames and types ignore it.
-     */
-    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, int type, int sizePips, PatternData.Result levels) {
-        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, type, sizePips, levels, true, false);
+    /** Full card with the range-box switch, the Master Pattern switch and the Master Pattern box count (v3.51). */
+    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, int type, int sizePips, boolean boxes, boolean mp, int mpBoxes) {
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, type, sizePips, boxes, mp, mpBoxes, 0, 0);
     }
 
-    /** Full card with the Pattern Agent M15 levels and the v3.29 boxes / Master Pattern switches. */
-    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, int type, int sizePips, PatternData.Result levels, boolean boxes, boolean mp) {
-        if (levels == null || ChartTypes.clamp(type) != ChartTypes.CANDLES || tf != ChartData.TF_M15) {
-            return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, type, sizePips, boxes, mp);
-        }
-        patLevels = levels;
-        try {
-            return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, type, sizePips, boxes, mp);
-        } finally {
-            patLevels = null;
-        }
+    /** Full card with the v3.64 price zoom (0..4) and scroll pan (-100..100), all chart types. */
+    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, int type, int sizePips, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll) {
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, type, sizePips, boxes, mp, mpBoxes, zoom, scroll, false);
+    }
+
+    /** v3.69: all chart types with the theme switch (white = white theme, false = dark violet theme). */
+    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, int type, int sizePips, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll, boolean white) {
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, type, sizePips, boxes, mp, mpBoxes, zoom, scroll, white, false);
+    }
+
+    /** v3.78: all chart types with the theme switch and the Market Reversal chip (mr; Candles only, other chart types ignore it). */
+    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, int type, int sizePips, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll, boolean white, boolean mr) {
+        return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, type, sizePips, boxes, mp, mpBoxes, zoom, scroll, white, mr, null);
+    }
+
+    /** v3.81: all chart types with the theme, the MR chip and the E8 SIM order dots (ords; null = none). */
+    static Bitmap render(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, int type, int sizePips, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll, boolean white, boolean mr, List<ChartOrders.Dot> ords) {
+        useTheme(white);
+        if (ChartTypes.clamp(type) == ChartTypes.CANDLES) return render(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, boxes, mp, mpBoxes, zoom, scroll, white, mr, ords);
+        return renderAlt(p, tf, livePrice, sc, wPx, hPx, dpW, dpH, ChartTypes.clamp(type), sizePips, boxes, zoom, scroll, ords);
     }
 
     /**
@@ -138,7 +255,7 @@ final class ChartDraw {
      * (price band: no time box), the live dot, price and spread. No time
      * axis: no time grid, no time labels, no 30-minute boxes.
      */
-    private static Bitmap renderAlt(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, int type, int sizePips, boolean boxes) {
+    private static Bitmap renderAlt(ChartData.Pair p, int tf, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, int type, int sizePips, boolean boxes, int zoom, int scroll, List<ChartOrders.Dot> ords) {
         Bitmap bmp = Bitmap.createBitmap(wPx, hPx, Bitmap.Config.RGB_565);
         Canvas cv = new Canvas(bmp);
         cv.drawColor(C_BG);
@@ -195,6 +312,12 @@ final class ChartDraw {
             from = Math.max(0, total - maxObjs);
         }
         int vis = total - from;
+        // v3.68: zoom shows fewer bricks / bars / columns (rightmost 1/z) so they get wider and taller.
+        int zv = ChartView.visibleCount(vis, zoom, 6);
+        if (zv < vis) {
+            vis = zv;
+            from = total - vis;
+        }
         float slot = plotW / vis;
 
         double hi = -Double.MAX_VALUE, lo = Double.MAX_VALUE;
@@ -219,10 +342,9 @@ final class ChartDraw {
         }
         if (lastPrice > hi) hi = lastPrice;
         if (lastPrice < lo) lo = lastPrice;
-        double span = hi - lo;
-        if (!(span > 0)) span = Math.max(Math.abs(hi) * 0.002, 1e-9);
-        hi += span * 0.07;
-        lo -= span * 0.07;
+        double[] pv = ChartView.priceWindow(hi, lo, zoom, scroll);
+        hi = pv[0];
+        lo = pv[1];
         final double loV = lo;
         final float kY = (float) (plotH / (hi - lo));
 
@@ -285,11 +407,12 @@ final class ChartDraw {
         // ---- live last price: blue dot on the right edge (v3.28: dot only) ----
         float yP = clamp(yOf(lastPrice, loV, kY, plotB), plotT, plotB);
         drawLive(cv, plotR, u, sc, yP);
+        drawOrderDots(cv, ords, plotR, loV, kY, plotB, plotT, u, sc, false); // v3.81: E8 SIM order dots (order / SL / TP)
         return bmp;
     }
 
     /** H1 last-week box card (see the class comment). */
-    private static Bitmap renderH1(ChartData.Pair p, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp) {
+    private static Bitmap renderH1(ChartData.Pair p, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll, boolean mr, List<ChartOrders.Dot> ords) {
         Bitmap bmp = Bitmap.createBitmap(wPx, hPx, Bitmap.Config.RGB_565);
         Canvas cv = new Canvas(bmp);
         cv.drawColor(C_BG);
@@ -310,6 +433,24 @@ final class ChartDraw {
         if (nLW == 0 && nTW == 0) return bmp;
         int off = nLW + ((nLW == 0 || nTW == 0) ? 0 : GAP_SLOTS); // first slot of this week
         int slots = off + nTW;
+        // v3.68: zoom shows fewer candles (rightmost 1/z slots) so the candles get wider and taller.
+        if (zoom > 0) {
+            int drop = slots - ChartView.visibleCount(slots, zoom, 8);
+            if (drop > 0) {
+                if (drop < nLW) {
+                    lw = new ArrayList<ChartData.Candle>(lw.subList(drop, nLW));
+                } else {
+                    int d2 = drop - nLW - ((nLW > 0 && nTW > 0) ? GAP_SLOTS : 0);
+                    lw = new ArrayList<ChartData.Candle>();
+                    if (d2 > 0 && nTW > 0) tw = new ArrayList<ChartData.Candle>(tw.subList(Math.min(d2, nTW), nTW));
+                }
+                nLW = lw.size();
+                nTW = tw.size();
+                if (nLW == 0 && nTW == 0) return bmp;
+                off = nLW + ((nLW == 0 || nTW == 0) ? 0 : GAP_SLOTS);
+                slots = off + nTW;
+            }
+        }
 
         double hi = -Double.MAX_VALUE, lo = Double.MAX_VALUE;
         for (int i = 0; i < nLW; i++) {
@@ -331,10 +472,9 @@ final class ChartDraw {
         double lastPrice = liveOk ? livePrice : lastCandle.c;
         if (lastPrice > hi) hi = lastPrice;
         if (lastPrice < lo) lo = lastPrice;
-        double span = hi - lo;
-        if (!(span > 0)) span = Math.max(Math.abs(hi) * 0.002, 1e-9);
-        hi += span * 0.07;
-        lo -= span * 0.07;
+        double[] pv = ChartView.priceWindow(hi, lo, zoom, scroll);
+        hi = pv[0];
+        lo = pv[1];
 
         float mL = 3f * u, mR = 3f * u, axisW = 42f * sc * u;
         float mT = 8f * sc * u, mB = 22f * sc * u;
@@ -395,7 +535,7 @@ final class ChartDraw {
             if (boxB - boxT < th + 5f * u && boxT - plotT > th + 3f * u) ty = boxT - 2.2f * u;
             if (ty > plotB) ty = boxB - 1.6f * u;
             Paint plate = new Paint(Paint.ANTI_ALIAS_FLAG);
-            plate.setColor(0xCCFFFFFF);
+            plate.setColor(C_PLATE);
             cv.drawRoundRect(new RectF(tx - 1.4f * u, ty - th * 0.95f, tx + twd + 1.4f * u, ty + th * 0.22f), 1.4f * u, 1.4f * u, plate);
             cv.drawText(tag, tx, ty, tg);
         }
@@ -446,7 +586,8 @@ final class ChartDraw {
             List<ChartData.Candle> seq = new ArrayList<ChartData.Candle>(n);
             seq.addAll(lw);
             seq.addAll(tw);
-            List<MasterPattern.Box> mpb = MasterPattern.detect(seq);
+            // v3.51: box-count chip: the first mpBoxes boxes, oldest first (1 = the oldest box only).
+            List<MasterPattern.Box> mpb = MasterPattern.firstBoxes(MasterPattern.detect(seq), mpBoxes);
             if (!mpb.isEmpty()) {
                 float[] mpC = new float[n], mpL = new float[n], mpR = new float[n];
                 for (int i = 0; i < nLW; i++) {
@@ -463,9 +604,30 @@ final class ChartDraw {
             }
         }
 
+        // ---- Market Reversal indicator (v3.78, MR chip): trailing rectangle, SHIFT block, re-test marker ----
+        if (mr) {
+            int n = nLW + nTW;
+            List<ChartData.Candle> mrSeq = new ArrayList<ChartData.Candle>(n);
+            mrSeq.addAll(lw);
+            mrSeq.addAll(tw);
+            float[] mrC = new float[n], mrL = new float[n], mrR = new float[n];
+            for (int i = 0; i < nLW; i++) {
+                mrC[i] = plotL + (i + 0.5f) * slot;
+                mrL[i] = mrC[i] - 0.5f * slot;
+                mrR[i] = mrC[i] + 0.5f * slot;
+            }
+            for (int i = 0; i < nTW; i++) {
+                mrC[nLW + i] = plotL + (off + i + 0.5f) * slot;
+                mrL[nLW + i] = mrC[nLW + i] - 0.5f * slot;
+                mrR[nLW + i] = mrC[nLW + i] + 0.5f * slot;
+            }
+            drawReversal(cv, MarketReversal.detect(mrSeq, 3600L, System.currentTimeMillis() / 1000L), mrSeq, mrL, mrR, mrC, loV, kY, plotB, plotT, u, sc, false);
+        }
+
         // ---- live last price: blue dot on the right edge (v3.13: no dashed price line across the plot) ----
         float yP = clamp(yOf(lastPrice, loV, kY, plotB), plotT, plotB);
         drawLive(cv, plotR, u, sc, yP);
+        drawOrderDots(cv, ords, plotR, loV, kY, plotB, plotT, u, sc, false); // v3.81: E8 SIM order dots (order / SL / TP)
 
         // ---- time labels under the plot (ET): left = first candle day, right = last
         //      candle day and time, interior = ET midnight candles on Wed, Fri and Mon ----
@@ -528,6 +690,71 @@ final class ChartDraw {
         cv.drawCircle(plotR, yP, dotR, dp);
     }
 
+    /**
+     * E8 SIM order dots on the right edge (v3.81): blue = order / fill, red =
+     * stop loss, green = take profit. Dots only (no lines across the plot), at
+     * their price on the price scale of the card. A dot outside the visible
+     * price range is skipped (it does not squeeze the candles). Dots that would
+     * overlap are pushed apart a little, in price order, so each dot stays
+     * visible; each dot gets a thin background ring.
+     */
+    private static void drawOrderDots(Canvas cv, List<ChartOrders.Dot> dots, float x, double loV, float kY, float plotB, float plotT, float u, float sc, boolean mini) {
+        if (dots == null || dots.isEmpty()) return;
+        float r = mini ? Math.max(1.5f * u, 2.0f) : Math.max(2.0f * u, 2.2f * sc * u);
+        int n = dots.size();
+        float[] ys = new float[n];
+        int[] cols = new int[n];
+        int m = 0;
+        for (int i = 0; i < n; i++) {
+            ChartOrders.Dot d = dots.get(i);
+            if (d == null || !(d.price > 0)) continue;
+            float y = yOf(d.price, loV, kY, plotB);
+            if (y < plotT || y > plotB) continue; // outside the visible price range
+            int c = d.kind == 's' ? C_ORD_SL : (d.kind == 't' ? C_ORD_TP : C_ORD);
+            // Insert by y (top first): the dots stay in price order when pushed apart.
+            int j = m;
+            while (j > 0 && ys[j - 1] > y) {
+                ys[j] = ys[j - 1];
+                cols[j] = cols[j - 1];
+                j--;
+            }
+            ys[j] = y;
+            cols[j] = c;
+            m++;
+        }
+        if (m == 0) return;
+        float gap = 2f * r + 0.5f * u;
+        for (int i = 1; i < m; i++) {
+            if (ys[i] < ys[i - 1] + gap) ys[i] = ys[i - 1] + gap;
+        }
+        float bot = plotB - r;
+        if (ys[m - 1] > bot) {
+            ys[m - 1] = bot;
+            for (int i = m - 2; i >= 0; i--) {
+                if (ys[i] > ys[i + 1] - gap) ys[i] = ys[i + 1] - gap;
+            }
+        }
+        float top = plotT + r;
+        if (ys[0] < top) {
+            ys[0] = top;
+            for (int i = 1; i < m; i++) {
+                if (ys[i] < ys[i - 1] + gap) ys[i] = ys[i - 1] + gap;
+            }
+        }
+        Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
+        ring.setStyle(Paint.Style.STROKE);
+        ring.setStrokeWidth(Math.max(1f, 0.9f * u));
+        ring.setColor(C_BG);
+        Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        fill.setStyle(Paint.Style.FILL);
+        for (int i = 0; i < m; i++) {
+            float y = clamp(ys[i], plotT, plotB);
+            fill.setColor(cols[i]);
+            cv.drawCircle(x, y, r + ring.getStrokeWidth() * 0.5f, ring);
+            cv.drawCircle(x, y, r, fill);
+        }
+    }
+
     private static void gridLine(Canvas cv, Paint grid, float x, float top, float bottom, long t) {
         int[] et = ChartData.etParts(t);
         if (et[3] == 0 && et[4] == 0) cv.drawLine(x, top, x, bottom, grid);
@@ -557,9 +784,77 @@ final class ChartDraw {
     }
 
     /**
-     * Small chart for the mini card of one time frame. No axis, labels or
-     * candles: at 1x1 cell the chart area is only about 40 x 22 dp. dpW sets
-     * px per dp.
+     * Number of newest candle slots a mini card shows (v3.50): the plot width
+     * in dp divided by MINI_CANDLE_DP, kept between MINI_CANDLE_MIN and
+     * MINI_CANDLE_MAX. One 1x1 card (~66 dp plot) shows 25 candles, a 2x2 card
+     * (~149 dp) shows 48. Pure helper (checked on a desktop JVM).
+     */
+    static int miniCandleSlots(float plotWDp) {
+        if (!(plotWDp > 0f)) return MINI_CANDLE_MIN;
+        int n = (int) Math.floor(plotWDp / MINI_CANDLE_DP);
+        return n < MINI_CANDLE_MIN ? MINI_CANDLE_MIN : (n > MINI_CANDLE_MAX ? MINI_CANDLE_MAX : n);
+    }
+
+    /** First visible slot of the newest `want` slots out of `slots` (0 when all slots fit; v3.50). */
+    static int miniFirstSlot(int slots, int want) {
+        int k = slots - want;
+        return k < 0 ? 0 : k;
+    }
+
+    /** Candle at slot k of the compressed two-period layout (a, gap, b); null on a gap slot. */
+    private static ChartData.Candle miniSlotCandle(int k, List<ChartData.Candle> a, int nA, List<ChartData.Candle> b, int nB, int off) {
+        if (k < nA) return a.get(k);
+        if (k >= off && k < off + nB) return b.get(k - off);
+        return null;
+    }
+
+    /**
+     * One mini-card candle (v3.50): wick + body in the full-card colours (blue
+     * up, red down). Floats only: no RectF, Path or other object per candle.
+     * The body and the wick get a 1 px minimum so a flat bar is still visible.
+     */
+    private static void drawMiniCandle(Canvas cv, ChartData.Candle c, float cx, double loV, float kY, float plotB, float plotT,
+                                       float bodyW, Paint wick, Paint body) {
+        int col = c.c >= c.o ? C_UP : C_DOWN;
+        float yH = clamp(yOf(c.h, loV, kY, plotB), plotT, plotB);
+        float yL = clamp(yOf(c.l, loV, kY, plotB), plotT, plotB);
+        float yO = clamp(yOf(c.o, loV, kY, plotB), plotT, plotB);
+        float yC = clamp(yOf(c.c, loV, kY, plotB), plotT, plotB);
+        float top = Math.min(yO, yC), bot = Math.max(yO, yC);
+        if (bot - top < 1f) {
+            float mid = (top + bot) * 0.5f;
+            top = mid - 0.5f;
+            bot = mid + 0.5f;
+        }
+        if (yL - yH < 1f) {
+            yH -= 0.5f;
+            yL += 0.5f;
+        }
+        wick.setColor(col);
+        cv.drawLine(cx, yH, cx, yL, wick);
+        body.setColor(col);
+        cv.drawRect(cx - bodyW * 0.5f, top, cx + bodyW * 0.5f, bot, body);
+    }
+
+    /** Wick paint of the mini candles (v3.50): one paint per render, reused for every candle. */
+    private static Paint miniWickPaint(float u) {
+        Paint wick = new Paint(Paint.ANTI_ALIAS_FLAG);
+        wick.setStyle(Paint.Style.STROKE);
+        wick.setStrokeWidth(Math.max(1f, 0.5f * u));
+        return wick;
+    }
+
+    /** Body paint of the mini candles (v3.50): one paint per render, reused for every candle. */
+    private static Paint miniBodyPaint() {
+        Paint body = new Paint(Paint.ANTI_ALIAS_FLAG);
+        body.setStyle(Paint.Style.FILL);
+        return body;
+    }
+
+    /**
+     * Small chart for the mini card of one time frame (v3.50 candles): no
+     * axis or labels; the newest candles that fit at a readable slot width
+     * (miniCandleSlots), each a wick + body. dpW sets px per dp.
      */
     static Bitmap renderMini(ChartData.Pair p, int tf, double livePrice, int wPx, int hPx, float dpW) {
         return renderMini(p, tf, livePrice, wPx, hPx, dpW, true);
@@ -567,19 +862,58 @@ final class ChartDraw {
 
     /** Mini chart with the global range-box switch (v3.29): false hides the light gold band. */
     static Bitmap renderMini(ChartData.Pair p, int tf, double livePrice, int wPx, int hPx, float dpW, boolean boxes) {
-        if (tf == ChartData.TF_H8) return renderMiniH8(p, livePrice, wPx, hPx, dpW, boxes);
-        if (tf == ChartData.TF_M15) return renderMiniM15(p, livePrice, wPx, hPx, dpW, boxes);
-        if (tf == ChartData.TF_M1) return renderMiniM1(p, livePrice, wPx, hPx, dpW, boxes);
-        return renderMiniH1(p, livePrice, wPx, hPx, dpW, boxes);
+        return renderMini(p, tf, livePrice, wPx, hPx, dpW, boxes, false, MasterPattern.MAX_BOXES);
     }
 
     /**
-     * Mini card of the H1 card: the close price of last week's and this
-     * week's H1 candles as one line (compressed x axis with the same 2-slot
-     * gap), blue when the chart is up and red when it is down, over a light
-     * gold band for last week, with a dot at the live last price.
+     * Mini chart with the global range-box switch (v3.29) and the global
+     * Master Pattern switch (v3.49): mp = true draws the Master Pattern on the
+     * mini card (look M3: grey contraction box + orange dot on the right edge
+     * at the sensitive level, no line across the chart).
      */
-    private static Bitmap renderMiniH1(ChartData.Pair p, double livePrice, int wPx, int hPx, float dpW, boolean boxes) {
+    static Bitmap renderMini(ChartData.Pair p, int tf, double livePrice, int wPx, int hPx, float dpW, boolean boxes, boolean mp) {
+        return renderMini(p, tf, livePrice, wPx, hPx, dpW, boxes, mp, MasterPattern.MAX_BOXES);
+    }
+
+    /**
+     * Mini chart with the global Master Pattern switch and the box count
+     * (v3.51): mpBoxes = Master Pattern boxes drawn, 1..6, the oldest boxes
+     * first; only the boxes that touch the visible candle window count.
+     */
+    static Bitmap renderMini(ChartData.Pair p, int tf, double livePrice, int wPx, int hPx, float dpW, boolean boxes, boolean mp, int mpBoxes) {
+        return renderMini(p, tf, livePrice, wPx, hPx, dpW, boxes, mp, mpBoxes, false);
+    }
+
+    /** v3.69: mini chart with the theme switch (white = white theme, false = dark violet theme). */
+    static Bitmap renderMini(ChartData.Pair p, int tf, double livePrice, int wPx, int hPx, float dpW, boolean boxes, boolean mp, int mpBoxes, boolean white) {
+        return renderMini(p, tf, livePrice, wPx, hPx, dpW, boxes, mp, mpBoxes, white, false);
+    }
+
+    /** v3.78: mini card with the theme switch and the Market Reversal chip (mr). */
+    static Bitmap renderMini(ChartData.Pair p, int tf, double livePrice, int wPx, int hPx, float dpW, boolean boxes, boolean mp, int mpBoxes, boolean white, boolean mr) {
+        return renderMini(p, tf, livePrice, wPx, hPx, dpW, boxes, mp, mpBoxes, white, mr, null);
+    }
+
+    /** v3.81: mini card with the theme, the MR chip and the E8 SIM order dots (ords; null = none). */
+    static Bitmap renderMini(ChartData.Pair p, int tf, double livePrice, int wPx, int hPx, float dpW, boolean boxes, boolean mp, int mpBoxes, boolean white, boolean mr, List<ChartOrders.Dot> ords) {
+        useTheme(white);
+        if (tf == ChartData.TF_H8) return renderMiniH8(p, livePrice, wPx, hPx, dpW, boxes, mp, mpBoxes, mr, ords);
+        if (tf == ChartData.TF_M15) return renderMiniM15(p, livePrice, wPx, hPx, dpW, boxes, mp, mpBoxes, mr, ords);
+        if (tf == ChartData.TF_M1) return renderMiniM1(p, livePrice, wPx, hPx, dpW, boxes, mp, mpBoxes, mr, ords);
+        return renderMiniH1(p, livePrice, wPx, hPx, dpW, boxes, mp, mpBoxes, mr, ords);
+    }
+
+    /**
+     * Mini card of the H1 card (v3.50 candles): the newest H1 candles of last
+     * week and this week (compressed x axis with the same 2-slot gap) as
+     * candlesticks, blue up and red down, over a light gold band for last
+     * week, with a dot at the live last price. Optimized for the small card:
+     * only the newest miniCandleSlots(plot) slots are drawn (target slot at
+     * least MINI_CANDLE_DP dp wide; 12 to 48 candles), the price range uses
+     * only the visible candles, and the candles use two reused paints and
+     * float rects (no Path, no RectF per candle).
+     */
+    private static Bitmap renderMiniH1(ChartData.Pair p, double livePrice, int wPx, int hPx, float dpW, boolean boxes, boolean mp, int mpBoxes, boolean mr, List<ChartOrders.Dot> ords) {
         Bitmap bmp = Bitmap.createBitmap(wPx, hPx, Bitmap.Config.RGB_565);
         Canvas cv = new Canvas(bmp);
         cv.drawColor(C_BG);
@@ -597,18 +931,29 @@ final class ChartDraw {
         int off = nLW + ((nLW == 0 || nTW == 0) ? 0 : GAP_SLOTS);
         int slots = off + nTW;
 
+        float u = wPx / dpW; // pixels per dp
+        float pad = 1.2f * u;
+        float top = pad, bot = hPx - pad;
+        float plotW = wPx - 2f * pad;
+        if (plotW < 8f * u || bot - top < 6f * u) return bmp;
+
+        // v3.50: newest candle slots only, so each candle stays wide enough to read.
+        int k0 = miniFirstSlot(slots, miniCandleSlots(plotW / u));
+        int shown = slots - k0;
+        float slot = plotW / shown;
+
+        // Range of the visible candles only; last week's box joins it when its band is visible.
+        boolean band = boxes && p.hasBox && nLW > 0 && nLW > k0;
         double hi = -Double.MAX_VALUE, lo = Double.MAX_VALUE;
-        for (int i = 0; i < nLW; i++) {
-            if (lw.get(i).h > hi) hi = lw.get(i).h;
-            if (lw.get(i).l < lo) lo = lw.get(i).l;
-        }
-        for (int i = 0; i < nTW; i++) {
-            if (tw.get(i).h > hi) hi = tw.get(i).h;
-            if (tw.get(i).l < lo) lo = tw.get(i).l;
-        }
-        if (boxes && p.hasBox && nLW > 0) {
+        if (band) {
             if (p.boxH > hi) hi = p.boxH;
             if (p.boxL < lo) lo = p.boxL;
+        }
+        for (int k = k0; k < slots; k++) {
+            ChartData.Candle c = miniSlotCandle(k, lw, nLW, tw, nTW, off);
+            if (c == null) continue;
+            if (c.h > hi) hi = c.h;
+            if (c.l < lo) lo = c.l;
         }
         if (hi == -Double.MAX_VALUE) return bmp;
         boolean liveOk = !Double.isNaN(livePrice) && livePrice > 0;
@@ -620,54 +965,35 @@ final class ChartDraw {
         if (!(span > 0)) span = Math.max(Math.abs(hi) * 0.002, 1e-9);
         hi += span * 0.08;
         lo -= span * 0.08;
-
-        float u = wPx / dpW; // pixels per dp
-        float pad = 1.2f * u;
-        float top = pad, bot = hPx - pad;
-        float plotW = wPx - 2f * pad;
-        float slot = plotW / slots;
-        if (plotW < 8f * u || bot - top < 6f * u) return bmp;
         final double loV = lo;
         final float kY = (float) ((bot - top) / (hi - lo));
 
-        // Light gold band over last week (hidden when the global BOX switch is off).
-        if (boxes && nLW > 0) {
-            float bandR = pad + Math.min(slots, nLW) * slot;
+        // Light gold band over the visible part of last week (hidden when the global BOX switch is off).
+        if (band) {
             Paint bf = new Paint(Paint.ANTI_ALIAS_FLAG);
             bf.setStyle(Paint.Style.FILL);
             bf.setColor(C_BOX_FILL);
-            cv.drawRect(pad, top, bandR, bot, bf);
+            cv.drawRect(pad, top, pad + Math.min(shown, nLW - k0) * slot, bot, bf);
         }
 
-        // Close-price line of both weeks: blue when the chart is up, red when down.
-        ChartData.Candle firstCandle = nLW > 0 ? lw.get(0) : tw.get(0);
-        int col = lastPrice >= firstCandle.o ? C_UP : C_DOWN;
-        Paint ln = new Paint(Paint.ANTI_ALIAS_FLAG);
-        ln.setStyle(Paint.Style.STROKE);
-        ln.setStrokeWidth(Math.max(1f, 1.3f * u));
-        ln.setStrokeJoin(Paint.Join.ROUND);
-        ln.setStrokeCap(Paint.Cap.ROUND);
-        ln.setColor(col);
-        Path path = new Path();
-        boolean started = false;
+        // Candles of the visible slots (v3.50): wick + body, two reused paints, floats only.
+        Paint wick = miniWickPaint(u);
+        Paint body = miniBodyPaint();
+        float bodyW = Math.max(1.4f, slot * 0.62f);
         float lastX = pad, lastY = bot;
-        for (int k = 0; k < slots; k++) {
-            ChartData.Candle c;
-            if (k < nLW) c = lw.get(k);
-            else if (k >= off && k < off + nTW) c = tw.get(k - off);
-            else continue;
-            float x = pad + (k + 0.5f) * slot;
-            float y = yOf(c.c, loV, kY, bot);
-            if (!started) {
-                path.moveTo(x, y);
-                started = true;
-            } else {
-                path.lineTo(x, y);
-            }
+        for (int k = k0; k < slots; k++) {
+            ChartData.Candle c = miniSlotCandle(k, lw, nLW, tw, nTW, off);
+            if (c == null) continue;
+            float x = pad + (k - k0 + 0.5f) * slot;
+            drawMiniCandle(cv, c, x, loV, kY, bot, top, bodyW, wick, body);
             lastX = x;
-            lastY = y;
+            lastY = yOf(c.c, loV, kY, bot);
         }
-        if (started) cv.drawPath(path, ln);
+
+        // Master Pattern on the mini card (v3.49, look M3): above the candles, below the live dot.
+        if (mp) drawMiniMasterPattern(cv, lw, tw, nLW, nTW, off, pad, slot, loV, kY, bot, top, plotW, u, k0, mpBoxes);
+        // Market Reversal indicator (v3.78, MR chip): above the candles, below the live dot.
+        if (mr) drawMiniReversal(cv, lw, tw, nLW, nTW, off, pad, slot, loV, kY, bot, top, plotW, u, k0, 3600L);
 
         // Dot at the live last price (v3.13): on the right edge when the price is
         // fresh, else on the last close. No link line.
@@ -677,6 +1003,7 @@ final class ChartDraw {
         dp.setColor(C_LAST);
         float dotR = Math.max(1.6f * u, 2.2f);
         cv.drawCircle(liveOk ? pad + plotW : lastX, liveOk ? yP : lastY, dotR, dp);
+        drawOrderDots(cv, ords, pad + plotW, loV, kY, bot, top, u, 1f, true); // v3.81: E8 SIM order dots (order / SL / TP)
         return bmp;
     }
 
@@ -697,7 +1024,7 @@ final class ChartDraw {
      * month's candles (top = last month high, bottom = last month low) with
      * the LAST MONTH tag and the H and L values on the right axis.
      */
-    private static Bitmap renderH8(ChartData.Pair p, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp) {
+    private static Bitmap renderH8(ChartData.Pair p, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll, boolean mr, List<ChartOrders.Dot> ords) {
         Bitmap bmp = Bitmap.createBitmap(wPx, hPx, Bitmap.Config.RGB_565);
         Canvas cv = new Canvas(bmp);
         cv.drawColor(C_BG);
@@ -717,6 +1044,24 @@ final class ChartDraw {
         if (nLM == 0 && nTM == 0) return bmp;
         int off = nLM + ((nLM == 0 || nTM == 0) ? 0 : GAP_SLOTS);
         int slots = off + nTM;
+        // v3.68: zoom shows fewer candles (rightmost 1/z slots) so the candles get wider and taller.
+        if (zoom > 0) {
+            int drop = slots - ChartView.visibleCount(slots, zoom, 8);
+            if (drop > 0) {
+                if (drop < nLM) {
+                    lm = new ArrayList<ChartData.Candle>(lm.subList(drop, nLM));
+                } else {
+                    int d2 = drop - nLM - ((nLM > 0 && nTM > 0) ? GAP_SLOTS : 0);
+                    lm = new ArrayList<ChartData.Candle>();
+                    if (d2 > 0 && nTM > 0) tm = new ArrayList<ChartData.Candle>(tm.subList(Math.min(d2, nTM), nTM));
+                }
+                nLM = lm.size();
+                nTM = tm.size();
+                if (nLM == 0 && nTM == 0) return bmp;
+                off = nLM + ((nLM == 0 || nTM == 0) ? 0 : GAP_SLOTS);
+                slots = off + nTM;
+            }
+        }
 
         double hi = -Double.MAX_VALUE, lo = Double.MAX_VALUE;
         for (int i = 0; i < nLM; i++) {
@@ -738,10 +1083,9 @@ final class ChartDraw {
         double lastPrice = liveOk ? livePrice : lastCandle.c;
         if (lastPrice > hi) hi = lastPrice;
         if (lastPrice < lo) lo = lastPrice;
-        double span = hi - lo;
-        if (!(span > 0)) span = Math.max(Math.abs(hi) * 0.002, 1e-9);
-        hi += span * 0.07;
-        lo -= span * 0.07;
+        double[] pv = ChartView.priceWindow(hi, lo, zoom, scroll);
+        hi = pv[0];
+        lo = pv[1];
 
         float mL = 3f * u, mR = 3f * u, axisW = 42f * sc * u;
         float mT = 8f * sc * u, mB = 22f * sc * u;
@@ -806,7 +1150,7 @@ final class ChartDraw {
             if (boxB - boxT < th + 5f * u && boxT - plotT > th + 3f * u) ty = boxT - 2.2f * u;
             if (ty > plotB) ty = boxB - 1.6f * u;
             Paint plate = new Paint(Paint.ANTI_ALIAS_FLAG);
-            plate.setColor(0xCCFFFFFF);
+            plate.setColor(C_PLATE);
             cv.drawRoundRect(new RectF(tx - 1.4f * u, ty - th * 0.95f, tx + twd + 1.4f * u, ty + th * 0.22f), 1.4f * u, 1.4f * u, plate);
             cv.drawText(tag, tx, ty, tg);
         }
@@ -857,7 +1201,8 @@ final class ChartDraw {
             List<ChartData.Candle> seq = new ArrayList<ChartData.Candle>(n);
             seq.addAll(lm);
             seq.addAll(tm);
-            List<MasterPattern.Box> mpb = MasterPattern.detect(seq);
+            // v3.51: box-count chip: the first mpBoxes boxes, oldest first (1 = the oldest box only).
+            List<MasterPattern.Box> mpb = MasterPattern.firstBoxes(MasterPattern.detect(seq), mpBoxes);
             if (!mpb.isEmpty()) {
                 float[] mpC = new float[n], mpL = new float[n], mpR = new float[n];
                 for (int i = 0; i < nLM; i++) {
@@ -874,9 +1219,30 @@ final class ChartDraw {
             }
         }
 
+        // ---- Market Reversal indicator (v3.78, MR chip): trailing rectangle, SHIFT block, re-test marker ----
+        if (mr) {
+            int n = nLM + nTM;
+            List<ChartData.Candle> mrSeq = new ArrayList<ChartData.Candle>(n);
+            mrSeq.addAll(lm);
+            mrSeq.addAll(tm);
+            float[] mrC = new float[n], mrL = new float[n], mrR = new float[n];
+            for (int i = 0; i < nLM; i++) {
+                mrC[i] = plotL + (i + 0.5f) * slot;
+                mrL[i] = mrC[i] - 0.5f * slot;
+                mrR[i] = mrC[i] + 0.5f * slot;
+            }
+            for (int i = 0; i < nTM; i++) {
+                mrC[nLM + i] = plotL + (off + i + 0.5f) * slot;
+                mrL[nLM + i] = mrC[nLM + i] - 0.5f * slot;
+                mrR[nLM + i] = mrC[nLM + i] + 0.5f * slot;
+            }
+            drawReversal(cv, MarketReversal.detect(mrSeq, 28800L, System.currentTimeMillis() / 1000L), mrSeq, mrL, mrR, mrC, loV, kY, plotB, plotT, u, sc, false);
+        }
+
         // ---- live last price: blue dot on the right edge (v3.13: no dashed price line across the plot) ----
         float yP = clamp(yOf(lastPrice, loV, kY, plotB), plotT, plotB);
         drawLive(cv, plotR, u, sc, yP);
+        drawOrderDots(cv, ords, plotR, loV, kY, plotB, plotT, u, sc, false); // v3.81: E8 SIM order dots (order / SL / TP)
 
         // ---- time labels under the plot (ET): left = first candle day, right =
         //      last candle day and time, interior = UTC Monday 08:00 candles ----
@@ -922,12 +1288,14 @@ final class ChartDraw {
     }
 
     /**
-     * Mini card of the H8 card: the close price of last month's and this
-     * month's 8-hour candles as one line (same 2-slot gap), blue when up and
-     * red when down, over a light gold band for last month, with a dot at the
-     * live last price.
+     * Mini card of the H8 card (v3.50 candles): the newest 8-hour candles of
+     * last month and this month (same 2-slot gap) as candlesticks, blue up
+     * and red down, over a light gold band for last month, with a dot at the
+     * live last price. Same optimization as the H1 mini card: newest
+     * miniCandleSlots(plot) slots only, visible range only, reused paints,
+     * floats only.
      */
-    private static Bitmap renderMiniH8(ChartData.Pair p, double livePrice, int wPx, int hPx, float dpW, boolean boxes) {
+    private static Bitmap renderMiniH8(ChartData.Pair p, double livePrice, int wPx, int hPx, float dpW, boolean boxes, boolean mp, int mpBoxes, boolean mr, List<ChartOrders.Dot> ords) {
         Bitmap bmp = Bitmap.createBitmap(wPx, hPx, Bitmap.Config.RGB_565);
         Canvas cv = new Canvas(bmp);
         cv.drawColor(C_BG);
@@ -946,18 +1314,29 @@ final class ChartDraw {
         int off = nLM + ((nLM == 0 || nTM == 0) ? 0 : GAP_SLOTS);
         int slots = off + nTM;
 
+        float u = wPx / dpW; // pixels per dp
+        float pad = 1.2f * u;
+        float top = pad, bot = hPx - pad;
+        float plotW = wPx - 2f * pad;
+        if (plotW < 8f * u || bot - top < 6f * u) return bmp;
+
+        // v3.50: newest candle slots only, so each candle stays wide enough to read.
+        int k0 = miniFirstSlot(slots, miniCandleSlots(plotW / u));
+        int shown = slots - k0;
+        float slot = plotW / shown;
+
+        // Range of the visible candles only; last month's box joins it when its band is visible.
+        boolean band = boxes && p.hasH8Box && nLM > 0 && nLM > k0;
         double hi = -Double.MAX_VALUE, lo = Double.MAX_VALUE;
-        for (int i = 0; i < nLM; i++) {
-            if (lm.get(i).h > hi) hi = lm.get(i).h;
-            if (lm.get(i).l < lo) lo = lm.get(i).l;
-        }
-        for (int i = 0; i < nTM; i++) {
-            if (tm.get(i).h > hi) hi = tm.get(i).h;
-            if (tm.get(i).l < lo) lo = tm.get(i).l;
-        }
-        if (boxes && p.hasH8Box && nLM > 0) {
+        if (band) {
             if (p.h8BoxH > hi) hi = p.h8BoxH;
             if (p.h8BoxL < lo) lo = p.h8BoxL;
+        }
+        for (int k = k0; k < slots; k++) {
+            ChartData.Candle c = miniSlotCandle(k, lm, nLM, tm, nTM, off);
+            if (c == null) continue;
+            if (c.h > hi) hi = c.h;
+            if (c.l < lo) lo = c.l;
         }
         if (hi == -Double.MAX_VALUE) return bmp;
         boolean liveOk = !Double.isNaN(livePrice) && livePrice > 0;
@@ -969,54 +1348,35 @@ final class ChartDraw {
         if (!(span > 0)) span = Math.max(Math.abs(hi) * 0.002, 1e-9);
         hi += span * 0.08;
         lo -= span * 0.08;
-
-        float u = wPx / dpW; // pixels per dp
-        float pad = 1.2f * u;
-        float top = pad, bot = hPx - pad;
-        float plotW = wPx - 2f * pad;
-        float slot = plotW / slots;
-        if (plotW < 8f * u || bot - top < 6f * u) return bmp;
         final double loV = lo;
         final float kY = (float) ((bot - top) / (hi - lo));
 
-        // Light gold band over last month (hidden when the global BOX switch is off).
-        if (boxes && nLM > 0) {
-            float bandR = pad + Math.min(slots, nLM) * slot;
+        // Light gold band over the visible part of last month (hidden when the global BOX switch is off).
+        if (band) {
             Paint bf = new Paint(Paint.ANTI_ALIAS_FLAG);
             bf.setStyle(Paint.Style.FILL);
             bf.setColor(C_BOX_FILL);
-            cv.drawRect(pad, top, bandR, bot, bf);
+            cv.drawRect(pad, top, pad + Math.min(shown, nLM - k0) * slot, bot, bf);
         }
 
-        // Close-price line of both months: blue when the chart is up, red when down.
-        ChartData.Candle firstCandle = nLM > 0 ? lm.get(0) : tm.get(0);
-        int col = lastPrice >= firstCandle.o ? C_UP : C_DOWN;
-        Paint ln = new Paint(Paint.ANTI_ALIAS_FLAG);
-        ln.setStyle(Paint.Style.STROKE);
-        ln.setStrokeWidth(Math.max(1f, 1.3f * u));
-        ln.setStrokeJoin(Paint.Join.ROUND);
-        ln.setStrokeCap(Paint.Cap.ROUND);
-        ln.setColor(col);
-        Path path = new Path();
-        boolean started = false;
+        // Candles of the visible slots (v3.50): wick + body, two reused paints, floats only.
+        Paint wick = miniWickPaint(u);
+        Paint body = miniBodyPaint();
+        float bodyW = Math.max(1.4f, slot * 0.62f);
         float lastX = pad, lastY = bot;
-        for (int k = 0; k < slots; k++) {
-            ChartData.Candle c;
-            if (k < nLM) c = lm.get(k);
-            else if (k >= off && k < off + nTM) c = tm.get(k - off);
-            else continue;
-            float x = pad + (k + 0.5f) * slot;
-            float y = yOf(c.c, loV, kY, bot);
-            if (!started) {
-                path.moveTo(x, y);
-                started = true;
-            } else {
-                path.lineTo(x, y);
-            }
+        for (int k = k0; k < slots; k++) {
+            ChartData.Candle c = miniSlotCandle(k, lm, nLM, tm, nTM, off);
+            if (c == null) continue;
+            float x = pad + (k - k0 + 0.5f) * slot;
+            drawMiniCandle(cv, c, x, loV, kY, bot, top, bodyW, wick, body);
             lastX = x;
-            lastY = y;
+            lastY = yOf(c.c, loV, kY, bot);
         }
-        if (started) cv.drawPath(path, ln);
+
+        // Master Pattern on the mini card (v3.49, look M3): above the candles, below the live dot.
+        if (mp) drawMiniMasterPattern(cv, lm, tm, nLM, nTM, off, pad, slot, loV, kY, bot, top, plotW, u, k0, mpBoxes);
+        // Market Reversal indicator (v3.78, MR chip): above the candles, below the live dot.
+        if (mr) drawMiniReversal(cv, lm, tm, nLM, nTM, off, pad, slot, loV, kY, bot, top, plotW, u, k0, 28800L);
 
         // Dot at the live last price (v3.13): on the right edge when the price is
         // fresh, else on the last close. No link line.
@@ -1026,6 +1386,7 @@ final class ChartDraw {
         dp.setColor(C_LAST);
         float dotR = Math.max(1.6f * u, 2.2f);
         cv.drawCircle(liveOk ? pad + plotW : lastX, liveOk ? yP : lastY, dotR, dp);
+        drawOrderDots(cv, ords, pad + plotW, loV, kY, bot, top, u, 1f, true); // v3.81: E8 SIM order dots (order / SL / TP)
         return bmp;
     }
 
@@ -1042,7 +1403,7 @@ final class ChartDraw {
      * start, whole hours and window end (ET). Blue dot on the right edge (v3.28:
      * dot only, no price or spread text), as on the other cards.
      */
-    private static Bitmap renderM1(ChartData.Pair p, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp) {
+    private static Bitmap renderM1(ChartData.Pair p, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll, boolean mr, List<ChartOrders.Dot> ords) {
         Bitmap bmp = Bitmap.createBitmap(wPx, hPx, Bitmap.Config.RGB_565);
         Canvas cv = new Canvas(bmp);
         cv.drawColor(C_BG);
@@ -1054,6 +1415,15 @@ final class ChartDraw {
         long boxSec = ChartData.M1_BOX_SEC;
         int candleSlots = ChartData.M1_SLOTS;
         int ext = ChartData.EXT_SLOTS;
+        // v3.68: zoom shows the newest 1/z candles (and fewer extension slots) so the chart scales up.
+        if (zoom > 0) {
+            int visCandles = ChartView.visibleCount(candleSlots, zoom, 8);
+            if (visCandles < candleSlots) {
+                winFrom = winFrom + (long) (candleSlots - visCandles) * sec;
+                candleSlots = visCandles;
+                ext = Math.max(1, (int) Math.ceil(ext / ChartView.zoomFactor(zoom)));
+            }
+        }
         int cols = candleSlots + ext;
         long endT = winFrom + candleSlots * sec;
 
@@ -1081,6 +1451,7 @@ final class ChartDraw {
             bFrom[i] = b.from;
             bHigh[i] = b.high;
             bLow[i] = b.low;
+            if (zoom > 0 && (b.from + boxSec <= winFrom || b.from >= endT)) continue; // outside the zoomed window
             if (b.high > hi) hi = b.high;
             if (b.low < lo) lo = b.low;
         }
@@ -1089,10 +1460,9 @@ final class ChartDraw {
         double lastPrice = liveOk ? livePrice : lastClose;
         if (lastPrice > hi) hi = lastPrice;
         if (lastPrice < lo) lo = lastPrice;
-        double span = hi - lo;
-        if (!(span > 0)) span = Math.max(Math.abs(hi) * 0.002, 1e-9);
-        hi += span * 0.07;
-        lo -= span * 0.07;
+        double[] pv = ChartView.priceWindow(hi, lo, zoom, scroll);
+        hi = pv[0];
+        lo = pv[1];
 
         float mL = 3f * u, mR = 3f * u, mT = 4f * u, mB = 12f * sc * u;
         float axisW = 42f * sc * u;
@@ -1143,6 +1513,11 @@ final class ChartDraw {
             if (x0 < plotL) x0 = plotL;
             float xEnd = plotL + ((bFrom[i] + boxSec - winFrom) / (float) sec) * slot;
             float x1 = Math.min(Math.min(xEnd, maxX), Math.max(candleEndX, x0)); // a box never runs past the newest candle
+            if (bFrom[i] + boxSec <= winFrom) {
+                boxX0[i] = plotL;
+                boxX1[i] = plotL;
+                continue;
+            }
             float yT = yOf(bHigh[i], loV, kY, plotB);
             float yB = yOf(bLow[i], loV, kY, plotB);
             if (yB - yT < 2f * u) {
@@ -1189,7 +1564,7 @@ final class ChartDraw {
         float twd = tg.measureText(tag);
         float th = tg.getTextSize();
         Paint plate = new Paint(Paint.ANTI_ALIAS_FLAG);
-        plate.setColor(0xCCFFFFFF);
+        plate.setColor(C_PLATE);
         for (int i = 0; i < nb; i++) {
             if (boxX1[i] - boxX0[i] < twd + 6f * u) continue; // box too narrow for the tag
             float tx = boxX0[i] + 3f * u;
@@ -1244,7 +1619,8 @@ final class ChartDraw {
 
         // ---- Master Pattern contraction boxes (look B, v3.29): per-widget MP chip ----
         if (mp) {
-            List<MasterPattern.Box> mpb = MasterPattern.detect(cs);
+            // v3.51: box-count chip: the first mpBoxes boxes, oldest first (1 = the oldest box only).
+            List<MasterPattern.Box> mpb = MasterPattern.firstBoxes(MasterPattern.detect(cs), mpBoxes);
             if (!mpb.isEmpty()) {
                 int n = cs.size();
                 float[] mpC = new float[n], mpL = new float[n], mpR = new float[n];
@@ -1264,9 +1640,29 @@ final class ChartDraw {
             }
         }
 
+        // ---- Market Reversal indicator (v3.78, MR chip): trailing rectangle, SHIFT block, re-test marker ----
+        if (mr) {
+            int n = cs.size();
+            float[] mrC = new float[n], mrL = new float[n], mrR = new float[n];
+            for (int i = 0; i < n; i++) {
+                int idx = shortSlot(cs.get(i).t, winFrom, sec, candleSlots);
+                if (idx < 0) {
+                    mrC[i] = Float.NaN;
+                    mrL[i] = Float.NaN;
+                    mrR[i] = Float.NaN;
+                    continue;
+                }
+                mrC[i] = plotL + (idx + 0.5f) * slot;
+                mrL[i] = mrC[i] - 0.5f * slot;
+                mrR[i] = mrC[i] + 0.5f * slot;
+            }
+            drawReversal(cv, MarketReversal.detect(cs, sec, System.currentTimeMillis() / 1000L), cs, mrL, mrR, mrC, loV, kY, plotB, plotT, u, sc, false);
+        }
+
         // ---- live last price: blue dot on the right edge (v3.13: no dashed price line across the plot) ----
         float yP = clamp(yOf(lastPrice, loV, kY, plotB), plotT, plotB);
         drawLive(cv, plotR, u, sc, yP);
+        drawOrderDots(cv, ords, plotR, loV, kY, plotB, plotT, u, sc, false); // v3.81: E8 SIM order dots (order / SL / TP)
 
         // ---- time labels under the plot: window start, whole hours, window end (ET) ----
         Paint tl = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -1313,7 +1709,7 @@ final class ChartDraw {
      * stay 28 dp clear of a date label. Blue dot on the right edge (v3.28: dot
      * only, no price or spread text; no dashed price line across the plot).
      */
-    private static Bitmap renderM15(ChartData.Pair p, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp) {
+    private static Bitmap renderM15(ChartData.Pair p, double livePrice, float sc, int wPx, int hPx, float dpW, float dpH, boolean boxes, boolean mp, int mpBoxes, int zoom, int scroll, boolean mr, List<ChartOrders.Dot> ords) {
         Bitmap bmp = Bitmap.createBitmap(wPx, hPx, Bitmap.Config.RGB_565);
         Canvas cv = new Canvas(bmp);
         cv.drawColor(C_BG);
@@ -1324,6 +1720,15 @@ final class ChartDraw {
         long sec = ChartData.M15_SEC;
         int candleSlots = ChartData.M15_SLOTS;
         int ext = ChartData.EXT_SLOTS;
+        // v3.68: zoom shows the newest 1/z candles (and fewer extension slots) so the chart scales up.
+        if (zoom > 0) {
+            int visCandles = ChartView.visibleCount(candleSlots, zoom, 8);
+            if (visCandles < candleSlots) {
+                winFrom = winFrom + (long) (candleSlots - visCandles) * sec;
+                candleSlots = visCandles;
+                ext = Math.max(1, (int) Math.ceil(ext / ChartView.zoomFactor(zoom)));
+            }
+        }
         int cols = candleSlots + ext;
         long endT = winFrom + candleSlots * sec;
 
@@ -1383,17 +1788,9 @@ final class ChartDraw {
         double lastPrice = liveOk ? livePrice : lastClose;
         if (lastPrice > hi) hi = lastPrice;
         if (lastPrice < lo) lo = lastPrice;
-        // Pattern Agent levels of the latest bot M15 signal (v3.25): keep entry, TP and SL inside the plot.
-        PatternData.Result lv = patLevels;
-        boolean lvOk = lv != null && lv.isSignal();
-        if (lvOk) {
-            hi = Math.max(hi, Math.max(lv.tp, Math.max(lv.sl, lv.live)));
-            lo = Math.min(lo, Math.min(lv.tp, Math.min(lv.sl, lv.live)));
-        }
-        double span = hi - lo;
-        if (!(span > 0)) span = Math.max(Math.abs(hi) * 0.002, 1e-9);
-        hi += span * 0.07;
-        lo -= span * 0.07;
+        double[] pv = ChartView.priceWindow(hi, lo, zoom, scroll);
+        hi = pv[0];
+        lo = pv[1];
 
         float mL = 3f * u, mR = 3f * u, mT = 4f * u, mB = 12f * sc * u;
         float axisW = 42f * sc * u;
@@ -1522,7 +1919,7 @@ final class ChartDraw {
         String tag = "ASIA";
         float twd = tg.measureText(tag);
         Paint plate = new Paint(Paint.ANTI_ALIAS_FLAG);
-        plate.setColor(0xEBFFFFFF);
+        plate.setColor(C_PLATE);
         float[] tagX = new float[nb], tagY = new float[nb];
         for (int i = 0; i < nb; i++) {
             float px0 = boxX0[i] + 1.5f * u;
@@ -1591,7 +1988,8 @@ final class ChartDraw {
 
         // ---- Master Pattern contraction boxes (look B, v3.29): per-widget MP chip ----
         if (mp) {
-            List<MasterPattern.Box> mpb = MasterPattern.detect(cs);
+            // v3.51: box-count chip: the first mpBoxes boxes, oldest first (1 = the oldest box only).
+            List<MasterPattern.Box> mpb = MasterPattern.firstBoxes(MasterPattern.detect(cs), mpBoxes);
             if (!mpb.isEmpty()) {
                 int n = cs.size();
                 float[] mpC = new float[n], mpL = new float[n], mpR = new float[n];
@@ -1611,9 +2009,29 @@ final class ChartDraw {
             }
         }
 
+        // ---- Market Reversal indicator (v3.78, MR chip): trailing rectangle, SHIFT block, re-test marker (M15 block added v3.79: it was missing here) ----
+        if (mr) {
+            int n = cs.size();
+            float[] mrC = new float[n], mrL = new float[n], mrR = new float[n];
+            for (int i = 0; i < n; i++) {
+                int idx = shortSlot(cs.get(i).t, winFrom, sec, candleSlots);
+                if (idx < 0) {
+                    mrC[i] = Float.NaN;
+                    mrL[i] = Float.NaN;
+                    mrR[i] = Float.NaN;
+                    continue;
+                }
+                mrC[i] = plotL + (idx + 0.5f) * slot;
+                mrL[i] = mrC[i] - 0.5f * slot;
+                mrR[i] = mrC[i] + 0.5f * slot;
+            }
+            drawReversal(cv, MarketReversal.detect(cs, sec, System.currentTimeMillis() / 1000L), cs, mrL, mrR, mrC, loV, kY, plotB, plotT, u, sc, false);
+        }
+
         // ---- live last price: blue dot on the right edge (v3.28: dot only, no plate) ----
         float yP = clamp(yOf(lastPrice, loV, kY, plotB), plotT, plotB);
         drawLive(cv, plotR, u, sc, yP);
+        drawOrderDots(cv, ords, plotR, loV, kY, plotB, plotT, u, sc, false); // v3.81: E8 SIM order dots (order / SL / TP)
 
         // ---- time labels under the plot: ET date in bold at midnight ("Wed 23"),
         //      "HH:00" at the other 6-hour lines when 28 dp clear of a date label ----
@@ -1634,7 +2052,7 @@ final class ChartDraw {
         Paint dtx = new Paint(Paint.ANTI_ALIAS_FLAG);
         dtx.setTypeface(bold);
         dtx.setTextSize(7.4f * sc * u);
-        dtx.setColor(0xFF16233A);
+        dtx.setColor(C_LABEL);
         for (int i = 0; i < ng; i++) {
             if (gDate[i]) cv.drawText(ChartData.dayLabel(gt[i]), glx[i], tbMid, dtx);
         }
@@ -1649,38 +2067,7 @@ final class ChartDraw {
             }
             if (!near) cv.drawText(ChartData.hm(gt[i]), glx[i], tbMid, tl);
         }
-        if (lvOk) drawPatternLevels(cv, lv, lo, hi, kY, plotT, plotB, plotL, maxX, u, sc);
         return bmp;
-    }
-
-    /**
-     * Pattern Agent levels on the M15 card (v3.25): dashed lines across the
-     * plot for entry (blue), TP (green) and SL (red) with a short right label
-     * (E / TP / SL and the price). Lines outside the plot are skipped.
-     */
-    private static void drawPatternLevels(Canvas cv, PatternData.Result lv, double lo, double hi, float kY,
-                                          float plotT, float plotB, float plotL, float maxX, float u, float sc) {
-        double[] vals = {lv.live, lv.tp, lv.sl};
-        int[] cols = {0xFF1E86E0, 0xFF2E9E44, 0xFFC0392B};
-        String[] labs = {"E", "TP", "SL"};
-        Paint ln = new Paint(Paint.ANTI_ALIAS_FLAG);
-        ln.setStyle(Paint.Style.STROKE);
-        ln.setStrokeWidth(Math.max(1f, 1.05f * u));
-        ln.setPathEffect(new DashPathEffect(new float[]{3f * u, 2f * u}, 0f));
-        Paint tx = new Paint(Paint.ANTI_ALIAS_FLAG);
-        tx.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
-        tx.setTextSize(6.2f * sc * u);
-        tx.setTextAlign(Paint.Align.RIGHT);
-        for (int i = 0; i < 3; i++) {
-            double v = vals[i];
-            if (!(v > 0) || v < lo || v > hi) continue;
-            float y = yOf(v, lo, kY, plotB);
-            if (y < plotT - 0.5f * u || y > plotB + 0.5f * u) continue;
-            ln.setColor(cols[i]);
-            tx.setColor(cols[i]);
-            cv.drawLine(plotL, y, maxX, y, ln);
-            cv.drawText(labs[i] + " " + ChartData.px(v, lv.prec), maxX - 1.5f * u, y - 1.6f * u, tx);
-        }
     }
 
     /** Slot index of a candle start on a short card (0 .. candleSlots-1); -1 when outside the window. */
@@ -1691,12 +2078,14 @@ final class ChartDraw {
     }
 
     /**
-     * Mini card of the M1 card: the close price of the window as one line,
-     * blue when the window is up and red when it is down, over a light gold
-     * band on each box span (the first-half-hour boxes), with a dot at the
-     * live last price.
+     * Mini card of the M1 card (v3.50 candles): the newest 1-minute candles
+     * of the 2-hour window as candlesticks, blue up and red down, over a
+     * light gold band on each box span (the first-half-hour boxes), with a
+     * dot at the live last price. Same optimization as the H1 mini card:
+     * newest miniCandleSlots(plot) slots only, visible range only, reused
+     * paints, floats only.
      */
-    private static Bitmap renderMiniM1(ChartData.Pair p, double livePrice, int wPx, int hPx, float dpW, boolean boxes) {
+    private static Bitmap renderMiniM1(ChartData.Pair p, double livePrice, int wPx, int hPx, float dpW, boolean boxes, boolean mp, int mpBoxes, boolean mr, List<ChartOrders.Dot> ords) {
         Bitmap bmp = Bitmap.createBitmap(wPx, hPx, Bitmap.Config.RGB_565);
         Canvas cv = new Canvas(bmp);
         cv.drawColor(C_BG);
@@ -1706,13 +2095,25 @@ final class ChartDraw {
         long sec = ChartData.M1_SEC;
         int candleSlots = ChartData.M1_SLOTS;
         if (cs.isEmpty() || winFrom <= 0) return bmp;
-        int lastIdx = 0;
+
+        float u = wPx / dpW; // pixels per dp
+        float pad = 1.2f * u;
+        float top = pad, bot = hPx - pad;
+        float plotW = wPx - 2f * pad;
+        if (plotW < 8f * u || bot - top < 6f * u) return bmp;
+
+        // v3.50: newest candle slots only, so each candle stays wide enough to read.
+        int k0 = miniFirstSlot(candleSlots, miniCandleSlots(plotW / u));
+        int shown = candleSlots - k0;
+        float slot = plotW / shown;
+
+        int lastIdx = k0;
         boolean any = false;
         double hi = -Double.MAX_VALUE, lo = Double.MAX_VALUE;
         for (int i = 0; i < cs.size(); i++) {
             ChartData.Candle c = cs.get(i);
             int idx = shortSlot(c.t, winFrom, sec, candleSlots);
-            if (idx < 0) continue;
+            if (idx < k0) continue;
             any = true;
             if (idx > lastIdx) lastIdx = idx;
             if (c.h > hi) hi = c.h;
@@ -1727,56 +2128,44 @@ final class ChartDraw {
         if (!(span > 0)) span = Math.max(Math.abs(hi) * 0.002, 1e-9);
         hi += span * 0.08;
         lo -= span * 0.08;
-
-        float u = wPx / dpW; // pixels per dp
-        float pad = 1.2f * u;
-        float top = pad, bot = hPx - pad;
-        float plotW = wPx - 2f * pad;
-        float slot = plotW / candleSlots;
-        if (plotW < 8f * u || bot - top < 6f * u) return bmp;
         final double loV = lo;
         final float kY = (float) ((bot - top) / (hi - lo));
 
-        // Light gold band over each box span (hidden when the global BOX switch is off).
-        Paint bf = new Paint(Paint.ANTI_ALIAS_FLAG);
-        bf.setStyle(Paint.Style.FILL);
-        bf.setColor(C_BOX_FILL);
+        // Light gold band over the visible part of each box span (hidden when the global BOX switch is off).
         if (boxes) {
+            Paint bf = new Paint(Paint.ANTI_ALIAS_FLAG);
+            bf.setStyle(Paint.Style.FILL);
+            bf.setColor(C_BOX_FILL);
             for (int i = 0; i < p.m1Boxes.size(); i++) {
                 ChartData.Box b = p.m1Boxes.get(i);
-                float bx0 = pad + Math.max(0f, (b.from - winFrom) / (float) sec) * slot;
-                float bx1 = pad + Math.min((float) candleSlots, Math.min((float) (lastIdx + 1), (b.from + ChartData.M1_BOX_SEC - winFrom) / (float) sec)) * slot;
+                float s0 = Math.max((float) k0, (b.from - winFrom) / (float) sec);
+                float s1 = Math.min((float) candleSlots, Math.min((float) (lastIdx + 1), (b.from + ChartData.M1_BOX_SEC - winFrom) / (float) sec));
+                if (s1 <= s0) continue;
+                float bx0 = pad + (s0 - k0) * slot;
+                float bx1 = pad + (s1 - k0) * slot;
                 if (bx1 > bx0) cv.drawRect(bx0, top, bx1, bot, bf);
             }
         }
 
-        // Close-price line of the window: blue when the window is up, red when down.
-        int col = lastPrice >= cs.get(0).o ? C_UP : C_DOWN;
-        Paint ln = new Paint(Paint.ANTI_ALIAS_FLAG);
-        ln.setStyle(Paint.Style.STROKE);
-        ln.setStrokeWidth(Math.max(1f, 1.3f * u));
-        ln.setStrokeJoin(Paint.Join.ROUND);
-        ln.setStrokeCap(Paint.Cap.ROUND);
-        ln.setColor(col);
-        Path path = new Path();
-        boolean started = false;
+        // Candles of the visible slots (v3.50): wick + body, two reused paints, floats only.
+        Paint wick = miniWickPaint(u);
+        Paint body = miniBodyPaint();
+        float bodyW = Math.max(1.4f, slot * 0.62f);
         float lastX = pad, lastY = bot;
         for (int i = 0; i < cs.size(); i++) {
             ChartData.Candle c = cs.get(i);
             int idx = shortSlot(c.t, winFrom, sec, candleSlots);
-            if (idx < 0) continue;
-            float x = pad + (idx + 0.5f) * slot;
-            float y = yOf(c.c, loV, kY, bot);
-            if (!started) {
-                path.moveTo(x, y);
-                started = true;
-            } else {
-                path.lineTo(x, y);
-            }
+            if (idx < k0) continue;
+            float x = pad + (idx - k0 + 0.5f) * slot;
+            drawMiniCandle(cv, c, x, loV, kY, bot, top, bodyW, wick, body);
             lastX = x;
-            lastY = y;
+            lastY = yOf(c.c, loV, kY, bot);
         }
-        if (started) cv.drawPath(path, ln);
+
+        // Master Pattern on the mini card (v3.49, look M3): above the candles, below the live dot.
+        if (mp) drawMiniMasterPatternSlots(cv, cs, winFrom, sec, candleSlots, pad, slot, loV, kY, bot, top, plotW, u, k0, mpBoxes);
+        // Market Reversal indicator (v3.78, MR chip): above the candles, below the live dot.
+        if (mr) drawMiniReversalSlots(cv, cs, winFrom, sec, candleSlots, pad, slot, loV, kY, bot, top, plotW, u, k0, sec);
 
         // Dot at the live last price (v3.13): on the right edge when the price is
         // fresh, else on the last close. No link line.
@@ -1786,16 +2175,19 @@ final class ChartDraw {
         dp.setColor(C_LAST);
         float dotR = Math.max(1.6f * u, 2.2f);
         cv.drawCircle(liveOk ? pad + plotW : lastX, liveOk ? yP : lastY, dotR, dp);
+        drawOrderDots(cv, ords, pad + plotW, loV, kY, bot, top, u, 1f, true); // v3.81: E8 SIM order dots (order / SL / TP)
         return bmp;
     }
 
     /**
-     * Mini card of the M15 Asia card: the close price of the 48-hour window as
-     * one line, blue when the window is up and red when it is down, over a
-     * light gold band on each Asia box (UTC day 00:00-07:00), with a dot at
-     * the live last price.
+     * Mini card of the M15 Asia card (v3.50 candles): the newest 15-minute
+     * candles of the 48-hour window as candlesticks, blue up and red down,
+     * over a light gold band on each Asia box (UTC day 00:00-07:00), with a
+     * dot at the live last price. Same optimization as the H1 mini card:
+     * newest miniCandleSlots(plot) slots only, visible range only, reused
+     * paints, floats only.
      */
-    private static Bitmap renderMiniM15(ChartData.Pair p, double livePrice, int wPx, int hPx, float dpW, boolean boxes) {
+    private static Bitmap renderMiniM15(ChartData.Pair p, double livePrice, int wPx, int hPx, float dpW, boolean boxes, boolean mp, int mpBoxes, boolean mr, List<ChartOrders.Dot> ords) {
         Bitmap bmp = Bitmap.createBitmap(wPx, hPx, Bitmap.Config.RGB_565);
         Canvas cv = new Canvas(bmp);
         cv.drawColor(C_BG);
@@ -1805,13 +2197,25 @@ final class ChartDraw {
         long sec = ChartData.M15_SEC;
         int candleSlots = ChartData.M15_SLOTS;
         if (cs.isEmpty() || winFrom <= 0) return bmp;
-        int lastIdx = 0;
+
+        float u = wPx / dpW; // pixels per dp
+        float pad = 1.2f * u;
+        float top = pad, bot = hPx - pad;
+        float plotW = wPx - 2f * pad;
+        if (plotW < 8f * u || bot - top < 6f * u) return bmp;
+
+        // v3.50: newest candle slots only, so each candle stays wide enough to read.
+        int k0 = miniFirstSlot(candleSlots, miniCandleSlots(plotW / u));
+        int shown = candleSlots - k0;
+        float slot = plotW / shown;
+
+        int lastIdx = k0;
         boolean any = false;
         double hi = -Double.MAX_VALUE, lo = Double.MAX_VALUE;
         for (int i = 0; i < cs.size(); i++) {
             ChartData.Candle c = cs.get(i);
             int idx = shortSlot(c.t, winFrom, sec, candleSlots);
-            if (idx < 0) continue;
+            if (idx < k0) continue;
             any = true;
             if (idx > lastIdx) lastIdx = idx;
             if (c.h > hi) hi = c.h;
@@ -1826,67 +2230,324 @@ final class ChartDraw {
         if (!(span > 0)) span = Math.max(Math.abs(hi) * 0.002, 1e-9);
         hi += span * 0.08;
         lo -= span * 0.08;
-
-        float u = wPx / dpW; // pixels per dp
-        float pad = 1.2f * u;
-        float top = pad, bot = hPx - pad;
-        float plotW = wPx - 2f * pad;
-        float slot = plotW / candleSlots;
-        if (plotW < 8f * u || bot - top < 6f * u) return bmp;
         final double loV = lo;
         final float kY = (float) ((bot - top) / (hi - lo));
 
-        // Light gold band over each Asia box span (UTC day 00:00-07:00) that has rows (hidden when the global BOX switch is off).
-        Paint bf = new Paint(Paint.ANTI_ALIAS_FLAG);
-        bf.setStyle(Paint.Style.FILL);
-        bf.setColor(C_BOX_FILL);
-        long endT = winFrom + candleSlots * sec;
+        // Light gold band over the visible part of each Asia box span (UTC day 00:00-07:00) that has rows (hidden when the global BOX switch is off).
         if (boxes) {
+            Paint bf = new Paint(Paint.ANTI_ALIAS_FLAG);
+            bf.setStyle(Paint.Style.FILL);
+            bf.setColor(C_BOX_FILL);
+            long endT = winFrom + candleSlots * sec;
             for (long a0 = ChartData.utcDayStart(winFrom); a0 < endT; a0 += ChartData.DAY_SEC) {
                 long a1 = a0 + ChartData.ASIA_END_SEC;
                 if (a1 <= winFrom || ChartData.asiaHL(cs, a0) == null) continue;
-                float bx0 = pad + Math.max(0f, (a0 - winFrom) / (float) sec) * slot;
-                float bx1 = pad + Math.min(candleSlots, Math.min((float) (lastIdx + 1), (a1 - winFrom) / (float) sec)) * slot;
+                float s0 = Math.max((float) k0, (a0 - winFrom) / (float) sec);
+                float s1 = Math.min((float) candleSlots, Math.min((float) (lastIdx + 1), (a1 - winFrom) / (float) sec));
+                if (s1 <= s0) continue;
+                float bx0 = pad + (s0 - k0) * slot;
+                float bx1 = pad + (s1 - k0) * slot;
                 if (bx1 > bx0) cv.drawRect(bx0, top, bx1, bot, bf);
             }
         }
 
-        // Close-price line of the window: blue when the window is up, red when down.
-        int col = lastPrice >= cs.get(0).o ? C_UP : C_DOWN;
-        Paint ln = new Paint(Paint.ANTI_ALIAS_FLAG);
-        ln.setStyle(Paint.Style.STROKE);
-        ln.setStrokeWidth(Math.max(1f, 1.3f * u));
-        ln.setStrokeJoin(Paint.Join.ROUND);
-        ln.setStrokeCap(Paint.Cap.ROUND);
-        ln.setColor(col);
-        Path path = new Path();
-        boolean started = false;
+        // Candles of the visible slots (v3.50): wick + body, two reused paints, floats only.
+        Paint wick = miniWickPaint(u);
+        Paint body = miniBodyPaint();
+        float bodyW = Math.max(1.4f, slot * 0.62f);
         float lastX = pad, lastY = bot;
         for (int i = 0; i < cs.size(); i++) {
             ChartData.Candle c = cs.get(i);
             int idx = shortSlot(c.t, winFrom, sec, candleSlots);
-            if (idx < 0) continue;
-            float x = pad + (idx + 0.5f) * slot;
-            float y = yOf(c.c, loV, kY, bot);
-            if (!started) {
-                path.moveTo(x, y);
-                started = true;
-            } else {
-                path.lineTo(x, y);
-            }
+            if (idx < k0) continue;
+            float x = pad + (idx - k0 + 0.5f) * slot;
+            drawMiniCandle(cv, c, x, loV, kY, bot, top, bodyW, wick, body);
             lastX = x;
-            lastY = y;
+            lastY = yOf(c.c, loV, kY, bot);
         }
-        if (started) cv.drawPath(path, ln);
 
-        // Dot at the live last price: on the right edge when the price is fresh, else on the last close.
+        // Master Pattern on the mini card (v3.49, look M3): above the candles, below the live dot.
+        if (mp) drawMiniMasterPatternSlots(cv, cs, winFrom, sec, candleSlots, pad, slot, loV, kY, bot, top, plotW, u, k0, mpBoxes);
+        // Market Reversal indicator (v3.78, MR chip): above the candles, below the live dot.
+        if (mr) drawMiniReversalSlots(cv, cs, winFrom, sec, candleSlots, pad, slot, loV, kY, bot, top, plotW, u, k0, sec);
+
+        // Dot at the live last price: on the right edge when the price is fresh, else on the last close. No link line.
         float yP = clamp(yOf(lastPrice, loV, kY, bot), top, bot);
         Paint dp = new Paint(Paint.ANTI_ALIAS_FLAG);
         dp.setStyle(Paint.Style.FILL);
         dp.setColor(C_LAST);
         float dotR = Math.max(1.6f * u, 2.2f);
         cv.drawCircle(liveOk ? pad + plotW : lastX, liveOk ? yP : lastY, dotR, dp);
+        drawOrderDots(cv, ords, pad + plotW, loV, kY, bot, top, u, 1f, true); // v3.81: E8 SIM order dots (order / SL / TP)
         return bmp;
+    }
+
+    /**
+     * Master Pattern on the mini cards (v3.49, look M3): only the grey
+     * contraction box (solid when confirmed, dashed while waiting) and a small
+     * orange dot on the right edge of the plot at the sensitive level. No line
+     * across the chart, no leg dots, no text, no price tag. xL / xR = left and
+     * right pixel edge of each candle of the list passed to MasterPattern.detect.
+     * v3.51: maxBoxes = how many boxes are drawn (1..6, the oldest boxes that
+     * touch the visible plot first; boxes outside the window are skipped and
+     * do not count).
+     */
+    /** v3.78: Market Reversal indicator on the mini H1 / H8 card (MR chip): bar positions of the two candle lists. */
+    private static void drawMiniReversal(Canvas cv, List<ChartData.Candle> a, List<ChartData.Candle> b, int nA, int nB, int off,
+                                         float pad, float slot, double loV, float kY, float bot, float top, float plotW, float u, int k0, long tfSec) {
+        int n = nA + nB;
+        if (n == 0) return;
+        List<ChartData.Candle> seq = new ArrayList<ChartData.Candle>(n);
+        seq.addAll(a);
+        seq.addAll(b);
+        float[] rC = new float[n], rL = new float[n], rR = new float[n];
+        for (int i = 0; i < nA; i++) {
+            int k = i - k0;
+            if (k < 0) { rC[i] = Float.NaN; rL[i] = Float.NaN; rR[i] = Float.NaN; continue; }
+            rC[i] = pad + (k + 0.5f) * slot;
+            rL[i] = rC[i] - 0.5f * slot;
+            rR[i] = rC[i] + 0.5f * slot;
+        }
+        for (int i = 0; i < nB; i++) {
+            int ix = nA + i;
+            int k = off + i - k0;
+            if (k < 0) { rC[ix] = Float.NaN; rL[ix] = Float.NaN; rR[ix] = Float.NaN; continue; }
+            rC[ix] = pad + (k + 0.5f) * slot;
+            rL[ix] = rC[ix] - 0.5f * slot;
+            rR[ix] = rC[ix] + 0.5f * slot;
+        }
+        drawReversal(cv, MarketReversal.detect(seq, tfSec, System.currentTimeMillis() / 1000L), seq, rL, rR, rC, loV, kY, bot, top, u, 1f, true);
+    }
+
+    /** v3.78: Market Reversal indicator on the mini M1 / M15 card (MR chip). */
+    private static void drawMiniReversalSlots(Canvas cv, List<ChartData.Candle> cs, long winFrom, long sec, int candleSlots,
+                                              float pad, float slot, double loV, float kY, float bot, float top, float plotW, float u, int k0, long tfSec) {
+        int n = cs.size();
+        if (n == 0) return;
+        float[] rC = new float[n], rL = new float[n], rR = new float[n];
+        for (int i = 0; i < n; i++) {
+            int idx = shortSlot(cs.get(i).t, winFrom, sec, candleSlots);
+            if (idx < k0) { rC[i] = Float.NaN; rL[i] = Float.NaN; rR[i] = Float.NaN; continue; }
+            rC[i] = pad + (idx - k0 + 0.5f) * slot;
+            rL[i] = rC[i] - 0.5f * slot;
+            rR[i] = rC[i] + 0.5f * slot;
+        }
+        drawReversal(cv, MarketReversal.detect(cs, tfSec, System.currentTimeMillis() / 1000L), cs, rL, rR, rC, loV, kY, bot, top, u, 1f, true);
+    }
+
+    /**
+     * v3.78: Market Reversal indicator (MR chip) on a candle chart. v3.80 (user pick): current
+     * setup only - the trailing grey rectangle that follows price (the newest run, when it is
+     * newer than the last shift), the open or re-tested SHIFT block (amber fill and outline,
+     * dashed break-close line across it; a block that failed, expired or was replaced by a newer
+     * shift is not drawn), a red (SHORT, above the high) or blue (LONG, below the low) triangle
+     * at the SHIFT candle, and a yellow dot at the RE-TEST close. Old runs and old blocks are
+     * not drawn.
+     * cs: the candle list passed to MarketReversal.detect; xL / xR / xC: its bar edges and
+     * centre in pixels (NaN = bar not visible).
+     */
+    /** v3.79 diagnostics: what the last drawReversal call drew (rectangle / block / block end); logged as rev= in chart.ok<id>. */
+    static volatile String lastRev = "-";
+
+    private static void drawReversal(Canvas cv, MarketReversal.Result res, List<ChartData.Candle> cs,
+                                     float[] xL, float[] xR, float[] xC, double loV, float kY, float plotB, float plotT,
+                                     float u, float sc, boolean mini) {
+        if (res == null || cs == null || xL == null || xR == null || xC == null) return;
+        final int n = Math.min(cs.size(), xC.length);
+        final MarketReversal.Block lb = res.blocks.isEmpty() ? null : res.blocks.get(res.blocks.size() - 1);
+        final boolean blockLive = lb != null && (lb.end.length() == 0 || "retest".equals(lb.end));
+        int visRect = 0, visBlock = 0;
+
+        // 1. the trailing rectangle that follows price: the newest run only, and only when it is
+        //    newer than the last shift (or when there is no block yet).
+        MarketReversal.Run lr = res.runs.isEmpty() ? null : res.runs.get(res.runs.size() - 1);
+        if (lr != null && (lb == null || lr.to > lb.from)) {
+            int a = -1, e = -1;
+            for (int i = Math.max(0, lr.from); i <= lr.to && i < n; i++) {
+                if (Float.isNaN(xC[i])) continue;
+                if (a < 0) a = i;
+                e = i;
+            }
+            if (a >= 0) {
+                Paint rp = new Paint(Paint.ANTI_ALIAS_FLAG);
+                rp.setStyle(Paint.Style.STROKE);
+                rp.setStrokeWidth(Math.max(1f, 0.9f * u));
+                rp.setColor(C_REV_RECT);
+                if (!mini) rp.setPathEffect(new DashPathEffect(new float[]{2.4f * u, 2.0f * u}, 0f));
+                float y0 = clamp(yOf(lr.hi, loV, kY, plotB), plotT, plotB);
+                float y1 = clamp(yOf(lr.lo, loV, kY, plotB), plotT, plotB);
+                if (y1 - y0 < 1.4f * u) {
+                    float mid = (y0 + y1) * 0.5f;
+                    y0 = mid - 0.7f * u;
+                    y1 = mid + 0.7f * u;
+                }
+                if (y0 < plotT) y0 = plotT;
+                if (y1 > plotB) y1 = plotB;
+                if (y1 > y0) {
+                    cv.drawRect(xL[a], y0, xR[e], y1, rp);
+                    visRect = 1;
+                }
+            }
+        }
+
+        // 2. the SHIFT block (open or re-tested only): amber fill and outline, dashed break close across it.
+        if (blockLive) {
+            Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+            fill.setStyle(Paint.Style.FILL);
+            fill.setColor(C_REV_FILL);
+            Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+            line.setStyle(Paint.Style.STROKE);
+            line.setStrokeWidth(Math.max(1f, (mini ? 0.9f : 1.1f) * u));
+            line.setColor(C_REV_LINE);
+            int a = -1, e = -1;
+            for (int i = Math.max(0, lb.from); i <= lb.to && i < n; i++) {
+                if (Float.isNaN(xC[i])) continue;
+                if (a < 0) a = i;
+                e = i;
+            }
+            if (a >= 0) {
+                float y0 = clamp(yOf(lb.hi, loV, kY, plotB), plotT, plotB);
+                float y1 = clamp(yOf(lb.lo, loV, kY, plotB), plotT, plotB);
+                if (y1 - y0 < 1.8f * u) {
+                    float mid = (y0 + y1) * 0.5f;
+                    y0 = mid - 0.9f * u;
+                    y1 = mid + 0.9f * u;
+                }
+                if (y0 < plotT) y0 = plotT;
+                if (y1 > plotB) y1 = plotB;
+                if (y1 > y0) {
+                    cv.drawRect(xL[a], y0, xR[e], y1, fill);
+                    cv.drawRect(xL[a], y0, xR[e], y1, line);
+                    visBlock = 1;
+                    Paint dash = new Paint(Paint.ANTI_ALIAS_FLAG);
+                    dash.setStyle(Paint.Style.STROKE);
+                    dash.setStrokeWidth(Math.max(0.8f, 0.9f * u));
+                    dash.setColor(C_REV_BREAK);
+                    dash.setPathEffect(new DashPathEffect(new float[]{2.8f * u, 2.2f * u}, 0f));
+                    float yB = clamp(yOf(lb.breakClose, loV, kY, plotB), plotT, plotB);
+                    cv.drawLine(xL[a], yB, xR[e], yB, dash);
+                }
+            }
+
+            // 3. markers: SHIFT triangle at the shift candle, yellow RE-TEST dot at the re-test close.
+            Paint tri = new Paint(Paint.ANTI_ALIAS_FLAG);
+            tri.setStyle(Paint.Style.FILL);
+            float s = (mini ? 2.0f : 3.0f * sc) * u;
+            int i = lb.from;
+            if (i >= 0 && i < n && !Float.isNaN(xC[i])) {
+                ChartData.Candle c = cs.get(i);
+                float cx = xC[i];
+                Path pth = new Path();
+                if ("SHORT".equals(lb.dir)) {
+                    tri.setColor(C_REV_SHORT);
+                    float tip = clamp(yOf(c.h, loV, kY, plotB) - 1.6f * u, plotT + 2f * s + 0.5f * u, plotB);
+                    pth.moveTo(cx, tip);
+                    pth.lineTo(cx - s, tip - 2f * s);
+                    pth.lineTo(cx + s, tip - 2f * s);
+                } else {
+                    tri.setColor(C_REV_LONG);
+                    float tip = clamp(yOf(c.l, loV, kY, plotB) + 1.6f * u, plotT, plotB - 2f * s - 0.5f * u);
+                    pth.moveTo(cx, tip);
+                    pth.lineTo(cx - s, tip + 2f * s);
+                    pth.lineTo(cx + s, tip + 2f * s);
+                }
+                pth.close();
+                cv.drawPath(pth, tri);
+            }
+            int rb = "retest".equals(lb.end) ? lb.retestBar : -1;
+            if (rb >= 0 && rb < n && !Float.isNaN(xC[rb])) {
+                Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
+                dot.setStyle(Paint.Style.FILL);
+                dot.setColor(C_REV_RETEST);
+                float r = Math.max(1.4f, (mini ? 1.6f : 2.4f * sc) * u);
+                float yD = clamp(yOf(cs.get(rb).c, loV, kY, plotB), plotT, plotB);
+                cv.drawCircle(xC[rb], yD, r, dot);
+            }
+        }
+        lastRev = "rect" + visRect + " blk" + visBlock + " end=" + (lb == null ? "none" : (lb.end.length() == 0 ? "open" : lb.end)) + "/n" + n;
+    }
+
+    private static void drawMasterPatternMini(Canvas cv, List<MasterPattern.Box> boxes, float[] xL, float[] xR,
+                                              double loV, float kY, float plotB, float plotT, float plotL, float plotR, float u, int maxBoxes) {
+        if (boxes == null || boxes.isEmpty()) return;
+        int n = xL.length;
+        int lim = MasterPattern.boxCount(maxBoxes);
+        Paint ln = new Paint(Paint.ANTI_ALIAS_FLAG);
+        ln.setStyle(Paint.Style.STROKE);
+        ln.setStrokeWidth(Math.max(1f, 1.3f * u));
+        Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
+        dot.setStyle(Paint.Style.FILL);
+        dot.setColor(C_MP_LINE);
+        float dotR = Math.max(1.5f * u, 2f);
+        int drawn = 0;
+        for (int q = 0; q < boxes.size() && drawn < lim; q++) {
+            MasterPattern.Box b = boxes.get(q);
+            if (b.start < 0 || b.end >= n || Float.isNaN(xL[b.start]) || Float.isNaN(xR[b.end])) continue;
+            float xa = Math.max(plotL, xL[b.start]);
+            float xb = Math.min(plotR, xR[b.end]);
+            if (xb <= xa) continue;
+            float yH = yOf(b.hi, loV, kY, plotB), yL = yOf(b.lo, loV, kY, plotB);
+            if (yL - yH < 2f * u) {
+                float mid = (yH + yL) * 0.5f;
+                yH = mid - 1f * u;
+                yL = mid + 1f * u;
+            }
+            float yT = clamp(yH, plotT, plotB), yB = clamp(yL, plotT, plotB);
+            float yC = clamp(yOf(b.centre, loV, kY, plotB), plotT, plotB);
+            ln.setColor(C_MP_BOX);
+            ln.setPathEffect(b.confirmed ? null : new DashPathEffect(new float[]{4.2f * u, 2.6f * u}, 0f));
+            cv.drawRect(new RectF(xa, yT, xb, yB), ln);
+            cv.drawCircle(plotR, yC, dotR, dot);
+            drawn++;
+        }
+        ln.setPathEffect(null);
+    }
+
+    /** H1 / H8 mini card: Master Pattern on the last-period + this-period candles (2-slot gap between them); k0 = first visible slot (v3.50), maxBoxes = boxes drawn (v3.51). */
+    private static void drawMiniMasterPattern(Canvas cv, List<ChartData.Candle> a, List<ChartData.Candle> b,
+                                              int nA, int nB, int off, float pad, float slot,
+                                              double loV, float kY, float plotB, float plotT, float plotW, float u, int k0, int maxBoxes) {
+        int n = nA + nB;
+        if (n <= 0) return;
+        List<ChartData.Candle> seq = new ArrayList<ChartData.Candle>(n);
+        seq.addAll(a);
+        seq.addAll(b);
+        List<MasterPattern.Box> boxes = MasterPattern.detect(seq);
+        if (boxes.isEmpty()) return;
+        float[] xL = new float[n], xR = new float[n];
+        for (int i = 0; i < nA; i++) {
+            float cx = pad + (i - k0 + 0.5f) * slot;
+            xL[i] = cx - 0.5f * slot;
+            xR[i] = cx + 0.5f * slot;
+        }
+        for (int i = 0; i < nB; i++) {
+            float cx = pad + (off + i - k0 + 0.5f) * slot;
+            xL[nA + i] = cx - 0.5f * slot;
+            xR[nA + i] = cx + 0.5f * slot;
+        }
+        drawMasterPatternMini(cv, boxes, xL, xR, loV, kY, plotB, plotT, pad, pad + plotW, u, maxBoxes);
+    }
+
+    /** M15 / M1 mini card: Master Pattern on the window candles (candles outside the slot window are skipped); k0 = first visible slot (v3.50), maxBoxes = boxes drawn (v3.51). */
+    private static void drawMiniMasterPatternSlots(Canvas cv, List<ChartData.Candle> cs, long winFrom, long sec, int candleSlots,
+                                                   float pad, float slot, double loV, float kY, float plotB, float plotT, float plotW, float u, int k0, int maxBoxes) {
+        List<ChartData.Candle> seq = new ArrayList<ChartData.Candle>();
+        for (int i = 0; i < cs.size(); i++) {
+            ChartData.Candle c = cs.get(i);
+            if (shortSlot(c.t, winFrom, sec, candleSlots) >= 0) seq.add(c);
+        }
+        int n = seq.size();
+        if (n <= 0) return;
+        List<MasterPattern.Box> boxes = MasterPattern.detect(seq);
+        if (boxes.isEmpty()) return;
+        float[] xL = new float[n], xR = new float[n];
+        for (int i = 0; i < n; i++) {
+            int idx = shortSlot(seq.get(i).t, winFrom, sec, candleSlots);
+            float cx = pad + (idx - k0 + 0.5f) * slot;
+            xL[i] = cx - 0.5f * slot;
+            xR[i] = cx + 0.5f * slot;
+        }
+        drawMasterPatternMini(cv, boxes, xL, xR, loV, kY, plotB, plotT, pad, pad + plotW, u, maxBoxes);
     }
 
     /**
@@ -1945,7 +2606,7 @@ final class ChartDraw {
             Paint ct = new Paint(Paint.ANTI_ALIAS_FLAG);
             ct.setTypeface(bold);
             ct.setTextSize(6.6f * sc * u);
-            ct.setColor(0xFFFFFFFF);
+            ct.setColor(C_CIRC_TEXT);
             ct.setTextAlign(Paint.Align.CENTER);
             Paint.FontMetrics cfm = ct.getFontMetrics();
             float cr = 5.2f * sc * u;
@@ -1987,7 +2648,7 @@ final class ChartDraw {
             Paint halo = new Paint(Paint.ANTI_ALIAS_FLAG);
             halo.setStyle(Paint.Style.STROKE);
             halo.setStrokeWidth(Math.max(1.5f, 1.6f * u));
-            halo.setColor(0xFFFFFFFF);
+            halo.setColor(C_BG);
             halo.setTypeface(bold);
             halo.setTextSize(6.4f * sc * u);
             halo.setTextAlign(Paint.Align.RIGHT);
