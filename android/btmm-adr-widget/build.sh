@@ -16,8 +16,8 @@ export JAVA_HOME="$TC/jdk"
 export PATH="$JAVA_HOME/bin:$PATH"
 OUT="$HERE/build"
 DIST="$HERE/dist"
-VERSION_CODE="${VERSION_CODE:-104}"
-VERSION_NAME="${VERSION_NAME:-3.82}"
+VERSION_CODE="${VERSION_CODE:-105}"
+VERSION_NAME="${VERSION_NAME:-3.83}"
 
 for f in "$BT/aapt2" "$BT/d8" "$BT/apksigner" "$BT/zipalign" "$ANDROID_JAR" "$JAVA_HOME/bin/javac"; do
   if [ ! -e "$f" ]; then echo "missing build tool: $f"; exit 1; fi

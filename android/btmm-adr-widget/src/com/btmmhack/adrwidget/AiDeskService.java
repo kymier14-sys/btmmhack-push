@@ -937,6 +937,21 @@ public class AiDeskService extends Service {
         else openMenu("ai".equals(which) ? MODE_AI : MODE_DASH);
     }
 
+    /**
+     * v3.83: the HIDE TABS / SHOW TABS row of the category menu. Hides every floating screen tab
+     * at once (slots, pairs, places and cards stay) or shows them again; the menu stays open
+     * and the row flips its label.
+     */
+    void onToggleOverlayTabs() {
+        if (!menuAdded) return;
+        Haptic.tick(this);
+        boolean hide = !WidgetOverlayService.isHidden(this);
+        if (hide) WidgetOverlayService.hideTabs(this);
+        else WidgetOverlayService.showTabs(this);
+        Diag.log(this, "desk.tabs", hide ? "hide" : "show");
+        buildCard();
+    }
+
     void onPage(String id) {
         if (AiDesk.isAppPage(id)) {
             // v3.38: the "Overlay widgets" row opens the app's overlay widget dashboard (not a web page; no tap log).

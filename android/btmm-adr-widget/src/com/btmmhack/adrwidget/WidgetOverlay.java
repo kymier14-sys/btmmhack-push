@@ -46,6 +46,9 @@ final class WidgetOverlay {
     static final String K_CY = "ov_cy";       // card top, dp
     static final String K_SCALE = "ov_scale"; // card size: 0 = Mini (v3.57), 1x small, 2x medium (default), 3x large
     static final String K_SEL = "ov_sel";     // selected slot (kept from v3.37; the dashboard edits one tab at a time)
+    // v3.83: all floating tabs hidden at once (the slots stay on with their pairs and places);
+    // cleared by Show overlay tabs, the AI Desk SHOW TABS row, or when the app opens.
+    static final String K_HIDDEN = "ov_hidden";
     static final int MAX_SLOTS = 24;
     /** px per stacked tab on one edge (the step between two tabs that were not dragged). */
     static final int STACK_STEP_DP = 72;
@@ -303,6 +306,23 @@ final class WidgetOverlay {
     /** v3.37 per-tab state line: "Tab 2: OFF" or "Tab 2: ON · Pair Chart · BTCUSD · H1 · right edge (tap the tab to open)". */
     static String slotStateText(int slot, boolean on, String kind, String pair, String tf, String side) {
         return "Tab " + (slot + 1) + ": " + stateBody(on, kind, pair, tf, side);
+    }
+
+    // ---------- v3.83 hide / show all floating tabs ----------
+
+    /** v3.83: true when the tab of a slot is drawn: its slot is on with a pair and the tabs are not hidden. */
+    static boolean tabShown(boolean on, boolean ready, boolean hidden) {
+        return !hidden && on && ready;
+    }
+
+    /** v3.83: label of the AI Desk menu row that hides or shows all floating tabs. */
+    static String tabsToggleLabel(boolean hidden) {
+        return hidden ? "SHOW TABS" : "HIDE TABS";
+    }
+
+    /** v3.83: status suffix of the Overlay widgets card while all tabs are hidden. */
+    static String hiddenNote(boolean hidden) {
+        return hidden ? " \u00b7 HIDDEN (opens again with this app)" : "";
     }
 
     // ---------- v3.38 overlay widget dashboard rows ----------

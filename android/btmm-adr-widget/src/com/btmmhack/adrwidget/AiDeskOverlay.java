@@ -21,8 +21,8 @@ import android.widget.TextView;
 
 /**
  * AI Desk overlay button (v3.34): builds the Option B overlay views in code.
- * The gradient sparkle pill (32 x 56 dp), the Option 2 category menu (3 rows
- * since v3.52: AI DESK, DASHBOARDS, TRADE), the light Option B AI Desk panel
+ * The gradient sparkle pill (32 x 56 dp), the Option 2 category menu (4 rows
+ * since v3.83: AI DESK, DASHBOARDS, TRADE, HIDE TABS / SHOW TABS), the light Option B AI Desk panel
  * (ASK, tiles, chips, live strip), the DASHBOARDS panel (v3.48: grouped tiles
  * — TRADING, BRIEFING, RECORDS & TOOLS) and the TRADE panel views (v3.52,
  * TradePanelOverlay: compact market-order ticket on the E8 SIM account). Taps call back into
@@ -423,12 +423,13 @@ final class AiDeskOverlay {
         }
     }
 
-    // ---------- category menu (Option 2: three rows, AI DESK, DASHBOARDS and TRADE) ----------
+    // ---------- category menu (Option 2: four rows, AI DESK, DASHBOARDS, TRADE and HIDE / SHOW TABS) ----------
 
     /**
      * Category card (200 dp wide, dark) with the small round X above its top
-     * corner (hide until the app opens). Three rows since v3.52: AI DESK,
-     * DASHBOARDS, TRADE (market order \u00b7 SIM).
+     * corner (hide until the app opens). Four rows since v3.83: AI DESK,
+     * DASHBOARDS, TRADE (market order \u00b7 SIM) and HIDE TABS / SHOW TABS
+     * (hide or show all floating screen tabs at once; the slots stay on).
      */
     static View buildCategory(AiDeskService svc, View.OnClickListener onHide) {
         Context c = svc;
@@ -473,6 +474,13 @@ final class AiDeskOverlay {
             @Override
             public void onClick(View v) {
                 svc.onCategory("trade");
+            }
+        }));
+        // v3.83: hide / show every floating screen tab at once, like the X hides the AI Desk button.
+        card.addView(catRow(c, WidgetOverlay.tabsToggleLabel(WidgetOverlayService.isHidden(svc)), "screen-edge tabs", IconView.K_SCREEN, 0, 4, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                svc.onToggleOverlayTabs();
             }
         }));
         wrap.addView(card, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));

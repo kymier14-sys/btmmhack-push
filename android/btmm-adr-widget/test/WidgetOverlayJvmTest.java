@@ -463,6 +463,17 @@ public class WidgetOverlayJvmTest {
         ok("trash miss null box", !WidgetOverlay.trashHit(486, 1925, 28, 56, null));
         ok("trash miss empty box", !WidgetOverlay.trashHit(486, 1925, 28, 56, new int[]{0, 0, 0}));
 
+        // ---- v3.83 hide / show all floating tabs ----
+        eq("hidden pref key", WidgetOverlay.K_HIDDEN, "ov_hidden");
+        ok("tab shown: on + ready + not hidden", WidgetOverlay.tabShown(true, true, false));
+        ok("tab not shown when hidden", !WidgetOverlay.tabShown(true, true, true));
+        ok("tab not shown when slot off", !WidgetOverlay.tabShown(false, true, false));
+        ok("tab not shown when no pair yet", !WidgetOverlay.tabShown(true, false, false));
+        eq("AI Desk menu row: hide", WidgetOverlay.tabsToggleLabel(false), "HIDE TABS");
+        eq("AI Desk menu row: show", WidgetOverlay.tabsToggleLabel(true), "SHOW TABS");
+        eq("hidden note on", WidgetOverlay.hiddenNote(true), " \u00b7 HIDDEN (opens again with this app)");
+        eq("hidden note off", WidgetOverlay.hiddenNote(false), "");
+
         System.out.println(fails == 0 ? "WidgetOverlayJvmTest PASS" : "WidgetOverlayJvmTest FAIL " + fails);
         if (fails > 0) System.exit(1);
     }

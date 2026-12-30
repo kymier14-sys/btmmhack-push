@@ -60,7 +60,7 @@ final class Api {
     static final String PAGE_URL = BASE + "/tracker";
     static final String REVERSALS_URL = BASE + "/api/reversals";
     static final String PREFS = "adrwidget";
-    static final String USER_AGENT = "btmm-adr-widget/3.82";
+    static final String USER_AGENT = "btmm-adr-widget/3.83";
     static final String K_PAYLOAD = "payload";
     static final String K_LAST_OK = "last_ok_ms";
     static final String K_LAST_TRY = "last_try_ms";

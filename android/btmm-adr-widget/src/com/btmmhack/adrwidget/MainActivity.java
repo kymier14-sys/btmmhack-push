@@ -232,6 +232,30 @@ public class MainActivity extends Activity {
                 }
             }
         }));
+        // v3.83: hide / show every floating tab at once (the slots stay on; the same way as Hide AI Desk button).
+        root.addView(button("Show overlay tabs", false, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Api.prefs(MainActivity.this).edit().putBoolean(WidgetOverlay.K_HIDDEN, false).apply();
+                if (!Settings.canDrawOverlays(MainActivity.this)) {
+                    try {
+                        startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())));
+                    } catch (Exception ignored) {
+                    }
+                    refreshUi();
+                    return;
+                }
+                WidgetOverlayService.showTabs(MainActivity.this);
+                refreshUi();
+            }
+        }));
+        root.addView(button("Hide overlay tabs", false, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                WidgetOverlayService.hideTabs(MainActivity.this);
+                refreshUi();
+            }
+        }));
 
         section(root, "Pages");
         root.addView(button("Open Pages", true, new View.OnClickListener() {
@@ -342,14 +366,17 @@ public class MainActivity extends Activity {
         int ovOn = 0;
         for (int s = 0; s < WidgetOverlay.MAX_SLOTS; s++) if (WidgetOverlayService.isSlotOn(this, s)) ovOn++;
         boolean ovRun = WidgetOverlayService.isRunning();
+        boolean ovHidden = WidgetOverlayService.isHidden(this);
         overlayView.setText("Overlay widgets: " + ovCount + " of " + WidgetOverlay.MAX_SLOTS + " tabs on"
+                + WidgetOverlay.hiddenNote(ovHidden)
                 + " \u00b7 overlay permission: " + (deskPerm ? "yes" : "NO")
                 + (ovOn > ovCount ? " \u00b7 " + (ovOn - ovCount) + " waiting for a pair" : "")
-                + (deskPerm && ovOn > 0 && !ovRun ? " \u00b7 not on screen yet (tap the button below, then check the permission)" : "")
+                + (deskPerm && ovOn > 0 && !ovRun && !ovHidden ? " \u00b7 not on screen yet (tap the button below, then check the permission)" : "")
                 + "\nTabs on the screen edge: add, edit or delete them in the overlay widget dashboard"
                 + " \u00b7 card size Mini / 1x / 2x / 3x in Edit"
+                + " \u00b7 Hide overlay tabs hides them all until the app opens again"
                 + " \u00b7 tap a tab to open its card \u00b7 research only, not financial advice");
-        overlayView.setTextColor(ovCount > 0 && ovRun ? COL_TEXT : COL_DIM);
+        overlayView.setTextColor(ovCount > 0 && ovRun && !ovHidden ? COL_TEXT : COL_DIM);
     }
 
     @Override
@@ -365,7 +392,11 @@ public class MainActivity extends Activity {
             }
         }
         // Floating widget tabs (v3.36 / v3.37): start the edge tabs again when the app opens (after a pair pick or the overlay permission).
+        // v3.83: hidden tabs (Hide overlay tabs / the AI Desk HIDE TABS row) come back when the app opens, like the AI Desk button.
         if (WidgetOverlayService.isOn(this) && Settings.canDrawOverlays(this) && WidgetOverlayService.activeCount(this) > 0) {
+            if (WidgetOverlayService.isHidden(this)) {
+                Api.prefs(this).edit().putBoolean(WidgetOverlay.K_HIDDEN, false).apply();
+            }
             AdrStatusService.ensureRunning(this);
             AdrStatusService.requestRefresh(this);
             WidgetOverlayService.ensureRunning(this);

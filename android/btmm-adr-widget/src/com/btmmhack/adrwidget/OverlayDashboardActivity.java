@@ -391,7 +391,7 @@ public class OverlayDashboardActivity extends Activity {
         int active = WidgetOverlayService.activeCount(this);
         int on = 0;
         for (int s = 0; s < WidgetOverlay.MAX_SLOTS; s++) if (WidgetOverlayService.isSlotOn(this, s)) on++;
-        String state = WidgetOverlay.dashboardState(active, perm);
+        String state = WidgetOverlay.dashboardState(active, perm) + WidgetOverlay.hiddenNote(WidgetOverlayService.isHidden(this));
         if (on > active) state += " \u00b7 " + (on - active) + " waiting for a pair";
         TextView st = text(state + "\nUp to " + WidgetOverlay.MAX_SLOTS + " tabs. Pair Chart: max 12 different pairs (server watch list). MM Cycle Guide: any E8 pair, picked symbols sync to the phone server. About 12 tabs fit on one edge.", 13, COL_DIM, false);
         st.setLineSpacing(0f, 1.3f);

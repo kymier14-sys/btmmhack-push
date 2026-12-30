@@ -63,6 +63,7 @@ import java.util.Map;
 public class WidgetOverlayService extends Service {
     static final String ACTION_SHOW = "com.btmmhack.adrwidget.action.OV_SHOW";
     static final String ACTION_HIDE = "com.btmmhack.adrwidget.action.OV_HIDE";
+    static final String ACTION_HIDE_TABS = "com.btmmhack.adrwidget.action.OV_HIDE_TABS";
     static final String ACTION_RV = "com.btmmhack.adrwidget.action.OV_RV";
     static final String EXTRA_RV = "ov_rv";
     static final String EXTRA_SLOT = "ov_slot";
@@ -166,6 +167,47 @@ public class WidgetOverlayService extends Service {
     static boolean isSlotOn(Context c, int slot) {
         return c != null && slot >= 0 && slot < WidgetOverlay.MAX_SLOTS
                 && Api.prefs(c).getBoolean(WidgetOverlay.slotKey(WidgetOverlay.K_ON, slot), false);
+    }
+
+    /** v3.83: true when all floating tabs are hidden at once (the slots stay on; showTabs brings them back). */
+    static boolean isHidden(Context c) {
+        return c != null && Api.prefs(c).getBoolean(WidgetOverlay.K_HIDDEN, false);
+    }
+
+    /**
+     * v3.83: hide every floating tab at once without turning any slot off: the pairs, edges, heights,
+     * card places and sizes stay saved. The running service removes the tabs and the open card; the
+     * service stays on (its notification says the tabs are hidden) so the data and the lock screen
+     * card stay fresh. Onwards the app clears the hidden flag when it opens again, like the AI Desk
+     * button.
+     */
+    static void hideTabs(Context ctx) {
+        if (ctx == null) return;
+        Api.prefs(ctx).edit().putBoolean(WidgetOverlay.K_HIDDEN, true).apply();
+        Diag.log(ctx, "ov.hide", "all");
+        if (running) {
+            try {
+                Intent i = new Intent(ctx, WidgetOverlayService.class);
+                i.setAction(ACTION_HIDE_TABS);
+                ctx.startService(i);
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    /** v3.83: show every floating tab again after hideTabs (same places, same cards); needs the overlay permission. */
+    static void showTabs(Context ctx) {
+        if (ctx == null) return;
+        Api.prefs(ctx).edit().putBoolean(WidgetOverlay.K_HIDDEN, false).apply();
+        if (!isOn(ctx) || activeSlots(ctx).isEmpty()) return;
+        if (!Settings.canDrawOverlays(ctx)) return;
+        try {
+            Intent i = new Intent(ctx, WidgetOverlayService.class);
+            i.setAction(ACTION_SHOW);
+            if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i);
+            else ctx.startService(i);
+        } catch (Exception ignored) {
+        }
     }
 
     static String kindOf(Context c, int slot) {
@@ -425,6 +467,7 @@ public class WidgetOverlayService extends Service {
         if (running) return;
         if (ctx == null) return;
         if (!isOn(ctx)) return;
+        if (isHidden(ctx)) return;
         if (activeSlots(ctx).isEmpty()) return;
         if (!Settings.canDrawOverlays(ctx)) return;
         try {
@@ -439,7 +482,9 @@ public class WidgetOverlayService extends Service {
     /** Show (turn on) one tab slot. Needs the overlay permission and, for pair kinds, a pair. */
     static void show(Context ctx, int slot) {
         if (ctx == null || slot < 0 || slot >= WidgetOverlay.MAX_SLOTS) return;
-        Api.prefs(ctx).edit().putBoolean(WidgetOverlay.slotKey(WidgetOverlay.K_ON, slot), true).apply();
+        Api.prefs(ctx).edit()
+                .putBoolean(WidgetOverlay.slotKey(WidgetOverlay.K_ON, slot), true)
+                .putBoolean(WidgetOverlay.K_HIDDEN, false).apply(); // v3.83: adding or editing a tab shows the tabs again
         // v3.38: drop the cached render signature, so a hidden -> shown tab with unchanged data renders again.
         forgetSlot(ctx, slot);
         if (!Settings.canDrawOverlays(ctx)) return;
@@ -475,7 +520,7 @@ public class WidgetOverlayService extends Service {
 
     /** Refresh the tab labels / tab windows of the running overlay after a kind, pair or slot change. */
     static void refreshTabsNow(Context ctx) {
-        if (!running || ctx == null) return;
+        if (!running || ctx == null || isHidden(ctx)) return;
         try {
             Intent i = new Intent(ctx, WidgetOverlayService.class);
             i.setAction(ACTION_SHOW);
@@ -680,7 +725,24 @@ public class WidgetOverlayService extends Service {
             stopIfIdle();
             return START_NOT_STICKY;
         }
+        if (ACTION_HIDE_TABS.equals(act)) {
+            // v3.83: hide every tab at once; the slots stay on and the service stays on (no stopSelf).
+            hideTrash();
+            closeCard();
+            removeAllTabs();
+            startForegroundCompat();
+            Diag.log(this, "ov.hide", "tabs removed n=" + tabs.size());
+            return START_STICKY;
+        }
         if (ACTION_SHOW.equals(act)) {
+            if (isHidden(this)) {
+                // v3.83: a show request while the tabs are hidden leaves them hidden (the app clears the flag first).
+                hideTrash();
+                closeCard();
+                removeAllTabs();
+                startForegroundCompat();
+                return START_STICKY;
+            }
             syncTabs();
             // v3.39: a reset card spot / size change made in the dashboard reaches the open card.
             if (cardAdded && cardSlot >= 0 && !cardDragging) positionCard();
@@ -746,8 +808,10 @@ public class WidgetOverlayService extends Service {
         PendingIntent pi = PendingIntent.getActivity(this, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CHANNEL_ID) : new Notification.Builder(this);
         b.setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Floating widget is on")
-                .setContentText("Tap a tab on the screen edge to open its widget card \u00b7 tap to open the app")
+                .setContentTitle(isHidden(this) ? "Floating widget tabs are hidden" : "Floating widget is on")
+                .setContentText(isHidden(this)
+                        ? "Open the app and tap Show overlay tabs to bring them back \u00b7 tap to open the app"
+                        : "Tap a tab on the screen edge to open its widget card \u00b7 tap to open the app")
                 .setContentIntent(pi)
                 .setOngoing(true)
                 .setShowWhen(false);
@@ -840,8 +904,15 @@ public class WidgetOverlayService extends Service {
     private void syncTabs() {
         if (wm == null || main == null) return;
         try {
+            boolean hidden = isHidden(this);
+            if (hidden) {
+                // v3.83: hidden = no tabs and no card; the service stays on (slots stay on, nothing is lost).
+                closeCard();
+                removeAllTabs();
+                return;
+            }
             for (Integer slot : new ArrayList<Integer>(tabs.keySet())) {
-                boolean want = isSlotOn(this, slot) && overlayReady(this, slot);
+                boolean want = WidgetOverlay.tabShown(isSlotOn(this, slot), overlayReady(this, slot), hidden);
                 if (!want) {
                     rvs.remove(slot);
                     removeTab(slot);
@@ -849,7 +920,7 @@ public class WidgetOverlayService extends Service {
                 }
             }
             for (int i = 0; i < WidgetOverlay.MAX_SLOTS; i++) {
-                if (!isSlotOn(this, i) || !overlayReady(this, i)) continue;
+                if (!WidgetOverlay.tabShown(isSlotOn(this, i), overlayReady(this, i), hidden)) continue;
                 if (tabs.containsKey(i)) refreshTab(i);
                 else addTab(i);
             }
